@@ -129,7 +129,8 @@
   function selfTest() {
     const sample = [
       {id:"a",type:"knowledge",title:"Bộ nhớ thống nhất",content:"Lưu ký ức và liên kết tri thức",evidence:"Tài liệu thiết kế",confidence:"verified",createdAt:Date.now(),links:[{id:"b",relation:"related"}]},
-      {id:"b",type:"knowledge",title:"Đồ thị tri thức",content:"Quan hệ giữa các ký ức",confidence:"unverified",createdAt:Date.now(),links:[{id:"c",relation:"supports"}]},\n      {id:"c",type:"knowledge",title:"Bằng chứng",content:"Nguồn và bằng chứng cho ký ức",confidence:"unverified",createdAt:Date.now()}
+      {id:"b",type:"knowledge",title:"Đồ thị tri thức",content:"Quan hệ giữa các ký ức",confidence:"unverified",createdAt:Date.now(),links:[{id:"c",relation:"supports"}]},
+      {id:"c",type:"knowledge",title:"Bằng chứng",content:"Nguồn và bằng chứng cho ký ức",confidence:"unverified",createdAt:Date.now()}
     ];
     const result = process("bộ nhớ thống nhất", sample);
     return [
