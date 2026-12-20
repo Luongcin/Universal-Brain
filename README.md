@@ -1,24 +1,30 @@
-# Universal Brain 0.3 — Cognitive Learning Engine
+# Universal Brain Core
 
-## Cập nhật trên GitHub Pages bằng iPhone
-1. Giữ nguyên repository và dữ liệu JSON đã xuất. Không xóa repository.
-2. Giải nén ZIP trên iPhone bằng ứng dụng Tệp.
-3. Mở repository GitHub, vào thư mục gốc `Universal-Brain`.
-4. Thay thế 5 tệp trong thư mục `universal-brain-v0.3`: `index.html`, `styles.css`, `app.js`, `manifest.webmanifest` và `README.md`.
-5. Commit changes lên nhánh `main`.
-6. Mở lại website GitHub Pages.
+**Một bộ não – Nhiều cơ thể – Một vòng đời phát triển.**
 
-## Quan trọng về dữ liệu
-- 0.3 dùng IndexedDB riêng `universal-brain-v03`; dữ liệu 0.2 không tự chuyển sang.
-- Trước khi nâng cấp, xuất JSON từ 0.2.
-- Sau khi mở 0.3, dùng **Nhập JSON** để nhập bản sao lưu 0.2. Có thể nhập file JSON 0.1/0.2; bản ghi có `id` và `type` được giữ lại.
-- Không xóa dữ liệu trình duyệt hoặc file sao lưu.
+Universal Brain Core là nguyên mẫu local-first để lưu trải nghiệm, câu hỏi, phản tư, kiến thức và kỹ năng trong **một cơ sở dữ liệu IndexedDB thống nhất**.
 
-## Năng lực hiện có
-- Lưu trải nghiệm thành bản ghi kiến thức có trạng thái giả thuyết/kiểm tra một phần/đã kiểm chứng trong phạm vi ghi rõ.
-- Truy xuất ký ức/kiến thức liên quan bằng giao nhau từ khóa.
-- Gợi ý kiến thức để người dùng xem xét trong tình huống mới.
-- Nhập/xuất JSON.
+## Cập nhật và bảo toàn dữ liệu
+- Giữ nguyên repository, nhánh `main` và tên cơ sở dữ liệu `universal-brain-v03`.
+- Schema được nâng từ version 1 lên version 2 **ngay trong database hiện tại**; không tạo database mới theo từng lần cập nhật.
+- Các bản ghi cũ trong store `records` được giữ nguyên. Trường mới được bổ sung khi nhập JSON.
+- Không tự xóa database cũ hoặc dữ liệu người dùng.
+- Trước mọi nâng cấp lớn, dùng **Xuất bản sao lưu** và lưu JSON ngoài trình duyệt.
+- Có thể nhập JSON 0.1/0.2/0.3; nhập hợp nhất theo ID, giữ ID cũ khi có. Nếu trùng ID, bản ghi trong file nhập sẽ cập nhật bản ghi cùng ID.
+- Dữ liệu cục bộ trên trình duyệt/thiết bị; GitHub Pages chỉ phân phối file tĩnh, không cung cấp backend hay đồng bộ đám mây.
 
-## Giới hạn
-Đây chưa phải mô hình AI có khả năng tự suy luận tổng quát. Phân tích hiện tại dựa trên từ khóa, không tự xác minh nguồn ngoài, không tự huấn luyện trọng số, không tự phát hiện quan hệ nhân quả và không tự thực hiện hành động. Nhãn “đã kiểm chứng” do người dùng chọn và phải ghi rõ phạm vi/bằng chứng. Dữ liệu lưu cục bộ trong trình duyệt trên thiết bị hiện tại, không tự đồng bộ giữa các thiết bị.
+## Vòng nhận thức hiện có
+1. Ghi nhận trải nghiệm, câu hỏi, phản tư, kiến thức hoặc kỹ năng.
+2. Lưu trong một kho dữ liệu có cấu trúc: ID, loại, thời gian, nội dung, nguồn/bằng chứng, độ tin cậy, schema version.
+3. Truy xuất bản ghi liên quan bằng độ trùng từ khóa.
+4. Người dùng đối chiếu bối cảnh, bằng chứng và quyết định có áp dụng hay không.
+5. Xuất/nhập JSON để sao lưu và chuyển dữ liệu giữa thiết bị.
+
+## Giới hạn trung thực
+Đây **chưa phải AGI hay mô hình AI độc lập**. Phiên bản này không có LLM tích hợp, không huấn luyện trọng số, không tự xác minh web, không có suy luận nhân quả, không tự chạy hành động và không tự đồng bộ nhiều thiết bị. Truy xuất hiện tại dựa trên từ khóa; điểm khớp không phải xác suất đúng. Nhãn “đã kiểm chứng” do người dùng chọn và phải giới hạn theo bằng chứng đã ghi.
+
+## An toàn và phát triển tiếp
+Các khả năng tự sửa mã hoặc tự cài module trong tương lai phải đi qua đề xuất → sandbox cô lập → kiểm thử/đánh giá → người dùng phê duyệt → áp dụng → có rollback. Không cho phép hệ thống tự ghi đè production code.
+
+## Chạy
+Mở GitHub Pages của repository. Trình duyệt cần hỗ trợ IndexedDB. iOS Safari có thể dọn dữ liệu website; hãy xuất JSON định kỳ và lưu trong ứng dụng Tệp.
