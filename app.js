@@ -73,6 +73,19 @@ function refreshConsolidationPanel(rows){
   host.append(card);
  }
 }
+function refreshExperiencePanel(rows){
+ const summary=window.UniversalBrainExperience?window.UniversalBrainExperience.summarize(rows):null;
+ const stats=$("experienceSummary"),host=$("experienceProposals");if(!stats||!host||!summary)return;
+ stats.replaceChildren();stats.append(safeText("p","Phản hồi đã lưu: "+summary.total+" · Hữu ích: "+summary.helpful+" · Chưa đúng: "+summary.incorrect));
+ stats.append(safeText("p",summary.warning,"muted"));host.replaceChildren();
+ if(!summary.lessonProposals.length){host.append(safeText("p","Chưa đủ phản hồi tương tự để đề xuất bài học. Cần ít nhất hai lượt và tín hiệu chưa đúng nhiều hơn hữu ích.","hint"));return;}
+ for(const proposal of summary.lessonProposals){
+  const card=document.createElement("article");card.append(safeText("strong","Đề xuất cải tiến · "+proposal.feedbackCount+" phản hồi"),safeText("p",proposal.prompt),safeText("p",proposal.incorrect+" chưa đúng · "+proposal.helpful+" hữu ích","muted"));
+  const exists=rows.some(r=>r.id===proposal.id),button=safeText("button",exists?"Đã lưu bản nháp":"Lưu bài học để rà soát","secondary");button.disabled=exists;
+  button.onclick=async()=>{button.disabled=true;try{const current=await all();if(!current.some(r=>r.id===proposal.id))await put(window.UniversalBrainExperience.createLessonProposal(proposal));await refresh();say("status","Đã lưu bài học đề xuất ở trạng thái chưa kiểm chứng. Ký ức và phản hồi gốc được giữ nguyên.");}catch(e){button.disabled=false;say("status","Không lưu được bài học: "+e.message);}};
+  card.append(button);host.append(card);
+ }
+}
 function render(rows){const q=$("searchInput").value.trim(),type=$("filterType").value,host=$("records");const visible=rows.filter(r=>(type==="all"||r.type===type)&&(!q||similarity(q,[r.title,r.content,r.evidence,r.source].join(" "))>0));host.replaceChildren();if(!visible.length)host.append(safeText("p","Chưa có bản ghi phù hợp.","hint"));else for(const r of visible){const card=document.createElement("article"),head=document.createElement("div");head.className="recordHead";head.append(safeText("strong",r.title||"(Không có tiêu đề)"),safeText("span",labels[r.type]||r.type,"tag"));card.append(head,safeText("p",r.content||""));if(r.evidence)card.append(safeText("p","Bằng chứng/nguồn: "+r.evidence,"muted"));card.append(safeText("small",(confidence[r.confidence]||confidence.unverified)+" · "+new Date(r.createdAt||Date.now()).toLocaleString("vi-VN"),"muted"));const del=safeText("button","Xóa bản ghi","delete");del.onclick=async()=>{if(confirm("Xóa bản ghi này?")){try{await remove(r.id);await refresh();}catch(e){say("status","Không thể xóa: "+e.message);}}};card.append(del);host.append(card);}refreshPredictionPanel(rows);refreshConsolidationPanel(rows);refreshPracticePanel(rows);refreshBenchmarkPanel(rows);refreshExperiencePanel(rows);}
 
 function draftText(){return [$("recordTitle").value,$("recordContent").value,$("recordEvidence").value].join(" ").trim();}

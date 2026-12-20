@@ -79,7 +79,7 @@
    related:other.slice(0,20).map(x=>({id:x.record.id,title:x.record.title||x.record.id,relation:x.relation,depth:x.depth})),
    gaps:{noRetrievedMemory:seeds.length===0,missingSourceIds:missingSource,explicitContradictions:contradicting.length,unresolvedSeedIds:seeds.filter(s=>!rows.some(r=>(r.links||[]).some(l=>l&&l.id===s.id))).map(s=>s.id)},
    steps:["Truy xuất các ký ức khớp với câu hỏi.","Mở rộng tối đa hai bước qua liên kết đã lưu.","Tách riêng liên kết ủng hộ, phản bác và liên quan khác.","Đánh dấu phần thiếu nguồn và mâu thuẫn chưa giải quyết.","Giữ kết luận ở trạng thái chưa xác định cho tới khi có kiểm tra độc lập."],
-   verdict:"undetermined",limits:{maxReasoningNodes,visitedRelated:related.length,seedCount:seedIds.size},
+   verdict:"undetermined",limits:{maxReasoningNodes:maxNodes,visitedRelated:related.length,seedCount:seedIds.size},
    warning:"Đây là suy luận cấu trúc có giới hạn từ quan hệ đã lưu; không chứng minh tính đúng, quan hệ nhân quả hay sự độc lập của nguồn."
   };
   return result;
