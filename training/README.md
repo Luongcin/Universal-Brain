@@ -45,7 +45,7 @@ Then the existing LoRA trainer can use the generated JSONL:
 python3 training/train_lora.py --base-model /path/to/approved-base-model --dataset training-data.jsonl --output ./ub-adapter
 ```
 
-This is the first training-data pipeline, not completed model training. A real training run still needs an approved base model, its weights/license, sufficient GPU memory, and a non-empty reviewed corpus. The current seed set is not enough to train a useful general model.
+This is the first training-data pipeline, not completed model training. A real training run still needs an approved base model, its weights/license, sufficient GPU memory, and a non-empty reviewed corpus. The current seed set contains 340 foundation units across 23 domains, including 153 new teacher-generated candidates. The teacher-generated entries are explicitly unverified and are not eligible for training. The 153 reference-linked entries are also ineligible until their actual claims are reviewed. The current seed set is not enough to train a useful general model.
 
 ## 3. Training safeguards
 
