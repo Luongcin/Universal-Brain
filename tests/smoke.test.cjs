@@ -8,7 +8,7 @@ const {webcrypto}=require("node:crypto");
 const backup=require("../core/backup-engine.js");
 const root=path.resolve(__dirname,"..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
-const context=vm.createContext({console,Date,Math,Set,Map,Array,Object,String,Number,RegExp,Error,JSON});
+const context=vm.createContext({console,Date,Math,Set,Map,Array,Object,String,Number,RegExp,Error,JSON,URL});
 context.window=context;context.globalThis=context;
 const modules=[
  "core/backup-engine.js","core/retrieval-engine.js","core/platform-adapter.js","core/cognitive-core.js","core/learning-engine.js","core/world-model.js",
@@ -47,8 +47,12 @@ test("curriculum package validates and is idempotent",()=>{
  const engine=context.UniversalBrainDistillation;
  assert.equal(engine.validate(pkg).ok,true);
  assert.equal(pkg.items.length,48);
+ assert.ok(pkg.items.every(item=>Array.isArray(item.sourceRefs)&&item.sourceRefs.length>0&&item.sourceRefs.every(source=>source.url.startsWith("https://")&&source.reviewStatus==="reference-only-not-content-verified")));
  const first=engine.distill(pkg,[],123);
  assert.equal(first.knowledgeCount,48);
+ assert.equal(first.sourceAudit.itemsWithReferences,48);
+ assert.equal(first.sourceAudit.contentVerified,0);
+ assert.ok(first.records.filter(r=>r.type==="knowledge").every(r=>r.confidence==="unverified"&&r.verificationState==="unverified"&&r.provenance.status==="reference-linked-not-content-verified"));
  assert.ok(first.assessmentCount>=48);
  const second=engine.distill(pkg,first.records,456);
  assert.equal(second.added.length,0);
@@ -66,6 +70,8 @@ test("knowledge graph reports 12 knowledge domains, not the question node type",
 test("browser app and backend scripts parse",()=>{
  new vm.Script(read("app.js"),{filename:"app.js"});
  new vm.Script(read("api/chat.js"),{filename:"api/chat.js"});
+ new vm.Script(read("api/sync.js"),{filename:"api/sync.js"});
+ new vm.Script(read("api/health.js"),{filename:"api/health.js"});
  new vm.Script(read("sw.js"),{filename:"sw.js"});
 });
 test("every local script referenced by the page exists",()=>{
@@ -414,4 +420,15 @@ test("knowledge graph applies bounded work budgets and evidence audit indexes su
  assert.equal(audited.sourceAssessments[0].independentSourceCandidates,2);
  assert.equal(a.confidence,"unverified");
  assert.equal(b.confidence,"unverified");
+});
+
+test("new sync, backend health, benchmark human-review UI is wired",()=>{
+ const html=read("index.html"),app=read("app.js"),benchmark=read("core/benchmark-engine.js");
+ for(const id of ["syncPassphrase","syncNowBtn","syncStatus","checkAiBackend"])assert.ok(html.includes('id="'+id+'"'),id+" missing");
+ assert.match(app,/createEncryptedBackup\(merged\.records/);
+ assert.match(app,/UniversalBrainSync\/v1/);
+ assert.match(app,/checkBackendHealth/);
+ assert.match(app,/humanReview=\{rating:choice\.rating/);
+ assert.match(benchmark,/referenceAnswer/);
+ assert.match(benchmark,/reviewRubric/);
 });
