@@ -9,7 +9,7 @@ function audit(records){
  for(const r of rows)for(const l of (Array.isArray(r.links)?r.links:[])){if(!l||!l.id||!["possible_conflict","contradicts"].includes(l.relation))continue;const k=[String(r.id),String(l.id)].sort().join("::");if(!seen.has(k)){seen.add(k);conflicts.push({from:r.id,to:l.id,relation:l.relation,sourceExists:byId.has(l.id)});}}
  const groups=new Map();for(const r of rows){const k=norm(r.evidence);if(k){if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r.id);}}
  const repeatedSources=[...groups.entries()].filter(([,ids])=>ids.length>1).map(([source,ids])=>({source,recordIds:ids,count:ids.length}));
- return {records:rows.length,withEvidence:rows.length-empty.length,withoutEvidence:empty.length,unverified:unverified.length,partial:partial.length,verifiedLabel:verifiedLabel.length,explicitConflicts:conflicts.length,conflicts,repeatedSources,sourceAssessments:rows.map(r=>assessSources(r,rows)),potentialContradictions:detectPotentialContradictions(rows),warning:"Nhãn xác thực và trường nguồn do dữ liệu/người dùng cung cấp; engine không kiểm tra độc lập nguồn, tính đúng hoặc tính độc lập của bằng chứng."};
+ return {records:rows.length,withEvidence:rows.length-empty.length,withoutEvidence:empty.length,unverified:unverified.length,partial:partial.length,verifiedLabel:verifiedLabel.length,explicitConflicts:conflicts.length,conflicts,repeatedSources,sourceAssessments:rows.map(r=>assessSources(r,rows)),potentialContradictions:detectPotentialContradictions(rows),storedEvidenceComparison:compareStoredEvidence(rows),warning:"Nhãn xác thực và trường nguồn do dữ liệu/người dùng cung cấp; engine không kiểm tra độc lập nguồn, tính đúng hoặc tính độc lập của bằng chứng."};
 }
 function review(query,ranked,records){
  const byId=new Map((Array.isArray(records)?records:[]).map(r=>[r.id,r]));
@@ -43,9 +43,20 @@ function detectPotentialContradictions(records,options){
  }
  return {candidates,checkedPairs:checked,truncated,threshold,warning:"Đây là bộ phát hiện ứng viên mâu thuẫn, không phải bộ hiểu ngữ nghĩa; không tự gắn nhãn đúng/sai và không sửa bản ghi."};
 }
+function storedEvidenceText(r){return text(r&&(r.sourceExcerpt||r.evidenceContent||r.sourceSnapshot||r.quotedText||r.excerpt));}
+function compareStoredEvidence(records,options){
+ const rows=(Array.isArray(records)?records:[]).filter(r=>r&&claimText(r)),threshold=Math.max(.45,Math.min(.9,Number(options&&options.overlapThreshold)||.62)),checked=[],missing=[];
+ for(const r of rows){
+  const excerpt=storedEvidenceText(r);if(!excerpt){missing.push(r.id);continue;}
+  const claim=claimText(r),a=claimTokens(claim),b=claimTokens(excerpt),set=new Set(b),shared=a.filter(x=>set.has(x)),score=shared.length/(new Set([...a,...b]).size||1);
+  const opposite=polarity(claim)!==polarity(excerpt);
+  checked.push({recordId:r.id,source:sourceDomain(r)||text(r.source)||"unspecified",overlap:Number(score.toFixed(3)),sharedTerms:shared,polarity:{claim:polarity(claim),excerpt:polarity(excerpt)},status:score>=threshold&&opposite?"possible-source-claim-mismatch":"no-strong-mismatch-signal",verdict:"undetermined"});
+ }
+ return {checked,missingExcerptRecordIds:missing,threshold,warning:"Chỉ đối chiếu đoạn trích đã lưu trong bản ghi; không tải hoặc xác minh trang nguồn trực tiếp. Không tìm thấy dấu hiệu mâu thuẫn không đồng nghĩa nguồn đã xác nhận tuyên bố."};
+}
 function selfTest(){
  const rows=[{id:"a",type:"knowledge",title:"A",evidence:"Tài liệu X",confidence:"unverified",links:[{id:"b",relation:"possible_conflict"}]},{id:"b",type:"knowledge",title:"B",evidence:"Tài liệu X",confidence:"verified"},{id:"c",type:"memory",title:"C",confidence:"unverified"}],a=audit(rows),r=review("A",[Object.assign({},rows[0],{relevance:.8}),rows[2]],rows);
  return [{name:"Đếm nguồn có và thiếu",ok:a.withEvidence===2&&a.withoutEvidence===1},{name:"Phát hiện mâu thuẫn được khai báo",ok:a.explicitConflicts===1&&r.summary.explicitConflictFlags===1},{name:"Gắn nhãn nguồn lặp, không coi là độc lập",ok:a.repeatedSources.length===1&&a.repeatedSources[0].count===2},{name:"Không tự đổi trạng thái xác thực",ok:rows[0].confidence==="unverified"&&rows[1].confidence==="verified"},{name:"Cảnh báo giới hạn",ok:a.warning.length>0&&r.warning.length>0}];
 }
-root.UniversalBrainEvidence=Object.freeze({VERSION:"1.2.0",audit,review,assessSources,detectPotentialContradictions,selfTest});
+root.UniversalBrainEvidence=Object.freeze({VERSION:"1.2.0",audit,review,assessSources,detectPotentialContradictions,compareStoredEvidence,selfTest});
 })(typeof window!=="undefined"?window:globalThis);
