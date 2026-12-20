@@ -2,7 +2,7 @@
 "use strict";
 const DB_NAME="universal-brain-v03", DB_VERSION=2, STORE="records";
 const $=id=>document.getElementById(id); let db=null, dbReady=null;
-const labels={memory:"Ký ức",question:"Tò mò",reflection:"Phản tư",knowledge:"Kiến thức",skill:"Kỹ năng",experience:"Trải nghiệm",prediction:"Dự đoán",outcome:"Kết quả đánh giá",conversation:"Hội thoại",consolidation:"Đề xuất củng cố"};
+const labels={memory:"Ký ức",question:"Tò mò",reflection:"Phản tư",knowledge:"Kiến thức",skill:"Kỹ năng",experience:"Trải nghiệm",prediction:"Dự đoán",outcome:"Kết quả đánh giá",assessment:"Lượt luyện tập",conversation:"Hội thoại",consolidation:"Đề xuất củng cố"};
 const confidence={unverified:"Chưa kiểm chứng",partial:"Kiểm tra một phần",verified:"Đã kiểm chứng trong phạm vi ghi rõ"};
 function uid(){return crypto.randomUUID?crypto.randomUUID():"ub-"+Date.now()+"-"+Math.random().toString(16).slice(2);}
 function openDB(){return new Promise((resolve,reject)=>{if(!("indexedDB" in window)){reject(Error("Trình duyệt hiện tại không hỗ trợ IndexedDB."));return;}const r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=()=>{const d=r.result;let s;if(!d.objectStoreNames.contains(STORE))s=d.createObjectStore(STORE,{keyPath:"id"});else s=r.transaction.objectStore(STORE);if(!s.indexNames.contains("type"))s.createIndex("type","type",{unique:false});if(!s.indexNames.contains("createdAt"))s.createIndex("createdAt","createdAt",{unique:false});};r.onsuccess=()=>{db=r.result;db.onversionchange=()=>{db.close();db=null;};resolve(db);};r.onerror=()=>reject(r.error||Error("Không thể mở cơ sở dữ liệu."));r.onblocked=()=>say("status","Cơ sở dữ liệu đang bị một tab khác giữ. Hãy đóng các tab Universal Brain khác rồi tải lại.");});}
@@ -34,7 +34,7 @@ function refreshConsolidationPanel(rows){
   host.append(card);
  }
 }
-function render(rows){const q=$("searchInput").value.trim(),type=$("filterType").value,host=$("records");const visible=rows.filter(r=>(type==="all"||r.type===type)&&(!q||similarity(q,[r.title,r.content,r.evidence,r.source].join(" "))>0));host.replaceChildren();if(!visible.length){host.append(safeText("p","Chưa có bản ghi phù hợp.","hint"));return;}for(const r of visible){const card=document.createElement("article"),head=document.createElement("div");head.className="recordHead";head.append(safeText("strong",r.title||"(Không có tiêu đề)"),safeText("span",labels[r.type]||r.type,"tag"));card.append(head,safeText("p",r.content||""));if(r.evidence)card.append(safeText("p","Bằng chứng/nguồn: "+r.evidence,"muted"));card.append(safeText("small",(confidence[r.confidence]||confidence.unverified)+" · "+new Date(r.createdAt||Date.now()).toLocaleString("vi-VN"),"muted"));const del=safeText("button","Xóa bản ghi","delete");del.onclick=async()=>{if(confirm("Xóa bản ghi này?")){try{await remove(r.id);await refresh();}catch(e){say("status","Không thể xóa: "+e.message);}}};card.append(del);host.append(card);}refreshPredictionPanel(rows);refreshConsolidationPanel(rows);}
+function render(rows){const q=$("searchInput").value.trim(),type=$("filterType").value,host=$("records");const visible=rows.filter(r=>(type==="all"||r.type===type)&&(!q||similarity(q,[r.title,r.content,r.evidence,r.source].join(" "))>0));host.replaceChildren();if(!visible.length)host.append(safeText("p","Chưa có bản ghi phù hợp.","hint"));else for(const r of visible){const card=document.createElement("article"),head=document.createElement("div");head.className="recordHead";head.append(safeText("strong",r.title||"(Không có tiêu đề)"),safeText("span",labels[r.type]||r.type,"tag"));card.append(head,safeText("p",r.content||""));if(r.evidence)card.append(safeText("p","Bằng chứng/nguồn: "+r.evidence,"muted"));card.append(safeText("small",(confidence[r.confidence]||confidence.unverified)+" · "+new Date(r.createdAt||Date.now()).toLocaleString("vi-VN"),"muted"));const del=safeText("button","Xóa bản ghi","delete");del.onclick=async()=>{if(confirm("Xóa bản ghi này?")){try{await remove(r.id);await refresh();}catch(e){say("status","Không thể xóa: "+e.message);}}};card.append(del);host.append(card);}refreshPredictionPanel(rows);refreshConsolidationPanel(rows);refreshPracticePanel(rows);}
 
 function draftText(){return [$("recordTitle").value,$("recordContent").value,$("recordEvidence").value].join(" ").trim();}
 function analyzeDraft(rows){
@@ -167,6 +167,8 @@ async function runDiagnostics(){
    if(window.UniversalBrainPrediction){const prediction=window.UniversalBrainPrediction.selfTest();for(const item of prediction)check("Dự đoán & đánh giá · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Prediction Engine",false,"Không tải được core/prediction-engine.js");
   if(window.UniversalBrainConsolidation){const consolidation=window.UniversalBrainConsolidation.selfTest();for(const item of consolidation)check("Củng cố trí nhớ · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Memory Consolidation Engine",false,"Không tải được core/memory-consolidation.js");
   if(window.UniversalBrainDistillation){const distillation=window.UniversalBrainDistillation.selfTest();for(const item of distillation)check("Chưng cất kiến thức · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Knowledge Distillation Engine",false,"Không tải được core/knowledge-distillation.js");
+  if(window.UniversalBrainAssessment){const assessment=window.UniversalBrainAssessment.selfTest();for(const item of assessment)check("Luyện tập · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Assessment Engine",false,"Không tải được core/assessment-engine.js");
+  if(window.UniversalBrainGraph){const graph=window.UniversalBrainGraph.selfTest();for(const item of graph)check("Đồ thị kiến thức · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Knowledge Graph Engine",false,"Không tải được core/knowledge-graph.js");
   const testId="ub-diagnostic-"+uid(),now=Date.now();
   try{await put({id:testId,type:"memory",title:"Diagnostic temporary record",content:"Temporary read write test",confidence:"unverified",createdAt:now,updatedAt:now,schemaVersion:DB_VERSION,source:"diagnostic"});const got=await transact("readonly",s=>s.get(testId));check("Ghi và đọc thử",!!got&&got.id===testId,got?"Ghi/đọc thành công":"Không đọc lại được bản ghi thử");}
   finally{await remove(testId);}
@@ -179,6 +181,48 @@ async function runDiagnostics(){
 async function importKnowledgePackage(){if(!window.UniversalBrainDistillation)throw Error("Knowledge Distillation Engine chưa tải.");const response=await fetch("knowledge/seed-foundations-v1.json",{cache:"no-store"});if(!response.ok)throw Error("Không tải được gói kiến thức (HTTP "+response.status+").");const pkg=await response.json(),before=await all(),result=window.UniversalBrainDistillation.distill(pkg,before,Date.now());for(const record of result.added)await put(record);await refresh();const message="Đã nạp "+result.added.filter(r=>r.type==="knowledge").length+" kiến thức và "+result.added.filter(r=>r.type==="question").length+" câu hỏi tự kiểm tra; bỏ qua "+result.skipped+" bản ghi đã có.";say("distillationStatus",message+" Nội dung mới vẫn chưa kiểm chứng.");const box=$("distillationOverview");if(box)box.textContent="Gói: "+pkg.title+" · "+result.knowledgeCount+" kiến thức · "+result.assessmentCount+" câu hỏi · "+new Set(pkg.items.map(x=>x.domain)).size+" lĩnh vực · Bản ghi mới: "+result.added.length;return result;}
 $("distillStarterBtn").onclick=async()=>{const btn=$("distillStarterBtn");btn.disabled=true;say("distillationStatus","Đang nạp và kiểm tra gói kiến thức…");try{await importKnowledgePackage();}catch(e){say("distillationStatus","Nạp thất bại: "+e.message);}finally{btn.disabled=false;}};
 $("scanConsolidationBtn").onclick=async()=>{const btn=$("scanConsolidationBtn");btn.disabled=true;say("consolidationStatus","Đang rà soát bản ghi…");try{const rows=await all(),found=window.UniversalBrainConsolidation.propose(rows),existing=new Set(rows.filter(r=>r.type==="consolidation").map(r=>r.id));let added=0;for(const p of found)if(!existing.has(p.id)){await put(p);added++;}await refresh();say("consolidationStatus","Đã quét "+rows.filter(r=>r.type!=="conversation"&&r.type!=="consolidation").length+" bản ghi; thêm "+added+" đề xuất mới. Không có ký ức nào bị gộp hoặc xóa.");}catch(e){say("consolidationStatus","Quét thất bại: "+e.message);}finally{btn.disabled=false;}};
+
+let currentPracticeQuestion=null;
+function refreshPracticePanel(rows){
+ if(!window.UniversalBrainAssessment)return;
+ const summary=window.UniversalBrainAssessment.summarize(rows),box=$("practiceSummary");
+ if(box){box.replaceChildren();box.append(safeText("p","Lượt luyện tập: "+summary.attempts+" · Câu đã thử: "+summary.questionsPracticed));box.append(safeText("p","Tự đánh giá đã hiểu: "+summary.understood+" · Cần ôn: "+summary.review));}
+ if(!currentPracticeQuestion||!rows.some(r=>r.id===currentPracticeQuestion.id&&r.type==="question"))showNextPracticeQuestion(rows);
+}
+function showNextPracticeQuestion(rows){
+ const data=rows||[];currentPracticeQuestion=window.UniversalBrainAssessment?window.UniversalBrainAssessment.nextQuestion(data):null;
+ const host=$("practiceQuestion");if(!host)return;host.replaceChildren();
+ if(!currentPracticeQuestion){host.append(safeText("p","Chưa có câu hỏi hợp lệ. Hãy nạp gói kiến thức nền tảng trước.","hint"));return;}
+ host.append(safeText("small","Câu hỏi · "+currentPracticeQuestion.title,"muted"),safeText("p",currentPracticeQuestion.question));
+ $("practiceAnswer").value="";say("practiceStatus","Số lượt đã thử câu này: "+currentPracticeQuestion.attempts+".");
+}
+$("nextPracticeBtn").onclick=async()=>{try{showNextPracticeQuestion(await all());}catch(e){say("practiceStatus","Không tải được câu hỏi: "+e.message);}};
+$("submitPracticeBtn").onclick=async()=>{
+ const btn=$("submitPracticeBtn");if(!currentPracticeQuestion){say("practiceStatus","Chưa có câu hỏi để làm.");return;}
+ btn.disabled=true;
+ try{
+  const answer=$("practiceAnswer").value.trim();if(!answer)throw Error("Hãy nhập câu trả lời trước.");
+  const record=window.UniversalBrainAssessment.createAttempt({questionId:currentPracticeQuestion.id,question:currentPracticeQuestion.question,answer,expectedAnswer:currentPracticeQuestion.expectedAnswer,knowledgeId:currentPracticeQuestion.knowledgeId,selfRating:$("practiceSelfRating").value});
+  await put(record);const score=Math.round(record.coverage*100);
+  const host=$("practiceQuestion");host.replaceChildren(safeText("small","Đã lưu lượt luyện tập · Bao phủ từ khóa "+score+"%","muted"),safeText("p","Câu hỏi: "+currentPracticeQuestion.question),safeText("p","Đáp án tham chiếu: "+currentPracticeQuestion.expectedAnswer),safeText("p","Mức tự đánh giá: "+({understood:"Đã hiểu",review:"Cần ôn tập",unsure:"Chưa chắc"}[record.selfRating]||"Chưa rõ")),safeText("p","Lưu ý: "+record.assessment.warning,"muted"));
+  await refresh();say("practiceStatus","Đã lưu vào bộ nhớ thống nhất. Không có kiến thức gốc nào bị ghi đè.");
+ }catch(e){say("practiceStatus","Chưa lưu được: "+e.message);}finally{btn.disabled=false;}
+};
+$("buildKnowledgeGraphBtn").onclick=async()=>{
+ const btn=$("buildKnowledgeGraphBtn"),host=$("knowledgeGraphResult");btn.disabled=true;host.replaceChildren();
+ try{
+  const rows=await all(),g=window.UniversalBrainGraph.build(rows),s=g.summary;
+  host.append(safeText("p","Nút kiến thức: "+s.knowledge+" · Câu hỏi: "+s.questions+" · Lĩnh vực: "+s.domains+" · Liên kết tường minh: "+s.explicitEdges+" · Gợi ý liên lĩnh vực: "+s.crossDomainCandidates));
+  const domains=new Map();for(const n of g.nodes)domains.set(n.domain,(domains.get(n.domain)||0)+1);
+  host.append(safeText("strong","Phân bố theo lĩnh vực"));for(const [domain,count] of domains)host.append(safeText("p",domain+": "+count+" mục"));
+  host.append(safeText("strong","Các liên kết tiền đề đã khai báo"));const pre=g.edges.filter(e=>e.relation==="prerequisite");
+  if(!pre.length)host.append(safeText("p","Chưa tìm thấy tiền đề khớp tên với kiến thức hiện có.","muted"));
+  for(const e of pre.slice(0,20)){const a=g.nodes.find(n=>n.id===e.from),b=g.nodes.find(n=>n.id===e.to);host.append(safeText("p",(a?a.title:e.from)+" → "+(b?b.title:e.to),"muted"));}
+  host.append(safeText("strong","Gợi ý kết nối liên lĩnh vực cần rà soát"));for(const c of g.candidates.slice(0,12)){const a=g.nodes.find(n=>n.id===c.from),b=g.nodes.find(n=>n.id===c.to);host.append(safeText("p",(a?a.title:c.from)+" ↔ "+(b?b.title:c.to)+" · khớp từ khóa "+Math.round(c.score*100)+"% · CHƯA XÁC NHẬN","muted"));}
+  host.append(safeText("p",g.warning,"muted"));say("practiceStatus","Đã phân tích đồ thị từ bộ nhớ hiện có; không thay đổi dữ liệu.");
+ }catch(e){host.append(safeText("p","Không thể phân tích: "+e.message));}finally{btn.disabled=false;}
+};
+
 $("diagnoseBtn").onclick=runDiagnostics;
 
 (async()=>{try{await ready();const added=await seedStarterKnowledge();await refresh();try{await importKnowledgePackage();}catch(distillError){say("distillationStatus","Chưa tự nạp được gói kiến thức: "+distillError.message+"; bạn có thể thử nút nạp khi có mạng.");}await runDiagnostics();say("status",added?"Đã tự nạp "+added+" kiến thức nền tảng ban đầu vào bộ nhớ. Bộ chưng cất cũng đã tự chạy nếu có mạng. DB: "+DB_NAME+" · schema v2.":"Đã kiểm tra bộ nhớ hiện có; dữ liệu cũ không bị ghi đè. Bộ chưng cất tự nạp nội dung mới nếu có mạng. DB: "+DB_NAME+" · schema v2.");}catch(e){say("status","LỖI MỞ BỘ NHỚ: "+e.message);say("saveStatus","Chưa kết nối được cơ sở dữ liệu: "+e.message);}})();
