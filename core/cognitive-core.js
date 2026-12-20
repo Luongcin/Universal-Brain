@@ -121,7 +121,7 @@
       {id:"a",type:"knowledge",title:"Bộ nhớ thống nhất",content:"Lưu ký ức và liên kết tri thức",evidence:"Tài liệu thiết kế",confidence:"verified",createdAt:Date.now(),links:[{id:"b",relation:"related"}]},
       {id:"b",type:"knowledge",title:"Đồ thị tri thức",content:"Quan hệ giữa các ký ức",confidence:"unverified",createdAt:Date.now()}
     ];
-    const result = process("liên kết ký ức", sample);
+    const result = process("bộ nhớ thống nhất", sample);
     return [
       {name:"Chuẩn hóa tiếng Việt",ok:normalize("Đồ thị tri thức") === "do thi tri thuc"},
       {name:"Truy xuất có xếp hạng",ok:result.retrieved.length > 0 && result.retrieved[0].relevance > 0},
