@@ -198,6 +198,10 @@ async function runDiagnostics(){
   check("Nội dung",missingContent===0,missingContent?missingContent+" bản ghi thiếu nội dung":"Các bản ghi đều có nội dung");
   check("Loại và độ tin cậy",unknownTypes===0&&invalidConfidence===0,(unknownTypes+invalidConfidence)+" trường cần rà soát");
   check("Liên kết bộ nhớ",brokenLinks===0,brokenLinks?brokenLinks+" liên kết không tìm thấy đích":"Không phát hiện liên kết hỏng");
+  if(window.UniversalBrainRetrieval){
+   const retrieval=window.UniversalBrainRetrieval.selfTest();
+   for(const item of retrieval)check("Truy xuất BM25 · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");
+  } else check("Truy xuất BM25",false,"Không tải được core/retrieval-engine.js");
   if(window.UniversalBrainCore){
    const cognitive=window.UniversalBrainCore.selfTest();
    for(const item of cognitive)check("Nhận thức · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");
