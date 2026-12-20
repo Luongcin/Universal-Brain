@@ -1,6 +1,6 @@
-/* Universal Brain — Knowledge Distillation Engine v1.1.0
- * Turns curated knowledge units into reviewable knowledge and assessment records.
- * This stores a curriculum; it does not train model weights or verify truth.
+/* Universal Brain — Knowledge Distillation Engine v1.2.0
+ * Turns curated knowledge units into reviewable records with explicit source provenance.
+ * A source link is not proof of truth; this engine never verifies or trains model weights.
  */
 (function(root){
 "use strict";
@@ -20,8 +20,9 @@ function validate(pkg){
   if(x&&x.sourceRefs!==undefined){
    if(!Array.isArray(x.sourceRefs)||!x.sourceRefs.length)errors.push("Mục "+(i+1)+": sourceRefs phải là mảng không rỗng khi được khai báo.");
    else for(const source of x.sourceRefs){
-    let valid=false;try{const url=new URL(source.url);valid=url.protocol==="https:";}catch(_){}
+    const valid=typeof source?.url==="string"&&/^https:\/\/[^\s/]+(?:\/[^\s]*)?$/i.test(source.url);
     if(!text(source.title)||!valid)errors.push("Mục "+(i+1)+": sourceRef cần tiêu đề và URL HTTPS hợp lệ.");
+    if(source.reviewStatus&&source.reviewStatus!=="reference-only-not-content-verified")errors.push("Mục "+(i+1)+": gói seed không được tự nhận đã xác minh nội dung.");
    }
   }
   for(const q of (x&&Array.isArray(x.questions)?x.questions:[]))if(!text(q.question)||!text(q.expectedAnswer))errors.push("Mục "+(i+1)+": câu hỏi phải có câu hỏi và đáp án kỳ vọng.");
@@ -31,7 +32,10 @@ function validate(pkg){
 function recordsFrom(item,pkg,now){
  const id="ub-distill-v1-"+slug(item.id),questions=Array.isArray(item.questions)?item.questions:[],examples=Array.isArray(item.examples)?item.examples:[],prerequisites=Array.isArray(item.prerequisites)?item.prerequisites:[];
  const content=["KHÁI NIỆM: "+text(item.concept),"GIẢI THÍCH: "+text(item.explanation),examples.length?"VÍ DỤ:\n"+examples.map((v,i)=>(i+1)+". "+text(v)).join("\n"):"",prerequisites.length?"KIẾN THỨC TIỀN ĐỀ: "+prerequisites.join("; "):"","PHẠM VI ÁP DỤNG: "+text(item.scope),"GIỚI HẠN / NGOẠI LỆ: "+text(item.limitations)].filter(Boolean).join("\n\n");
- const knowledge={id,type:"knowledge",title:text(item.title),content,evidence:"Gói: "+text(pkg.title||pkg.packageId)+"\nNguồn: "+(item.sources||["Tổng hợp AI; cần kiểm chứng độc lập."]).join("; "),confidence:"unverified",verificationState:"unverified",source:"knowledge-distillation:"+pkg.packageId,domain:text(item.domain),topic:text(item.topic),concept:text(item.concept),examples,prerequisites,scope:text(item.scope),limitations:text(item.limitations),learningQuestions:questions,tags:["distilled",slug(item.domain),slug(item.topic)].filter(Boolean),createdAt:now,updatedAt:now,schemaVersion:2,links:[],distillation:{engineVersion:VERSION,packageId:pkg.packageId,itemId:item.id,status:"draft",requiresReview:true}};
+ const sourceRefs=Array.isArray(item.sourceRefs)?item.sourceRefs:[],sourceUrl=sourceRefs[0]&&sourceRefs[0].url||"";
+ const provenance={status:sourceRefs.length?"reference-linked-not-content-verified":"missing-source-reference",referenceCount:sourceRefs.length,reviewStatus:"unverified"};
+ const evidence="Gói: "+text(pkg.title||pkg.packageId)+"\nNguồn tham khảo: "+(sourceRefs.length?sourceRefs.map(s=>text(s.title)+" — "+text(s.url)).join("; "):(item.sources||["Tổng hợp AI; cần kiểm chứng độc lập."]).join("; "));
+ const knowledge={id,type:"knowledge",title:text(item.title),content,evidence,confidence:"unverified",verificationState:"unverified",source:"knowledge-distillation:"+pkg.packageId,sourceRefs,sourceUrl,provenance,domain:text(item.domain),topic:text(item.topic),concept:text(item.concept),examples,prerequisites,scope:text(item.scope),limitations:text(item.limitations),learningQuestions:questions,tags:["distilled",slug(item.domain),slug(item.topic)].filter(Boolean),createdAt:now,updatedAt:now,schemaVersion:2,links:[],distillation:{engineVersion:VERSION,packageId:pkg.packageId,itemId:item.id,status:"draft",requiresReview:true}};
  const assessments=questions.map((q,i)=>({id:"ub-distill-q-v1-"+slug(item.id)+"-"+(i+1),type:"question",title:"Tự kiểm tra: "+text(item.title),content:"CÂU HỎI: "+text(q.question)+"\nĐÁP ÁN KỲ VỌNG: "+text(q.expectedAnswer)+"\n\nMục kiến thức: "+id+"\nLưu ý: đáp án kỳ vọng cần được rà soát; đây chưa phải kết quả chấm tự động.",evidence:"Sinh từ learning unit "+item.id+" trong gói "+pkg.packageId,confidence:"unverified",source:"knowledge-distillation-assessment:"+pkg.packageId,createdAt:now,updatedAt:now,schemaVersion:2,tags:["distilled-assessment",slug(item.domain)],links:[{id,relation:"tests"}],distillation:{engineVersion:VERSION,packageId:pkg.packageId,itemId:item.id,questionIndex:i,status:"draft",requiresReview:true}}));
  return [knowledge,...assessments];
 }
@@ -42,14 +46,14 @@ function distill(pkg,existing,now){
  return {valid:true,total:records.length,knowledgeCount:pkg.items.length,assessmentCount:records.length-pkg.items.length,added,skipped:records.length-added.length,records,sourceAudit:{itemsWithReferences:referenced,itemsWithoutReferences:pkg.items.length-referenced,contentVerified:0,warning:"Các liên kết tham khảo chưa được đối chiếu với từng tuyên bố; không nâng trạng thái xác thực."}};
 }
 function selfTest(){
- const pkg={packageId:"test",items:[{id:"one",domain:"logic",topic:"test",title:"Test",concept:"Concept",explanation:"Explanation",scope:"Scope",limitations:"Limits",questions:[{question:"Q?",expectedAnswer:"A."}]}]};
- const a=validate(pkg),b=distill(pkg,[],1),c=distill(pkg,b.records,2),bad=validate({packageId:"bad",items:[{id:"x"}]});
+ const pkg={packageId:"test",items:[{id:"one",domain:"logic",topic:"test",title:"Test",concept:"Concept",explanation:"Explanation",scope:"Scope",limitations:"Limits",sourceRefs:[{title:"Reference",url:"https://example.org/ref",reviewStatus:"reference-only-not-content-verified"}],questions:[{question:"Q?",expectedAnswer:"A."}]}]};
+ const a=validate(pkg),b=distill(pkg,[],1),c=distill(pkg,b.records,2),bad=validate({packageId:"bad",items:[{id:"x"}]}),badSource=validate({...pkg,items:[{...pkg.items[0],sourceRefs:[{title:"bad",url:"javascript:alert(1)"}]}]});
  return [
   {name:"Validate complete package",ok:a.ok},
   {name:"Create knowledge and quiz records",ok:b.added.length===2&&b.knowledgeCount===1&&b.assessmentCount===1},
   {name:"Stable IDs and idempotence",ok:c.added.length===0&&c.skipped===2},
   {name:"Reference links remain unverified",ok:b.added[0].sourceRefs.length===1&&b.added[0].provenance.status==="reference-linked-not-content-verified"&&b.added[0].confidence==="unverified"&&b.added[0].verificationState==="unverified"},
-  {name:"Reject invalid source URLs",ok:!validate({...pkg,items:[{...pkg.items[0],sourceRefs:[{title:"bad",url:"javascript:alert(1)"}]}]}).ok},
+  {name:"Reject invalid source URLs",ok:!badSource.ok},
   {name:"Reject incomplete package",ok:!bad.ok}
  ];
 }
