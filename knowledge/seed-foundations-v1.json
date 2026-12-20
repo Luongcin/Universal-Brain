@@ -1,0 +1,634 @@
+{
+  "packageId": "universal-foundations-2026-01",
+  "title": "Giáo trình nền tảng liên ngành — bản khởi đầu",
+  "description": "24 đơn vị kiến thức nhập môn thuộc 12 lĩnh vực. Nội dung là bản tóm lược giáo dục, cần đối chiếu nguồn chuyên ngành trước khi đánh dấu đã kiểm chứng.",
+  "version": 1,
+  "items": [
+    {
+      "id": "logic-propositions",
+      "domain": "Toán học và logic",
+      "topic": "Logic mệnh đề",
+      "title": "Mệnh đề và phép suy luận logic",
+      "concept": "Mệnh đề là câu khẳng định có giá trị đúng hoặc sai trong một cách diễn giải xác định.",
+      "explanation": "Logic mệnh đề nghiên cứu cách kết hợp mệnh đề bằng các phép ¬, ∧, ∨, → và ↔. Một suy luận hợp lệ khi không có trường hợp nào các tiền đề đều đúng mà kết luận sai. Tính hợp lệ của cấu trúc suy luận khác với tính đúng thực tế của tiền đề.",
+      "examples": [
+        "Từ P và P → Q suy ra Q (modus ponens).",
+        "Nếu trời mưa thì đường ướt; trời mưa; suy ra đường ướt — hợp lệ về hình thức, nhưng tiền đề vẫn cần kiểm tra."
+      ],
+      "prerequisites": [
+        "Tập hợp và ký hiệu cơ bản"
+      ],
+      "scope": "Lập luận có thể biểu diễn bằng mệnh đề đúng/sai.",
+      "limitations": "Không biểu diễn tốt mức độ không chắc chắn, ngữ nghĩa phong phú hoặc quan hệ nhân quả nếu không mở rộng hệ logic.",
+      "questions": [
+        {
+          "question": "Khi nào suy luận được xem là hợp lệ?",
+          "expectedAnswer": "Không có mô hình nào làm tất cả tiền đề đúng và kết luận sai."
+        }
+      ],
+      "sources": [
+        "Giáo trình logic hình thức nhập môn; cần bổ sung tài liệu cụ thể khi thẩm định."
+      ]
+    },
+    {
+      "id": "math-probability",
+      "domain": "Toán học và logic",
+      "topic": "Xác suất",
+      "title": "Xác suất và cập nhật niềm tin",
+      "concept": "Xác suất biểu diễn mức độ khả dĩ của một biến cố trong một mô hình xác suất.",
+      "explanation": "Xác suất nằm trong [0,1]. Với các biến cố loại trừ nhau, xác suất hợp bằng tổng xác suất. Quy tắc Bayes cập nhật xác suất giả thuyết khi có bằng chứng: P(H|E)=P(E|H)P(H)/P(E), với P(E)>0. Kết quả phụ thuộc mô hình và giả định.",
+      "examples": [
+        "Một kết quả xét nghiệm dương tính không đồng nghĩa chắc chắn có bệnh; cần xét tỷ lệ nền và độ chính xác xét nghiệm.",
+        "Dự báo cần ghi trước giả thuyết, xác suất và tiêu chí đánh giá để tránh thiên lệch nhìn lại."
+      ],
+      "prerequisites": [
+        "Phân số và tỷ lệ"
+      ],
+      "scope": "Mô hình hóa bất định, thống kê và quyết định.",
+      "limitations": "Xác suất không tự xác nhận giả định; dữ liệu thiên lệch hoặc mô hình sai có thể tạo kết quả sai.",
+      "questions": [
+        {
+          "question": "Bayes dùng để làm gì?",
+          "expectedAnswer": "Cập nhật xác suất giả thuyết khi quan sát bằng chứng, dựa trên xác suất tiên nghiệm và khả năng xảy ra bằng chứng."
+        }
+      ],
+      "sources": [
+        "Tài liệu xác suất thống kê nhập môn."
+      ]
+    },
+    {
+      "id": "physics-newton",
+      "domain": "Vật lý và hóa học",
+      "topic": "Cơ học cổ điển",
+      "title": "Các định luật Newton",
+      "concept": "Ba định luật Newton mô tả quan hệ giữa lực, khối lượng và chuyển động trong hệ quy chiếu quán tính.",
+      "explanation": "Định luật I nói vật giữ trạng thái đứng yên hoặc chuyển động thẳng đều khi hợp lực bằng không. Định luật II thường viết F_net=ma trong cơ học cổ điển. Định luật III: lực tương tác giữa hai vật xuất hiện thành cặp bằng độ lớn, ngược chiều và tác dụng lên hai vật khác nhau.",
+      "examples": [
+        "Xe tăng tốc khi có hợp lực theo hướng chuyển động.",
+        "Khi đẩy tường, tường tác dụng lực ngược lại lên tay."
+      ],
+      "prerequisites": [
+        "Đại lượng vector",
+        "Đơn vị SI"
+      ],
+      "scope": "Tốc độ thấp hơn nhiều tốc độ ánh sáng, quy mô cổ điển.",
+      "limitations": "Không thay thế cơ học lượng tử hoặc thuyết tương đối trong miền tương ứng; cần xét ma sát và điều kiện biên.",
+      "questions": [
+        {
+          "question": "Vì sao lực và phản lực không triệt tiêu nhau?",
+          "expectedAnswer": "Vì chúng tác dụng lên hai vật khác nhau."
+        }
+      ],
+      "sources": [
+        "Giáo trình vật lý đại cương — cơ học."
+      ]
+    },
+    {
+      "id": "chemistry-conservation",
+      "domain": "Vật lý và hóa học",
+      "topic": "Hóa học cơ bản",
+      "title": "Bảo toàn nguyên tố trong phản ứng hóa học",
+      "concept": "Trong phản ứng hóa học thông thường, nguyên tử được sắp xếp lại; số nguyên tử của mỗi nguyên tố được bảo toàn.",
+      "explanation": "Phương trình hóa học phải cân bằng số nguyên tử từng nguyên tố ở hai vế. Hệ số cân bằng biểu thị tỷ lệ mol, không thay đổi chỉ số trong công thức chất. Bảo toàn nguyên tố là cơ sở tính toán lượng chất theo phương trình.",
+      "examples": [
+        "2H₂ + O₂ → 2H₂O có 4 H và 2 O ở mỗi vế.",
+        "Không cân bằng bằng cách đổi H₂O thành H₂O₂ vì đó là chất khác."
+      ],
+      "prerequisites": [
+        "Ký hiệu nguyên tố và công thức hóa học"
+      ],
+      "scope": "Phản ứng hóa học thông thường trong hệ được xác định.",
+      "limitations": "Phản ứng hạt nhân có thể biến đổi hạt nhân/nguyên tố; phương trình hóa học không mô tả cơ chế vi mô đầy đủ.",
+      "questions": [
+        {
+          "question": "Khi cân bằng phương trình, được thay đổi điều gì?",
+          "expectedAnswer": "Thay đổi hệ số trước công thức, không đổi chỉ số trong công thức."
+        }
+      ],
+      "sources": [
+        "Giáo trình hóa học đại cương."
+      ]
+    },
+    {
+      "id": "biology-cell",
+      "domain": "Sinh học và thần kinh học",
+      "topic": "Sinh học tế bào",
+      "title": "Tế bào là đơn vị cơ bản của sự sống",
+      "concept": "Tế bào là đơn vị cấu trúc và chức năng cơ bản của sinh vật.",
+      "explanation": "Tế bào có màng sinh chất, vật chất di truyền và hệ thống chuyển hóa. Tế bào nhân sơ không có nhân được màng bao bọc; tế bào nhân thực có nhân và bào quan có màng. Tế bào mới phát sinh từ tế bào có trước thông qua phân chia.",
+      "examples": [
+        "Vi khuẩn là sinh vật nhân sơ.",
+        "Tế bào thần kinh là tế bào nhân thực chuyên hóa truyền và xử lý tín hiệu."
+      ],
+      "prerequisites": [
+        "Phân tử và hóa học cơ bản"
+      ],
+      "scope": "Sinh học của sinh vật tế bào.",
+      "limitations": "Virus không có cấu trúc tế bào và phụ thuộc tế bào chủ để nhân lên; không nên áp dụng định nghĩa tế bào cho virus.",
+      "questions": [
+        {
+          "question": "Khác biệt khái quát giữa nhân sơ và nhân thực?",
+          "expectedAnswer": "Nhân sơ không có nhân được màng bao; nhân thực có nhân và bào quan có màng."
+        }
+      ],
+      "sources": [
+        "Giáo trình sinh học tế bào."
+      ]
+    },
+    {
+      "id": "neuroscience-plasticity",
+      "domain": "Sinh học và thần kinh học",
+      "topic": "Thần kinh học",
+      "title": "Tính dẻo thần kinh",
+      "concept": "Tính dẻo thần kinh là khả năng hệ thần kinh thay đổi chức năng hoặc cấu trúc theo trải nghiệm, hoạt động và điều kiện sinh học.",
+      "explanation": "Học tập có thể liên quan đến thay đổi hiệu quả truyền synapse, điều chỉnh mạng lưới và tái tổ chức chức năng. Cơ chế phụ thuộc loại nhiệm vụ, thời gian, tuổi, trạng thái cơ thể và môi trường. Không phải mọi thay đổi đều có lợi.",
+      "examples": [
+        "Luyện tập có phản hồi giúp kỹ năng vận động cải thiện.",
+        "Tổn thương có thể dẫn đến tái tổ chức một phần mạng chức năng, với giới hạn khác nhau."
+      ],
+      "prerequisites": [
+        "Neuron và synapse"
+      ],
+      "scope": "Mô tả một số cơ chế thích nghi của hệ thần kinh.",
+      "limitations": "Không đồng nghĩa não có thể học mọi thứ vô hạn; kết quả phụ thuộc sinh học và bối cảnh.",
+      "questions": [
+        {
+          "question": "Tính dẻo thần kinh có nghĩa là gì?",
+          "expectedAnswer": "Hệ thần kinh có thể thay đổi theo hoạt động, trải nghiệm và điều kiện."
+        }
+      ],
+      "sources": [
+        "Giáo trình khoa học thần kinh nhập môn."
+      ]
+    },
+    {
+      "id": "language-sign",
+      "domain": "Ngôn ngữ học",
+      "topic": "Ngữ nghĩa",
+      "title": "Phân biệt cú pháp, ngữ nghĩa và ngữ dụng",
+      "concept": "Cú pháp nghiên cứu cấu trúc biểu thức; ngữ nghĩa nghiên cứu ý nghĩa; ngữ dụng nghiên cứu cách ý nghĩa được diễn giải trong ngữ cảnh.",
+      "explanation": "Một câu có thể đúng cú pháp nhưng vô nghĩa hoặc khó hiểu về ngữ nghĩa. Ngữ dụng xét người nói, người nghe, mục đích, tri thức chung và hoàn cảnh. Phân biệt ba tầng giúp hệ thống ngôn ngữ tránh đồng nhất hình thức với ý định.",
+      "examples": [
+        "Câu đúng ngữ pháp có thể sai sự thật.",
+        "Câu 'Ở đây lạnh quá' có thể chỉ mô tả nhiệt độ hoặc là lời đề nghị đóng cửa sổ tùy ngữ cảnh."
+      ],
+      "prerequisites": [
+        "Khái niệm từ, câu và ngữ cảnh"
+      ],
+      "scope": "Phân tích ngôn ngữ tự nhiên và giao tiếp.",
+      "limitations": "Ranh giới giữa các lĩnh vực có thể thay đổi theo trường phái; ngữ cảnh thường không đầy đủ.",
+      "questions": [
+        {
+          "question": "Vì sao cần ngữ dụng?",
+          "expectedAnswer": "Vì ý định và cách hiểu phụ thuộc ngữ cảnh, không chỉ cấu trúc câu."
+        }
+      ],
+      "sources": [
+        "Giáo trình ngôn ngữ học đại cương."
+      ]
+    },
+    {
+      "id": "language-ambiguity",
+      "domain": "Ngôn ngữ học",
+      "topic": "Đa nghĩa",
+      "title": "Nhận diện nhập nhằng trong ngôn ngữ",
+      "concept": "Nhập nhằng xảy ra khi một biểu thức có nhiều cách phân tích hoặc diễn giải hợp lý.",
+      "explanation": "Nhập nhằng có thể ở cấp từ, cú pháp hoặc tham chiếu. Hệ thống nên giữ nhiều giả thuyết, tìm ngữ cảnh phân biệt và hỏi lại khi lựa chọn ảnh hưởng lớn đến kết quả.",
+      "examples": [
+        "'Con gà ăn cơm' khác 'thức ăn cho gà' về vai nghĩa.",
+        "Đại từ 'nó' có thể tham chiếu nhiều đối tượng trong đoạn văn."
+      ],
+      "prerequisites": [
+        "Cú pháp và ngữ nghĩa"
+      ],
+      "scope": "Đọc hiểu, dịch, hội thoại và truy xuất tri thức.",
+      "limitations": "Không phải mọi nhập nhằng đều giải quyết được bằng ngữ cảnh hiện có.",
+      "questions": [
+        {
+          "question": "Khi còn hai cách hiểu quan trọng ngang nhau, hệ thống nên làm gì?",
+          "expectedAnswer": "Nêu sự nhập nhằng và hỏi làm rõ hoặc giữ cả hai giả thuyết."
+        }
+      ],
+      "sources": [
+        "Tài liệu ngữ nghĩa học và xử lý ngôn ngữ tự nhiên."
+      ]
+    },
+    {
+      "id": "programming-state",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Trạng thái chương trình",
+      "title": "Trạng thái, đầu vào và đầu ra",
+      "concept": "Chương trình biến đổi trạng thái theo quy tắc và đầu vào để tạo đầu ra hoặc tác động quan sát được.",
+      "explanation": "Một mô hình đơn giản mô tả chương trình bằng trạng thái ban đầu, đầu vào, chuyển trạng thái và đầu ra. Kiểm thử cần xác định điều kiện trước, hành động, kết quả mong đợi và điều kiện sau. Tính đúng phụ thuộc cả mã lẫn môi trường.",
+      "examples": [
+        "Hàm cộng nhận hai số và trả về tổng.",
+        "Ghi dữ liệu vào IndexedDB cần chờ giao dịch hoàn tất, không chỉ chờ request được tạo."
+      ],
+      "prerequisites": [
+        "Biến và hàm"
+      ],
+      "scope": "Thiết kế, kiểm thử và gỡ lỗi phần mềm.",
+      "limitations": "Mô hình đơn giản chưa bao quát đồng thời, phân tán, lỗi phần cứng và tác động môi trường.",
+      "questions": [
+        {
+          "question": "Vì sao cần kiểm tra điều kiện sau?",
+          "expectedAnswer": "Để xác nhận hành động thực sự tạo ra trạng thái/kết quả mong đợi."
+        }
+      ],
+      "sources": [
+        "Giáo trình khoa học máy tính và kỹ nghệ phần mềm."
+      ]
+    },
+    {
+      "id": "programming-tests",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Kiểm thử",
+      "title": "Kiểm thử đơn vị, tích hợp và hệ thống",
+      "concept": "Kiểm thử là quá trình thu thập bằng chứng về hành vi phần mềm so với tiêu chí đã định.",
+      "explanation": "Kiểm thử đơn vị tập trung thành phần nhỏ; kiểm thử tích hợp xem các thành phần phối hợp; kiểm thử hệ thống đánh giá hệ thống trong môi trường gần thực tế. Kiểm thử tốt bao gồm trường hợp bình thường, biên, lỗi và hồi quy.",
+      "examples": [
+        "Unit test kiểm tra hàm chuẩn hóa ID.",
+        "Integration test kiểm tra giao diện gọi đúng module và lưu đúng DB.",
+        "Runtime test trên iPhone kiểm tra thao tác thực tế."
+      ],
+      "prerequisites": [
+        "Hàm, module và tiêu chí chấp nhận"
+      ],
+      "scope": "Đảm bảo chất lượng phần mềm.",
+      "limitations": "Test pass không chứng minh không có lỗi; phạm vi test và dữ liệu có thể bỏ sót tình huống.",
+      "questions": [
+        {
+          "question": "Unit test khác integration test thế nào?",
+          "expectedAnswer": "Unit test kiểm tra đơn vị riêng; integration test kiểm tra tương tác giữa thành phần."
+        }
+      ],
+      "sources": [
+        "Tài liệu kiểm thử phần mềm."
+      ]
+    },
+    {
+      "id": "ai-ml-vs-memory",
+      "domain": "Trí tuệ nhân tạo",
+      "topic": "Học máy",
+      "title": "Phân biệt bộ nhớ tri thức và huấn luyện mô hình",
+      "concept": "Kho tri thức lưu dữ liệu có cấu trúc để truy xuất; huấn luyện mô hình điều chỉnh tham số từ dữ liệu và mục tiêu tối ưu.",
+      "explanation": "Thêm một bản ghi vào cơ sở dữ liệu không tự thay đổi trọng số mạng nơ-ron. Retrieval có thể đưa thông tin liên quan vào ngữ cảnh khi suy luận. Fine-tuning hoặc huấn luyện cần pipeline dữ liệu, thuật toán, tài nguyên, đánh giá và kiểm soát phiên bản riêng.",
+      "examples": [
+        "Thêm công thức vào IndexedDB là lưu tri thức.",
+        "Huấn luyện một mô hình nhỏ trên tập dữ liệu là cập nhật tham số mô hình."
+      ],
+      "prerequisites": [
+        "Dữ liệu, thuật toán và mô hình"
+      ],
+      "scope": "Thiết kế kiến trúc AI và đánh giá tuyên bố học tập.",
+      "limitations": "Ranh giới giữa phương pháp có thể kết hợp; retrieval và training giải quyết mục tiêu khác nhau.",
+      "questions": [
+        {
+          "question": "Lưu kiến thức vào DB có làm thay đổi trọng số mô hình không?",
+          "expectedAnswer": "Không, trừ khi có quy trình huấn luyện riêng được thực hiện."
+        }
+      ],
+      "sources": [
+        "Tài liệu học máy và hệ thống truy xuất tăng cường."
+      ]
+    },
+    {
+      "id": "ai-evaluation",
+      "domain": "Trí tuệ nhân tạo",
+      "topic": "Đánh giá mô hình",
+      "title": "Đánh giá AI bằng tập kiểm thử độc lập",
+      "concept": "Đánh giá AI cần tiêu chí đo lường, dữ liệu phù hợp và tách biệt giữa dữ liệu phát triển với dữ liệu kiểm tra.",
+      "explanation": "Chỉ số phải khớp mục tiêu: độ chính xác, precision/recall, độ trễ, chi phí, độ bền hoặc mức an toàn. Tập kiểm tra bị rò rỉ vào quá trình tối ưu có thể làm kết quả lạc quan giả. Cần báo cáo lỗi và giới hạn.",
+      "examples": [
+        "Đánh giá bộ phân loại cần xem confusion matrix, không chỉ accuracy khi dữ liệu mất cân bằng.",
+        "So sánh phiên bản bằng cùng bộ test và ghi cấu hình."
+      ],
+      "prerequisites": [
+        "Thống kê cơ bản"
+      ],
+      "scope": "Đánh giá mô hình và hệ thống AI.",
+      "limitations": "Một benchmark không đại diện mọi môi trường; chỉ số có thể bị tối ưu sai mục tiêu.",
+      "questions": [
+        {
+          "question": "Vì sao cần tập kiểm thử độc lập?",
+          "expectedAnswer": "Để ước lượng khả năng tổng quát hóa trên dữ liệu chưa dùng để tối ưu."
+        }
+      ],
+      "sources": [
+        "Tài liệu đánh giá học máy."
+      ]
+    },
+    {
+      "id": "economics-opportunity-cost",
+      "domain": "Kinh tế và tài chính",
+      "topic": "Kinh tế học",
+      "title": "Chi phí cơ hội",
+      "concept": "Chi phí cơ hội là giá trị của phương án tốt nhất bị bỏ qua khi lựa chọn một phương án.",
+      "explanation": "Nguồn lực khan hiếm khiến lựa chọn này loại trừ lựa chọn khác. Chi phí cơ hội không chỉ là khoản tiền chi trực tiếp; nó có thể là thời gian, lợi ích hoặc năng lực sử dụng ở nơi khác.",
+      "examples": [
+        "Dành ba giờ cho dự án A có chi phí cơ hội là lợi ích tốt nhất bị bỏ qua từ dự án B hoặc nghỉ ngơi.",
+        "Một thiết bị dùng cho tác vụ này không thể đồng thời phục vụ tác vụ khác."
+      ],
+      "prerequisites": [
+        "Khái niệm khan hiếm và lựa chọn"
+      ],
+      "scope": "Quyết định phân bổ nguồn lực.",
+      "limitations": "Giá trị phương án thay thế có thể khó đo và phụ thuộc mục tiêu cá nhân/xã hội.",
+      "questions": [
+        {
+          "question": "Chi phí cơ hội là gì?",
+          "expectedAnswer": "Giá trị phương án tốt nhất bị bỏ qua."
+        }
+      ],
+      "sources": [
+        "Giáo trình kinh tế học vi mô."
+      ]
+    },
+    {
+      "id": "economics-risk",
+      "domain": "Kinh tế và tài chính",
+      "topic": "Rủi ro",
+      "title": "Phân biệt rủi ro, bất định và lợi nhuận kỳ vọng",
+      "concept": "Rủi ro thường mô tả kết quả không chắc chắn có thể gắn với xác suất; bất định sâu hơn khi xác suất hoặc mô hình cũng chưa rõ.",
+      "explanation": "Giá trị kỳ vọng là tổng mỗi kết quả nhân xác suất tương ứng, nhưng không phản ánh toàn bộ phân phối, mức thua lỗ cực đoan hay khả năng chịu đựng. Quyết định cần xem kịch bản, thanh khoản, tương quan và giới hạn tổn thất.",
+      "examples": [
+        "Hai khoản đầu tư cùng lợi nhuận kỳ vọng có thể khác lớn về biến động và rủi ro sụt giảm.",
+        "Không có dữ liệu đủ tin cậy thì không nên gán xác suất chính xác giả tạo."
+      ],
+      "prerequisites": [
+        "Xác suất và thống kê"
+      ],
+      "scope": "Phân tích quyết định kinh tế/tài chính.",
+      "limitations": "Không phải khuyến nghị đầu tư; mô hình rủi ro có thể sai và thay đổi theo chế độ thị trường.",
+      "questions": [
+        {
+          "question": "Vì sao lợi nhuận kỳ vọng chưa đủ để chọn phương án?",
+          "expectedAnswer": "Vì cần xét phân phối kết quả, rủi ro cực đoan, thanh khoản và khả năng chịu lỗ."
+        }
+      ],
+      "sources": [
+        "Giáo trình tài chính và quản trị rủi ro."
+      ]
+    },
+    {
+      "id": "history-source",
+      "domain": "Lịch sử và địa lý",
+      "topic": "Phương pháp sử học",
+      "title": "Đối chiếu nguồn tư liệu lịch sử",
+      "concept": "Tri thức lịch sử được xây dựng bằng phê bình, đối chiếu và diễn giải nguồn tư liệu trong bối cảnh.",
+      "explanation": "Cần xem tác giả, thời điểm, mục đích, khoảng cách với sự kiện, tính độc lập và khả năng thiên lệch. Nhiều nguồn lặp lại cùng một nguồn gốc không tương đương nhiều bằng chứng độc lập.",
+      "examples": [
+        "Đối chiếu văn bản, hiện vật và hồ sơ hành chính.",
+        "Ghi rõ điều gì là dữ kiện, điều gì là diễn giải của nhà nghiên cứu."
+      ],
+      "prerequisites": [
+        "Phân biệt nguồn sơ cấp và thứ cấp"
+      ],
+      "scope": "Nghiên cứu và trình bày lịch sử.",
+      "limitations": "Nguồn có thể thất lạc, thiên lệch hoặc mâu thuẫn; kết luận có thể thay đổi khi có phát hiện mới.",
+      "questions": [
+        {
+          "question": "Vì sao nhiều trang chép cùng một tin chưa chắc là nhiều nguồn độc lập?",
+          "expectedAnswer": "Vì chúng có thể cùng sao chép một nguồn gốc duy nhất."
+        }
+      ],
+      "sources": [
+        "Phương pháp nghiên cứu lịch sử."
+      ]
+    },
+    {
+      "id": "geography-scale",
+      "domain": "Lịch sử và địa lý",
+      "topic": "Địa lý",
+      "title": "Tỷ lệ bản đồ và độ phân giải",
+      "concept": "Tỷ lệ bản đồ là tỷ số giữa khoảng cách trên bản đồ và khoảng cách tương ứng ngoài thực địa.",
+      "explanation": "Bản đồ tỷ lệ lớn thể hiện khu vực nhỏ với chi tiết cao; bản đồ tỷ lệ nhỏ thể hiện khu vực rộng hơn với ít chi tiết hơn. Dữ liệu địa lý cần hệ tọa độ và phép chiếu phù hợp để đo khoảng cách/diện tích.",
+      "examples": [
+        "Bản đồ 1:10.000 thường hiển thị chi tiết hơn bản đồ 1:1.000.000.",
+        "Khoảng cách đường thẳng không nhất thiết bằng chiều dài tuyến đường di chuyển."
+      ],
+      "prerequisites": [
+        "Tỷ số và đơn vị đo"
+      ],
+      "scope": "Đọc bản đồ và phân tích không gian.",
+      "limitations": "Phép chiếu có thể làm biến dạng diện tích, hình dạng hoặc khoảng cách; cần biết mục tiêu bản đồ.",
+      "questions": [
+        {
+          "question": "Tỷ lệ lớn thường cho biết điều gì?",
+          "expectedAnswer": "Khu vực nhỏ hơn được thể hiện với mức chi tiết cao hơn."
+        }
+      ],
+      "sources": [
+        "Giáo trình địa lý bản đồ."
+      ]
+    },
+    {
+      "id": "psychology-bias",
+      "domain": "Tâm lý học và hành vi",
+      "topic": "Thiên lệch nhận thức",
+      "title": "Thiên lệch xác nhận",
+      "concept": "Thiên lệch xác nhận là xu hướng tìm kiếm, diễn giải hoặc ghi nhớ thông tin theo hướng ủng hộ niềm tin sẵn có.",
+      "explanation": "Để giảm thiên lệch, cần chủ động tìm bằng chứng phản bác, xác định trước tiêu chí, ghi lại dự đoán trước kết quả và phân biệt nguồn độc lập. Một phản ví dụ có thể buộc điều chỉnh phạm vi giả thuyết.",
+      "examples": [
+        "Chỉ đọc nhận xét tích cực về một sản phẩm rồi kết luận nó tốt.",
+        "Đặt tiêu chí kiểm tra trước khi chạy thử giúp hạn chế đổi tiêu chí sau khi thấy kết quả."
+      ],
+      "prerequisites": [
+        "Lập luận và phương pháp kiểm chứng"
+      ],
+      "scope": "Ra quyết định và đánh giá thông tin.",
+      "limitations": "Không phải mọi bất đồng đều là thiên lệch; cần xét chất lượng bằng chứng.",
+      "questions": [
+        {
+          "question": "Một cách giảm thiên lệch xác nhận?",
+          "expectedAnswer": "Chủ động tìm bằng chứng phản bác và đặt tiêu chí kiểm tra trước."
+        }
+      ],
+      "sources": [
+        "Tài liệu tâm lý học nhận thức."
+      ]
+    },
+    {
+      "id": "psychology-learning",
+      "domain": "Tâm lý học và hành vi",
+      "topic": "Học tập",
+      "title": "Phản hồi và luyện tập có chủ đích",
+      "concept": "Luyện tập có chủ đích là hoạt động tập trung vào kỹ năng cụ thể, có phản hồi và điều chỉnh chiến lược.",
+      "explanation": "Học hiệu quả thường cần mục tiêu rõ, độ khó phù hợp, phản hồi kịp thời, lặp lại có khoảng cách và kiểm tra khả năng nhớ/áp dụng. Lặp lại máy móc không đảm bảo hiểu sâu hay chuyển giao sang nhiệm vụ mới.",
+      "examples": [
+        "Tự trả lời câu hỏi trước khi xem đáp án.",
+        "Luyện một lỗi cụ thể rồi đo tỷ lệ lỗi qua các lượt."
+      ],
+      "prerequisites": [
+        "Mục tiêu học tập và tiêu chí quan sát"
+      ],
+      "scope": "Thiết kế chương trình học kỹ năng.",
+      "limitations": "Hiệu quả khác nhau theo người, nhiệm vụ và bối cảnh; không có một kỹ thuật tối ưu cho mọi trường hợp.",
+      "questions": [
+        {
+          "question": "Vì sao phản hồi cụ thể hữu ích?",
+          "expectedAnswer": "Nó chỉ ra khoảng cách giữa kết quả hiện tại và mục tiêu để điều chỉnh luyện tập."
+        }
+      ],
+      "sources": [
+        "Nghiên cứu khoa học học tập và tâm lý giáo dục."
+      ]
+    },
+    {
+      "id": "philosophy-fallacies",
+      "domain": "Triết học và tư duy phản biện",
+      "topic": "Ngụy biện",
+      "title": "Phân biệt luận điểm và ngụy biện",
+      "concept": "Ngụy biện là lỗi lập luận khiến kết luận không được hỗ trợ đúng cách bởi tiền đề.",
+      "explanation": "Cần đánh giá cấu trúc suy luận thay vì chỉ đánh giá người nói. Ví dụ ngụy biện công kích cá nhân thay vì trả lời luận điểm; khái quát vội từ mẫu nhỏ; hoặc viện dẫn thẩm quyền không phù hợp. Nhận diện nhãn ngụy biện không thay thế việc giải thích lỗi cụ thể.",
+      "examples": [
+        "Một người sai ở vấn đề A không chứng minh mọi phát biểu của họ đều sai.",
+        "Ba trường hợp quan sát chưa đủ để kết luận quy luật phổ quát."
+      ],
+      "prerequisites": [
+        "Mệnh đề và cấu trúc lập luận"
+      ],
+      "scope": "Đọc, tranh luận và kiểm tra lập luận.",
+      "limitations": "Một lập luận có thể có nhiều lỗi; cần xem toàn bộ ngữ cảnh và bằng chứng.",
+      "questions": [
+        {
+          "question": "Vì sao công kích người nói không bác bỏ được luận điểm?",
+          "expectedAnswer": "Vì phẩm chất người nói không trực tiếp xác định tính đúng của luận điểm."
+        }
+      ],
+      "sources": [
+        "Giáo trình tư duy phản biện."
+      ]
+    },
+    {
+      "id": "philosophy-falsifiability",
+      "domain": "Triết học và tư duy phản biện",
+      "topic": "Triết học khoa học",
+      "title": "Tính khả bác bỏ của giả thuyết",
+      "concept": "Một giả thuyết khoa học có tính khả bác bỏ khi tồn tại quan sát hoặc phép thử có thể cho thấy nó sai.",
+      "explanation": "Giả thuyết cần tạo ra dự đoán phân biệt được với các giả thuyết khác. Nếu mọi kết quả đều được diễn giải là ủng hộ, giả thuyết khó kiểm tra. Kết quả không phù hợp có thể bác bỏ, giới hạn hoặc yêu cầu sửa giả thuyết và giả định phụ.",
+      "examples": [
+        "Dự đoán định lượng trước thí nghiệm có thể bị dữ liệu bác bỏ.",
+        "Một tuyên bố mơ hồ không chỉ rõ quan sát nào sẽ làm nó sai thì khó kiểm nghiệm."
+      ],
+      "prerequisites": [
+        "Phương pháp khoa học và đo lường"
+      ],
+      "scope": "Xây dựng và đánh giá giả thuyết thực nghiệm.",
+      "limitations": "Trong thực tế, phép thử còn phụ thuộc thiết bị, sai số và giả định nền; một kết quả lệch không luôn bác bỏ riêng giả thuyết chính.",
+      "questions": [
+        {
+          "question": "Điều gì làm giả thuyết dễ kiểm tra?",
+          "expectedAnswer": "Nó nêu dự đoán rõ và điều kiện quan sát có thể cho thấy dự đoán sai."
+        }
+      ],
+      "sources": [
+        "Triết học khoa học nhập môn."
+      ]
+    },
+    {
+      "id": "science-method",
+      "domain": "Phương pháp khoa học và nghiên cứu",
+      "topic": "Thiết kế nghiên cứu",
+      "title": "Từ câu hỏi đến phép kiểm tra",
+      "concept": "Nghiên cứu có hệ thống chuyển câu hỏi thành giả thuyết, biến đo, phương pháp thu thập dữ liệu và tiêu chí phân tích.",
+      "explanation": "Một quy trình tốt xác định phạm vi, biến độc lập/phụ thuộc, yếu tố gây nhiễu, mẫu, phép đo, kế hoạch phân tích và giới hạn trước khi quan sát kết quả. Tính tái lập cần mô tả đủ quy trình và dữ liệu phù hợp.",
+      "examples": [
+        "Định nghĩa trước tiêu chí 'thành công' trước khi thử nghiệm phần mềm.",
+        "Dùng nhóm đối chứng khi phù hợp để tách tác động can thiệp khỏi biến động nền."
+      ],
+      "prerequisites": [
+        "Thống kê cơ bản và tư duy nhân quả"
+      ],
+      "scope": "Nghiên cứu thực nghiệm và quan sát.",
+      "limitations": "Không phải mọi câu hỏi đều cho phép thử nghiệm ngẫu nhiên; đạo đức và khả thi có thể giới hạn thiết kế.",
+      "questions": [
+        {
+          "question": "Vì sao phải định nghĩa tiêu chí trước?",
+          "expectedAnswer": "Để tránh thay đổi tiêu chí theo kết quả và giảm thiên lệch nhìn lại."
+        }
+      ],
+      "sources": [
+        "Phương pháp nghiên cứu khoa học."
+      ]
+    },
+    {
+      "id": "science-causality",
+      "domain": "Phương pháp khoa học và nghiên cứu",
+      "topic": "Nhân quả",
+      "title": "Tương quan không đồng nghĩa nhân quả",
+      "concept": "Hai biến thay đổi cùng nhau không đủ chứng minh biến này gây ra biến kia.",
+      "explanation": "Mối liên hệ có thể do nhân quả ngược, biến gây nhiễu, chọn mẫu hoặc ngẫu nhiên. Kết luận nhân quả cần thiết kế và giả định phù hợp, chẳng hạn thử nghiệm có kiểm soát, tự nhiên hoặc phương pháp quan sát có kiểm soát nhiễu.",
+      "examples": [
+        "Doanh số kem và số vụ đuối nước có thể cùng tăng mùa hè vì nhiệt độ là biến gây nhiễu.",
+        "Quan sát hai sự kiện xảy ra liên tiếp không chứng minh sự kiện trước gây ra sự kiện sau."
+      ],
+      "prerequisites": [
+        "Xác suất, thống kê và thiết kế nghiên cứu"
+      ],
+      "scope": "Phân tích dữ liệu và giải thích hiện tượng.",
+      "limitations": "Phương pháp nhân quả luôn dựa trên giả định; cần công khai giới hạn nhận dạng.",
+      "questions": [
+        {
+          "question": "Nêu một nguyên nhân khiến tương quan không chứng minh nhân quả.",
+          "expectedAnswer": "Có thể tồn tại biến gây nhiễu hoặc quan hệ nhân quả ngược."
+        }
+      ],
+      "sources": [
+        "Giáo trình thống kê và suy luận nhân quả."
+      ]
+    },
+    {
+      "id": "problem-decomposition",
+      "domain": "Giải quyết vấn đề và sáng tạo",
+      "topic": "Phân rã vấn đề",
+      "title": "Phân rã vấn đề thành phần nhỏ",
+      "concept": "Phân rã biến mục tiêu phức tạp thành các phần có thể kiểm tra và xử lý riêng.",
+      "explanation": "Một vấn đề tốt được mô tả bằng mục tiêu, trạng thái hiện tại, ràng buộc, tiêu chí thành công và phần chưa biết. Chia nhỏ giúp giảm độ phức tạp nhưng phải giữ các phụ thuộc và kiểm tra tích hợp cuối cùng.",
+      "examples": [
+        "Để sửa lỗi đồng bộ, tách kiểm tra nguồn dữ liệu, mạng, xác thực, lưu trữ và giao diện.",
+        "Xây tính năng theo lát cắt nhỏ có thể kiểm thử."
+      ],
+      "prerequisites": [
+        "Mô tả mục tiêu và điều kiện"
+      ],
+      "scope": "Kỹ thuật, nghiên cứu và quản lý dự án.",
+      "limitations": "Phân rã sai có thể bỏ qua tương tác giữa các phần hoặc tạo tối ưu cục bộ.",
+      "questions": [
+        {
+          "question": "Sau khi giải từng phần cần làm gì?",
+          "expectedAnswer": "Kiểm tra tích hợp để xác nhận các phần cùng đạt mục tiêu chung."
+        }
+      ],
+      "sources": [
+        "Kỹ nghệ hệ thống và phương pháp giải quyết vấn đề."
+      ]
+    },
+    {
+      "id": "problem-creativity",
+      "domain": "Giải quyết vấn đề và sáng tạo",
+      "topic": "Sáng tạo",
+      "title": "Tạo nhiều phương án rồi chọn theo tiêu chí",
+      "concept": "Sáng tạo trong giải quyết vấn đề gồm tạo phương án đa dạng và đánh giá chúng theo ràng buộc rõ ràng.",
+      "explanation": "Tách giai đoạn phát sinh ý tưởng khỏi giai đoạn chọn lọc giúp tránh chốt quá sớm. Sau đó đánh giá tính khả thi, giá trị, chi phí, rủi ro, khả năng đảo ngược và bằng chứng. Có thể thử nghiệm phương án nhỏ trước khi mở rộng.",
+      "examples": [
+        "Đề xuất ba cách xử lý lỗi trước khi chọn cách ít rủi ro nhất.",
+        "Tạo prototype nhỏ để kiểm tra giả định tốn kém."
+      ],
+      "prerequisites": [
+        "Xác định vấn đề và tiêu chí"
+      ],
+      "scope": "Thiết kế, sản phẩm và nghiên cứu.",
+      "limitations": "Số lượng phương án không đảm bảo chất lượng; tiêu chí có thể phản ánh thiên lệch hoặc mục tiêu sai.",
+      "questions": [
+        {
+          "question": "Vì sao nên tách tạo ý tưởng và đánh giá?",
+          "expectedAnswer": "Để không loại bỏ phương án quá sớm và có thể so sánh có hệ thống."
+        }
+      ],
+      "sources": [
+        "Tài liệu thiết kế và tư duy sáng tạo."
+      ]
+    }
+  ]
+}
