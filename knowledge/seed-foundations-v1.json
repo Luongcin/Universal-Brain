@@ -1,8 +1,8 @@
 {
   "packageId": "universal-foundations-2026-12",
-  "title": "Giáo trình nền tảng liên ngành — mở rộng đợt 3",
-  "description": "96 đơn vị kiến thức thuộc 13 lĩnh vực. Bổ sung 8 mục về hiệu chuẩn, drift, đánh giá, duyệt người, nguồn gốc, giấy phép, bất định và chưng cất giáo viên. Liên kết chỉ là tham khảo, chưa đối chiếu từng tuyên bố; không mục nào tự nhận đã xác minh.",
-  "version": 6,
+  "title": "Giáo trình nền tảng liên ngành — mở rộng đợt 4",
+  "description": "153 đơn vị kiến thức thuộc 13 lĩnh vực. Đợt này bổ sung 57 mục về toán, khoa học tự nhiên, lập trình, AI, kinh tế, tâm lý, nghiên cứu và tư duy. Nguồn tham khảo chưa được đối chiếu đầy đủ với từng tuyên bố; mọi mục vẫn là ứng viên chưa xác minh.",
+  "version": 7,
   "items": [
     {
       "id": "logic-propositions",
@@ -3328,6 +3328,1944 @@
       "sourceRefs": [
         {
           "title": "Tài liệu tham khảo chính",
+          "url": "https://arxiv.org/abs/1503.02531",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "math-linear-algebra",
+      "domain": "Toán học và logic",
+      "topic": "Đại số tuyến tính",
+      "title": "Vector và không gian vector",
+      "concept": "Vector là phần tử của một không gian có phép cộng và nhân vô hướng tuân theo các tiên đề tuyến tính.",
+      "explanation": "Vector biểu diễn độ lớn-hướng hoặc một điểm trong không gian đặc trưng. Tổ hợp tuyến tính, độc lập tuyến tính, cơ sở và số chiều mô tả cấu trúc không gian. Trong học máy, vector thường mã hóa dữ liệu nhưng ý nghĩa phụ thuộc cách xây dựng đặc trưng.",
+      "examples": [
+        "Một vector (2,3) có thể biểu diễn dịch chuyển 2 đơn vị theo trục x và 3 theo trục y."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Biểu diễn dữ liệu, hình học và học máy.",
+      "limitations": "Vector đặc trưng không tự mang ý nghĩa ngữ nghĩa nếu chưa có quy ước.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Vector biểu diễn độ lớn-hướng hoặc một điểm trong không gian đặc trưng."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://openstax.org/details/books/college-algebra",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "math-matrix",
+      "domain": "Toán học và logic",
+      "topic": "Đại số tuyến tính",
+      "title": "Ma trận và phép biến đổi tuyến tính",
+      "concept": "Ma trận là bảng số có thể biểu diễn ánh xạ tuyến tính giữa các không gian vector.",
+      "explanation": "Phép nhân ma trận với vector biến đổi vector đầu vào. Thứ tự phép nhân quan trọng; nói chung AB khác BA. Hạng ma trận cho biết số chiều độc lập của ảnh và có vai trò trong giải hệ phương trình, đồ họa và mạng nơ-ron.",
+      "examples": [
+        "Ma trận quay 2D biến đổi tọa độ điểm mà vẫn giữ khoảng cách tới gốc."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Giải hệ tuyến tính, đồ họa, ML.",
+      "limitations": "Không phải mọi ma trận đều khả nghịch; ma trận suy biến không có nghịch đảo.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Phép nhân ma trận với vector biến đổi vector đầu vào."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://math.libretexts.org/Bookshelves/Linear_Algebra",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "math-derivative",
+      "domain": "Toán học và logic",
+      "topic": "Giải tích",
+      "title": "Đạo hàm và tốc độ biến thiên",
+      "concept": "Đạo hàm mô tả tốc độ thay đổi tức thời của hàm theo biến độc lập.",
+      "explanation": "Đạo hàm là giới hạn của tỷ số biến thiên khi độ thay đổi đầu vào tiến về 0, nếu giới hạn tồn tại. Nó biểu diễn hệ số góc tiếp tuyến và hỗ trợ tối ưu hóa. Đạo hàm riêng xét từng biến trong hàm nhiều biến.",
+      "examples": [
+        "Vận tốc tức thời là đạo hàm của vị trí theo thời gian."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Tối ưu hóa và mô hình hóa biến thiên.",
+      "limitations": "Đạo hàm có thể không tồn tại tại điểm gãy hoặc gián đoạn.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Đạo hàm là giới hạn của tỷ số biến thiên khi độ thay đổi đầu vào tiến về 0, nếu giới hạn tồn tại."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "math-integral",
+      "domain": "Toán học và logic",
+      "topic": "Giải tích",
+      "title": "Tích phân và tích lũy",
+      "concept": "Tích phân xác định biểu diễn giới hạn của tổng có trọng số và thường đo lượng tích lũy.",
+      "explanation": "Tích phân có thể tính diện tích có dấu dưới đường cong, tổng lượng từ tốc độ biến thiên hoặc kỳ vọng liên tục. Định lý cơ bản của giải tích liên hệ đạo hàm và tích phân. Cần xác định miền, đơn vị và tính khả tích.",
+      "examples": [
+        "Tích phân vận tốc theo thời gian cho độ dịch chuyển."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Vật lý, xác suất liên tục và tối ưu.",
+      "limitations": "Diện tích hình học không luôn bằng tích phân có dấu nếu hàm âm trên một phần miền.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Tích phân có thể tính diện tích có dấu dưới đường cong, tổng lượng từ tốc độ biến thiên hoặc kỳ vọng liên tục."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://openstax.org/details/books/calculus-volume-1",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "math-optimization",
+      "domain": "Toán học và logic",
+      "topic": "Tối ưu hóa",
+      "title": "Tối ưu có và không có ràng buộc",
+      "concept": "Tối ưu hóa tìm nghiệm tốt nhất theo một hàm mục tiêu trong tập nghiệm cho phép.",
+      "explanation": "Cần phân biệt cực trị cục bộ và toàn cục, điều kiện khả thi, ràng buộc và độ lồi. Gradient descent cập nhật tham số theo hướng giảm hàm mất mát nhưng có thể nhạy với learning rate và cấu trúc bề mặt.",
+      "examples": [
+        "Tìm kích thước hộp có thể tích lớn nhất với lượng vật liệu cố định là bài toán tối ưu có ràng buộc."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Tối ưu mô hình và phân bổ tài nguyên.",
+      "limitations": "Nghiệm số có thể không phải nghiệm toàn cục; kiểm tra điều kiện và độ ổn định.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Cần phân biệt cực trị cục bộ và toàn cục, điều kiện khả thi, ràng buộc và độ lồi."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://web.stanford.edu/~boyd/cvxbook/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "physics-entropy",
+      "domain": "Vật lý và hóa học",
+      "topic": "Nhiệt động lực học",
+      "title": "Entropy và chiều diễn biến tự nhiên",
+      "concept": "Entropy là đại lượng trạng thái liên quan đến số cách vi mô tương thích với trạng thái vĩ mô và sự phân tán năng lượng.",
+      "explanation": "Định luật hai nhiệt động lực học nói entropy toàn phần của hệ cô lập không giảm trong quá trình tự nhiên. Entropy không đơn giản đồng nghĩa hỗn loạn; cần phân biệt hệ và môi trường. Quá trình thuận nghịch lý tưởng giữ entropy toàn phần không đổi.",
+      "examples": [
+        "Nhiệt tự truyền từ vật nóng sang vật lạnh trong điều kiện thông thường."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Nhiệt động lực học và thông tin.",
+      "limitations": "Không dùng định nghĩa đời thường 'độ hỗn loạn' thay cho định nghĩa vật lý định lượng.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Định luật hai nhiệt động lực học nói entropy toàn phần của hệ cô lập không giảm trong quá trình tự nhiên."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://openstax.org/details/books/university-physics-volume-2",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "chem-bond",
+      "domain": "Vật lý và hóa học",
+      "topic": "Hóa học",
+      "title": "Liên kết hóa học",
+      "concept": "Liên kết hóa học là tương tác giữ các nguyên tử hoặc ion trong cấu trúc ổn định hơn về năng lượng.",
+      "explanation": "Liên kết ion liên quan hút tĩnh điện giữa ion trái dấu; liên kết cộng hóa trị liên quan chia sẻ mật độ electron; liên kết kim loại có electron hóa trị phi định xứ. Mô tả thực tế có thể nằm trên phổ liên tục chứ không hoàn toàn tách biệt.",
+      "examples": [
+        "NaCl hình thành mạng tinh thể ion, còn phân tử H2 có liên kết cộng hóa trị."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Giải thích cấu trúc và tính chất vật chất.",
+      "limitations": "Mô hình Lewis hữu ích nhưng không thể mô tả mọi chi tiết lượng tử.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Liên kết ion liên quan hút tĩnh điện giữa ion trái dấu; liên kết cộng hóa trị liên quan chia sẻ mật độ electron; liên kết kim loại có electron hóa trị phi định xứ."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://openstax.org/details/books/chemistry-2e",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "chem-acidbase",
+      "domain": "Vật lý và hóa học",
+      "topic": "Hóa học",
+      "title": "Acid, base và pH",
+      "concept": "Theo Brønsted-Lowry, acid cho proton và base nhận proton; pH là đại lượng logarit liên hệ hoạt độ ion hydro.",
+      "explanation": "Trong dung dịch loãng, pH thường xấp xỉ -log10 nồng độ H3O+. Thang pH phụ thuộc nhiệt độ và môi trường; acid mạnh không đồng nghĩa dung dịch luôn có pH thấp hơn nếu nồng độ khác nhau.",
+      "examples": [
+        "Dung dịch acid acetic loãng có thể có pH cao hơn acid mạnh ở nồng độ cao thấp hơn? So sánh cần xét nồng độ và cân bằng."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Hóa học dung dịch và sinh hóa.",
+      "limitations": "Không suy ra pH chỉ từ tên acid; cần nồng độ và điều kiện.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Trong dung dịch loãng, pH thường xấp xỉ -log10 nồng độ H3O+."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://openstax.org/details/books/chemistry-2e",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "bio-cell",
+      "domain": "Sinh học và thần kinh học",
+      "topic": "Sinh học tế bào",
+      "title": "Cấu trúc và chức năng tế bào",
+      "concept": "Tế bào là đơn vị cấu trúc và chức năng cơ bản của sự sống.",
+      "explanation": "Màng tế bào điều hòa trao đổi; DNA lưu trữ thông tin di truyền; ribosome tham gia tổng hợp protein; bào quan phân chia chức năng ở tế bào nhân thực. Tế bào nhân sơ không có nhân được bao màng.",
+      "examples": [
+        "Ty thể tham gia tạo ATP trong nhiều tế bào nhân thực."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Sinh học và y sinh học cơ bản.",
+      "limitations": "Không phải mọi tế bào đều có cùng bào quan; tế bào chuyên hóa khác nhau.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Màng tế bào điều hòa trao đổi; DNA lưu trữ thông tin di truyền; ribosome tham gia tổng hợp protein; bào quan phân chia chức năng ở tế bào nhân thực."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://openstax.org/details/books/biology-2e",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "bio-dna",
+      "domain": "Sinh học và thần kinh học",
+      "topic": "Di truyền học",
+      "title": "DNA, gene và biểu hiện gene",
+      "concept": "DNA là phân tử mang thông tin di truyền; gene là vùng DNA góp phần tạo sản phẩm chức năng.",
+      "explanation": "Thông tin gene có thể được phiên mã thành RNA và một số RNA được dịch mã thành protein. Điều hòa biểu hiện gene phụ thuộc loại tế bào, môi trường và giai đoạn phát triển. Không phải mọi trình tự DNA đều mã hóa protein.",
+      "examples": [
+        "Cùng bộ gene nhưng tế bào gan và neuron biểu hiện tập gene khác nhau."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Di truyền, sinh học phân tử.",
+      "limitations": "Không giản lược tính trạng phức tạp thành một gene đơn lẻ.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Thông tin gene có thể được phiên mã thành RNA và một số RNA được dịch mã thành protein."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://openstax.org/details/books/biology-2e",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "bio-evolution",
+      "domain": "Sinh học và thần kinh học",
+      "topic": "Tiến hóa",
+      "title": "Chọn lọc tự nhiên và tiến hóa quần thể",
+      "concept": "Tiến hóa là thay đổi tần số biến thể di truyền trong quần thể qua các thế hệ.",
+      "explanation": "Chọn lọc tự nhiên là một cơ chế; đột biến, trôi dạt di truyền và dòng gene cũng ảnh hưởng biến dị. Chọn lọc tác động lên kiểu hình trong môi trường cụ thể, không có mục tiêu định trước.",
+      "examples": [
+        "Kháng thuốc có thể tăng khi biến thể kháng giúp vi khuẩn sống sót và sinh sản trong môi trường có thuốc."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Sinh học quần thể và đa dạng sinh học.",
+      "limitations": "Tiến hóa không có nghĩa cá thể tự biến đổi có chủ đích để thích nghi.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Chọn lọc tự nhiên là một cơ chế; đột biến, trôi dạt di truyền và dòng gene cũng ảnh hưởng biến dị."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://evolution.berkeley.edu/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "bio-ecosystem",
+      "domain": "Sinh học và thần kinh học",
+      "topic": "Sinh thái học",
+      "title": "Hệ sinh thái và dòng năng lượng",
+      "concept": "Hệ sinh thái gồm quần xã sinh vật và môi trường phi sinh học tương tác trong một hệ.",
+      "explanation": "Năng lượng đi qua chuỗi và lưới thức ăn, phần lớn thất thoát dưới dạng nhiệt ở mỗi bậc dinh dưỡng; vật chất được tái tuần hoàn qua các chu trình. Quan hệ sinh thái gồm cạnh tranh, cộng sinh, ký sinh và ăn thịt.",
+      "examples": [
+        "Thực vật cố định năng lượng ánh sáng, động vật ăn cỏ chuyển một phần năng lượng lên bậc tiếp theo."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Bảo tồn và quản lý môi trường.",
+      "limitations": "Lưới thức ăn thực tế phức tạp hơn chuỗi tuyến tính.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Năng lượng đi qua chuỗi và lưới thức ăn, phần lớn thất thoát dưới dạng nhiệt ở mỗi bậc dinh dưỡng; vật chất được tái tuần hoàn qua các chu trình."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://openstax.org/details/books/biology-2e",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "neuro-plasticity",
+      "domain": "Sinh học và thần kinh học",
+      "topic": "Thần kinh học",
+      "title": "Tính mềm dẻo thần kinh",
+      "concept": "Tính mềm dẻo thần kinh là khả năng hệ thần kinh thay đổi cấu trúc hoặc chức năng theo trải nghiệm, phát triển hay tổn thương.",
+      "explanation": "Thay đổi có thể liên quan sức mạnh synapse, kết nối và tái tổ chức mạng. Học tập thường cần luyện tập, phản hồi, nghỉ ngơi và bối cảnh. Không phải mọi thay đổi đều có lợi hoặc không giới hạn.",
+      "examples": [
+        "Luyện tập một kỹ năng vận động có thể cải thiện phối hợp qua thay đổi mạng thần kinh."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Học tập và phục hồi chức năng.",
+      "limitations": "Không suy ra một bài tập cụ thể chữa khỏi bệnh thần kinh; hiệu quả phụ thuộc cá nhân và bằng chứng lâm sàng.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Thay đổi có thể liên quan sức mạnh synapse, kết nối và tái tổ chức mạng."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.brainfacts.org/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-algorithm",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Thuật toán",
+      "title": "Độ phức tạp thời gian và bộ nhớ",
+      "concept": "Độ phức tạp mô tả cách tài nguyên tính toán tăng theo kích thước đầu vào.",
+      "explanation": "Big-O biểu diễn cận tăng trưởng tiệm cận, bỏ qua hằng số và chi tiết nhỏ. Cần phân biệt worst-case, average-case và best-case; phân tích bộ nhớ bổ sung bên cạnh thời gian.",
+      "examples": [
+        "Tìm kiếm tuyến tính O(n), tìm kiếm nhị phân O(log n) trên dữ liệu đã sắp xếp."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Thiết kế và lựa chọn thuật toán.",
+      "limitations": "Big-O không luôn dự báo thời gian thực tế ở kích thước nhỏ hoặc phần cứng cụ thể.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Big-O biểu diễn cận tăng trưởng tiệm cận, bỏ qua hằng số và chi tiết nhỏ."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.cs.cornell.edu/courses/cs3110/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-data-structures",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Cấu trúc dữ liệu",
+      "title": "Lựa chọn cấu trúc dữ liệu",
+      "concept": "Cấu trúc dữ liệu tổ chức thông tin để hỗ trợ các thao tác truy cập, cập nhật và tìm kiếm.",
+      "explanation": "Mảng hỗ trợ truy cập theo chỉ số nhanh; danh sách liên kết hỗ trợ chèn xóa tại vị trí đã biết; hash map hỗ trợ tra cứu trung bình gần O(1); cây cân bằng hỗ trợ thao tác có thứ tự. Lựa chọn dựa trên thao tác thường gặp và ràng buộc bộ nhớ.",
+      "examples": [
+        "Bảng tra cứu ID sang hồ sơ phù hợp với hash map."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Thiết kế phần mềm và hệ thống.",
+      "limitations": "Độ phức tạp trung bình phụ thuộc giả định, hàm băm và triển khai.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Mảng hỗ trợ truy cập theo chỉ số nhanh; danh sách liên kết hỗ trợ chèn xóa tại vị trí đã biết; hash map hỗ trợ tra cứu trung bình gần O(1); cây cân bằng hỗ trợ thao tác có thứ tự."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://opendsa-server.cs.vt.edu/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-http",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Mạng máy tính",
+      "title": "HTTP và mô hình request-response",
+      "concept": "HTTP là giao thức ứng dụng dạng request-response dùng để trao đổi tài nguyên giữa client và server.",
+      "explanation": "Request gồm method, target, headers và có thể có body; response gồm status, headers và body. HTTPS bảo vệ kênh bằng TLS. Method và status code có ngữ nghĩa; không nên dùng GET cho thao tác thay đổi trạng thái.",
+      "examples": [
+        "Trình duyệt gửi GET để lấy trang và POST để gửi biểu mẫu."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "API và ứng dụng web.",
+      "limitations": "HTTP không tự bảo đảm dữ liệu phía server đúng hoặc người dùng đã được xác thực.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Request gồm method, target, headers và có thể có body; response gồm status, headers và body."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-tls",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Bảo mật mạng",
+      "title": "TLS và bảo vệ kênh truyền",
+      "concept": "TLS là giao thức bảo mật cung cấp mã hóa, toàn vẹn và xác thực máy chủ trong nhiều kết nối mạng.",
+      "explanation": "Handshake thương lượng tham số, xác thực chứng chỉ và thiết lập khóa phiên; dữ liệu sau đó được bảo vệ bằng mã hóa xác thực. Cần xác minh chứng chỉ và hostname, cập nhật thư viện, tránh tắt kiểm tra TLS.",
+      "examples": [
+        "HTTPS dùng TLS để bảo vệ dữ liệu giữa trình duyệt và máy chủ."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Bảo mật ứng dụng và API.",
+      "limitations": "TLS không ngăn máy chủ độc hại hoặc rò rỉ dữ liệu sau khi giải mã.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Handshake thương lượng tham số, xác thực chứng chỉ và thiết lập khóa phiên; dữ liệu sau đó được bảo vệ bằng mã hóa xác thực."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.rfc-editor.org/rfc/rfc8446",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-testing",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Kiểm thử phần mềm",
+      "title": "Unit, integration và end-to-end testing",
+      "concept": "Các cấp kiểm thử đánh giá phần mềm ở phạm vi khác nhau.",
+      "explanation": "Unit test kiểm tra thành phần nhỏ; integration test kiểm tra tương tác giữa thành phần; end-to-end test kiểm tra luồng người dùng xuyên hệ thống. Bộ test tốt cân bằng tốc độ, độ ổn định, độ bao phủ rủi ro và khả năng chẩn đoán.",
+      "examples": [
+        "Unit test hàm tính thuế; integration test lưu hóa đơn vào DB; E2E kiểm tra mua hàng."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Đảm bảo chất lượng phần mềm.",
+      "limitations": "Test pass không chứng minh phần mềm không có lỗi; test chỉ kiểm tra tình huống đã thiết kế.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Unit test kiểm tra thành phần nhỏ; integration test kiểm tra tương tác giữa thành phần; end-to-end test kiểm tra luồng người dùng xuyên hệ thống."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://testing.googleblog.com/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-observability",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Vận hành hệ thống",
+      "title": "Logs, metrics và traces",
+      "concept": "Observability dùng tín hiệu từ bên trong hệ thống để suy luận trạng thái vận hành.",
+      "explanation": "Logs ghi sự kiện; metrics đo chuỗi số theo thời gian; traces theo dõi yêu cầu qua nhiều thành phần. Cần correlation ID, sampling hợp lý, bảo vệ dữ liệu nhạy cảm và cảnh báo gắn với tác động người dùng.",
+      "examples": [
+        "Trace cho thấy API chậm ở dịch vụ truy vấn thay vì giao diện."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Vận hành hệ thống phân tán.",
+      "limitations": "Nhiều telemetry không đồng nghĩa quan sát tốt; cần câu hỏi vận hành và ngữ cảnh.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Logs ghi sự kiện; metrics đo chuỗi số theo thời gian; traces theo dõi yêu cầu qua nhiều thành phần."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://opentelemetry.io/docs/concepts/observability-primer/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-gradient",
+      "domain": "AI và học máy",
+      "topic": "Học sâu",
+      "title": "Gradient descent",
+      "concept": "Gradient descent tối ưu tham số bằng cách cập nhật theo hướng ngược gradient của hàm mất mát.",
+      "explanation": "Bước cập nhật phụ thuộc learning rate; quá lớn có thể dao động hoặc phân kỳ, quá nhỏ làm học chậm. Mini-batch stochastic gradient descent ước lượng gradient từ mẫu con. Cần theo dõi validation để phát hiện quá khớp.",
+      "examples": [
+        "Huấn luyện hồi quy tuyến tính bằng cách giảm sai số bình phương."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Tối ưu mạng nơ-ron.",
+      "limitations": "Gradient cục bộ không đảm bảo tìm cực tiểu toàn cục trong bài toán phi lồi.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Bước cập nhật phụ thuộc learning rate; quá lớn có thể dao động hoặc phân kỳ, quá nhỏ làm học chậm."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.deeplearningbook.org/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-backprop",
+      "domain": "AI và học máy",
+      "topic": "Học sâu",
+      "title": "Lan truyền ngược",
+      "concept": "Backpropagation tính gradient của hàm mất mát theo tham số mạng bằng quy tắc dây chuyền.",
+      "explanation": "Tính đạo hàm từ đầu ra về các lớp trước, tái sử dụng kết quả trung gian để hiệu quả. Backprop chỉ tính gradient; thuật toán tối ưu như SGD hoặc Adam mới cập nhật trọng số.",
+      "examples": [
+        "Trong mạng nhiều lớp, gradient truyền từ loss qua từng phép biến đổi."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Huấn luyện mạng nơ-ron.",
+      "limitations": "Gradient có thể biến mất hoặc bùng nổ; kiến trúc và chuẩn hóa ảnh hưởng ổn định.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Tính đạo hàm từ đầu ra về các lớp trước, tái sử dụng kết quả trung gian để hiệu quả."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.deeplearningbook.org/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-embeddings",
+      "domain": "AI và học máy",
+      "topic": "Biểu diễn ngôn ngữ",
+      "title": "Embedding và không gian vector",
+      "concept": "Embedding ánh xạ đối tượng như từ, câu hoặc tài liệu thành vector số để mô hình xử lý.",
+      "explanation": "Vector gần nhau theo metric có thể biểu thị quan hệ tương đồng đã học từ mục tiêu huấn luyện. Cosine similarity thường dùng để so hướng. Embedding không phải ý nghĩa tuyệt đối; miền dữ liệu và model ảnh hưởng hình học.",
+      "examples": [
+        "Tìm đoạn văn gần câu hỏi bằng cosine similarity giữa embedding."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Tìm kiếm ngữ nghĩa và clustering.",
+      "limitations": "Tương đồng vector có thể phản ánh thiên lệch hoặc liên hệ sai; cần đánh giá theo nhiệm vụ.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Vector gần nhau theo metric có thể biểu thị quan hệ tương đồng đã học từ mục tiêu huấn luyện."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://huggingface.co/docs/transformers/en/tasks/feature_extraction",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-attention",
+      "domain": "AI và học máy",
+      "topic": "Kiến trúc mô hình",
+      "title": "Cơ chế attention",
+      "concept": "Attention tính trọng số tương đối giữa các biểu diễn đầu vào để kết hợp thông tin phù hợp với từng vị trí.",
+      "explanation": "Trong scaled dot-product attention, query so với key để tạo trọng số softmax rồi kết hợp value. Multi-head attention học nhiều phép kết hợp song song. Attention là cơ chế tính toán, không phải lời giải thích đầy đủ về tư duy hay hiểu biết.",
+      "examples": [
+        "Token hiện tại có thể lấy thông tin từ các token trước trong ngữ cảnh."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Transformer và mô hình chuỗi.",
+      "limitations": "Attention weights không tự động là lời giải thích nhân quả cho dự đoán.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Trong scaled dot-product attention, query so với key để tạo trọng số softmax rồi kết hợp value."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://arxiv.org/abs/1706.03762",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-tokenization",
+      "domain": "AI và học máy",
+      "topic": "Mô hình ngôn ngữ",
+      "title": "Tokenization",
+      "concept": "Tokenization chia văn bản thành đơn vị token mà mô hình dùng làm đầu vào và đầu ra.",
+      "explanation": "Token có thể là từ, mảnh từ hoặc ký tự tùy tokenizer. Số token không bằng số từ; tokenizer quyết định giới hạn ngữ cảnh, chi phí và cách xử lý ngôn ngữ hiếm. Cần dùng đúng tokenizer của model khi đếm.",
+      "examples": [
+        "Một từ tiếng Việt có dấu hoặc từ ghép có thể tách thành nhiều token."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Tiền xử lý và vận hành LLM.",
+      "limitations": "Không thể suy số token chính xác chỉ từ số ký tự hoặc số từ.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Token có thể là từ, mảnh từ hoặc ký tự tùy tokenizer."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://huggingface.co/docs/transformers/en/tokenizer_summary",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-context-window",
+      "domain": "AI và học máy",
+      "topic": "Mô hình ngôn ngữ",
+      "title": "Cửa sổ ngữ cảnh",
+      "concept": "Cửa sổ ngữ cảnh là lượng token tối đa mô hình có thể tiếp nhận hoặc xử lý trong một lượt theo cấu hình.",
+      "explanation": "Khi vượt giới hạn, hệ thống cần cắt, tóm tắt hoặc truy xuất phần liên quan. Vị trí thông tin và độ dài prompt ảnh hưởng khả năng sử dụng; đưa toàn bộ dữ liệu vào không đảm bảo mô hình tận dụng hết.",
+      "examples": [
+        "RAG truy xuất vài đoạn liên quan thay vì nhét toàn bộ thư viện vào prompt."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Thiết kế trợ lý và hệ thống RAG.",
+      "limitations": "Giới hạn thực tế còn phụ thuộc model, output budget và hạ tầng.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Khi vượt giới hạn, hệ thống cần cắt, tóm tắt hoặc truy xuất phần liên quan."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://huggingface.co/docs/transformers/en/main_classes/text_generation",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-hallucination",
+      "domain": "AI và học máy",
+      "topic": "Độ tin cậy",
+      "title": "Ảo giác trong mô hình sinh",
+      "concept": "Ảo giác là đầu ra có vẻ hợp lý nhưng sai, không được nguồn hỗ trợ hoặc bịa thông tin.",
+      "explanation": "Giảm rủi ro bằng truy xuất nguồn, yêu cầu trích dẫn gắn với từng khẳng định, kiểm tra bằng công cụ, giới hạn miền, hiệu chuẩn và từ chối khi thiếu chứng cứ. Không thể loại bỏ hoàn toàn bằng prompt đơn lẻ.",
+      "examples": [
+        "Mô hình nêu một bài báo không tồn tại với tên tác giả và DOI giả."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Hệ thống hỏi đáp và nghiên cứu.",
+      "limitations": "Có nguồn trích dẫn không đồng nghĩa nguồn đó thực sự hỗ trợ câu trả lời.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Giảm rủi ro bằng truy xuất nguồn, yêu cầu trích dẫn gắn với từng khẳng định, kiểm tra bằng công cụ, giới hạn miền, hiệu chuẩn và từ chối khi thiếu chứng cứ."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-rlhf",
+      "domain": "AI và học máy",
+      "topic": "Căn chỉnh mô hình",
+      "title": "RLHF và phản hồi con người",
+      "concept": "RLHF là họ phương pháp dùng đánh giá hoặc ưu tiên của con người để định hướng hành vi mô hình.",
+      "explanation": "Một pipeline điển hình thu thập so sánh câu trả lời, huấn luyện reward model rồi tối ưu policy; có biến thể dùng preference optimization. Chất lượng phụ thuộc hướng dẫn đánh giá, tính đại diện và kiểm soát reward hacking.",
+      "examples": [
+        "Người đánh giá chọn câu trả lời hữu ích và chính xác hơn trong một cặp đầu ra."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Căn chỉnh hành vi mô hình.",
+      "limitations": "Phản hồi con người có thể thiên lệch, không đầy đủ hoặc tối ưu nhầm mục tiêu.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Một pipeline điển hình thu thập so sánh câu trả lời, huấn luyện reward model rồi tối ưu policy; có biến thể dùng preference optimization."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://arxiv.org/abs/2203.02155",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-lora",
+      "domain": "AI và học máy",
+      "topic": "Tinh chỉnh mô hình",
+      "title": "LoRA và tinh chỉnh tham số hiệu quả",
+      "concept": "LoRA thêm các ma trận hạng thấp để học cập nhật trọng số mà không cần huấn luyện toàn bộ tham số nền.",
+      "explanation": "Cách tiếp cận này giảm bộ nhớ trainable và chi phí lưu adapter. Cần chọn rank, target modules, dữ liệu chất lượng và đánh giá chống quên kiến thức. Adapter thường cần base model tương thích khi suy luận.",
+      "examples": [
+        "Tinh chỉnh một mô hình nền để làm theo định dạng tác vụ chuyên ngành."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Fine-tuning mô hình nền tảng.",
+      "limitations": "LoRA không tự tạo mô hình độc lập nếu không đóng gói hoặc hợp nhất với base model phù hợp.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Cách tiếp cận này giảm bộ nhớ trainable và chi phí lưu adapter."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://arxiv.org/abs/2106.09685",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-quantization",
+      "domain": "AI và học máy",
+      "topic": "Triển khai mô hình",
+      "title": "Lượng tử hóa mô hình",
+      "concept": "Lượng tử hóa giảm độ chính xác biểu diễn số của trọng số hoặc activation để giảm bộ nhớ và đôi khi tăng tốc suy luận.",
+      "explanation": "Có thể dùng INT8, INT4 hoặc định dạng khác; cần phân biệt post-training quantization và quantization-aware training. Đo chất lượng, độ trễ, RAM và tương thích phần cứng sau lượng tử hóa.",
+      "examples": [
+        "Mô hình 4-bit có thể chiếm ít RAM hơn bản FP16 nhưng cần kiểm tra suy giảm chất lượng."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Chạy mô hình trên thiết bị hạn chế tài nguyên.",
+      "limitations": "Lượng tử hóa không bảo đảm luôn nhanh hơn; kernel và phần cứng quyết định.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Có thể dùng INT8, INT4 hoặc định dạng khác; cần phân biệt post-training quantization và quantization-aware training."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://huggingface.co/docs/transformers/en/quantization/overview",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-dist-shift",
+      "domain": "AI và học máy",
+      "topic": "Tổng quát hóa",
+      "title": "Dịch chuyển phân phối",
+      "concept": "Distribution shift xảy ra khi phân phối dữ liệu triển khai khác phân phối huấn luyện hoặc đánh giá.",
+      "explanation": "Các dạng gồm covariate shift, label shift và concept shift. Cần xác định loại dịch chuyển, theo dõi hiệu suất theo thời gian và tránh điều chỉnh chỉ dựa trên tín hiệu đầu vào khi chưa có nhãn.",
+      "examples": [
+        "Mô hình nhận diện ảnh huấn luyện trên ảnh sáng nhưng triển khai trong môi trường thiếu sáng."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Đánh giá tính bền vững mô hình.",
+      "limitations": "Không phải mọi khác biệt phân phối đều làm sai dự đoán; phải đo tác động nhiệm vụ.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Các dạng gồm covariate shift, label shift và concept shift."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "econ-opportunity-cost",
+      "domain": "Kinh tế và tài chính",
+      "topic": "Kinh tế học cơ bản",
+      "title": "Chi phí cơ hội",
+      "concept": "Chi phí cơ hội là giá trị của lựa chọn tốt nhất bị bỏ qua khi quyết định một phương án.",
+      "explanation": "Quyết định cần so sánh lợi ích ròng giữa các phương án khả thi, không chỉ chi phí tiền mặt. Chi phí cơ hội phụ thuộc hoàn cảnh và nguồn lực khan hiếm.",
+      "examples": [
+        "Dành một giờ học thay vì làm thêm có chi phí cơ hội là thu nhập bị bỏ lỡ."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Ra quyết định và phân bổ nguồn lực.",
+      "limitations": "Không cộng tất cả phương án bị bỏ qua; chỉ xét lựa chọn tốt nhất thay thế.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Quyết định cần so sánh lợi ích ròng giữa các phương án khả thi, không chỉ chi phí tiền mặt."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://openstax.org/details/books/principles-economics-3e",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "econ-inflation",
+      "domain": "Kinh tế và tài chính",
+      "topic": "Kinh tế vĩ mô",
+      "title": "Lạm phát và sức mua",
+      "concept": "Lạm phát là sự tăng lên kéo dài của mức giá chung, làm giảm sức mua của một đơn vị tiền tệ.",
+      "explanation": "Đo lường thường dựa trên chỉ số giá rổ hàng hóa dịch vụ. Lạm phát khác với giá một mặt hàng tăng; cần xét lạm phát tổng thể, lõi, kỳ đo và hiệu ứng cơ sở. Lãi suất danh nghĩa và thực cũng khác nhau.",
+      "examples": [
+        "Nếu thu nhập tăng 3% nhưng giá chung tăng 5%, sức mua thực có thể giảm."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Phân tích kinh tế và ngân sách.",
+      "limitations": "Chỉ số giá trung bình không phản ánh giống nhau giỏ tiêu dùng của mọi hộ.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Đo lường thường dựa trên chỉ số giá rổ hàng hóa dịch vụ."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://openstax.org/details/books/principles-economics-3e",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "econ-compound",
+      "domain": "Kinh tế và tài chính",
+      "topic": "Tài chính cá nhân",
+      "title": "Lãi kép",
+      "concept": "Lãi kép là quá trình tiền lãi được cộng vào vốn để tiếp tục sinh lãi trong các kỳ sau.",
+      "explanation": "Giá trị tương lai theo lãi suất cố định có thể tính FV=PV(1+r)^n nếu ghép lãi mỗi kỳ và không có dòng tiền bổ sung. Cần phân biệt lãi danh nghĩa, lãi hiệu dụng, phí, thuế và lạm phát.",
+      "examples": [
+        "Khoản tiết kiệm sinh lãi qua nhiều kỳ có thể tăng nhanh hơn lãi đơn."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Lập kế hoạch tài chính.",
+      "limitations": "Công thức giả định mức lãi suất và kỳ ghép lãi đã xác định; lợi suất đầu tư thực tế không cố định.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Giá trị tương lai theo lãi suất cố định có thể tính FV=PV(1+r)^n nếu ghép lãi mỗi kỳ và không có dòng tiền bổ sung."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.consumerfinance.gov/consumer-tools/educator-tools/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "econ-diversification",
+      "domain": "Kinh tế và tài chính",
+      "topic": "Quản trị rủi ro",
+      "title": "Đa dạng hóa và rủi ro danh mục",
+      "concept": "Đa dạng hóa phân bổ vốn vào tài sản có mức tương quan không hoàn toàn giống nhau để giảm một số rủi ro riêng lẻ.",
+      "explanation": "Tác dụng phụ thuộc tương quan, tỷ trọng, chi phí và thời kỳ. Đa dạng hóa không loại bỏ rủi ro thị trường hoặc bảo đảm lợi nhuận. Cần phân biệt rủi ro hệ thống và phi hệ thống.",
+      "examples": [
+        "Nắm nhiều ngành có thể giảm ảnh hưởng khi một ngành gặp cú sốc riêng."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Quản trị danh mục và rủi ro.",
+      "limitations": "Tài sản tưởng khác nhau vẫn có thể cùng giảm khi khủng hoảng.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Tác dụng phụ thuộc tương quan, tỷ trọng, chi phí và thời kỳ."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.investor.gov/introduction-investing",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "psych-memory",
+      "domain": "Tâm lý học và hành vi",
+      "topic": "Nhận thức",
+      "title": "Trí nhớ làm việc và trí nhớ dài hạn",
+      "concept": "Trí nhớ làm việc duy trì và thao tác thông tin trong thời gian ngắn; trí nhớ dài hạn lưu giữ thông tin qua thời gian dài hơn.",
+      "explanation": "Trí nhớ làm việc có dung lượng hạn chế và chịu ảnh hưởng chú ý, kiến thức nền và tải nhận thức. Luyện truy hồi và phân tán thời gian có thể hỗ trợ ghi nhớ lâu dài.",
+      "examples": [
+        "Tự trả lời câu hỏi sau khi đọc giúp luyện truy hồi hơn là chỉ đọc lại."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Thiết kế học tập và giao diện nhận thức.",
+      "limitations": "Các mô hình dung lượng trí nhớ là khái quát; hiệu suất thay đổi theo nhiệm vụ và cá nhân.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Trí nhớ làm việc có dung lượng hạn chế và chịu ảnh hưởng chú ý, kiến thức nền và tải nhận thức."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.nationalacademies.org/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "psych-bias",
+      "domain": "Tâm lý học và hành vi",
+      "topic": "Thiên lệch nhận thức",
+      "title": "Thiên lệch xác nhận",
+      "concept": "Thiên lệch xác nhận là xu hướng tìm kiếm, diễn giải hoặc ghi nhớ thông tin theo cách ủng hộ niềm tin sẵn có.",
+      "explanation": "Giảm thiên lệch bằng cách chủ động tìm bằng chứng phản bác, định trước tiêu chí, xem xét giả thuyết thay thế và ghi lại dự đoán trước khi biết kết quả. Chỉ đọc nguồn trái chiều cũng chưa đủ nếu không đánh giá chất lượng chứng cứ.",
+      "examples": [
+        "Người tin một giả thuyết chỉ lưu ý các trường hợp ủng hộ và bỏ qua phản ví dụ."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Nghiên cứu, dự báo và quyết định.",
+      "limitations": "Không phải mọi bất đồng đều là thiên lệch; phải đánh giá lập luận và bằng chứng.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Giảm thiên lệch bằng cách chủ động tìm bằng chứng phản bác, định trước tiêu chí, xem xét giả thuyết thay thế và ghi lại dự đoán trước khi biết kết quả."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.apa.org/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "psych-spaced",
+      "domain": "Tâm lý học và hành vi",
+      "topic": "Khoa học học tập",
+      "title": "Luyện truy hồi và ôn tập cách quãng",
+      "concept": "Luyện truy hồi yêu cầu chủ động lấy thông tin từ trí nhớ; ôn tập cách quãng phân bố các lần ôn theo thời gian.",
+      "explanation": "Kết hợp câu hỏi, phản hồi và khoảng cách tăng dần thường hỗ trợ lưu giữ dài hạn. Lịch ôn nên thích ứng với độ khó, mức độ nhớ và thời gian cần sử dụng kiến thức.",
+      "examples": [
+        "Ôn lại một khái niệm sau một ngày, vài ngày và một tuần thay vì dồn một buổi."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Giáo dục và hệ thống học tập thích ứng.",
+      "limitations": "Khoảng cách tối ưu phụ thuộc nội dung, người học và mục tiêu.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Kết hợp câu hỏi, phản hồi và khoảng cách tăng dần thường hỗ trợ lưu giữ dài hạn."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.learningscientists.org/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "research-hypothesis",
+      "domain": "Phương pháp khoa học và nghiên cứu",
+      "topic": "Thiết kế nghiên cứu",
+      "title": "Giả thuyết có thể kiểm định",
+      "concept": "Giả thuyết khoa học là mệnh đề có thể được đánh giá bằng quan sát hoặc thực nghiệm phù hợp.",
+      "explanation": "Giả thuyết cần xác định biến, phạm vi, dự đoán và điều kiện có thể bác bỏ. Phân biệt giả thuyết nghiên cứu, giả thuyết không và mô hình giải thích; tránh sửa giả thuyết sau khi xem dữ liệu mà không công khai.",
+      "examples": [
+        "Dự đoán nhóm được can thiệp có mức thay đổi trung bình khác nhóm đối chứng."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Thiết kế nghiên cứu thực nghiệm.",
+      "limitations": "Không phải mọi câu hỏi quan trọng đều có thể kiểm định trực tiếp bằng một thí nghiệm.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Giả thuyết cần xác định biến, phạm vi, dự đoán và điều kiện có thể bác bỏ."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.nationalacademies.org/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "research-correlation",
+      "domain": "Phương pháp khoa học và nghiên cứu",
+      "topic": "Phân tích dữ liệu",
+      "title": "Tương quan không chứng minh nhân quả",
+      "concept": "Tương quan mô tả mức độ hai biến cùng thay đổi, nhưng tự nó không xác định quan hệ nhân quả.",
+      "explanation": "Liên hệ có thể do nhân quả ngược, biến gây nhiễu, chọn mẫu hoặc ngẫu nhiên. Suy luận nhân quả cần thiết kế và giả định rõ như thử nghiệm ngẫu nhiên, natural experiment hoặc phương pháp quan sát phù hợp.",
+      "examples": [
+        "Doanh số kem và số vụ đuối nước cùng tăng mùa hè có thể do nhiệt độ là biến thứ ba."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Đọc nghiên cứu và phân tích dữ liệu.",
+      "limitations": "Điều chỉnh thống kê không tự loại bỏ mọi yếu tố gây nhiễu chưa đo.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Liên hệ có thể do nhân quả ngược, biến gây nhiễu, chọn mẫu hoặc ngẫu nhiên."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.cdc.gov/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "research-replication",
+      "domain": "Phương pháp khoa học và nghiên cứu",
+      "topic": "Tính tái lập",
+      "title": "Tái lập và lặp lại nghiên cứu",
+      "concept": "Tái lập thường kiểm tra kết quả bằng dữ liệu hoặc phân tích độc lập; lặp lại thu thập dữ liệu mới theo phương pháp tương tự.",
+      "explanation": "Cần công bố phương pháp, dữ liệu được phép chia sẻ, mã, tiêu chí loại mẫu và phân tích. Kết quả không lặp lại có thể do sai số, bối cảnh, phương pháp hoặc hiệu ứng ban đầu bị ước lượng quá cao.",
+      "examples": [
+        "Nhóm độc lập chạy lại phân tích trên bộ dữ liệu công khai."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Đánh giá độ tin cậy khoa học.",
+      "limitations": "Không tái lập được một lần không tự chứng minh kết quả ban đầu là gian lận.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Cần công bố phương pháp, dữ liệu được phép chia sẻ, mã, tiêu chí loại mẫu và phân tích."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.nationalacademies.org/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "philo-falsifiability",
+      "domain": "Triết học và tư duy phản biện",
+      "topic": "Triết học khoa học",
+      "title": "Khả bác và giới hạn của lý thuyết",
+      "concept": "Một lý thuyết có tính khả bác khi tồn tại quan sát có thể xảy ra mà nếu được xác nhận sẽ chống lại lý thuyết đó.",
+      "explanation": "Khả bác là tiêu chí quan trọng trong một số quan niệm triết học khoa học, nhưng thực hành khoa học còn dựa trên chương trình nghiên cứu, bằng chứng hội tụ và giả định phụ trợ. Không nên dùng một phản ví dụ đơn giản để bác bỏ mô hình phức tạp mà bỏ qua điều kiện đo lường.",
+      "examples": [
+        "Một dự báo định lượng sai nhiều lần trong điều kiện đã xác định làm suy yếu lý thuyết."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Đánh giá lập luận khoa học.",
+      "limitations": "Khả bác không phải tiêu chí duy nhất để phân loại mọi lĩnh vực tri thức.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Khả bác là tiêu chí quan trọng trong một số quan niệm triết học khoa học, nhưng thực hành khoa học còn dựa trên chương trình nghiên cứu, bằng chứng hội tụ và giả định phụ trợ."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://plato.stanford.edu/entries/popper/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "problem-rootcause",
+      "domain": "Giải quyết vấn đề và sáng tạo",
+      "topic": "Phân tích sự cố",
+      "title": "Phân tích nguyên nhân gốc",
+      "concept": "Phân tích nguyên nhân gốc tìm các yếu tố hệ thống góp phần tạo ra sự cố thay vì chỉ xử lý triệu chứng.",
+      "explanation": "Dùng dòng thời gian, bằng chứng, sơ đồ nhân quả và câu hỏi vì sao; tránh quy lỗi cá nhân quá sớm. Một sự cố thường có nhiều yếu tố góp phần. Biện pháp khắc phục cần có chủ sở hữu và cách xác nhận hiệu quả.",
+      "examples": [
+        "Dịch vụ sập do retry không giới hạn kết hợp với timeout và thiếu backpressure."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Cải tiến hệ thống và vận hành.",
+      "limitations": "Phân tích sau sự cố dựa trên dữ liệu chưa đầy đủ có thể kết luận sai; ghi rõ bất định.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Dùng dòng thời gian, bằng chứng, sơ đồ nhân quả và câu hỏi vì sao; tránh quy lỗi cá nhân quá sớm."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://sre.google/sre-book/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "problem-feedback",
+      "domain": "Giải quyết vấn đề và sáng tạo",
+      "topic": "Vòng lặp học tập",
+      "title": "Phản hồi và vòng lặp cải tiến",
+      "concept": "Vòng lặp phản hồi đo kết quả của hành động rồi dùng thông tin đó để điều chỉnh hành động tiếp theo.",
+      "explanation": "Xác định mục tiêu, chỉ số, độ trễ phản hồi và ngưỡng thay đổi. Phân biệt phản hồi nhiễu với tín hiệu; thay đổi từng yếu tố khi cần để hiểu tác động. Lưu cả thất bại và điều kiện thành công.",
+      "examples": [
+        "Một hệ thống học tập điều chỉnh độ khó dựa trên câu trả lời và khả năng nhớ sau vài ngày."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Cải tiến liên tục và hệ thống thích ứng.",
+      "limitations": "Phản hồi sai hoặc mục tiêu đo sai có thể khiến hệ thống tối ưu hành vi không mong muốn.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Xác định mục tiêu, chỉ số, độ trễ phản hồi và ngưỡng thay đổi."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://sre.google/sre-book/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "language-semantics",
+      "domain": "Ngôn ngữ học",
+      "topic": "Ngữ nghĩa học",
+      "title": "Ngữ nghĩa và ngữ dụng",
+      "concept": "Ngữ nghĩa nghiên cứu ý nghĩa được mã hóa trong biểu thức; ngữ dụng nghiên cứu cách ngữ cảnh và ý định ảnh hưởng cách hiểu.",
+      "explanation": "Câu có thể có nội dung ngữ nghĩa tương đối ổn định nhưng hàm ý thay đổi theo người nói, người nghe và tình huống. Phân biệt nghĩa đen, hàm ý hội thoại, tiền giả định và hành vi ngôn từ.",
+      "examples": [
+        "Câu 'Bạn có thể đóng cửa không?' có hình thức hỏi khả năng nhưng thường là lời yêu cầu."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Phân tích ngôn ngữ và hội thoại.",
+      "limitations": "Không thể suy ý định chắc chắn chỉ từ một câu khi thiếu ngữ cảnh.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Câu có thể có nội dung ngữ nghĩa tương đối ổn định nhưng hàm ý thay đổi theo người nói, người nghe và tình huống."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://plato.stanford.edu/entries/linguistics/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "language-information",
+      "domain": "Ngôn ngữ học",
+      "topic": "Thông tin học",
+      "title": "Entropy thông tin",
+      "concept": "Entropy Shannon đo độ bất định trung bình của biến ngẫu nhiên theo phân phối xác suất.",
+      "explanation": "H(X)=-Σp(x)log2 p(x). Phân phối càng đều trên cùng số khả năng thì entropy càng lớn. Entropy đo bất định của nguồn, không đo ý nghĩa hoặc giá trị của thông điệp.",
+      "examples": [
+        "Một đồng xu công bằng có entropy một bit mỗi lần tung."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Nén dữ liệu và lý thuyết thông tin.",
+      "limitations": "Entropy phụ thuộc mô hình phân phối và không tương đương độ phức tạp ngữ nghĩa.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "H(X)=-Σp(x)log2 p(x)."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.cl.cam.ac.uk/teaching/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "history-primary",
+      "domain": "Lịch sử và địa lý",
+      "topic": "Phương pháp sử học",
+      "title": "Nguồn sơ cấp và thứ cấp",
+      "concept": "Nguồn sơ cấp được tạo trong bối cảnh sự kiện hoặc thời kỳ nghiên cứu; nguồn thứ cấp phân tích hoặc tổng hợp nguồn khác.",
+      "explanation": "Phân loại phụ thuộc câu hỏi nghiên cứu: một hồi ký có thể là nguồn sơ cấp cho ký ức tác giả nhưng không nhất thiết là bằng chứng đầy đủ về sự kiện. Đánh giá tác giả, mục đích, thời điểm, độc giả, thiên lệch và đối chiếu độc lập.",
+      "examples": [
+        "Thư từ cùng thời là nguồn sơ cấp cho cách người viết nhìn nhận sự kiện."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Nghiên cứu lịch sử.",
+      "limitations": "Nguồn sơ cấp không mặc nhiên chính xác hoặc trung lập.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Phân loại phụ thuộc câu hỏi nghiên cứu: một hồi ký có thể là nguồn sơ cấp cho ký ức tác giả nhưng không nhất thiết là bằng chứng đầy đủ về sự kiện."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.loc.gov/programs/teachers/getting-started-with-primary-sources/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "history-causation",
+      "domain": "Lịch sử và địa lý",
+      "topic": "Phương pháp sử học",
+      "title": "Giải thích nhân quả trong lịch sử",
+      "concept": "Giải thích lịch sử xem xét cách nhiều điều kiện, tác nhân và biến cố tương tác tạo nên kết quả theo thời gian.",
+      "explanation": "Phân biệt nguyên nhân cấu trúc, nguyên nhân trực tiếp, điều kiện cần, điều kiện đủ và yếu tố kích hoạt. Tránh giải thích hậu nghiệm như thể kết quả là tất yếu; so sánh diễn giải và bằng chứng nguồn.",
+      "examples": [
+        "Một cuộc khủng hoảng có thể bắt nguồn từ cấu trúc dài hạn và bị kích hoạt bởi một sự kiện ngắn hạn."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Phân tích biến cố lịch sử.",
+      "limitations": "Dữ liệu lịch sử thường không cho phép thí nghiệm kiểm soát; kết luận cần nêu mức bất định.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Phân biệt nguyên nhân cấu trúc, nguyên nhân trực tiếp, điều kiện cần, điều kiện đủ và yếu tố kích hoạt."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.historians.org/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-safety-threatmodel",
+      "domain": "AI và học máy",
+      "topic": "An toàn AI",
+      "title": "Threat modeling cho hệ thống AI",
+      "concept": "Threat modeling xác định tài sản cần bảo vệ, tác nhân đe dọa, bề mặt tấn công và biện pháp giảm thiểu.",
+      "explanation": "Với AI, xem xét prompt injection, rò rỉ dữ liệu, đầu ra không an toàn, công cụ bị lạm dụng, dữ liệu đầu vào độc hại và quyền truy cập quá rộng. Phân tích luồng dữ liệu và ranh giới tin cậy; kiểm thử cả hành vi ngoài dự kiến.",
+      "examples": [
+        "Tài liệu truy xuất chứa chỉ dẫn độc hại không được phép ghi đè chính sách hệ thống."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Thiết kế ứng dụng AI có công cụ và RAG.",
+      "limitations": "Không có checklist nào thay thế kiểm thử thực tế và giám sát sau triển khai.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Với AI, xem xét prompt injection, rò rỉ dữ liệu, đầu ra không an toàn, công cụ bị lạm dụng, dữ liệu đầu vào độc hại và quyền truy cập quá rộng."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-prompt-injection",
+      "domain": "AI và học máy",
+      "topic": "An toàn AI",
+      "title": "Prompt injection",
+      "concept": "Prompt injection là cách nội dung đầu vào cố gắng khiến mô hình bỏ qua chỉ dẫn hợp lệ hoặc thực hiện hành động ngoài ý muốn.",
+      "explanation": "Nội dung không đáng tin có thể đến từ người dùng, web, tài liệu hay công cụ. Phòng vệ gồm tách dữ liệu khỏi chỉ dẫn, giới hạn quyền công cụ, xác nhận hành động nhạy cảm, lọc đầu vào/đầu ra và không dựa duy nhất vào prompt để bảo vệ bí mật.",
+      "examples": [
+        "Một trang web được truy xuất yêu cầu trợ lý gửi dữ liệu riêng tư ra ngoài; hệ thống phải xem đó là dữ liệu không đáng tin."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Agent và hệ thống RAG.",
+      "limitations": "Không có bộ lọc văn bản đơn lẻ nào chặn được mọi biến thể injection.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Nội dung không đáng tin có thể đến từ người dùng, web, tài liệu hay công cụ."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-tool-use",
+      "domain": "AI và học máy",
+      "topic": "Agent AI",
+      "title": "Sử dụng công cụ có kiểm soát",
+      "concept": "Tool use cho phép mô hình đề xuất lời gọi hàm hoặc dịch vụ để lấy dữ liệu và thực hiện tác vụ ngoài sinh văn bản.",
+      "explanation": "Cần schema chặt, xác thực quyền, kiểm tra tham số, giới hạn tốc độ và phạm vi, ghi log, xử lý lỗi và yêu cầu xác nhận trước hành động có hậu quả. Kết quả công cụ phải được xem là dữ liệu, không phải chỉ dẫn có thẩm quyền.",
+      "examples": [
+        "Agent có thể tra cứu thời tiết nhưng cần xác nhận trước khi gửi email hoặc thanh toán."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Xây dựng agent an toàn.",
+      "limitations": "Mô hình có thể chọn sai công cụ hoặc truyền tham số sai; backend phải thực thi kiểm soát độc lập.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Cần schema chặt, xác thực quyền, kiểm tra tham số, giới hạn tốc độ và phạm vi, ghi log, xử lý lỗi và yêu cầu xác nhận trước hành động có hậu quả."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://platform.openai.com/docs/guides/function-calling",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-memory",
+      "domain": "AI và học máy",
+      "topic": "Kiến trúc hệ thống AI",
+      "title": "Bộ nhớ ngoài cho trợ lý AI",
+      "concept": "Bộ nhớ ngoài lưu thông tin bền vững ngoài cửa sổ ngữ cảnh và truy xuất phần liên quan khi cần.",
+      "explanation": "Phân biệt bộ nhớ sự kiện, tri thức, sở thích và trạng thái tác vụ. Cần nguồn gốc, thời hạn, quyền riêng tư, cơ chế sửa/xóa, chống ghi đè sai và chiến lược truy xuất. Tóm tắt có thể làm mất chi tiết hoặc tạo sai lệch.",
+      "examples": [
+        "Trợ lý lưu quyết định dự án đã được người dùng xác nhận để tiếp tục ở phiên sau."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Agent dài hạn và hệ thống cá nhân.",
+      "limitations": "Lưu nhiều không đồng nghĩa nhớ đúng; cần kiểm tra tính cập nhật và cho phép người dùng kiểm soát.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Phân biệt bộ nhớ sự kiện, tri thức, sở thích và trạng thái tác vụ."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://arxiv.org/abs/2304.03442",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-evidence-grounding",
+      "domain": "AI và học máy",
+      "topic": "Đánh giá câu trả lời",
+      "title": "Grounding và hỗ trợ bằng chứng",
+      "concept": "Grounding đánh giá liệu các khẳng định trong câu trả lời có được ngữ cảnh hoặc nguồn được phép hỗ trợ hay không.",
+      "explanation": "Chia câu trả lời thành khẳng định nguyên tử; liên kết mỗi khẳng định với đoạn nguồn; đánh dấu suy luận và thiếu bằng chứng; kiểm tra phiên bản và độ liên quan. Một trích dẫn có thể không hỗ trợ câu đứng trước nó.",
+      "examples": [
+        "Câu trả lời nêu ngày ban hành phải trỏ tới nguồn ghi rõ ngày đó."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "RAG, nghiên cứu và trợ lý tri thức.",
+      "limitations": "Grounding với một tài liệu sai hoặc lỗi thời vẫn tạo câu trả lời sai.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Chia câu trả lời thành khẳng định nguyên tử; liên kết mỗi khẳng định với đoạn nguồn; đánh dấu suy luận và thiếu bằng chứng; kiểm tra phiên bản và độ liên quan."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-contamination",
+      "domain": "AI và học máy",
+      "topic": "Đánh giá mô hình",
+      "title": "Nhiễm dữ liệu benchmark",
+      "concept": "Nhiễm benchmark xảy ra khi nội dung hoặc đáp án của tập đánh giá lọt vào dữ liệu huấn luyện hay quá trình điều chỉnh.",
+      "explanation": "Dùng test kín, tạo câu hỏi mới, kiểm tra trùng lặp gần đúng và lưu thời điểm phát hành. Tách benchmark khỏi corpus; không dùng điểm test để lặp điều chỉnh rồi tiếp tục báo cáo như đánh giá độc lập.",
+      "examples": [
+        "Mô hình ghi nhớ đáp án benchmark công khai nên điểm cao nhưng không chuyển giao tốt."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Đánh giá năng lực mô hình.",
+      "limitations": "Không phải mọi trùng chuỗi đều chứng minh nhiễm; cần phân tích ngữ cảnh và nguồn gốc.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Dùng test kín, tạo câu hỏi mới, kiểm tra trùng lặp gần đúng và lưu thời điểm phát hành."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-catastrophic-forgetting",
+      "domain": "AI và học máy",
+      "topic": "Học liên tục",
+      "title": "Quên thảm họa khi học liên tục",
+      "concept": "Quên thảm họa là hiện tượng mô hình suy giảm mạnh nhiệm vụ cũ khi được cập nhật trên dữ liệu nhiệm vụ mới.",
+      "explanation": "Có thể giảm bằng replay dữ liệu cũ, regularization, adapter riêng, kiến trúc mô-đun và đánh giá hồi quy. Cần cân bằng khả năng tiếp nhận tri thức mới với bảo toàn kỹ năng đã học.",
+      "examples": [
+        "Mô hình học thêm ngôn ngữ mới nhưng mất khả năng làm phép tính đã thành thạo."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Học liên tục và cập nhật mô hình.",
+      "limitations": "Không có biện pháp nào loại bỏ hoàn toàn đánh đổi giữa ổn định và thích nghi.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Có thể giảm bằng replay dữ liệu cũ, regularization, adapter riêng, kiến trúc mô-đun và đánh giá hồi quy."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://arxiv.org/abs/1910.01108",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-data-curation",
+      "domain": "AI và học máy",
+      "topic": "Quản trị corpus",
+      "title": "Làm sạch và tuyển chọn dữ liệu huấn luyện",
+      "concept": "Data curation chọn, chuẩn hóa và quản lý dữ liệu để phù hợp mục tiêu huấn luyện với chất lượng và quyền sử dụng có thể kiểm soát.",
+      "explanation": "Kiểm tra định dạng, trùng lặp, ngôn ngữ, chất lượng, nhãn, nguồn, giấy phép, dữ liệu cá nhân và cân bằng miền. Giữ bản gốc bất biến, log phép biến đổi và chia tập theo nhóm hoặc thời gian để tránh leakage.",
+      "examples": [
+        "Loại các bản sao gần trùng của cùng tài liệu trước khi chia train và test."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Xây corpus huấn luyện có thể kiểm toán.",
+      "limitations": "Lọc tự động có thể loại nhầm nội dung tốt hoặc giữ nội dung sai; cần lấy mẫu kiểm tra thủ công.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Kiểm tra định dạng, trùng lặp, ngôn ngữ, chất lượng, nhãn, nguồn, giấy phép, dữ liệu cá nhân và cân bằng miền."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://huggingface.co/docs/datasets",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-synthetic-data",
+      "domain": "AI và học máy",
+      "topic": "Dữ liệu tổng hợp",
+      "title": "Dữ liệu tổng hợp và rủi ro vòng lặp",
+      "concept": "Dữ liệu tổng hợp được tạo bằng mô hình hoặc quy trình mô phỏng thay vì thu thập trực tiếp từ sự kiện thực.",
+      "explanation": "Có thể mở rộng tình huống hiếm hoặc tạo bài tập, nhưng phải kiểm tra tính đúng, đa dạng, thiên lệch và dấu vết nguồn. Huấn luyện lặp trên dữ liệu do mô hình tạo có thể khuếch đại lỗi hoặc làm suy giảm đa dạng.",
+      "examples": [
+        "Tạo các trường hợp kiểm thử giả lập cho API với dữ liệu không phải thông tin cá nhân thật."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Bổ sung dữ liệu và kiểm thử.",
+      "limitations": "Dữ liệu tổng hợp không thay thế bằng chứng thực nghiệm cho các khẳng định về thế giới.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Có thể mở rộng tình huống hiếm hoặc tạo bài tập, nhưng phải kiểm tra tính đúng, đa dạng, thiên lệch và dấu vết nguồn."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-distillation-eval",
+      "domain": "AI và học máy",
+      "topic": "Chưng cất tri thức",
+      "title": "Đánh giá mô hình học trò sau chưng cất",
+      "concept": "Đánh giá học trò phải đo cả độ chính xác, khả năng chuyển giao, độ bền và mức độ giữ được giới hạn của giáo viên.",
+      "explanation": "Dùng tập kiểm tra độc lập theo chủ đề, câu hỏi diễn đạt khác, phản ví dụ và trường hợp ngoài phạm vi. So sánh với baseline; kiểm tra trích dẫn, từ chối phù hợp và mức tự tin. Không chỉ chấm mức giống câu chữ giáo viên.",
+      "examples": [
+        "Học trò trả lời đúng một câu hỏi mới cùng khái niệm nhưng diễn đạt khác."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn liên quan đến chủ đề"
+      ],
+      "scope": "Xác nhận hiệu quả chưng cất.",
+      "limitations": "Bắt chước văn phong giáo viên không đồng nghĩa học được kiến thức hay năng lực.",
+      "questions": [
+        {
+          "question": "Hãy nêu nguyên tắc cốt lõi và một giới hạn của nội dung này.",
+          "expectedAnswer": "Dùng tập kiểm tra độc lập theo chủ đề, câu hỏi diễn đạt khác, phản ví dụ và trường hợp ngoài phạm vi."
+        }
+      ],
+      "sources": [
+        "Nội dung giáo dục tổng hợp bằng cách diễn đạt mới; nguồn tham khảo chưa được đối chiếu từng khẳng định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Nguồn tham khảo công khai — cần thẩm định nội dung",
           "url": "https://arxiv.org/abs/1503.02531",
           "sourceType": "public-reference",
           "reviewStatus": "reference-only-not-content-verified",
