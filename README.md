@@ -24,6 +24,12 @@ Tệp `core/cognitive-core.js` cung cấp các mô-đun thuần, chạy ngay tr�
 
 Đây là nhận thức biểu tượng/heuristic có giới hạn, không phải LLM, không tự thu thập sự thật và không chứng minh được nhân quả. Điểm liên quan không phải xác suất đúng.
 
+## Mô hình thế giới và phòng thí nghiệm giả thuyết (v1.0.0)
+
+Tệp `core/world-model.js` tạo ảnh chụp đồ thị từ các bản ghi hiện có: nút là ký ức/kiến thức/kỹ năng, cạnh lấy từ `links`, có đếm loại nút và nút cô lập. Đây là mô hình cấu trúc của bộ nhớ, không phải mô phỏng thế giới vật lý.
+
+Mô-đun đề xuất giả thuyết gắn với bản ghi nguồn, hiển thị liên kết ủng hộ/phản bác và đưa ra kế hoạch kiểm tra. Bộ đánh giá chỉ đếm nguồn/bằng chứng đã lưu; hiện luôn giữ kết luận `undetermined`, không tự tuyên bố giả thuyết đúng. Không suy ra nhân quả từ tương quan.
+
 ## Vòng nhận thức hiện có
 1. Ghi nhận trải nghiệm, câu hỏi, phản tư, kiến thức hoặc kỹ năng.
 2. Lưu trong một kho dữ liệu có cấu trúc: ID, loại, thời gian, nội dung, nguồn/bằng chứng, độ tin cậy, schema version.
