@@ -253,3 +253,10 @@ The app cannot read Vercel secrets. After deployment, enter the Vercel `/api/cha
 For cross-device sync, use the same backend URL, bearer token, and a dedicated sync passphrase of at least 20 characters on each device. The browser encrypts the full backup with AES-256-GCM/PBKDF2 before it reaches the server. Upstash stores only ciphertext. Lost sync passphrases cannot be recovered. Conflicting edits are retained as explicit review records; the app does not silently discard either variant.
 
 The API code and tests do not prove production credentials are present. Live readiness is confirmed only when the in-app health check succeeds after deployment.
+
+
+## Kho tri thức nền tảng — mở rộng đợt 2
+
+Gói `knowledge/seed-foundations-v1.json` hiện có **340 đơn vị tri thức thuộc 23 lĩnh vực**, tăng từ 187 lên 340 trong đợt mở rộng này. 153 đơn vị mới bao phủ toán học, vật lý-hóa học, sinh học, khoa học máy tính, AI, kinh tế, tâm lý, triết học, phương pháp nghiên cứu, tư duy hệ thống, học tập, kiến trúc nhận thức, ra quyết định, giao tiếp và quản trị.
+
+Các mục do mô hình tổng hợp được gắn `provenance.kind=teacher-generated`, `verificationState=unverified` và không có nguồn tham khảo giả tạo. Đây là tri thức ứng viên để học và thẩm định, **không phải sự thật đã xác minh hoặc dữ liệu được phép đưa thẳng vào huấn luyện trọng số**. Việc tăng số lượng không thay thế kiểm tra nội dung, tìm phản ví dụ, kiểm tra trùng lặp và đánh giá bởi người có chuyên môn.
