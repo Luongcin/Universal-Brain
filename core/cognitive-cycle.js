@@ -10,7 +10,9 @@
   const world=root.UniversalBrainWorld?root.UniversalBrainWorld.analyze(q,rows,{limit,maxCandidates:budget.maxCandidates,maxNodes:budget.maxGraphNodes,maxReasoningNodes:budget.maxReasoningNodes}):null;
   const graph=root.UniversalBrainGraph?root.UniversalBrainGraph.build(rows):null;
   const evidence=root.UniversalBrainEvidence?root.UniversalBrainEvidence.review(q,cognition.retrieved,rows):null;
-  const evidenceAudit=root.UniversalBrainEvidence?root.UniversalBrainEvidence.audit(rows):null;\n  const potentialContradictions=evidenceAudit&&evidenceAudit.potentialContradictions?evidenceAudit.potentialContradictions:null;\n  const lessonImpacts=root.UniversalBrainExperience?rows.filter(r=>r&&r.lesson&&r.lesson.approved).map(r=>root.UniversalBrainExperience.evaluateLessonImpact(r,rows)).slice(0,20):[];
+  const evidenceAudit=root.UniversalBrainEvidence?root.UniversalBrainEvidence.audit(rows):null;
+  const potentialContradictions=evidenceAudit&&evidenceAudit.potentialContradictions?evidenceAudit.potentialContradictions:null;
+  const lessonImpacts=root.UniversalBrainExperience?rows.filter(r=>r&&r.lesson&&r.lesson.approved).map(r=>root.UniversalBrainExperience.evaluateLessonImpact(r,rows)).slice(0,20):[];
   const learning=root.UniversalBrainLearning?root.UniversalBrainLearning.analyze(rows):null;
   const plan=root.UniversalBrainPlanning?root.UniversalBrainPlanning.plan(q,rows):null;
   const assessment=root.UniversalBrainAssessment?root.UniversalBrainAssessment.summarize(rows,Number(opts.now)||Date.now()):null;
@@ -32,7 +34,9 @@
   const nextActions=[];
   if(!cognition.retrieved.length)nextActions.push("Bổ sung dữ liệu hoặc nguồn liên quan; thử cách diễn đạt khác hoặc làm rõ câu hỏi.");
   if(evidence&&evidence.summary.withoutEvidence)nextActions.push("Tìm và lưu nguồn cụ thể cho các bản ghi liên quan đang thiếu bằng chứng.");
-  if(evidence&&evidence.summary.explicitConflictFlags)nextActions.push("Đọc hai phía của các liên kết mâu thuẫn đã khai báo trước khi kết luận.");\n  if(potentialContradictions&&potentialContradictions.candidates.length)nextActions.push("Rà soát "+potentialContradictions.candidates.length+" cặp nội dung có dấu hiệu phủ định trái chiều; đây mới là ứng viên từ khóa.");\n  if(lessonImpacts.some(x=>x.signal==="negative-association"))nextActions.push("Rà soát bài học có tín hiệu phản hồi sau áp dụng kém hơn trước; chưa thể kết luận quan hệ nhân quả.");
+  if(evidence&&evidence.summary.explicitConflictFlags)nextActions.push("Đọc hai phía của các liên kết mâu thuẫn đã khai báo trước khi kết luận.");
+  if(potentialContradictions&&potentialContradictions.candidates.length)nextActions.push("Rà soát "+potentialContradictions.candidates.length+" cặp nội dung có dấu hiệu phủ định trái chiều; đây mới là ứng viên từ khóa.");
+  if(lessonImpacts.some(x=>x.signal==="negative-association"))nextActions.push("Rà soát bài học có tín hiệu phản hồi sau áp dụng kém hơn trước; chưa thể kết luận quan hệ nhân quả.");
   if(reasoning&&reasoning.contradicting.length)nextActions.push("So sánh từng bản ghi ủng hộ và phản bác theo điều kiện, thời điểm và phạm vi.");
   if(graph&&graph.auditSummary&&graph.auditSummary.unresolvedPrerequisites)nextActions.push("Rà soát tiền đề chưa khớp bản ghi kiến thức.");
   if(graph&&graph.auditSummary&&graph.auditSummary.missingAssessment)nextActions.push("Tạo câu hỏi kiểm tra cho kiến thức chưa có bài luyện tập.");
