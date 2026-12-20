@@ -46,3 +46,9 @@ python3 training/train_lora.py --base-model /path/to/approved-base-model --datas
 ```
 
 This is the first training-data pipeline, not completed model training. A real training run still needs an approved base model, its weights/license, sufficient GPU memory, and a non-empty reviewed corpus. The current seed set is not enough to train a useful general model.
+
+## 3. Training safeguards
+
+The LoRA trainer now masks system/user prompt tokens from the loss and trains on assistant responses only. When there are at least five distinct source record IDs, it creates a deterministic validation split grouped by record ID; all paraphrases of a single knowledge record stay in one split to reduce leakage. For fewer than five source records it deliberately skips validation rather than pretending a tiny holdout is meaningful.
+
+The trainer still needs a compatible base model, GPU/accelerator resources, and enough genuinely reviewed records. It does not turn a handful of examples into a capable general-purpose model. Run a held-out benchmark and human review before using an adapter in the app.
