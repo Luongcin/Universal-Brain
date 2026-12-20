@@ -33,7 +33,7 @@ const SUITE=Object.freeze({id:"ub-capability-baseline-v1",title:"Universal Brain
 const norm=s=>String(s||"").toLocaleLowerCase("vi").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9=+./-]+/g," ").trim();
 function scoreResponse(response,item){
  const body=norm(response),concepts=item.concepts||[],matched=concepts.filter(c=>body.includes(norm(c))),coverage=concepts.length?matched.length/concepts.length:0;
- return {coverage:Number(coverage.toFixed(3)),matched,missing:concepts.filter(c=>!matched.includes(c)),signal:coverage>=0.8?"high-keyword-coverage":coverage>=0.4?"partial-keyword-coverage":"low-keyword-coverage",warning:"Đây là độ bao phủ cụm từ khóa, không phải đánh giá ngữ nghĩa hay chấm đúng ngữ nghĩa, lập luận hoặc sự thật."};
+ return {coverage:Number(coverage.toFixed(3)),matched,missing:concepts.filter(c=>!matched.includes(c)),signal:coverage>=0.8?"high-keyword-coverage":coverage>=0.4?"partial-keyword-coverage":"low-keyword-coverage",warning:"Đây là độ bao phủ cụm từ khóa; không phải chấm đúng ngữ nghĩa và không phải đánh giá ngữ nghĩa, lập luận hoặc sự thật."};
 }
 function evaluateResponse(item,response){
  if(!item||!String(response||"").trim())return {status:"not-evaluated",score:null,warning:"Không có câu trả lời để đánh giá."};
