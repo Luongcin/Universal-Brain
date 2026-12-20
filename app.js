@@ -118,6 +118,10 @@ async function runDiagnostics(){
    const learning=window.UniversalBrainLearning.selfTest();
    for(const item of learning)check("Học tập · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");
   } else check("Learning Engine",false,"Không tải được core/learning-engine.js");
+  if(window.UniversalBrainWorld){
+   const world=window.UniversalBrainWorld.selfTest();
+   for(const item of world)check("Thế giới & giả thuyết · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");
+  } else check("World Model",false,"Không tải được core/world-model.js");
   const testId="ub-diagnostic-"+uid(),now=Date.now();
   try{await put({id:testId,type:"memory",title:"Diagnostic temporary record",content:"Temporary read write test",confidence:"unverified",createdAt:now,updatedAt:now,schemaVersion:DB_VERSION,source:"diagnostic"});const got=await transact("readonly",s=>s.get(testId));check("Ghi và đọc thử",!!got&&got.id===testId,got?"Ghi/đọc thành công":"Không đọc lại được bản ghi thử");}
   finally{await remove(testId);}
@@ -201,8 +205,11 @@ function localReply(query,rows){
  const gaps=reflection.gaps.length?"\n\nĐiểm còn thiếu:\n"+reflection.gaps.map(x=>"• "+x).join("\n"):"";
  const patterns=learning&&learning.patterns.length?"\n\nMẪU LẶP LẠI TRONG KÝ ỨC (chưa phải sự thật đã xác minh):\n"+learning.patterns.slice(0,4).map(p=>"• "+p.term+" — xuất hiện trong "+p.count+" bản ghi").join("\n"):"";
  const proposals=learning&&learning.consolidation.length?"\n\nĐề xuất rà soát trùng lặp: "+learning.consolidation.length+" cặp (chưa tự gộp).":"";
+ const world=window.UniversalBrainWorld?window.UniversalBrainWorld.analyze(query,rows):null;
+ const worldSummary=world?"\\n\\nMÔ HÌNH THẾ GIỚI (ảnh chụp từ bộ nhớ): "+world.world.summary.nodeCount+" nút, "+world.world.summary.edgeCount+" liên kết. Đây không phải mô hình đầy đủ của thực tế.":"";
+ const hypothesisText=world&&world.hypotheses.length?"\\n\\nGIẢ THUYẾT CHỜ KIỂM TRA:\\n"+world.hypotheses.slice(0,3).map(h=>"• "+h.statement+"\\n  "+h.assessment.explanation+"\\n  Kiểm tra: "+h.testPlan.slice(0,2).join(" / ")).join("\\n"):"";
  const curiosity=result.curiosity.length?"\n\nCâu hỏi hệ thống đề xuất:\n"+result.curiosity.map(x=>"• "+x).join("\n"):"";
- return "KẾT QUẢ NHẬN THỨC CỤC BỘ\n\n"+primary+linked+"\n\nPHẢN TƯ\n"+reflection.conclusion+"\nMức tin cậy: "+reflection.confidence+" · Bao phủ bằng chứng: "+Math.round(reflection.evidenceCoverage*100)+"%"+gaps+patterns+proposals+curiosity+"\n\nGiới hạn: đây là truy xuất có xếp hạng, mở rộng liên kết và phản tư theo quy tắc. Chưa phải suy luận ngôn ngữ tổng quát hoặc xác minh sự thật độc lập.";
+ return "KẾT QUẢ NHẬN THỨC CỤC BỘ\n\n"+primary+linked+"\n\nPHẢN TƯ\n"+reflection.conclusion+"\nMức tin cậy: "+reflection.confidence+" · Bao phủ bằng chứng: "+Math.round(reflection.evidenceCoverage*100)+"%"+gaps+patterns+proposals+worldSummary+hypothesisText+curiosity+"\n\nGiới hạn: đây là truy xuất có xếp hạng, mở rộng liên kết và phản tư theo quy tắc. Chưa phải suy luận ngôn ngữ tổng quát hoặc xác minh sự thật độc lập.";
 }
 async function sendChat(){
  const input=$("chatInput"),query=input.value.trim();if(!query)return;
