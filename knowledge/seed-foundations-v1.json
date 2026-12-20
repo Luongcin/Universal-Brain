@@ -1,8 +1,8 @@
 {
   "packageId": "universal-foundations-2026-12",
-  "title": "Giáo trình nền tảng liên ngành — mở rộng đợt 2",
-  "description": "88 đơn vị kiến thức thuộc 12 lĩnh vực. Nội dung là bản tổng hợp diễn giải có liên kết tham khảo công khai; liên kết chưa được đối chiếu đầy đủ với từng tuyên bố và chưa được người duyệt xác nhận. Không mục nào tự được đánh dấu đã xác minh.",
-  "version": 5,
+  "title": "Giáo trình nền tảng liên ngành — mở rộng đợt 3",
+  "description": "96 đơn vị kiến thức thuộc 12 lĩnh vực. Bổ sung 8 mục về hiệu chuẩn, drift, đánh giá, duyệt người, nguồn gốc, giấy phép, bất định và chưng cất giáo viên. Liên kết chỉ là tham khảo, chưa đối chiếu từng tuyên bố; không mục nào tự nhận đã xác minh.",
+  "version": 6,
   "items": [
     {
       "id": "logic-propositions",
@@ -3057,6 +3057,278 @@
         {
           "title": "ASQ — Failure Mode and Effects Analysis",
           "url": "https://asq.org/quality-resources/fmea",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-calibration",
+      "domain": "AI và học máy",
+      "topic": "Đánh giá xác suất",
+      "title": "Hiệu chuẩn xác suất",
+      "concept": "Mô hình được hiệu chuẩn khi trong các dự đoán cùng xác suất p, tỷ lệ sự kiện thực tế xảy ra xấp xỉ p.",
+      "explanation": "Độ chính xác phân loại và hiệu chuẩn là hai thuộc tính khác nhau. Có thể kiểm tra bằng reliability diagram, Brier score hoặc log loss. Việc hiệu chuẩn lại phải dùng dữ liệu tách biệt và đại diện cho môi trường triển khai.",
+      "examples": [
+        "Nếu nhiều dự đoán có xác suất 0,8, khoảng 80% trường hợp nên xảy ra khi mô hình hiệu chuẩn tốt."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn về dữ liệu và hệ thống AI"
+      ],
+      "scope": "Đánh giá dự báo xác suất.",
+      "limitations": "Hiệu chuẩn tổng thể không bảo đảm hiệu chuẩn ở nhóm nhỏ hoặc khi phân phối thay đổi.",
+      "questions": [
+        {
+          "question": "Nguyên tắc cốt lõi cần nhớ là gì?",
+          "expectedAnswer": "Độ chính xác phân loại và hiệu chuẩn là hai thuộc tính khác nhau."
+        }
+      ],
+      "sources": [
+        "Tài liệu tham khảo công khai; cần đối chiếu trước khi xác minh."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Tài liệu tham khảo chính",
+          "url": "https://scikit-learn.org/stable/modules/calibration.html",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-drift",
+      "domain": "AI và học máy",
+      "topic": "Giám sát mô hình",
+      "title": "Trôi dữ liệu và trôi khái niệm",
+      "concept": "Trôi dữ liệu là thay đổi phân phối đầu vào; trôi khái niệm là thay đổi quan hệ giữa đầu vào và mục tiêu.",
+      "explanation": "Theo dõi thống kê đầu vào, dữ liệu thiếu, phân phối dự đoán và hiệu suất khi nhãn đến. Cảnh báo drift là tín hiệu cần điều tra, không tự chứng minh mô hình đã sai. Đánh giá lại trước khi huấn luyện lại.",
+      "examples": [
+        "Bộ lọc thư rác có thể suy giảm khi kiểu thư rác thay đổi theo thời gian."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn về dữ liệu và hệ thống AI"
+      ],
+      "scope": "Mô hình hoạt động trong môi trường thay đổi.",
+      "limitations": "Drift detector có thể báo động giả; thay đổi đầu vào không phải lúc nào cũng làm hiệu suất giảm.",
+      "questions": [
+        {
+          "question": "Nguyên tắc cốt lõi cần nhớ là gì?",
+          "expectedAnswer": "Theo dõi thống kê đầu vào, dữ liệu thiếu, phân phối dự đoán và hiệu suất khi nhãn đến."
+        }
+      ],
+      "sources": [
+        "Tài liệu tham khảo công khai; cần đối chiếu trước khi xác minh."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Tài liệu tham khảo chính",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-eval-design",
+      "domain": "AI và học máy",
+      "topic": "Đánh giá mô hình",
+      "title": "Thiết kế bộ đánh giá đáng tin cậy",
+      "concept": "Bộ đánh giá là tập nhiệm vụ, dữ liệu và tiêu chí xác định trước để đo năng lực mô hình trong phạm vi cụ thể.",
+      "explanation": "Xác định mục tiêu, phân bố tình huống, tiêu chí chấm, mức nghiêm trọng của lỗi và phương pháp lấy mẫu. Kết hợp kiểm thử tự động với đánh giá con người; dùng câu hỏi giữ kín để giảm ghi nhớ đáp án. Báo cáo cả lỗi theo nhóm, không chỉ điểm tổng.",
+      "examples": [
+        "Bộ đánh giá kiến thức gồm câu hỏi nhớ, áp dụng, phản ví dụ và tình huống mới."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn về dữ liệu và hệ thống AI"
+      ],
+      "scope": "So sánh phiên bản mô hình.",
+      "limitations": "Điểm benchmark không đại diện toàn bộ năng lực và có thể bị nhiễm vào dữ liệu huấn luyện.",
+      "questions": [
+        {
+          "question": "Nguyên tắc cốt lõi cần nhớ là gì?",
+          "expectedAnswer": "Xác định mục tiêu, phân bố tình huống, tiêu chí chấm, mức nghiêm trọng của lỗi và phương pháp lấy mẫu."
+        }
+      ],
+      "sources": [
+        "Tài liệu tham khảo công khai; cần đối chiếu trước khi xác minh."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Tài liệu tham khảo chính",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-human-review",
+      "domain": "AI và học máy",
+      "topic": "Quản trị dữ liệu",
+      "title": "Duyệt tri thức có con người tham gia",
+      "concept": "Duyệt bởi con người là quy trình người chịu trách nhiệm xem xét bằng chứng, phạm vi và rủi ro trước khi chấp nhận bản ghi.",
+      "explanation": "Ghi người duyệt, thời điểm, phạm vi, nguồn đã kiểm tra, quyết định và lý do. Phân biệt đã xem qua, đã kiểm tra nguồn và đã xác nhận từng tuyên bố. Lĩnh vực rủi ro cao cần chuyên gia phù hợp và có thể cần duyệt độc lập.",
+      "examples": [
+        "Một người duyệt xác nhận một hướng dẫn chỉ đúng với phiên bản và ngày cụ thể."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn về dữ liệu và hệ thống AI"
+      ],
+      "scope": "Quản trị tri thức và corpus huấn luyện.",
+      "limitations": "Người duyệt có thể sai; phê duyệt không phải bảo đảm tuyệt đối.",
+      "questions": [
+        {
+          "question": "Nguyên tắc cốt lõi cần nhớ là gì?",
+          "expectedAnswer": "Ghi người duyệt, thời điểm, phạm vi, nguồn đã kiểm tra, quyết định và lý do."
+        }
+      ],
+      "sources": [
+        "Tài liệu tham khảo công khai; cần đối chiếu trước khi xác minh."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Tài liệu tham khảo chính",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-provenance",
+      "domain": "AI và học máy",
+      "topic": "Nguồn gốc dữ liệu",
+      "title": "Nguồn gốc và dòng đời dữ liệu",
+      "concept": "Nguồn gốc dữ liệu mô tả dữ liệu đến từ đâu, được biến đổi thế nào, ai chịu trách nhiệm và được dùng trong bối cảnh nào.",
+      "explanation": "Ghi nguồn, giấy phép, phiên bản, thời điểm thu thập, phép biến đổi, người duyệt và đích sử dụng. Một URL không chứng minh nội dung; cần lưu vị trí bằng chứng được phép cùng trạng thái kiểm tra.",
+      "examples": [
+        "Hai bộ dữ liệu cùng tên nhưng khác phiên bản có thể tạo kết quả huấn luyện khác nhau."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn về dữ liệu và hệ thống AI"
+      ],
+      "scope": "Quản lý dữ liệu nghiên cứu và ML.",
+      "limitations": "Metadata có thể thiếu hoặc sai; cần kiểm toán và bảo vệ dữ liệu nhạy cảm.",
+      "questions": [
+        {
+          "question": "Nguyên tắc cốt lõi cần nhớ là gì?",
+          "expectedAnswer": "Ghi nguồn, giấy phép, phiên bản, thời điểm thu thập, phép biến đổi, người duyệt và đích sử dụng."
+        }
+      ],
+      "sources": [
+        "Tài liệu tham khảo công khai; cần đối chiếu trước khi xác minh."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Tài liệu tham khảo chính",
+          "url": "https://www.w3.org/TR/prov-o/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-license",
+      "domain": "AI và học máy",
+      "topic": "Quyền sử dụng dữ liệu",
+      "title": "Kiểm tra giấy phép dữ liệu và mô hình",
+      "concept": "Có thể truy cập tài liệu hoặc mô hình không đồng nghĩa có quyền sao chép, phân phối hoặc dùng để huấn luyện.",
+      "explanation": "Kiểm tra chủ thể quyền, giấy phép, điều khoản dịch vụ, hạn chế mục đích, yêu cầu ghi công và quyền tạo tác phẩm phái sinh. Với mô hình, kiểm tra riêng giấy phép mã nguồn, trọng số, tokenizer và dữ liệu đi kèm.",
+      "examples": [
+        "Mô hình có mã nguồn công khai nhưng trọng số có điều kiện sử dụng riêng cần được đánh giá theo từng thành phần."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn về dữ liệu và hệ thống AI"
+      ],
+      "scope": "Lựa chọn corpus và base model.",
+      "limitations": "Nhãn public hoặc open không đủ để kết luận mọi cách sử dụng đều được phép.",
+      "questions": [
+        {
+          "question": "Nguyên tắc cốt lõi cần nhớ là gì?",
+          "expectedAnswer": "Kiểm tra chủ thể quyền, giấy phép, điều khoản dịch vụ, hạn chế mục đích, yêu cầu ghi công và quyền tạo tác phẩm phái sinh."
+        }
+      ],
+      "sources": [
+        "Tài liệu tham khảo công khai; cần đối chiếu trước khi xác minh."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Tài liệu tham khảo chính",
+          "url": "https://opensource.org/licenses",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-uncertainty",
+      "domain": "AI và học máy",
+      "topic": "Độ tin cậy",
+      "title": "Biểu đạt bất định và từ chối có căn cứ",
+      "concept": "Hệ thống đáng tin cậy phải phân biệt điều biết, điều suy luận, điều chưa biết và điều cần thêm bằng chứng.",
+      "explanation": "Nêu giả định, giới hạn thời gian và nguồn; hỏi thêm khi thiếu dữ kiện trọng yếu; không kết luận khi bằng chứng không đủ. Dùng trạng thái rõ ràng như đã xác minh, tham khảo chưa xác minh, giả thuyết và chưa biết. Tự chấm độ tự tin không mặc nhiên là xác suất hiệu chuẩn.",
+      "examples": [
+        "Nếu nguồn không nói đến một chi tiết, hệ thống cần nói chưa có bằng chứng thay vì tự điền."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn về dữ liệu và hệ thống AI"
+      ],
+      "scope": "Hỏi đáp và hỗ trợ quyết định.",
+      "limitations": "Câu trả lời trôi chảy không chứng minh độ đúng; độ tự tin tự báo cáo có thể không hiệu chuẩn.",
+      "questions": [
+        {
+          "question": "Nguyên tắc cốt lõi cần nhớ là gì?",
+          "expectedAnswer": "Nêu giả định, giới hạn thời gian và nguồn; hỏi thêm khi thiếu dữ kiện trọng yếu; không kết luận khi bằng chứng không đủ."
+        }
+      ],
+      "sources": [
+        "Tài liệu tham khảo công khai; cần đối chiếu trước khi xác minh."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Tài liệu tham khảo chính",
+          "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-teacher-distillation",
+      "domain": "AI và học máy",
+      "topic": "Chưng cất tri thức",
+      "title": "Chưng cất tri thức từ mô hình giáo viên",
+      "concept": "Chưng cất tri thức tạo dữ liệu hoặc huấn luyện mô hình học trò dựa trên đầu ra của mô hình giáo viên trong các nhiệm vụ xác định.",
+      "explanation": "Xác định quyền sử dụng, phạm vi nhiệm vụ, bộ câu hỏi và tiêu chí kiểm tra. Giáo viên có thể tạo giải thích, ví dụ, phản ví dụ và câu hỏi; sau đó cần kiểm tra tính đúng, nguồn gốc, trùng lặp, rò rỉ dữ liệu và thiên lệch. Đầu ra giáo viên là dữ liệu tổng hợp, không tự động là sự thật hay bằng chứng độc lập.",
+      "examples": [
+        "Từ một khái niệm có nguồn, giáo viên tạo lời giải và bài tập; người duyệt đối chiếu trước khi đưa vào corpus."
+      ],
+      "prerequisites": [
+        "Kiến thức nhập môn về dữ liệu và hệ thống AI"
+      ],
+      "scope": "Tạo dữ liệu hướng dẫn cho mô hình học trò.",
+      "limitations": "Chưng cất không trích xuất trọng số hay dữ liệu huấn luyện bí mật của giáo viên; chất lượng học trò phụ thuộc dữ liệu và đánh giá.",
+      "questions": [
+        {
+          "question": "Nguyên tắc cốt lõi cần nhớ là gì?",
+          "expectedAnswer": "Xác định quyền sử dụng, phạm vi nhiệm vụ, bộ câu hỏi và tiêu chí kiểm tra."
+        }
+      ],
+      "sources": [
+        "Tài liệu tham khảo công khai; cần đối chiếu trước khi xác minh."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Tài liệu tham khảo chính",
+          "url": "https://arxiv.org/abs/1503.02531",
           "sourceType": "public-reference",
           "reviewStatus": "reference-only-not-content-verified",
           "linkedAt": "2026-12-21"
