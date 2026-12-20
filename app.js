@@ -85,9 +85,10 @@ $("saveBtn").onclick=async()=>{const button=$("saveBtn");const title=$("recordTi
 $("thinkBtn").onclick=async()=>{
  const q=$("query").value.trim();if(!q){say("thinkResult","Nhập một vấn đề hoặc tình huống trước.");return;}
  try{
-  const rows=await all(),result=window.UniversalBrainCore.process(q,rows,{limit:8});
+  const rows=await all(),cycle=window.UniversalBrainCycle?window.UniversalBrainCycle.run(q,rows,{limit:8}):null,result=cycle?cycle.cognition:window.UniversalBrainCore.process(q,rows,{limit:8});
   const out=$("thinkResult");out.classList.remove("empty");out.replaceChildren();
   out.append(safeText("p","Kết quả truy xuất có xếp hạng — điểm liên quan không phải xác suất đúng.","muted"));
+  if(cycle){out.append(safeText("strong","Vòng nhận thức thống nhất · "+cycle.status));out.append(safeText("p","Các giai đoạn: "+cycle.stages.map(s=>s.name+" ("+s.status+")").join(" · "),"muted"));if(cycle.evidence)out.append(safeText("p","Rà soát bằng chứng: "+cycle.evidence.summary.withEvidence+"/"+cycle.evidence.summary.retrieved+" bản ghi có trường nguồn; "+cycle.evidence.summary.explicitConflictFlags+" cờ mâu thuẫn đã khai báo.","muted"));for(const action of cycle.nextActions)out.append(safeText("p","Bước tiếp theo: "+action,"muted"));}
   if(!result.retrieved.length)out.append(safeText("p","Chưa tìm thấy ký ức phù hợp."));
   for(const r of result.retrieved)out.append(safeText("p","• ["+(labels[r.type]||r.type)+"] "+(r.title||r.content)+" — "+Math.round(r.relevance*100)+"% · "+(confidence[r.confidence]||confidence.unverified)));
   if(result.associated.length){out.append(safeText("strong","Mở rộng qua liên kết"));for(const r of result.associated)out.append(safeText("p","↳ "+(r.title||r.content)+" · "+(r.association.relation||"related")));}
