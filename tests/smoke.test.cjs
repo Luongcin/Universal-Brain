@@ -208,7 +208,7 @@ test("new cognitive modules are loaded and cached for offline use",()=>{
  for(const f of ["core/retrieval-engine.js","core/platform-adapter.js","core/metacognition-engine.js","core/evidence-engine.js","core/cognitive-cycle.js","core/cycle-audit.js","core/benchmark-engine.js"])assert.ok(html.includes(f),f+" missing from HTML");
  for(const f of ["./core/retrieval-engine.js","./core/platform-adapter.js","./core/metacognition-engine.js","./core/evidence-engine.js","./core/cognitive-cycle.js","./core/cycle-audit.js","./core/benchmark-engine.js"])assert.ok(sw.includes(f),f+" missing from offline cache");
  assert.match(html,/assessment-engine\.js\?v=20261221assessment2/);
- assert.match(sw,/ub-shell-v10/);
+ assert.match(sw,/ub-shell-v11/);
  assert.ok(sw.includes("./core/backup-engine.js"));
 });
 test("practice UI passes assessment history into adaptive scheduler",()=>{
@@ -309,4 +309,23 @@ test("experience lesson quality gate checks provenance, thresholds, recency and 
  assert.equal(approved.confidence,"unverified","Duyệt quy trình không đồng nghĩa xác minh sự thật");
  assert.equal(proposal.lesson.approved,false,"Bản đề xuất gốc phải bất biến");
  assert.throws(()=>e.reviewLessonProposal(proposal,"approve",""),/ghi chú/);
+});
+
+test("lesson monitoring requires a meaningful sample and supports safe human reopening",()=>{
+ const e=context.UniversalBrainExperience,lesson={id:"lesson-monitor",lesson:{approved:true,status:"human-approved-process-guidance"},confidence:"unverified"};
+ const one=e.createFeedback({id:"monitor-1",rating:"incorrect",prompt:"p",answer:"a",contextLessonIds:[lesson.id]});
+ assert.equal(e.evaluateLessonMonitoring(lesson,[one]).needsReview,false);
+ const rows=[one,e.createFeedback({id:"monitor-2",rating:"incorrect",prompt:"p",answer:"b",contextLessonIds:[lesson.id]}),e.createFeedback({id:"monitor-3",rating:"incorrect",prompt:"p",answer:"c",contextLessonIds:[lesson.id]})];
+ const audit=e.evaluateLessonMonitoring(lesson,rows);
+ assert.equal(audit.sampleSufficient,true);assert.equal(audit.needsReview,true);
+ const reopened=e.reviewLessonProposal(lesson,"reopen-review","Ba phản hồi sau khi xuất hiện trong ngữ cảnh đều chưa đúng",200);
+ assert.equal(reopened.lesson.approved,false);assert.equal(reopened.lesson.status,"flagged-for-review");
+ assert.equal(reopened.confidence,"unverified");
+});
+test("feedback links only lessons included in the actual prompt context",()=>{
+ const app=read("app.js");
+ assert.match(app,/contextLessonIds/);
+ assert.match(app,/contextLimit=source==="remote-ai"\?12:6/);
+ assert.match(app,/included_in_context/);
+ assert.doesNotMatch(app,/relation:"used_lesson"/);
 });
