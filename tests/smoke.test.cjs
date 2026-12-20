@@ -208,7 +208,7 @@ test("new cognitive modules are loaded and cached for offline use",()=>{
  for(const f of ["core/retrieval-engine.js","core/platform-adapter.js","core/metacognition-engine.js","core/evidence-engine.js","core/cognitive-cycle.js","core/cycle-audit.js","core/benchmark-engine.js"])assert.ok(html.includes(f),f+" missing from HTML");
  for(const f of ["./core/retrieval-engine.js","./core/platform-adapter.js","./core/metacognition-engine.js","./core/evidence-engine.js","./core/cognitive-cycle.js","./core/cycle-audit.js","./core/benchmark-engine.js"])assert.ok(sw.includes(f),f+" missing from offline cache");
  assert.match(html,/assessment-engine\.js\?v=20261221assessment2/);
- assert.match(sw,/ub-shell-v13/);
+ assert.match(sw,/ub-shell-v14/);
  assert.ok(sw.includes("./core/backup-engine.js"));
 });
 test("practice UI passes assessment history into adaptive scheduler",()=>{
@@ -398,4 +398,20 @@ test("stored source excerpts are compared with claims without asserting truth",(
  assert.equal(result.missingExcerptRecordIds.join(","),"no-excerpt");
  assert.equal(rows[0].confidence,"unverified");
  assert.match(result.warning,/không tải hoặc xác minh trang nguồn trực tiếp/);
+});
+
+test("knowledge graph applies bounded work budgets and evidence audit indexes support links",()=>{
+ const graph=context.UniversalBrainGraph,evidence=context.UniversalBrainEvidence;
+ const rows=Array.from({length:60},(_,i)=>({id:"bounded-"+i,type:"knowledge",title:"Concept "+i,content:"Shared concept content "+i,domain:i%2?"A":"B",sourceUrl:"https://domain"+(i%3)+".example/page",createdAt:i,links:[]}));
+ const limited=graph.build(rows,{maxKnowledgeNodes:20,maxCandidatePairs:25});
+ assert.equal(limited.summary.knowledge,20);
+ assert.equal(limited.summary.totalKnowledge,60);
+ assert.equal(limited.limits.candidatePairsChecked,25);
+ assert.equal(limited.truncated,true);
+ const a={id:"src-a",type:"knowledge",title:"Claim",content:"A claim",sourceUrl:"https://alpha.example",confidence:"unverified",links:[{id:"src-b",relation:"supports"}]};
+ const b={id:"src-b",type:"knowledge",title:"Support",content:"Supporting claim",sourceUrl:"https://beta.example",confidence:"unverified"};
+ const audited=evidence.audit([a,b]);
+ assert.equal(audited.sourceAssessments[0].independentSourceCandidates,2);
+ assert.equal(a.confidence,"unverified");
+ assert.equal(b.confidence,"unverified");
 });
