@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<meta name="theme-color" content="#101114"><meta name="description" content="Universal Brain — bộ nhớ thống nhất và lõi nhận thức cục bộ."><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
 <title>Universal Brain</title>
 </head>
 <body class="chat-app">
@@ -37,7 +37,7 @@
    <textarea id="chatInput" rows="1" placeholder="Nhắn tin cho Universal Brain..." aria-label="Tin nhắn"></textarea>
    <button id="sendChatBtn" class="send-button" aria-label="Gửi tin nhắn">↑</button>
   </div>
-  <div class="composer-foot">Universal Brain đang ở chế độ cục bộ. Câu trả lời hiện dựa trên bộ nhớ và quy tắc có sẵn, chưa phải mô hình ngôn ngữ lớn.</div>
+  <div class="composer-foot" id="runtimeStatus" role="status" aria-live="polite">Bộ nhớ lưu trên thiết bị · mô hình ngôn ngữ lớn chỉ hoạt động khi bạn cấu hình backend riêng.</div>
  </footer>
 </div>
 </div>
@@ -68,5 +68,5 @@
 <script src="core/knowledge-distillation.js?v=20261221distill1" defer></script>
 <script src="core/assessment-engine.js?v=20261221assessment1" defer></script>
 <script src="core/knowledge-graph.js?v=20261221graph1" defer></script>
-<script src="app.js?v=20261221assessment1" defer></script>
+<script src="app.js?v=20261221harden1" defer></script>
 </body></html>
