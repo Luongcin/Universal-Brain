@@ -261,6 +261,7 @@ async function runDiagnostics(){
   if(window.UniversalBrainMetacognition){const meta=window.UniversalBrainMetacognition.selfTest();for(const item of meta)check("Siêu nhận thức · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Metacognition Engine",false,"Không tải được core/metacognition-engine.js");
   if(window.UniversalBrainPlatform){const platform=window.UniversalBrainPlatform.selfTest();for(const item of platform)check("Thích nghi thiết bị · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Platform Adapter",false,"Không tải được core/platform-adapter.js");
   if(window.UniversalBrainBenchmark){const benchmark=window.UniversalBrainBenchmark.selfTest();for(const item of benchmark)check("Benchmark · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Benchmark Engine",false,"Không tải được core/benchmark-engine.js");
+  if(window.UniversalBrainCycleAudit){const auditTests=window.UniversalBrainCycleAudit.selfTest();for(const item of auditTests)check("Kiểm toán vòng nhận thức · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");const auditRows=await all(),auditCycle=window.UniversalBrainCycle.run("kiểm tra bộ nhớ và trải nghiệm",auditRows,{limit:6}),audit=window.UniversalBrainCycleAudit.audit(auditRows,auditCycle);for(const item of audit.checks)check("Luồng dữ liệu · "+item.name,item.ok,item.detail);}else check("Kiểm toán vòng nhận thức",false,"Không tải được core/cycle-audit.js");
   const testId="ub-diagnostic-"+uid(),now=Date.now();
   try{await put({id:testId,type:"memory",title:"Diagnostic temporary record",content:"Temporary read write test",confidence:"unverified",createdAt:now,updatedAt:now,schemaVersion:DB_VERSION,source:"diagnostic"});const got=await transact("readonly",s=>s.get(testId));check("Ghi và đọc thử",!!got&&got.id===testId,got?"Ghi/đọc thành công":"Không đọc lại được bản ghi thử");}
   finally{await remove(testId);}
@@ -446,6 +447,7 @@ async function loadThread(){
 function localReply(query,rows){
  if(!window.UniversalBrainCore)return "Lõi nhận thức chưa tải được. Hãy kiểm tra core/cognitive-core.js.";
  const cycle=window.UniversalBrainCycle?window.UniversalBrainCycle.run(query,rows,{limit:6}):null;
+ const cycleAudit=cycle&&window.UniversalBrainCycleAudit?window.UniversalBrainCycleAudit.audit(rows,cycle):null;
  const result=cycle?cycle.cognition:window.UniversalBrainCore.process(query,rows,{limit:6});
  const ranked=result.retrieved,associated=result.associated,reflection=result.reflection;
  if(!ranked.length)return "Chưa tìm thấy ký ức đủ liên quan trong bộ nhớ hiện tại.\n\n"+reflection.conclusion+"\n\nViệc nên làm tiếp:\n"+(cycle?cycle.nextActions:["Bổ sung dữ liệu và nguồn liên quan."]).map(x=>"• "+x).join("\n")+"\n\nĐây là chế độ xử lý biểu tượng cục bộ, không phải mô hình ngôn ngữ lớn.";
@@ -461,7 +463,7 @@ function localReply(query,rows){
  const hypotheses=world&&world.hypotheses.length?"\n\nGIẢ THUYẾT CHỜ KIỂM TRA:\n"+world.hypotheses.slice(0,3).map(h=>"• "+h.statement+"\n  "+h.assessment.explanation+"\n  Kiểm tra: "+h.testPlan.slice(0,2).join(" / ")).join("\n"):"";
  const evidence=cycle&&cycle.evidence?cycle.evidence:null;
  const evidenceText=evidence?"\n\nRÀ SOÁT BẰNG CHỨNG: "+evidence.summary.withEvidence+"/"+evidence.summary.retrieved+" bản ghi liên quan có trường nguồn; "+evidence.summary.explicitConflictFlags+" liên kết mâu thuẫn được khai báo.\n"+evidence.warning:"";
- const cycleText=cycle?"\n\nVÒNG NHẬN THỨC: "+cycle.status+"\nCác bước: "+cycle.stages.map(s=>s.name+"="+s.status).join(", ")+"\nViệc nên làm tiếp:\n"+cycle.nextActions.slice(0,4).map(x=>"• "+x).join("\n"):"";
+ const cycleText=cycle?"\n\nVÒNG NHẬN THỨC: "+cycle.status+"\nCác bước: "+cycle.stages.map(s=>s.name+"="+s.status).join(", ")+"\nKiểm toán luồng: "+(cycleAudit?cycleAudit.passed+"/"+cycleAudit.total+" mục đạt":"không khả dụng")+"\nViệc nên làm tiếp:\n"+cycle.nextActions.slice(0,4).map(x=>"• "+x).join("\n"):"";
  const meta=cycle&&cycle.metacognition?cycle.metacognition:null;const metaText=meta?"\n\nTỰ ĐÁNH GIÁ QUY TRÌNH: "+meta.stance+"\n"+meta.issues.map(x=>"• "+x.detail).join("\n")+"\nChiến lược đề xuất:\n"+meta.strategies.slice(0,3).map(x=>"• "+x.action).join("\n"):"";
  const curiosity=result.curiosity.length?"\n\nCâu hỏi hệ thống đề xuất:\n"+result.curiosity.map(x=>"• "+x).join("\n"):"";
  const planText=plan?"\n\nBẢN NHÁP KẾ HOẠCH (CHƯA THỰC THI):\n"+plan.steps.map((s,i)=>(i+1)+". "+s.title+" — "+s.purpose).join("\n")+"\nPhê duyệt bắt buộc: "+plan.requiresApproval+"\n"+plan.warning:"";
