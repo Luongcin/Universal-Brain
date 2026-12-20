@@ -27,7 +27,7 @@ test("encrypted sync API authenticates, reads, writes with CAS and refuses confl
   };
   r=await invoke({method:"POST",headers:{origin:"https://luongcin.github.io",authorization:"Bearer sync-test-token"},body:{action:"get",syncId}});
   assert.equal(r.code,200);assert.equal(r.body.version,0);assert.equal(r.body.payload,null);
-  const payload={encrypted:true,encryption:{algorithm:"AES-256-GCM",kdf:"PBKDF2-SHA-256",iterations:310000},ciphertext:"x".repeat(64)};
+  const payload={encrypted:true,encryption:{algorithm:"AES-256-GCM",kdf:"PBKDF2-SHA-256",iterations:310000,salt:"a".repeat(32),iv:"b".repeat(24)},ciphertext:"eA==".repeat(16)};
   mode="put-ok";
   r=await invoke({method:"POST",headers:{origin:"https://luongcin.github.io",authorization:"Bearer sync-test-token"},body:{action:"put",syncId,expectedVersion:0,payload}});
   assert.equal(r.code,200);assert.equal(r.body.version,1);
