@@ -1,8 +1,8 @@
 {
   "packageId": "universal-foundations-2026-12",
   "title": "Giáo trình nền tảng liên ngành — tổng hợp từ mô hình giáo viên",
-  "description": "1.000 đơn vị trong 29 lĩnh vực. 153 mục có liên kết tham khảo nhưng chưa đối chiếu nội dung; 847 mục do mô hình tổng hợp chưa kiểm chứng. Trong đó, 433 mục vi mô được gắn cờ cần biên soạn chuyên sâu trước khi xem là tri thức hoàn chỉnh.",
-  "version": 12,
+  "description": "1.000 đơn vị trong 29 lĩnh vực; 10 mục đã được biên soạn sâu hơn ở vòng đầu, 837 mục tổng hợp khác vẫn cần rà soát nội dung; toàn bộ tri thức tổng hợp vẫn unverified.",
+  "version": 13,
   "items": [
     {
       "id": "logic-propositions",
@@ -5278,18 +5278,21 @@
       "domain": "Tư duy và suy luận",
       "topic": "Suy luận giả thuyết",
       "title": "Suy luận quy nạp giả thuyết",
-      "concept": "Suy luận giả thuyết đề xuất lời giải thích khả dĩ nhất cho một tập quan sát.",
-      "explanation": "Khác với diễn dịch, kết luận không được bảo đảm đúng; khác với quy nạp, mục tiêu thường là tìm giả thuyết giải thích dữ kiện. Một giả thuyết tốt cần giải thích được nhiều quan sát, ít giả định tùy tiện, tạo dự đoán mới và có cách bị bác bỏ.",
+      "concept": "Suy luận quy nạp giả thuyết (abduction) là suy luận từ một quan sát hoặc tập dữ kiện đến giả thuyết có thể giải thích chúng tốt nhất. Kết luận là giả thuyết đáng xem xét, không phải hệ quả tất yếu của dữ kiện.",
+      "explanation": "Quy trình: (1) xác định chính xác điều cần giải thích; (2) tạo nhiều giả thuyết cạnh tranh; (3) suy ra mỗi giả thuyết dự đoán điều gì; (4) so sánh độ bao phủ, tính đơn giản, độ phù hợp với kiến thức nền và khả năng kiểm tra; (5) tìm dữ liệu có thể phân biệt các giả thuyết. Một lời giải thích hợp lý không tự động là lời giải thích đúng: nhiều nguyên nhân có thể tạo cùng một dấu hiệu.",
       "examples": [
-        "Thấy nhiều thiết bị cùng mất kết nối sau khi router khởi động lại, ta nghi router là nguyên nhân rồi kiểm tra giả thuyết."
+        "Một máy chủ đột ngột chậm. Các giả thuyết gồm tải tăng, truy vấn cơ sở dữ liệu chậm hoặc mạng lỗi. Đo CPU, thời gian truy vấn và độ trễ mạng để phân biệt chúng thay vì chọn ngay nguyên nhân quen thuộc."
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "Phân biệt quan sát, giả định và kết luận",
+        "Suy luận diễn dịch và quy nạp"
+      ],
       "scope": "Phân tích sự cố và nghiên cứu.",
-      "limitations": "Giải thích có vẻ hợp lý nhất hiện tại vẫn có thể sai; cần so sánh giả thuyết cạnh tranh.",
+      "limitations": "Dữ kiện có thể thiếu, nhiễu hoặc bị chọn lọc; nhiều giả thuyết có thể tương thích. Cần kiểm tra dự đoán mới và cập nhật khi có bằng chứng trái chiều.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Khác với diễn dịch, kết luận không được bảo đảm đúng; khác với quy nạp, mục tiêu thường là tìm giả thuyết giải thích dữ kiện. Một giả thuyết tốt cần giải thích được nhiều quan sát, ít giả định tùy tiện, tạo dự đoán mới và có cách bị bác bỏ."
+          "question": "Vì sao một lời giải thích hợp lý nhất chưa chắc là nguyên nhân thật? Hãy nêu ít nhất hai giả thuyết cạnh tranh và một phép đo giúp phân biệt chúng.",
+          "expectedAnswer": "Nêu tính không tất yếu của suy luận; tạo giả thuyết cạnh tranh có thể kiểm tra; chọn quan sát hoặc phép đo có khả năng phân biệt, không chỉ củng cố giả thuyết ưa thích."
         }
       ],
       "provenance": {
@@ -5299,12 +5302,20 @@
         "verificationState": "unverified",
         "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Nội dung đã được biên soạn sâu hơn nhưng vẫn cần rà soát chuyên môn và đối chiếu nguồn độc lập trước khi xác minh."
+      ],
+      "counterexamples": [
+        "Thấy đường phố ướt rồi kết luận chắc chắn trời vừa mưa là sai: hệ thống tưới, xe rửa đường hoặc rò ống cũng có thể làm đường ướt."
+      ],
+      "misconceptions": [
+        "Abduction không phải chứng minh giả thuyết; nó chỉ đề xuất lời giải thích đáng kiểm tra.",
+        "Giả thuyết nghe đơn giản nhất không nhất thiết đúng nếu bỏ qua bằng chứng quan trọng."
+      ],
+      "applications": [
+        "Chẩn đoán lỗi phần mềm hoặc thiết bị.",
+        "Tạo giả thuyết nghiên cứu từ dữ liệu quan sát."
       ]
     },
     {
@@ -5312,18 +5323,21 @@
       "domain": "Tư duy và suy luận",
       "topic": "Cập nhật niềm tin",
       "title": "Tư duy Bayes",
-      "concept": "Tư duy Bayes cập nhật mức tin vào giả thuyết khi có bằng chứng mới.",
-      "explanation": "Bắt đầu bằng niềm tin ban đầu, đánh giá bằng chứng có khả năng xuất hiện đến đâu nếu giả thuyết đúng hoặc sai, rồi cập nhật. Cần phân biệt xác suất giả thuyết với xác suất dữ kiện; bằng chứng độc lập có thể kết hợp, nhưng chỉ khi giả định độc lập hợp lý.",
+      "concept": "Tư duy Bayes là cách cập nhật xác suất của giả thuyết khi có bằng chứng mới bằng định lý Bayes: P(H|E)=P(E|H)P(H)/P(E), với P(E)>0. Prior biểu thị mức tin trước bằng chứng; likelihood biểu thị mức phù hợp của bằng chứng nếu giả thuyết đúng; posterior là mức tin sau cập nhật.",
+      "explanation": "Cần xác định giả thuyết H, bằng chứng E, prior P(H), likelihood P(E|H) và xác suất bằng chứng P(E). Có thể so sánh hai giả thuyết bằng tỷ số likelihood. Bằng chứng hiếm dưới giả thuyết không có nghĩa giả thuyết chắc chắn sai; phải tính cả prior và các khả năng thay thế. Nhiều bằng chứng chỉ được nhân likelihood như độc lập khi giả định độc lập có cơ sở.",
       "examples": [
-        "Một lỗi xuất hiện sau bản cập nhật làm tăng nghi ngờ bản cập nhật gây lỗi, nhưng cần so sánh các thay đổi khác."
+        "Một phép sàng lọc có độ nhạy 90%, tỷ lệ dương tính giả 5%, và tỷ lệ hiện mắc 1%. Trong 10.000 người, khoảng 90 người bệnh cho kết quả dương tính thật và 495 người không bệnh dương tính giả; xác suất mắc bệnh khi test dương tính khoảng 90/(90+495)=15,4%, không phải 90%."
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "Xác suất có điều kiện",
+        "Tỷ lệ và xác suất cơ bản"
+      ],
       "scope": "Ra quyết định dưới bất định.",
-      "limitations": "Không biến xác suất chủ quan thành sự thật; chất lượng phụ thuộc prior, likelihood và mô hình.",
+      "limitations": "Kết quả phụ thuộc mô hình giả thuyết, prior và chất lượng dữ liệu. Bayes không tự sửa được dữ liệu sai, thiên lệch chọn mẫu hoặc giả thuyết bị bỏ sót.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Bắt đầu bằng niềm tin ban đầu, đánh giá bằng chứng có khả năng xuất hiện đến đâu nếu giả thuyết đúng hoặc sai, rồi cập nhật. Cần phân biệt xác suất giả thuyết với xác suất dữ kiện; bằng chứng độc lập có thể kết hợp, nhưng chỉ khi giả định độc lập hợp lý."
+          "question": "Phân biệt P(E|H) và P(H|E). Vì sao một xét nghiệm có độ nhạy cao vẫn có thể có giá trị dự báo dương thấp khi bệnh hiếm?",
+          "expectedAnswer": "Giải thích hai xác suất có điều kiện khác nhau; trình bày vai trò tỷ lệ nền, độ nhạy và dương tính giả; minh họa bằng bảng tần số hoặc công thức Bayes."
         }
       ],
       "provenance": {
@@ -5333,12 +5347,22 @@
         "verificationState": "unverified",
         "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Nội dung đã được biên soạn sâu hơn nhưng vẫn cần rà soát chuyên môn và đối chiếu nguồn độc lập trước khi xác minh."
+      ],
+      "counterexamples": [
+        "Không thể lấy độ chính xác tổng thể của một xét nghiệm làm xác suất một cá nhân có bệnh sau kết quả dương tính; cần tỷ lệ nền và tỷ lệ dương tính giả."
+      ],
+      "misconceptions": [
+        "P(E|H) không đồng nghĩa P(H|E).",
+        "Một bằng chứng mạnh không thể được đánh giá tách rời prior và giả thuyết cạnh tranh.",
+        "Không được nhân xác suất các bằng chứng như độc lập nếu chúng phụ thuộc nhau."
+      ],
+      "applications": [
+        "Cập nhật dự báo khi có dữ liệu mới.",
+        "Diễn giải xét nghiệm sàng lọc cùng tỷ lệ nền.",
+        "Phát hiện bất thường và đánh giá giả thuyết."
       ]
     },
     {
@@ -5346,18 +5370,21 @@
       "domain": "Tư duy và suy luận",
       "topic": "Tư duy phản thực",
       "title": "Suy nghĩ phản thực",
-      "concept": "Tư duy phản thực xem xét điều gì có thể xảy ra nếu một điều kiện hoặc hành động đã khác đi.",
-      "explanation": "Nó hỗ trợ học từ kết quả bằng cách so sánh thực tế với một kịch bản thay thế có kiểm soát. Phải giữ các điều kiện khác nhất quán và tránh tưởng tượng một kịch bản thuận tiện nhưng không khả thi.",
+      "concept": "Suy nghĩ phản thực xem xét kết quả sẽ ra sao trong một tình huống thay thế không thực sự xảy ra, thường biểu diễn bằng câu hỏi “nếu hành động hoặc điều kiện X khác đi thì Y có thay đổi không?”. Trong suy luận nhân quả, phản thực phải gắn với một đơn vị, thời điểm và can thiệp được xác định.",
+      "explanation": "Để dùng phản thực có kỷ luật, xác định kết quả quan sát, hành động/điều kiện cần thay đổi, đối tượng so sánh và những yếu tố phải giữ tương đương. Phản thực cá nhân không thể quan sát trực tiếp cùng lúc với thực tế; vì vậy nghiên cứu nhân quả dùng ngẫu nhiên hóa, nhóm đối chứng, thiết kế bán thực nghiệm hoặc giả định mô hình. Kể một câu chuyện thay thế nghe hợp lý chưa đủ để chứng minh nhân quả.",
       "examples": [
-        "Sau khi triển khai gây lỗi, hỏi nếu giữ phiên bản cũ thì lỗi có xảy ra không; kiểm tra bằng rollback."
+        "Sau khi triển khai tính năng mới, doanh thu tăng. Câu hỏi phản thực là doanh thu của cùng nhóm khách hàng trong cùng giai đoạn sẽ ra sao nếu không triển khai tính năng; có thể ước lượng bằng nhóm đối chứng tương đồng hoặc thử nghiệm ngẫu nhiên."
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "Tương quan và nhân quả",
+        "Thiết kế nhóm đối chứng"
+      ],
       "scope": "Phân tích nguyên nhân và học từ trải nghiệm.",
-      "limitations": "Kịch bản phản thực không quan sát trực tiếp; nó phụ thuộc giả định.",
+      "limitations": "Phản thực không quan sát trực tiếp cho cùng một đơn vị tại cùng thời điểm. Ước lượng phụ thuộc thiết kế, giả định không nhiễu và khả năng so sánh.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Nó hỗ trợ học từ kết quả bằng cách so sánh thực tế với một kịch bản thay thế có kiểm soát. Phải giữ các điều kiện khác nhất quán và tránh tưởng tượng một kịch bản thuận tiện nhưng không khả thi."
+          "question": "Vì sao doanh thu tăng sau một chiến dịch chưa chứng minh chiến dịch gây ra mức tăng? Hãy đề xuất một thiết kế ước lượng phản thực.",
+          "expectedAnswer": "Chỉ ra yếu tố gây nhiễu và xu hướng thời gian; xác định nhóm đối chứng hoặc phân bổ ngẫu nhiên; nêu giả định và giới hạn của thiết kế."
         }
       ],
       "provenance": {
@@ -5367,12 +5394,20 @@
         "verificationState": "unverified",
         "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Nội dung đã được biên soạn sâu hơn nhưng vẫn cần rà soát chuyên môn và đối chiếu nguồn độc lập trước khi xác minh."
+      ],
+      "counterexamples": [
+        "Không thể kết luận chiến dịch quảng cáo làm doanh thu tăng chỉ vì doanh thu tăng sau chiến dịch; mùa vụ hoặc thay đổi giá có thể giải thích một phần thay đổi."
+      ],
+      "misconceptions": [
+        "“Sau đó” không đồng nghĩa “do đó”.",
+        "Phản thực không phải tưởng tượng tùy ý; phải nêu rõ điều kiện thay thế và giả định."
+      ],
+      "applications": [
+        "Đánh giá tác động của chính sách hoặc sản phẩm.",
+        "Phân tích sau sự cố để tìm thay đổi có thể ngăn tái diễn."
       ]
     },
     {
@@ -5380,18 +5415,21 @@
       "domain": "Tư duy và suy luận",
       "topic": "Độ tin cậy",
       "title": "Hiệu chuẩn mức độ tự tin",
-      "concept": "Một hệ thống được hiệu chuẩn khi các dự đoán cùng mức tự tin có tỷ lệ đúng tương ứng trong dài hạn.",
-      "explanation": "Nếu dự đoán 80% được đưa ra nhiều lần trong tình huống tương tự, khoảng 80% nên đúng. Hiệu chuẩn khác độ phân biệt: mô hình có thể xếp hạng tốt nhưng tự tin quá mức. Cần đo trên dữ liệu đại diện.",
+      "concept": "Hiệu chuẩn xác suất là mức độ phù hợp giữa xác suất dự báo và tần suất kết quả thực tế trong nhiều dự báo tương đương. Nếu các sự kiện được gán xác suất 0,8 xảy ra nhiều lần trong điều kiện tương tự, khoảng 80% trong số đó nên xảy ra.",
+      "explanation": "Thu thập dự báo trước khi biết kết quả, ghi xác suất và nhãn kết quả, sau đó gom dự báo thành nhóm xác suất hoặc dùng biểu đồ reliability. Brier score và log loss đánh giá chất lượng xác suất, nhưng không thay thế việc kiểm tra dữ liệu đại diện. Hiệu chuẩn khác khả năng phân biệt: một hệ thống có thể xếp hạng trường hợp tốt nhưng xác suất tuyệt đối vẫn quá cao hoặc quá thấp.",
       "examples": [
-        "Trong 100 dự đoán có mức tự tin 0,7, khoảng 70 dự đoán đúng là dấu hiệu hiệu chuẩn tốt."
+        "Trong 100 dự báo độc lập được gán xác suất 70%, nếu chỉ 40 sự kiện xảy ra thì hệ thống có dấu hiệu tự tin quá mức ở nhóm đó; cần kiểm tra thêm cỡ mẫu, tính độc lập và sự thay đổi phân phối."
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "Xác suất và tần suất tương đối",
+        "Đánh giá mô hình dự báo"
+      ],
       "scope": "Dự báo và đánh giá AI.",
-      "limitations": "Một nhóm nhỏ hoặc phân phối thay đổi khiến ước lượng hiệu chuẩn không ổn định.",
+      "limitations": "Cần đủ dự báo, nhãn đáng tin cậy và phân phối dữ liệu phù hợp. Hiệu chuẩn có thể suy giảm khi môi trường thay đổi.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Nếu dự đoán 80% được đưa ra nhiều lần trong tình huống tương tự, khoảng 80% nên đúng. Hiệu chuẩn khác độ phân biệt: mô hình có thể xếp hạng tốt nhưng tự tin quá mức. Cần đo trên dữ liệu đại diện."
+          "question": "Phân biệt hiệu chuẩn và khả năng phân biệt của mô hình. Cần dữ liệu nào để đánh giá một hệ thống dự báo xác suất 80%?",
+          "expectedAnswer": "Nêu hiệu chuẩn là sự khớp xác suất với tần suất; phân biệt là khả năng xếp hạng; cần tập dự báo có xác suất được ghi trước, kết quả quan sát và đủ mẫu."
         }
       ],
       "provenance": {
@@ -5401,12 +5439,20 @@
         "verificationState": "unverified",
         "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Nội dung đã được biên soạn sâu hơn nhưng vẫn cần rà soát chuyên môn và đối chiếu nguồn độc lập trước khi xác minh."
+      ],
+      "counterexamples": [
+        "Một dự báo duy nhất ở mức 90% không thể được kết luận là hiệu chuẩn hay không chỉ từ việc sự kiện xảy ra hoặc không xảy ra."
+      ],
+      "misconceptions": [
+        "Dự báo xác suất 80% không có nghĩa chắc chắn xảy ra 8/10 lần trong một nhóm chỉ có 10 trường hợp nhỏ.",
+        "Độ chính xác phân loại cao không tự chứng minh xác suất được hiệu chuẩn."
+      ],
+      "applications": [
+        "Hiệu chuẩn dự báo của mô hình AI.",
+        "Đánh giá rủi ro và dự báo vận hành."
       ]
     },
     {
@@ -5414,18 +5460,21 @@
       "domain": "Tư duy và suy luận",
       "topic": "Phản biện",
       "title": "Tìm cách bác bỏ giả thuyết",
-      "concept": "Tìm cách bác bỏ chủ động kiểm tra những điều kiện có thể làm giả thuyết thất bại thay vì chỉ gom ví dụ ủng hộ.",
-      "explanation": "Xác định dự đoán rủi ro nhất, trường hợp biên, giả định ẩn và dữ liệu trái chiều. Kết quả âm tính có thể do phép đo hoặc điều kiện sai, nên phải kiểm tra thiết kế trước khi kết luận.",
+      "concept": "Bác bỏ giả thuyết là thiết kế phép kiểm tra nhằm tìm bằng chứng có thể cho thấy một giả thuyết hoặc dự đoán không phù hợp với thực tế. Một giả thuyết có tính kiểm tra cao cần nêu điều kiện quan sát và kết quả nào sẽ khiến người nghiên cứu xem xét sửa hoặc loại bỏ nó.",
+      "explanation": "Viết giả thuyết thành dự đoán cụ thể, chỉ rõ biến đo, ngưỡng, điều kiện và phương pháp thu thập trước khi xem kết quả. Tìm phép thử có khả năng phân biệt giả thuyết với đối thủ. Khi kết quả trái dự đoán, kiểm tra cả giả thuyết phụ, thiết bị đo, quy trình và dữ liệu; không được tùy tiện cứu giả thuyết bằng cách thêm giả định sau mỗi thất bại.",
       "examples": [
-        "Nếu cho rằng bộ nhớ truy xuất đúng, thử truy vấn mơ hồ, dữ liệu trùng và thông tin mâu thuẫn."
+        "Giả thuyết “bản phát hành mới giảm thời gian phản hồi” được chuyển thành dự đoán: trung vị latency giảm ít nhất 10% trên cùng bộ tải và môi trường. Chạy benchmark lặp lại với phiên bản đối chứng và công bố tiêu chí trước."
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "Phương pháp khoa học",
+        "Giả thuyết và biến đo"
+      ],
       "scope": "Kiểm thử lý thuyết và sản phẩm.",
-      "limitations": "Không phải mọi thất bại đều bác bỏ toàn bộ giả thuyết; xem xét điều kiện áp dụng.",
+      "limitations": "Phép thử luôn phụ thuộc giả định phụ, độ nhạy phép đo và phạm vi mẫu. Cần tránh chọn tiêu chí sau khi đã thấy kết quả.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Xác định dự đoán rủi ro nhất, trường hợp biên, giả định ẩn và dữ liệu trái chiều. Kết quả âm tính có thể do phép đo hoặc điều kiện sai, nên phải kiểm tra thiết kế trước khi kết luận."
+          "question": "Hãy biến một tuyên bố mơ hồ thành dự đoán có thể bị bác bỏ, nêu phép đo và kết quả nào sẽ khiến bạn sửa giả thuyết.",
+          "expectedAnswer": "Dự đoán cần định lượng hoặc quan sát được, nêu điều kiện và phép đo; xác định trước kết quả trái dự đoán và kiểm tra các giả định phụ."
         }
       ],
       "provenance": {
@@ -5435,12 +5484,20 @@
         "verificationState": "unverified",
         "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Nội dung đã được biên soạn sâu hơn nhưng vẫn cần rà soát chuyên môn và đối chiếu nguồn độc lập trước khi xác minh."
+      ],
+      "counterexamples": [
+        "Nếu chỉ đo ở một máy chủ vừa được nâng cấp phần cứng, kết quả tốt hơn không đủ bác bỏ hay xác nhận tác động riêng của phần mềm."
+      ],
+      "misconceptions": [
+        "Một kết quả không phù hợp không tự động chỉ ra giả thuyết nào sai nếu phép đo hoặc giả định phụ có thể sai.",
+        "Không tìm thấy bằng chứng phản bác không đồng nghĩa đã chứng minh giả thuyết đúng."
+      ],
+      "applications": [
+        "Thiết kế thí nghiệm và benchmark.",
+        "Kiểm tra giả định trong mô hình, sản phẩm và kế hoạch."
       ]
     },
     {
@@ -5448,18 +5505,21 @@
       "domain": "Tư duy hệ thống",
       "topic": "Tính nổi trội",
       "title": "Tính chất nổi trội của hệ thống",
-      "concept": "Tính chất nổi trội là đặc điểm xuất hiện từ tương tác giữa các thành phần mà từng thành phần riêng lẻ không thể hiện.",
-      "explanation": "Muốn hiểu hành vi toàn hệ thống phải quan sát cấu trúc, quy tắc tương tác, luồng thông tin và điều kiện môi trường. Không thể luôn suy ra hiệu năng toàn cục bằng cách cộng hiệu năng bộ phận.",
+      "concept": "Tính nổi trội (emergence) là hiện tượng ở cấp hệ thống, trong đó mẫu hình hoặc hành vi tổng thể phát sinh từ tương tác giữa các thành phần và không được mô tả đầy đủ chỉ bằng thuộc tính riêng lẻ của từng thành phần.",
+      "explanation": "Phân tích tính nổi trội cần xác định thành phần, quy tắc tương tác, cấu trúc mạng, vòng phản hồi, môi trường và thang thời gian. Có thể mô phỏng vi mô rồi quan sát hành vi vĩ mô. Không phải mọi hiện tượng khó dự đoán đều là “tính nổi trội”; cần chỉ ra cơ chế tương tác tạo ra mẫu hình và điều kiện làm mẫu hình biến mất.",
       "examples": [
-        "Một nhóm có thể phối hợp tạo ra năng lực giải quyết vấn đề mà từng cá nhân riêng lẻ không có."
+        "Mỗi cá nhân trong đàn chim chỉ phản ứng với một số láng giềng gần, nhưng tương tác cục bộ có thể tạo thành đội hình bay thống nhất ở cấp đàn."
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "Tương tác và phản hồi trong hệ thống",
+        "Mô hình hóa hệ thống"
+      ],
       "scope": "Thiết kế tổ chức và hệ thống đa tác tử.",
-      "limitations": "Không nên dùng khái niệm nổi trội để thay cho giải thích cơ chế cụ thể.",
+      "limitations": "Việc nhận diện phụ thuộc thang đo và mô hình. Mô phỏng có thể tạo mẫu hình nhưng không tự chứng minh mô hình phản ánh đúng thế giới.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Muốn hiểu hành vi toàn hệ thống phải quan sát cấu trúc, quy tắc tương tác, luồng thông tin và điều kiện môi trường. Không thể luôn suy ra hiệu năng toàn cục bằng cách cộng hiệu năng bộ phận."
+          "question": "Nêu một ví dụ về tính nổi trội, chỉ rõ quy tắc tương tác cấp vi mô và mẫu hình cấp vĩ mô; đưa một ví dụ không phải tính nổi trội.",
+          "expectedAnswer": "Phân biệt cơ chế tương tác với kết quả tổng thể; nêu được ví dụ cộng gộp đơn giản không phải tính nổi trội."
         }
       ],
       "provenance": {
@@ -5469,12 +5529,20 @@
         "verificationState": "unverified",
         "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Nội dung đã được biên soạn sâu hơn nhưng vẫn cần rà soát chuyên môn và đối chiếu nguồn độc lập trước khi xác minh."
+      ],
+      "counterexamples": [
+        "Tổng khối lượng của một nhóm vật thể chỉ là phép cộng khối lượng thành phần; không phải mọi thuộc tính tổng thể đều là tính nổi trội."
+      ],
+      "misconceptions": [
+        "Tính nổi trội không đồng nghĩa với phép màu hoặc không có nguyên nhân.",
+        "Không thể mặc định mọi hành vi cấp hệ thống không thể dự đoán từ mô hình thành phần."
+      ],
+      "applications": [
+        "Mô hình hóa hệ sinh thái, giao thông, thị trường và mạng xã hội.",
+        "Thiết kế hệ đa tác tử và kiến trúc phần mềm phân tán."
       ]
     },
     {
@@ -5482,18 +5550,21 @@
       "domain": "Tư duy hệ thống",
       "topic": "Nút thắt",
       "title": "Lý thuyết nút thắt",
-      "concept": "Thông lượng của một quy trình thường bị giới hạn bởi công đoạn có năng lực thấp nhất hoặc hạn chế chi phối.",
-      "explanation": "Tối ưu một công đoạn không cải thiện toàn hệ thống nếu nút thắt nằm nơi khác. Cần đo thời gian chờ, hàng đợi, công suất và tỷ lệ lỗi; sau khi tháo nút thắt, điểm nghẽn có thể chuyển vị trí.",
+      "concept": "Nút thắt là tài nguyên hoặc công đoạn giới hạn thông lượng của toàn hệ thống trong một cấu hình vận hành nhất định. Tăng năng lực ở nơi không phải nút thắt thường không làm tăng thông lượng đầu ra.",
+      "explanation": "Tìm nút thắt bằng cách đo thông lượng, thời gian chờ, độ dài hàng đợi, mức sử dụng tài nguyên, tỷ lệ lỗi và thời gian chu kỳ. Cần phân biệt tài nguyên có mức sử dụng cao với nút thắt thực sự: công đoạn gây giới hạn dòng công việc mới là trọng tâm. Sau khi cải thiện, đo lại vì nút thắt có thể chuyển sang công đoạn khác.",
       "examples": [
-        "Tăng tốc giao diện không giúp người dùng nếu truy vấn cơ sở dữ liệu mới là phần chậm nhất."
+        "Trong dây chuyền có ba công đoạn lần lượt xử lý 12, 8 và 15 sản phẩm mỗi giờ, thông lượng tối đa lý tưởng không vượt quá 8 sản phẩm/giờ nếu không có tồn kho đệm hoặc biến thể quy trình. Tăng công đoạn 1 lên 20 sản phẩm/giờ chưa cải thiện đầu ra; cần xử lý công đoạn 2."
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "Thông lượng và thời gian chu kỳ",
+        "Hàng đợi và công suất"
+      ],
       "scope": "Tối ưu hệ thống.",
-      "limitations": "Nút thắt thay đổi theo tải, dữ liệu và thời gian; cần đo lại.",
+      "limitations": "Nút thắt thay đổi theo tải, sản phẩm, thời điểm và cấu hình. Cần đo trong điều kiện đại diện, không suy luận từ một ảnh chụp đơn lẻ.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Tối ưu một công đoạn không cải thiện toàn hệ thống nếu nút thắt nằm nơi khác. Cần đo thời gian chờ, hàng đợi, công suất và tỷ lệ lỗi; sau khi tháo nút thắt, điểm nghẽn có thể chuyển vị trí."
+          "question": "Một quy trình có công suất 12, 8 và 15 đơn vị/giờ. Công đoạn nào giới hạn thông lượng lý tưởng? Vì sao nâng công suất công đoạn đầu chưa chắc giúp đầu ra?",
+          "expectedAnswer": "Xác định công đoạn 8 đơn vị/giờ là nút thắt; giải thích thông lượng bị giới hạn bởi công đoạn chậm nhất trong chuỗi nối tiếp và nút thắt có thể chuyển sau cải tiến."
         }
       ],
       "provenance": {
@@ -5503,12 +5574,20 @@
         "verificationState": "unverified",
         "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Nội dung đã được biên soạn sâu hơn nhưng vẫn cần rà soát chuyên môn và đối chiếu nguồn độc lập trước khi xác minh."
+      ],
+      "counterexamples": [
+        "Tăng CPU cho một dịch vụ không cải thiện độ trễ nếu giới hạn thực nằm ở truy vấn cơ sở dữ liệu hoặc giới hạn kết nối."
+      ],
+      "misconceptions": [
+        "Công đoạn bận nhất chưa chắc là nút thắt nếu nó không giới hạn dòng đầu ra.",
+        "Tối ưu cục bộ có thể làm tăng tồn kho chờ thay vì tăng thông lượng."
+      ],
+      "applications": [
+        "Tối ưu dây chuyền, quy trình hỗ trợ và hệ thống phần mềm.",
+        "Ưu tiên đầu tư hạ tầng theo điểm nghẽn đo được."
       ]
     },
     {
@@ -5516,18 +5595,21 @@
       "domain": "Tư duy hệ thống",
       "topic": "Khả năng phục hồi",
       "title": "Khả năng chống chịu và phục hồi",
-      "concept": "Khả năng chống chịu là năng lực duy trì chức năng quan trọng, thích nghi và phục hồi khi gặp gián đoạn.",
-      "explanation": "Thiết kế cần xác định chức năng cốt lõi, mức suy giảm chấp nhận được, phương án dự phòng, phát hiện sự cố và diễn tập khôi phục. Dư thừa tài nguyên có chi phí nhưng giảm điểm lỗi đơn.",
+      "concept": "Khả năng chống chịu của hệ thống là năng lực duy trì chức năng quan trọng, hấp thụ gián đoạn, thích nghi và phục hồi trong hoặc sau biến cố. Nó không đồng nghĩa với việc hệ thống không bao giờ hỏng.",
+      "explanation": "Thiết kế bắt đầu bằng việc xác định chức năng cốt lõi và mức dịch vụ tối thiểu; lập bản đồ phụ thuộc; phát hiện điểm lỗi đơn; tạo dự phòng hoặc suy giảm có kiểm soát; xác định RTO/RPO khi phù hợp; diễn tập khôi phục và đo kết quả. Dự phòng chỉ hữu ích nếu không cùng chịu một nguyên nhân lỗi chung.",
       "examples": [
-        "Dịch vụ vẫn cho phép đọc dữ liệu khi hệ thống ghi tạm thời gặp sự cố."
+        "Dịch vụ lưu trữ có bản sao ở vùng độc lập, bản backup bất biến, quy trình chuyển vùng và diễn tập khôi phục. Chỉ có hai máy chủ cùng vùng và cùng nguồn điện không bảo vệ tốt trước sự cố cấp vùng."
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "Phân tích phụ thuộc hệ thống",
+        "Quản trị rủi ro"
+      ],
       "scope": "Hạ tầng và tổ chức.",
-      "limitations": "Dự phòng không hiệu quả nếu các bản sao cùng phụ thuộc một điểm lỗi.",
+      "limitations": "Dự phòng có chi phí và có thể tạo độ phức tạp mới. Không thể loại bỏ mọi rủi ro; cần ưu tiên theo tác động và xác suất.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Thiết kế cần xác định chức năng cốt lõi, mức suy giảm chấp nhận được, phương án dự phòng, phát hiện sự cố và diễn tập khôi phục. Dư thừa tài nguyên có chi phí nhưng giảm điểm lỗi đơn."
+          "question": "Vì sao hai bản sao đặt cùng vùng hoặc cùng quyền quản trị có thể không tạo ra khả năng chống chịu thực sự? Đề xuất một phương án dự phòng và một phép diễn tập.",
+          "expectedAnswer": "Nêu nguyên nhân lỗi chung; tách miền lỗi hoặc quyền; đề xuất kiểm tra khôi phục thực tế với mục tiêu thời gian và mức mất dữ liệu."
         }
       ],
       "provenance": {
@@ -5537,12 +5619,20 @@
         "verificationState": "unverified",
         "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Nội dung đã được biên soạn sâu hơn nhưng vẫn cần rà soát chuyên môn và đối chiếu nguồn độc lập trước khi xác minh."
+      ],
+      "counterexamples": [
+        "Hai bản sao dữ liệu cùng tài khoản và cùng quyền xóa không phải dự phòng độc lập trước sự cố chiếm quyền tài khoản."
+      ],
+      "misconceptions": [
+        "Dự phòng phần cứng không tự bảo đảm khả năng khôi phục dữ liệu.",
+        "Khả năng chịu lỗi và khả năng phục hồi là liên quan nhưng không giống nhau: một bên duy trì hoạt động, bên kia khôi phục sau gián đoạn."
+      ],
+      "applications": [
+        "Thiết kế dịch vụ số và hạ tầng.",
+        "Chuẩn bị ứng phó sự cố, thiên tai và gián đoạn chuỗi cung ứng."
       ]
     },
     {
@@ -5550,18 +5640,21 @@
       "domain": "Học tập và trí nhớ",
       "topic": "Học chủ động",
       "title": "Luyện truy hồi chủ động",
-      "concept": "Luyện truy hồi là quá trình cố gắng lấy kiến thức từ trí nhớ mà không nhìn ngay đáp án.",
-      "explanation": "Nỗ lực nhớ lại giúp phát hiện lỗ hổng và củng cố khả năng truy cập kiến thức. Phản hồi sau lần thử giúp sửa sai. Câu hỏi nên kiểm tra hiểu và vận dụng, không chỉ nhận diện từ khóa.",
+      "concept": "Luyện truy hồi chủ động là phương pháp học trong đó người học cố gắng tự nhớ hoặc tái tạo kiến thức từ trí nhớ thay vì chỉ đọc lại. Việc truy hồi làm lộ lỗ hổng và thường cải thiện khả năng ghi nhớ dài hạn, đặc biệt khi có phản hồi sửa sai.",
+      "explanation": "Đọc hoặc học ban đầu, đóng tài liệu, trả lời câu hỏi hoặc giải bài từ trí nhớ, đối chiếu đáp án, sửa lỗi và lặp lại sau khoảng thời gian. Câu hỏi nên yêu cầu giải thích, vận dụng và phân biệt trường hợp, không chỉ nhận diện. Độ khó cần vừa đủ để người học có cơ hội truy hồi; nếu chưa có nền tảng, cần dạy trước.",
       "examples": [
-        "Đóng tài liệu và tự giải thích định luật bằng lời của mình trước khi xem lại."
+        "Sau khi học định lý, người học tự phát biểu định lý, nêu điều kiện áp dụng và giải một bài mới mà không nhìn tài liệu; sau đó so sánh lời giải với đáp án có giải thích."
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "Mục tiêu học tập rõ ràng",
+        "Phản hồi và sửa lỗi"
+      ],
       "scope": "Thiết kế bài học và đào tạo.",
-      "limitations": "Truy hồi sai lặp lại mà không có phản hồi có thể củng cố hiểu nhầm.",
+      "limitations": "Hiệu quả phụ thuộc kiến thức nền, chất lượng câu hỏi, phản hồi và khoảng cách ôn tập. Không thay thế thực hành kỹ năng cần thao tác thực tế.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Nỗ lực nhớ lại giúp phát hiện lỗ hổng và củng cố khả năng truy cập kiến thức. Phản hồi sau lần thử giúp sửa sai. Câu hỏi nên kiểm tra hiểu và vận dụng, không chỉ nhận diện từ khóa."
+          "question": "Thiết kế một chu kỳ truy hồi chủ động cho một khái niệm: câu hỏi, cách kiểm tra, phản hồi và thời điểm ôn lại.",
+          "expectedAnswer": "Người học phải tự tạo câu trả lời trước khi xem tài liệu, đối chiếu với tiêu chí đúng, sửa lỗi và lên lịch truy hồi lại sau khoảng nghỉ."
         }
       ],
       "provenance": {
@@ -5571,12 +5664,20 @@
         "verificationState": "unverified",
         "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Nội dung đã được biên soạn sâu hơn nhưng vẫn cần rà soát chuyên môn và đối chiếu nguồn độc lập trước khi xác minh."
+      ],
+      "counterexamples": [
+        "Đọc đi đọc lại lời giải và cảm thấy quen mắt không chứng minh rằng người học có thể tự giải bài khi không có gợi ý."
+      ],
+      "misconceptions": [
+        "Truy hồi không có nghĩa là kiểm tra bất ngờ không có phản hồi.",
+        "Sai khi truy hồi có thể hữu ích nếu được sửa bằng phản hồi chính xác; lặp lại sai lầm không được sửa có thể củng cố lỗi."
+      ],
+      "applications": [
+        "Thiết kế bài kiểm tra ngắn và thẻ ghi nhớ.",
+        "Đào tạo kỹ năng và kiểm tra khả năng giải thích độc lập."
       ]
     },
     {
@@ -5584,18 +5685,21 @@
       "domain": "Học tập và trí nhớ",
       "topic": "Chiến lược học",
       "title": "Luyện tập xen kẽ",
-      "concept": "Luyện tập xen kẽ trộn các dạng bài hoặc kỹ năng liên quan thay vì luyện một dạng liên tục trong thời gian dài.",
-      "explanation": "Việc phải nhận diện loại bài và chọn chiến lược làm tăng khó khăn tức thời nhưng có thể cải thiện khả năng phân biệt và chuyển giao. Cần xây nền tảng ban đầu trước khi tăng mức xen kẽ.",
+      "concept": "Luyện tập xen kẽ (interleaving) là sắp xếp các dạng bài hoặc kỹ năng khác nhau đan xen trong cùng phiên luyện tập, thay vì hoàn thành nhiều bài cùng một dạng liên tiếp. Người học phải nhận diện dạng vấn đề và chọn chiến lược phù hợp.",
+      "explanation": "Chọn các dạng có điểm giống và khác cần phân biệt, bảo đảm người học đã có kiến thức nền tối thiểu, rồi trộn bài theo thứ tự có chủ đích. Sau mỗi bài, phản hồi nên giải thích dấu hiệu nào quyết định cách giải. Xen kẽ có thể làm kết quả trong buổi học kém trơn tru hơn nhưng hỗ trợ phân biệt và ghi nhớ dài hạn trong một số nhiệm vụ.",
       "examples": [
-        "Trộn bài nhận diện phương trình thay vì làm 20 bài cùng một dạng liên tiếp."
+        "Trong luyện toán, thay vì làm 20 bài cùng một công thức, trộn bài yêu cầu chọn giữa vài phương pháp đã học và yêu cầu giải thích vì sao chọn phương pháp đó."
       ],
-      "prerequisites": [],
+      "prerequisites": [
+        "Kiến thức nền về từng dạng bài",
+        "Mục tiêu đánh giá dài hạn"
+      ],
       "scope": "Học kỹ năng và giải quyết vấn đề.",
-      "limitations": "Không phải mọi nội dung đều phù hợp xen kẽ; quá khó có thể làm quá tải người mới.",
+      "limitations": "Hiệu quả phụ thuộc loại kỹ năng, độ tương đồng giữa các dạng, mức thành thạo ban đầu và cách đo kết quả.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Việc phải nhận diện loại bài và chọn chiến lược làm tăng khó khăn tức thời nhưng có thể cải thiện khả năng phân biệt và chuyển giao. Cần xây nền tảng ban đầu trước khi tăng mức xen kẽ."
+          "question": "Khi nào luyện tập xen kẽ có thể có ích, và khi nào nó dễ gây quá tải? Hãy thiết kế một ví dụ có tiêu chí đo sau khoảng nghỉ.",
+          "expectedAnswer": "Nêu điều kiện có nền tảng và cần phân biệt các dạng; cảnh báo khi nội dung hoàn toàn mới hoặc quá khác; đo khả năng chọn đúng chiến lược và nhớ sau trì hoãn."
         }
       ],
       "provenance": {
@@ -5605,12 +5709,20 @@
         "verificationState": "unverified",
         "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Nội dung đã được biên soạn sâu hơn nhưng vẫn cần rà soát chuyên môn và đối chiếu nguồn độc lập trước khi xác minh."
+      ],
+      "counterexamples": [
+        "Trộn ngẫu nhiên một kỹ năng hoàn toàn mới với nhiều dạng không liên quan khi người học chưa hiểu nền tảng có thể gây quá tải thay vì giúp phân biệt."
+      ],
+      "misconceptions": [
+        "Xen kẽ không phải đổi chủ đề liên tục một cách ngẫu nhiên.",
+        "Khó khăn tức thời cao hơn không tự động đồng nghĩa với học tốt hơn; cần đo khả năng nhớ và chuyển giao sau khoảng nghỉ."
+      ],
+      "applications": [
+        "Thiết kế bài tập giúp phân biệt chiến lược giải.",
+        "Luyện nhận diện mẫu trong chẩn đoán và phân loại."
       ]
     },
     {
