@@ -60,6 +60,17 @@
   const status=needsReview?"flagged-for-review":sampleSufficient?"monitoring":uses.length?"collecting-feedback":"not-yet-in-context";
   return {lessonId:proposal&&proposal.id||null,uses:uses.length,incorrect,helpful,minUses,sampleSufficient,needsReview,status,recommendation:needsReview?"human-review-required":sampleSufficient?"continue-monitoring":"collect-more-feedback",warning:"Đếm phản hồi chỉ là tín hiệu. Chỉ đánh dấu cần rà soát khi có ít nhất "+minUses+" lượt; không tự kết luận bài học sai, không tự sửa hoặc xóa nội dung."};
  }
+ function evaluateLessonImpact(proposal,records,options){
+  const all=Array.isArray(records)?records:[],opts=options||{},byId=new Map(all.filter(Boolean).map(r=>[String(r.id),r]));
+  const baselineIds=[...new Set((proposal&&Array.isArray(proposal.evidenceIds)?proposal.evidenceIds:[]).map(String))];
+  const baseline=baselineIds.map(id=>byId.get(id)).filter(r=>r&&r.type==="experience"&&r.episode&&["helpful","incorrect"].includes(r.episode.userRating));
+  const reviewedAt=Number(proposal&&proposal.lesson&&proposal.lesson.review&&proposal.lesson.review.reviewedAt)||0;
+  const after=all.filter(r=>r&&r.type==="experience"&&r.episode&&(Array.isArray(r.contextLessonIds)?r.contextLessonIds:Array.isArray(r.appliedLessonIds)?r.appliedLessonIds:[]).includes(String(proposal&&proposal.id))&&(!reviewedAt||(Number(r.createdAt)||0)>=reviewedAt)&&["helpful","incorrect"].includes(r.episode.userRating));
+  const stats=rows=>{const helpful=rows.filter(r=>r.episode.userRating==="helpful").length,incorrect=rows.length-helpful;return {sample:rows.length,helpful,incorrect,helpfulRate:rows.length?Number((helpful/rows.length).toFixed(3)):null,incorrectRate:rows.length?Number((incorrect/rows.length).toFixed(3)):null};};
+  const before=stats(baseline),post=stats(after),min=Math.max(2,Math.min(20,Number(opts.minSample)||3)),sufficient=before.sample>=min&&post.sample>=min;
+  const delta=sufficient?Number((post.helpfulRate-before.helpfulRate).toFixed(3)):null;
+  return {lessonId:proposal&&proposal.id||null,baseline:before,afterContext:post,reviewedAt:reviewedAt||null,minimumSamplePerPeriod:min,sampleSufficient:sufficient,helpfulRateDelta:delta,signal:!sufficient?"insufficient-sample":delta>0?"positive-association":delta<0?"negative-association":"no-observed-change",causalConclusion:"not-established",warning:"So sánh mô tả trước/sau trên phản hồi người dùng; nhóm mẫu có thể khác nhau và không kiểm soát yếu tố gây nhiễu. Không chứng minh bài học gây ra thay đổi."};
+ }
  function summarizeLessons(records){const result=summarize(records);return {totalFeedback:result.total,helpful:result.helpful,incorrect:result.incorrect,proposals:result.lessonProposals,warning:result.warning};}
  function selfTest(){
   const a=createFeedback({id:"exp-1",rating:"incorrect",prompt:"Kiểm tra logic bằng nguồn đáng tin cậy",answer:"Kết quả",conversationId:"c1"});
@@ -81,5 +92,5 @@
    {name:"Mở lại rà soát tạm ngưng bài học đã duyệt",ok:(()=>{const approved=reviewLessonProposal(lesson,"approve","Đã rà soát",10),reopened=reviewLessonProposal(approved,"reopen-review","Có tín hiệu chưa đúng sau khi đưa vào ngữ cảnh",11);return approved.lesson.approved&&!reopened.lesson.approved&&reopened.lesson.reviewHistory.length===2;})()}
   ];
  }
- root.UniversalBrainExperience=Object.freeze({createFeedback,summarize,summarizeLessons,createLessonProposal,evaluateLessonProposal,reviewLessonProposal,evaluateLessonMonitoring,selfTest});
+ root.UniversalBrainExperience=Object.freeze({createFeedback,summarize,summarizeLessons,createLessonProposal,evaluateLessonProposal,reviewLessonProposal,evaluateLessonMonitoring,evaluateLessonImpact,selfTest});
 })(typeof window!=="undefined"?window:globalThis);
