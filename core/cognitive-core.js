@@ -41,6 +41,7 @@
     return { value, hits, terms: q.length };
   }
   function retrieve(query, records, options) {
+    if (root.UniversalBrainRetrieval) return root.UniversalBrainRetrieval.retrieve(query, records, options);
     const opts = options || {}, now = Number(opts.now) || Date.now();
     const limit = Math.max(1, Math.min(30, Number(opts.limit) || 8));
     const source = Array.isArray(records) ? records : [];
