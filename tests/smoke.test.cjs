@@ -431,4 +431,6 @@ test("new sync, backend health, benchmark human-review UI is wired",()=>{
  assert.match(app,/humanReview=\{rating:choice\.rating/);
  assert.match(benchmark,/referenceAnswer/);
  assert.match(benchmark,/reviewRubric/);
+ assert.match(app,/humanVerification:\{decision:"approve"/);
+ assert.match(app,/sourceRefs\.map\(source=>\(\{\.\.\.source,reviewStatus:"content-verified"/);
 });
