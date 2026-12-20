@@ -1,21 +1,24 @@
-# Universal Brain — Prototype 0.2
+# Universal Brain 0.3 — Cognitive Learning Engine
 
-## Có gì mới
-- Lưu ký ức, câu hỏi và bài học bằng IndexedDB.
-- Tìm kiếm ký ức.
-- Gợi ý liên kết ký ức dựa trên từ khóa chung.
-- Truy xuất ký ức có từ khóa trùng với một vấn đề mới.
-- Ghi trạng thái kiểm chứng.
-- Xuất và nhập JSON để sao lưu/chuyển dữ liệu.
+## Cập nhật trên GitHub Pages bằng iPhone
+1. Giữ nguyên repository và dữ liệu JSON đã xuất. Không xóa repository.
+2. Giải nén ZIP trên iPhone bằng ứng dụng Tệp.
+3. Mở repository GitHub, vào thư mục gốc `Universal-Brain`.
+4. Thay thế 5 tệp trong thư mục `universal-brain-v0.3`: `index.html`, `styles.css`, `app.js`, `manifest.webmanifest` và `README.md`.
+5. Commit changes lên nhánh `main`.
+6. Mở lại website GitHub Pages.
 
-## Giới hạn quan trọng
-Đây **chưa phải một AI tự suy luận hoàn chỉnh**. Bản 0.2 chưa kết nối mô hình ngôn ngữ, chưa tự nghiên cứu Internet, chưa xác minh sự thật độc lập và chưa tự huấn luyện trọng số. Liên kết và truy xuất hiện dùng so khớp từ khóa đơn giản; kết quả chỉ là gợi ý.
+## Quan trọng về dữ liệu
+- 0.3 dùng IndexedDB riêng `universal-brain-v03`; dữ liệu 0.2 không tự chuyển sang.
+- Trước khi nâng cấp, xuất JSON từ 0.2.
+- Sau khi mở 0.3, dùng **Nhập JSON** để nhập bản sao lưu 0.2. Có thể nhập file JSON 0.1/0.2; bản ghi có `id` và `type` được giữ lại.
+- Không xóa dữ liệu trình duyệt hoặc file sao lưu.
 
-## Cập nhật từ 0.1
-1. Sao lưu dữ liệu bằng nút **Xuất dữ liệu bộ não (JSON)** ở bản 0.1.
-2. Thay các tệp `index.html`, `styles.css`, `app.js`, `manifest.webmanifest` trong repository bằng các tệp cùng tên trong gói 0.2.
-3. Mở GitHub Pages và tải lại trang. Nếu trang cũ còn cache, đóng tab, mở lại hoặc tải lại trang.
-4. Trong bản 0.2, nhấn **Nhập dữ liệu JSON** và chọn tệp sao lưu từ 0.1. Kiểm tra số lượng dữ liệu.
-5. Sau khi xác nhận nhập thành công, xuất JSON mới để tạo bản sao lưu 0.2.
+## Năng lực hiện có
+- Lưu trải nghiệm thành bản ghi kiến thức có trạng thái giả thuyết/kiểm tra một phần/đã kiểm chứng trong phạm vi ghi rõ.
+- Truy xuất ký ức/kiến thức liên quan bằng giao nhau từ khóa.
+- Gợi ý kiến thức để người dùng xem xét trong tình huống mới.
+- Nhập/xuất JSON.
 
-`sw.js` không còn cần thiết trong bản này; nếu tệp cũ vẫn nằm trong repository, có thể xóa sau. Không xóa repository hoặc tệp sao lưu JSON.
+## Giới hạn
+Đây chưa phải mô hình AI có khả năng tự suy luận tổng quát. Phân tích hiện tại dựa trên từ khóa, không tự xác minh nguồn ngoài, không tự huấn luyện trọng số, không tự phát hiện quan hệ nhân quả và không tự thực hiện hành động. Nhãn “đã kiểm chứng” do người dùng chọn và phải ghi rõ phạm vi/bằng chứng. Dữ liệu lưu cục bộ trong trình duyệt trên thiết bị hiện tại, không tự đồng bộ giữa các thiết bị.
