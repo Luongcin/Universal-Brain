@@ -5,7 +5,7 @@ module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN);
   res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
   res.setHeader("Cache-Control", "no-store");
 
   if (req.method === "OPTIONS") return res.status(204).end();
@@ -23,6 +23,7 @@ module.exports = async function handler(req, res) {
       body = JSON.parse(body);
     }
     if (!body || typeof body !== "object") return res.status(400).json({ error: "JSON không hợp lệ." });
+    if (Buffer.byteLength(JSON.stringify(body), "utf8") > MAX_BODY_BYTES) return res.status(413).json({ error: "Yêu cầu quá lớn." });
     const message = typeof body.message === "string" ? body.message.trim() : "";
     if (!message || message.length > 12000) return res.status(400).json({ error: "Tin nhắn trống hoặc quá dài." });
 
@@ -47,11 +48,17 @@ module.exports = async function handler(req, res) {
     messages.push(...safeHistory);
     messages.push({ role: "user", content: message });
 
-    const upstream = await fetch(base + "/chat/completions", {
-      method: "POST",
-      headers: { "Authorization": "Bearer " + process.env.OPENAI_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ model, messages, temperature: 0.4 })
-    });
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 45000);
+    let upstream;
+    try {
+      upstream = await fetch(base + "/chat/completions", {
+        method: "POST",
+        headers: { "Authorization": "Bearer " + process.env.OPENAI_API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ model, messages, temperature: 0.4 }),
+        signal: controller.signal
+      });
+    } finally { clearTimeout(timeout); }
     const data = await upstream.json().catch(() => ({}));
     if (!upstream.ok) {
       const detail = data && data.error && data.error.message ? data.error.message : "Nhà cung cấp AI từ chối yêu cầu.";
@@ -61,6 +68,6 @@ module.exports = async function handler(req, res) {
     if (typeof reply !== "string" || !reply.trim()) return res.status(502).json({ error: "Nhà cung cấp không trả về câu trả lời văn bản." });
     return res.status(200).json({ reply, model });
   } catch (error) {
-    return res.status(500).json({ error: "Lỗi backend: " + String(error.message || error).slice(0, 300) });
+    return res.status(500).json({ error: error && error.name === "AbortError" ? "Mô hình phản hồi quá thời hạn 45 giây." : "Lỗi backend: " + String(error.message || error).slice(0, 300) });
   }
 };
