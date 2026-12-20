@@ -27,7 +27,7 @@
  function createLessonProposal(cluster,now){
   if(!cluster||!Array.isArray(cluster.evidenceIds)||cluster.evidenceIds.length<2||Number(cluster.incorrect)<=Number(cluster.helpful))throw Error("Chưa đủ tín hiệu phản hồi để tạo đề xuất bài học.");
   const time=Number(now)||Date.now(),ids=[...new Set(cluster.evidenceIds.map(String))];
-  return {id:"ub-experience-lesson-"+String(cluster.key||hash(norm(cluster.prompt))),type:"skill",title:"Bài học đề xuất từ phản hồi lặp lại",content:"Nhóm yêu cầu: "+clean(cluster.prompt,1000)+"\n\nTín hiệu: "+cluster.incorrect+" phản hồi chưa đúng và "+cluster.helpful+" phản hồi hữu ích trong "+ids.length+" lượt.\n\nĐề xuất: rà soát nguồn, yêu cầu làm rõ khi thiếu ngữ cảnh, nêu mức độ không chắc chắn và kiểm tra câu trả lời trước khi gửi. Đây là giả thuyết cải tiến quy trình, không phải sự thật đã xác nhận.",evidence:"Feedback record IDs: "+ids.join(", "),source:"experience-pattern-proposal",confidence:"unverified",createdAt:time,updatedAt:time,schemaVersion:2,tags:["experience-derived","needs-review","not-verified"],links:ids.map(id=>({id,relation:"derived_from_experience"})),lesson:{status:"proposal-needs-review",feedbackCount:ids.length,helpful:Number(cluster.helpful)||0,incorrect:Number(cluster.incorrect)||0,approved:false}};
+  return {id:"ub-experience-lesson-"+String(cluster.key||hash(norm(cluster.prompt))),evidenceIds:ids,type:"skill",title:"Bài học đề xuất từ phản hồi lặp lại",content:"Nhóm yêu cầu: "+clean(cluster.prompt,1000)+"\n\nTín hiệu: "+cluster.incorrect+" phản hồi chưa đúng và "+cluster.helpful+" phản hồi hữu ích trong "+ids.length+" lượt.\n\nĐề xuất: rà soát nguồn, yêu cầu làm rõ khi thiếu ngữ cảnh, nêu mức độ không chắc chắn và kiểm tra câu trả lời trước khi gửi. Đây là giả thuyết cải tiến quy trình, không phải sự thật đã xác nhận.",evidence:"Feedback record IDs: "+ids.join(", "),source:"experience-pattern-proposal",confidence:"unverified",createdAt:time,updatedAt:time,schemaVersion:2,tags:["experience-derived","needs-review","not-verified"],links:ids.map(id=>({id,relation:"derived_from_experience"})),lesson:{status:"proposal-needs-review",feedbackCount:ids.length,helpful:Number(cluster.helpful)||0,incorrect:Number(cluster.incorrect)||0,approved:false}};
  }
 
  function evaluateLessonProposal(proposal,records,options){
@@ -52,7 +52,8 @@
   const time=Number(now)||Date.now(),status=decision==="approve"?"human-approved-process-guidance":decision==="reject"?"human-rejected":"needs-more-evidence";
   return Object.assign({},proposal,{updatedAt:time,lesson:Object.assign({},proposal.lesson,{status,approved:decision==="approve",review:{decision,reviewerNote:note,reviewedAt:time}}),tags:[...new Set([...(proposal.tags||[]).filter(t=>!["needs-review","human-approved","human-rejected"].includes(t)),decision==="approve"?"human-approved":decision==="reject"?"human-rejected":"needs-review"])],confidence:"unverified"});
  }
-\n function summarizeLessons(records){const result=summarize(records);return {totalFeedback:result.total,helpful:result.helpful,incorrect:result.incorrect,proposals:result.lessonProposals,warning:result.warning};}
+
+ function summarizeLessons(records){const result=summarize(records);return {totalFeedback:result.total,helpful:result.helpful,incorrect:result.incorrect,proposals:result.lessonProposals,warning:result.warning};}
  function selfTest(){
   const a=createFeedback({id:"exp-1",rating:"incorrect",prompt:"Kiểm tra logic bằng nguồn đáng tin cậy",answer:"Kết quả",conversationId:"c1"});
   const b=createFeedback({id:"exp-2",rating:"incorrect",prompt:"Hãy kiểm tra logic bằng nguồn đáng tin cậy",answer:"Kết quả khác"});
@@ -64,7 +65,9 @@
    {name:"Nhóm các yêu cầu tương tự",ok:s.clusters.some(x=>x.feedbackCount===2)},
    {name:"Chỉ đề xuất bài học khi tín hiệu lặp lại",ok:!!proposal&&proposal.incorrect>proposal.helpful},
    {name:"Bài học không được tự xác minh",ok:!!lesson&&lesson.confidence==="unverified"&&lesson.lesson.approved===false},
-   {name:"Bảo toàn nguồn phản hồi",ok:lesson&&lesson.links.length===2}
+   {name:"Bảo toàn nguồn phản hồi",ok:lesson&&lesson.links.length===2},
+   {name:"Bản học giữ ID bằng chứng để kiểm định",ok:!!lesson&&lesson.evidenceIds.length===2},
+   {name:"Thiếu bằng chứng không đủ điều kiện duyệt",ok:!!lesson&&!evaluateLessonProposal(lesson,[a,b],{minFeedback:3}).eligibleForHumanReview}
   ];
  }
  root.UniversalBrainExperience=Object.freeze({createFeedback,summarize,summarizeLessons,createLessonProposal,evaluateLessonProposal,reviewLessonProposal,selfTest});
