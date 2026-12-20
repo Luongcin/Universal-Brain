@@ -2,7 +2,7 @@
 "use strict";
 const DB_NAME="universal-brain-v03", DB_VERSION=2, STORE="records";
 const $=id=>document.getElementById(id); let db=null, dbReady=null;
-const labels={memory:"Ký ức",question:"Tò mò",reflection:"Phản tư",knowledge:"Kiến thức",skill:"Kỹ năng",experience:"Trải nghiệm",prediction:"Dự đoán",outcome:"Kết quả đánh giá",assessment:"Lượt luyện tập",conversation:"Hội thoại",consolidation:"Đề xuất củng cố"};
+const labels={memory:"Ký ức",question:"Tò mò",reflection:"Phản tư",knowledge:"Kiến thức",skill:"Kỹ năng",experience:"Trải nghiệm",prediction:"Dự đoán",outcome:"Kết quả đánh giá",assessment:"Lượt luyện tập",conversation:"Hội thoại",consolidation:"Đề xuất củng cố",benchmark_run:"Lượt benchmark"};
 const confidence={unverified:"Chưa kiểm chứng",partial:"Kiểm tra một phần",verified:"Đã kiểm chứng trong phạm vi ghi rõ"};
 function uid(){return crypto.randomUUID?crypto.randomUUID():"ub-"+Date.now()+"-"+Math.random().toString(16).slice(2);}
 function openDB(){return new Promise((resolve,reject)=>{if(!("indexedDB" in window)){reject(Error("Trình duyệt hiện tại không hỗ trợ IndexedDB."));return;}const r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=()=>{const d=r.result;let s;if(!d.objectStoreNames.contains(STORE))s=d.createObjectStore(STORE,{keyPath:"id"});else s=r.transaction.objectStore(STORE);if(!s.indexNames.contains("type"))s.createIndex("type","type",{unique:false});if(!s.indexNames.contains("createdAt"))s.createIndex("createdAt","createdAt",{unique:false});};r.onsuccess=()=>{db=r.result;db.onversionchange=()=>{db.close();db=null;};resolve(db);};r.onerror=()=>reject(r.error||Error("Không thể mở cơ sở dữ liệu."));r.onblocked=()=>say("status","Cơ sở dữ liệu đang bị một tab khác giữ. Hãy đóng các tab Universal Brain khác rồi tải lại.");});}
@@ -34,6 +34,17 @@ function refreshPredictionPanel(rows){
  select.replaceChildren();select.append(new Option("Chọn dự đoán cần đánh giá",""));for(const p of pending)select.append(new Option((p.goal||p.title||p.id).slice(0,100),p.id));
  const box=$("predictionSummary");if(box){box.replaceChildren();box.append(safeText("p","Tổng dự đoán: "+summary.totalPredictions+" · Đã đánh giá: "+summary.totalEvaluations+" · Đang chờ: "+summary.pending));box.append(safeText("p","Đạt: "+summary.counts.matched+" · Một phần: "+summary.counts.partial+" · Không đạt: "+summary.counts.missed+" · Chưa rõ: "+summary.counts.unknown));box.append(safeText("p",summary.score===null?"Chưa đủ kết quả để tính điểm.":"Điểm đánh giá do người dùng ghi nhận: "+Math.round(summary.score*100)+"% ("+summary.scoredCount+" lượt có chấm điểm)."));box.append(safeText("p",summary.warning,"muted"));}
 }
+function refreshBenchmarkPanel(rows){
+ const host=$("benchmarkOverview");if(!host)return;
+ const runs=rows.filter(r=>r.type==="benchmark_run").sort((x,y)=>(y.createdAt||0)-(x.createdAt||0));
+ host.replaceChildren();
+ if(!runs.length){host.append(safeText("p","Chưa có lượt đánh giá. Bộ benchmark độc lập gồm 12 bài ở 6 lĩnh vực.","hint"));return;}
+ const latest=runs[0],summary=latest.summary||{};
+ host.append(safeText("strong","Lần chạy gần nhất · "+new Date(latest.createdAt).toLocaleString("vi-VN")));
+ host.append(safeText("p","Đã đánh giá: "+(summary.evaluated||0)+"/"+(summary.total||0)+" · Bao phủ từ khóa trung bình: "+(summary.meanCoverage===null||summary.meanCoverage===undefined?"Chưa có":Math.round(summary.meanCoverage*100)+"%")));
+ host.append(safeText("p","Các lượt đã lưu: "+runs.length+" · Chế độ: "+(latest.mode||"local-heuristic")));
+ host.append(safeText("p","Điểm benchmark không phải điểm trí tuệ hoặc độ đúng ngữ nghĩa; cần đánh giá thủ công.","muted"));
+}
 function refreshConsolidationPanel(rows){
  const host=$("consolidationResults");if(!host||!window.UniversalBrainConsolidation)return;
  const proposals=rows.filter(r=>r.type==="consolidation").sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));host.replaceChildren();
@@ -45,7 +56,7 @@ function refreshConsolidationPanel(rows){
   host.append(card);
  }
 }
-function render(rows){const q=$("searchInput").value.trim(),type=$("filterType").value,host=$("records");const visible=rows.filter(r=>(type==="all"||r.type===type)&&(!q||similarity(q,[r.title,r.content,r.evidence,r.source].join(" "))>0));host.replaceChildren();if(!visible.length)host.append(safeText("p","Chưa có bản ghi phù hợp.","hint"));else for(const r of visible){const card=document.createElement("article"),head=document.createElement("div");head.className="recordHead";head.append(safeText("strong",r.title||"(Không có tiêu đề)"),safeText("span",labels[r.type]||r.type,"tag"));card.append(head,safeText("p",r.content||""));if(r.evidence)card.append(safeText("p","Bằng chứng/nguồn: "+r.evidence,"muted"));card.append(safeText("small",(confidence[r.confidence]||confidence.unverified)+" · "+new Date(r.createdAt||Date.now()).toLocaleString("vi-VN"),"muted"));const del=safeText("button","Xóa bản ghi","delete");del.onclick=async()=>{if(confirm("Xóa bản ghi này?")){try{await remove(r.id);await refresh();}catch(e){say("status","Không thể xóa: "+e.message);}}};card.append(del);host.append(card);}refreshPredictionPanel(rows);refreshConsolidationPanel(rows);refreshPracticePanel(rows);}
+function render(rows){const q=$("searchInput").value.trim(),type=$("filterType").value,host=$("records");const visible=rows.filter(r=>(type==="all"||r.type===type)&&(!q||similarity(q,[r.title,r.content,r.evidence,r.source].join(" "))>0));host.replaceChildren();if(!visible.length)host.append(safeText("p","Chưa có bản ghi phù hợp.","hint"));else for(const r of visible){const card=document.createElement("article"),head=document.createElement("div");head.className="recordHead";head.append(safeText("strong",r.title||"(Không có tiêu đề)"),safeText("span",labels[r.type]||r.type,"tag"));card.append(head,safeText("p",r.content||""));if(r.evidence)card.append(safeText("p","Bằng chứng/nguồn: "+r.evidence,"muted"));card.append(safeText("small",(confidence[r.confidence]||confidence.unverified)+" · "+new Date(r.createdAt||Date.now()).toLocaleString("vi-VN"),"muted"));const del=safeText("button","Xóa bản ghi","delete");del.onclick=async()=>{if(confirm("Xóa bản ghi này?")){try{await remove(r.id);await refresh();}catch(e){say("status","Không thể xóa: "+e.message);}}};card.append(del);host.append(card);}refreshPredictionPanel(rows);refreshConsolidationPanel(rows);refreshPracticePanel(rows);refreshBenchmarkPanel(rows);}
 
 function draftText(){return [$("recordTitle").value,$("recordContent").value,$("recordEvidence").value].join(" ").trim();}
 function analyzeDraft(rows){
@@ -206,6 +217,7 @@ async function runDiagnostics(){
   if(window.UniversalBrainGraph){const graph=window.UniversalBrainGraph.selfTest();for(const item of graph)check("Đồ thị kiến thức · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Knowledge Graph Engine",false,"Không tải được core/knowledge-graph.js");
   if(window.UniversalBrainEvidence){const evidence=window.UniversalBrainEvidence.selfTest();for(const item of evidence)check("Bằng chứng · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Evidence Engine",false,"Không tải được core/evidence-engine.js");
   if(window.UniversalBrainCycle){const cycle=window.UniversalBrainCycle.selfTest();for(const item of cycle)check("Vòng nhận thức · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Cognitive Cycle",false,"Không tải được core/cognitive-cycle.js");
+  if(window.UniversalBrainBenchmark){const benchmark=window.UniversalBrainBenchmark.selfTest();for(const item of benchmark)check("Benchmark · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Benchmark Engine",false,"Không tải được core/benchmark-engine.js");
   const testId="ub-diagnostic-"+uid(),now=Date.now();
   try{await put({id:testId,type:"memory",title:"Diagnostic temporary record",content:"Temporary read write test",confidence:"unverified",createdAt:now,updatedAt:now,schemaVersion:DB_VERSION,source:"diagnostic"});const got=await transact("readonly",s=>s.get(testId));check("Ghi và đọc thử",!!got&&got.id===testId,got?"Ghi/đọc thành công":"Không đọc lại được bản ghi thử");}
   finally{await remove(testId);}
@@ -264,6 +276,37 @@ $("buildKnowledgeGraphBtn").onclick=async()=>{
   host.append(safeText("p",g.warning,"muted"));say("practiceStatus","Đã phân tích đồ thị từ bộ nhớ hiện có; không thay đổi dữ liệu.");
  }catch(e){host.append(safeText("p","Không thể phân tích: "+e.message));}finally{btn.disabled=false;}
 };
+
+
+async function runCapabilityBenchmark(){
+ const btn=$("runBenchmarkBtn"),host=$("benchmarkResults");
+ if(!window.UniversalBrainBenchmark){say("benchmarkStatus","Benchmark Engine chưa tải.");return;}
+ btn.disabled=true;host.replaceChildren();say("benchmarkStatus","Đang chạy 12 bài kiểm tra cục bộ…");
+ try{
+  const allRows=await all(),rows=allRows.filter(r=>!["conversation","benchmark_run","assessment","outcome"].includes(r.type));
+  const suite=window.UniversalBrainBenchmark.suite,results=[];
+  for(const category of suite.categories)for(const item of category.items){
+   let response="";
+   try{response=localReply(item.prompt,rows);}catch(e){response="Không tạo được phản hồi cục bộ: "+e.message;}
+   const evaluated=window.UniversalBrainBenchmark.evaluateResponse(item,response);
+   results.push({id:item.id,category:category.id,categoryLabel:category.label,prompt:item.prompt,score:evaluated.score,status:evaluated.status,matched:evaluated.matched||[],missing:evaluated.missing||[],signal:evaluated.signal||"not-evaluated",warning:evaluated.warning});
+  }
+  const summary=window.UniversalBrainBenchmark.summarize(results),now=Date.now();
+  const record={id:"ub-benchmark-"+now+"-"+uid(),type:"benchmark_run",title:"Benchmark năng lực cục bộ "+new Date(now).toLocaleString("vi-VN"),content:"Đánh giá "+summary.evaluated+"/"+summary.total+" bài; bao phủ từ khóa trung bình "+(summary.meanCoverage===null?"chưa có":Math.round(summary.meanCoverage*100)+"%")+".",summary,results,mode:"local-heuristic",suiteId:suite.id,suiteVersion:suite.version,confidence:"unverified",source:"benchmark-engine-v1.0.0",createdAt:now,updatedAt:now,schemaVersion:DB_VERSION,links:[]};
+  await put(record);
+  host.append(safeText("strong","Kết quả: "+summary.evaluated+"/"+summary.total+" bài · Bao phủ từ khóa trung bình "+(summary.meanCoverage===null?"—":Math.round(summary.meanCoverage*100)+"%")));
+  for(const category of suite.categories){
+   const group=results.filter(x=>x.category===category.id),score=group.length?group.reduce((sum,x)=>sum+(x.score||0),0)/group.length:0;
+   host.append(safeText("strong",category.label+" · "+Math.round(score*100)+"% bao phủ"));
+   for(const r of group)host.append(safeText("p",(r.score===null?"—":Math.round(r.score*100)+"%")+" · "+r.prompt+" · Thiếu: "+(r.missing.join(", ")||"không có theo bộ từ khóa"),"muted"));
+  }
+  host.append(safeText("p",summary.warning,"muted"));
+  say("benchmarkStatus","Đã lưu một lượt benchmark vào bộ nhớ thống nhất. Không đưa câu hỏi/đáp án benchmark vào giáo trình.");
+  await refresh();
+ }catch(e){say("benchmarkStatus","Benchmark thất bại: "+e.message);}
+ finally{btn.disabled=false;}
+}
+$("runBenchmarkBtn").onclick=runCapabilityBenchmark;
 
 $("diagnoseBtn").onclick=runDiagnostics;
 
