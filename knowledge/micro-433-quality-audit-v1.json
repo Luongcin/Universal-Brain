@@ -1,11 +1,11 @@
 {
-  "auditId": "teacher-generated-847-quality-audit-v2",
+  "auditId": "teacher-generated-847-quality-audit-v3",
   "generatedAt": "2026-12-21",
-  "scope": "847 teacher-generated units; first ten have substantive draft enrichment, remaining 837 remain flagged for substantive review.",
+  "scope": "847 teacher-generated records; 20 substantive drafts, 827 still need substantive review.",
   "summary": {
     "audited": 847,
-    "needsSubstantiveReview": 837,
-    "substantiveDraftNeedsFactReview": 10,
+    "needsSubstantiveReview": 827,
+    "substantiveDraftNeedsFactReview": 20,
     "contentVerified": 0,
     "trainingEligible": 0
   },
@@ -135,120 +135,100 @@
       "id": "memory-episodic",
       "title": "Bộ nhớ sự kiện và bộ nhớ ngữ nghĩa",
       "domain": "Kiến trúc nhận thức",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
       ]
     },
     {
       "id": "memory-consolidation",
       "title": "Củng cố và tổng hợp ký ức",
       "domain": "Kiến trúc nhận thức",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
       ]
     },
     {
       "id": "memory-forgetting",
       "title": "Quên có kiểm soát",
       "domain": "Kiến trúc nhận thức",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
       ]
     },
     {
       "id": "agent-goal",
       "title": "Phân rã mục tiêu thành kế hoạch",
       "domain": "Kiến trúc tác tử",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
       ]
     },
     {
       "id": "agent-tool-boundary",
       "title": "Ranh giới giữa suy nghĩ và hành động",
       "domain": "Kiến trúc tác tử",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
       ]
     },
     {
       "id": "agent-state",
       "title": "Trạng thái tác vụ bền vững",
       "domain": "Kiến trúc tác tử",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
       ]
     },
     {
       "id": "knowledge-ontology",
       "title": "Ontology và phân loại tri thức",
       "domain": "Quản trị tri thức",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
       ]
     },
     {
       "id": "knowledge-provenance",
       "title": "Truy nguyên nguồn gốc và biến đổi tri thức",
       "domain": "Quản trị tri thức",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
       ]
     },
     {
       "id": "knowledge-conflict",
       "title": "Quản lý tri thức mâu thuẫn",
       "domain": "Quản trị tri thức",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
       ]
     },
     {
       "id": "knowledge-abstraction",
       "title": "Trừu tượng hóa từ ví dụ",
       "domain": "Quản trị tri thức",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
       ]
     },
     {
@@ -10152,5 +10132,5 @@
       ]
     }
   ],
-  "warning": "This is a quality triage, not a factual verification. These 847 entries remain unverified; generic entries must not be treated as complete knowledge or training targets."
+  "warning": "Quality triage only, not factual verification. 20 entries have richer drafts but remain unverified and are not training-eligible until independent expert/source review."
 }
