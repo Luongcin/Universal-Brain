@@ -2,7 +2,7 @@
 "use strict";
 const DB_NAME="universal-brain-v03", DB_VERSION=2, STORE="records";
 const $=id=>document.getElementById(id); let db=null, dbReady=null;
-const labels={memory:"Ký ức",question:"Tò mò",reflection:"Phản tư",knowledge:"Kiến thức",skill:"Kỹ năng"};
+const labels={memory:"Ký ức",question:"Tò mò",reflection:"Phản tư",knowledge:"Kiến thức",skill:"Kỹ năng",conversation:"Hội thoại"};
 const confidence={unverified:"Chưa kiểm chứng",partial:"Kiểm tra một phần",verified:"Đã kiểm chứng trong phạm vi ghi rõ"};
 function uid(){return crypto.randomUUID?crypto.randomUUID():"ub-"+Date.now()+"-"+Math.random().toString(16).slice(2);}
 function openDB(){return new Promise((resolve,reject)=>{if(!("indexedDB" in window)){reject(Error("Trình duyệt hiện tại không hỗ trợ IndexedDB."));return;}const r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=()=>{const d=r.result;let s;if(!d.objectStoreNames.contains(STORE))s=d.createObjectStore(STORE,{keyPath:"id"});else s=r.transaction.objectStore(STORE);if(!s.indexNames.contains("type"))s.createIndex("type","type",{unique:false});if(!s.indexNames.contains("createdAt"))s.createIndex("createdAt","createdAt",{unique:false});};r.onsuccess=()=>{db=r.result;db.onversionchange=()=>{db.close();db=null;};resolve(db);};r.onerror=()=>reject(r.error||Error("Không thể mở cơ sở dữ liệu."));r.onblocked=()=>say("status","Cơ sở dữ liệu đang bị một tab khác giữ. Hãy đóng các tab Universal Brain khác rồi tải lại.");});}
@@ -109,3 +109,44 @@ async function runDiagnostics(){
 $("diagnoseBtn").onclick=runDiagnostics;
 
 (async()=>{try{await ready();const added=await seedStarterKnowledge();await refresh();await runDiagnostics();say("status",added?"Đã tự nạp "+added+" kiến thức nền tảng ban đầu vào bộ nhớ. Bạn không cần nhập từng mục. DB: "+DB_NAME+" · schema v2.":"Bộ nhớ cũ được giữ nguyên; không tự ghi đè dữ liệu. DB: "+DB_NAME+" · schema v2.");}catch(e){say("status","LỖI MỞ BỘ NHỚ: "+e.message);say("saveStatus","Chưa kết nối được cơ sở dữ liệu: "+e.message);}})();
+
+/* Chat-first interface: local memory retrieval, no remote model inference. */
+let currentThread=localStorage.getItem("ub-current-thread")||uid();
+localStorage.setItem("ub-current-thread",currentThread);
+function addChatBubble(role,content,stamp){
+ const host=$("chatMessages"),wrap=document.createElement("article");wrap.className="message "+(role==="user"?"user-message":"assistant-message");
+ const avatar=document.createElement("div");avatar.className="message-avatar";avatar.textContent=role==="user"?"B":"U";
+ const body=document.createElement("div");body.className="message-body";const who=document.createElement("div");who.className="message-who";who.textContent=role==="user"?"Bạn":"Universal Brain";
+ const txt=document.createElement("div");txt.className="message-text";txt.textContent=content;body.append(who,txt);if(stamp)body.append(safeText("small",new Date(stamp).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}),"message-time"));wrap.append(avatar,body);host.append(wrap);host.scrollTop=host.scrollHeight;
+}
+async function loadThread(){
+ const rows=(await all()).filter(r=>r.type==="conversation"&&r.threadId===currentThread).sort((a,b)=>a.createdAt-b.createdAt);
+ $("chatMessages").replaceChildren();$("welcome").hidden=rows.length>0;
+ for(const r of rows)addChatBubble(r.role||"assistant",r.content,r.createdAt);
+}
+function localReply(query,rows){
+ const ranked=rows.filter(r=>r.type!=="conversation").map(r=>({...r,match:similarity(query,[r.title,r.content,r.evidence].join(" "))})).filter(r=>r.match>=0.16).sort((a,b)=>b.match-a.match).slice(0,5);
+ if(!ranked.length)return "Tôi chưa tìm thấy thông tin đủ liên quan trong bộ nhớ hiện tại. Tôi có thể ghi nhận câu hỏi này để phát triển kiến thức, nhưng hiện chưa có mô hình ngôn ngữ lớn kết nối nên không thể tự suy luận rộng như ChatGPT.\n\nBạn có thể mở “Công cụ & cài đặt” để lưu câu hỏi hoặc xem bộ nhớ.";
+ return "Tôi tìm thấy "+ranked.length+" bản ghi có liên quan trong bộ nhớ:\n\n"+ranked.map((r,i)=>(i+1)+". "+(r.title||"Không có tiêu đề")+" — "+(labels[r.type]||r.type)+" (khớp từ khóa "+Math.round(r.match*100)+"%)\n"+String(r.content||"").slice(0,420)).join("\n\n")+"\n\nLưu ý: Đây là kết quả truy xuất theo từ khóa, không phải xác minh sự thật hay suy luận của mô hình AI.";
+}
+async function sendChat(){
+ const input=$("chatInput"),query=input.value.trim();if(!query)return;
+ const btn=$("sendChatBtn");btn.disabled=true;input.value="";$("welcome").hidden=true;
+ const now=Date.now();addChatBubble("user",query,now);
+ try{
+  await put({id:uid(),type:"conversation",role:"user",threadId:currentThread,title:"Tin nhắn người dùng",content:query,confidence:"unverified",source:"chat-ui",createdAt:now,updatedAt:now,schemaVersion:2,links:[]});
+  const rows=await all(),reply=localReply(query,rows),when=Date.now();
+  await put({id:uid(),type:"conversation",role:"assistant",threadId:currentThread,title:"Phản hồi Universal Brain",content:reply,confidence:"unverified",source:"local-retrieval",createdAt:when,updatedAt:when,schemaVersion:2,links:[]});
+  addChatBubble("assistant",reply,when);
+ }catch(e){addChatBubble("assistant","Không thể truy cập bộ nhớ: "+e.message,Date.now());}
+ finally{btn.disabled=false;input.focus();}
+}
+$("sendChatBtn").onclick=sendChat;
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat();}});
+$("newChatBtn").onclick=$("topNewChat").onclick=()=>{currentThread=uid();localStorage.setItem("ub-current-thread",currentThread);$("chatMessages").replaceChildren();$("welcome").hidden=false;$("chatInput").focus();};
+document.querySelectorAll(".suggestion").forEach(b=>b.onclick=()=>{$("chatInput").value=b.dataset.prompt;sendChat();});
+$("menuBtn").onclick=()=> $("sidebar").classList.toggle("sidebar-open");
+$("settingsNav").onclick=()=>{$("advancedTools").open=true;$("advancedTools").scrollIntoView({behavior:"smooth"});};
+$("memoryNav").onclick=()=>{$("advancedTools").open=true;$("records").scrollIntoView({behavior:"smooth"});};
+$("chatNav").onclick=()=>{window.scrollTo({top:0,behavior:"smooth"});$("sidebar").classList.remove("sidebar-open");};
+(async()=>{try{await ready();await loadThread();}catch(e){addChatBubble("assistant","Chưa thể mở bộ nhớ: "+e.message,Date.now());}})();
