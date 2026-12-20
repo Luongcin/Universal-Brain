@@ -22,6 +22,17 @@ async function putMany(records){
  }));
 }
 async function remove(id){return transact("readwrite",s=>s.delete(id));}
+async function upsertMany(records){
+ const batch=Array.isArray(records)?records:[];
+ if(!batch.length)return 0;
+ return ready().then(database=>new Promise((resolve,reject)=>{
+  const tx=database.transaction(STORE,"readwrite"),store=tx.objectStore(STORE);
+  for(const record of batch)store.put(record);
+  tx.oncomplete=()=>resolve(batch.length);
+  tx.onerror=()=>reject(tx.error||Error("Không thể hợp nhất dữ liệu đồng bộ."));
+  tx.onabort=()=>reject(tx.error||Error("Giao dịch hợp nhất đã bị hủy."));
+ }));
+}
 function normalize(s){return String(s||"").toLocaleLowerCase("vi").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
 function tokens(s){return [...new Set(normalize(s).split(/[^a-z0-9]+/).filter(x=>x.length>1))];}
 function similarity(a,b){const A=tokens(a),B=new Set(tokens(b));if(!A.length)return 0;return A.filter(x=>B.has(x)).length/A.length;}
@@ -400,7 +411,26 @@ function initAiSettings(){
     else { localStorage.removeItem(AI_ENDPOINT_KEY); sessionStorage.removeItem(AI_TOKEN_KEY); }
     say("aiConnectionStatus",value?"Đã lưu cấu hình backend trên thiết bị.":"Đã xóa cấu hình backend.");
   };
+ const checkButton=$("checkAiBackend");if(checkButton)checkButton.onclick=checkBackendHealth;
 }
+
+async function checkBackendHealth(){
+ const button=$("checkAiBackend");if(button)button.disabled=true;
+ try{
+  const endpoint=getAiEndpoint(),token=sessionStorage.getItem(AI_TOKEN_KEY)||"";
+  if(!endpoint)throw Error("Hãy lưu địa chỉ backend trước.");
+  if(!token)throw Error("Thiếu mã truy cập trong phiên này. Hãy nhập lại mã backend rồi lưu.");
+  const url=new URL(endpoint);url.pathname=url.pathname.replace(/\/api\/chat$/,"/api/health");url.search="";url.hash="";
+  const response=await fetch(url.toString(),{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:"{}"});
+  const data=await response.json().catch(()=>({}));
+  const names={accessToken:"Mã truy cập",modelApiKey:"Khóa mô hình",modelName:"Tên mô hình",redisUrl:"Địa chỉ Redis",redisToken:"Mã Redis",redisReachable:"Kết nối Redis",modelReachable:"Kết nối mô hình"};
+  const status=Object.entries(data.checks||{}).map(([key,value])=>(value?"✓ ":"✕ ")+(names[key]||key)).join(" · ");
+  say("aiConnectionStatus",(data.ready?"Backend hoạt động đầy đủ. ":"Backend chưa sẵn sàng. ")+(status||data.error||"Không nhận được kết quả kiểm tra.")+" "+(data.note||""));
+  if(!response.ok&&!data.checks)throw Error(data.error||("HTTP "+response.status));
+ }catch(e){say("aiConnectionStatus","Kiểm tra backend thất bại: "+e.message);}
+ finally{if(button)button.disabled=false;}
+}
+
 async function callRemoteModel(query,rows){
   const endpoint=getAiEndpoint();
   if(!endpoint) return null;
@@ -422,18 +452,90 @@ async function callRemoteModel(query,rows){
   return data.reply;
 }
 initAiSettings();
+if($("syncNowBtn"))$("syncNowBtn").onclick=syncNow;
 
 // Installable/offline shell. User records remain in the same on-device IndexedDB.
 async function refreshStorageHealth(){
  const host=$("storageHealth"),device=$("deviceProfile"),platform=window.UniversalBrainPlatform;
  if(!platform){if(host)host.textContent="Không tải được bộ điều hợp thiết bị; hãy sao lưu JSON định kỳ.";return;}
  const profile=platform.profile(window),health=await platform.storageHealth(window);
- if(device)device.textContent="Chế độ xử lý: "+profile.tier+" · CPU trình duyệt báo cáo: "+profile.logicalCores+" lõi · Ngân sách truy xuất: "+profile.limits.maxCandidates+" bản ghi · Đồ thị: "+profile.limits.maxGraphNodes+" nút · Củng cố: "+profile.limits.maxConsolidationDocuments+" mục · Đồng bộ nhiều thiết bị: chưa cấu hình. "+profile.warning;
+ if(device)device.textContent="Chế độ xử lý: "+profile.tier+" · CPU trình duyệt báo cáo: "+profile.logicalCores+" lõi · Ngân sách truy xuất: "+profile.limits.maxCandidates+" bản ghi · Đồ thị: "+profile.limits.maxGraphNodes+" nút · Củng cố: "+profile.limits.maxConsolidationDocuments+" mục · Đồng bộ nhiều thiết bị: backend được cấu hình ở mục Kết nối AI; hãy dùng nút Đồng bộ ngay. "+profile.warning;
  if(!host)return;
  if(!health.supported){host.textContent=health.warning;return;}
  const mb=n=>Number.isFinite(n)?(n/1024/1024).toFixed(1)+" MB":"không rõ";
  host.textContent=(health.persistent===true?"Lưu trữ persistent đã được cấp":health.persistent===false?"Lưu trữ persistent chưa được cấp":"Không xác định trạng thái persistent")+" · Đang dùng "+mb(health.usage)+" / "+mb(health.quota)+". "+health.warning;
 }
+
+async function syncNamespace(passphrase){
+ if(!window.crypto||!window.crypto.subtle)throw Error("Thiết bị không hỗ trợ Web Crypto.");
+ const bytes=new TextEncoder().encode("UniversalBrainSync/v1\u0000"+passphrase);
+ const digest=await window.crypto.subtle.digest("SHA-256",bytes);
+ return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+}
+function syncApiUrl(){
+ const endpoint=getAiEndpoint();if(!endpoint)throw Error("Cần lưu địa chỉ backend trước.");
+ const url=new URL(endpoint);if(!/\/api\/chat$/.test(url.pathname))throw Error("Địa chỉ backend phải kết thúc bằng /api/chat.");
+ url.pathname=url.pathname.replace(/\/api\/chat$/,"/api/sync");url.search="";url.hash="";return url.toString();
+}
+async function syncRequest(url,token,body){
+ const response=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},body:JSON.stringify(body)});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok){const error=Error(data.error||("Lỗi đồng bộ HTTP "+response.status));error.status=response.status;error.currentVersion=data.currentVersion;throw error;}
+ return data;
+}
+async function mergeSyncRecords(localRows,remoteRows){
+ const local=Array.isArray(localRows)?localRows:[],remote=Array.isArray(remoteRows)?remoteRows:[];
+ const merged=new Map(remote.map(r=>[r.id,r])),conflicts=[];
+ for(const localRecord of local){
+  const remoteRecord=merged.get(localRecord.id);
+  if(!remoteRecord){merged.set(localRecord.id,localRecord);continue;}
+  const localHash=await window.UniversalBrainBackup.sha256(localRecord),remoteHash=await window.UniversalBrainBackup.sha256(remoteRecord);
+  if(localHash===remoteHash)continue;
+  const winner=Number(localRecord.updatedAt||localRecord.createdAt||0)>=Number(remoteRecord.updatedAt||remoteRecord.createdAt||0)?localRecord:remoteRecord;
+  merged.set(localRecord.id,winner);
+  const conflictId="ub-sync-conflict-"+(await window.UniversalBrainBackup.sha256({id:localRecord.id,localHash,remoteHash})).slice(0,40);
+  const conflict={id:conflictId,type:"reflection",title:"Xung đột đồng bộ cần rà soát: "+String(localRecord.title||localRecord.id).slice(0,140),
+   content:"Hai thiết bị đã sửa cùng một bản ghi với nội dung khác nhau. Bản có updatedAt mới hơn được giữ trong ID gốc; hai phiên bản đầy đủ được lưu ở conflictVariants để người dùng so sánh. Không tự kết luận phiên bản nào đúng.",
+   confidence:"unverified",verificationState:"unverified",source:"multi-device-sync-conflict",conflictOf:localRecord.id,
+   conflictVariants:{local:localRecord,remote:remoteRecord},createdAt:Date.now(),updatedAt:Date.now(),schemaVersion:DB_VERSION,links:[{id:localRecord.id,relation:"possible_conflict"}]};
+  merged.set(conflictId,conflict);conflicts.push(conflictId);
+ }
+ const rows=[...merged.values()].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
+ return {records:rows,conflicts,localCount:local.length,remoteCount:remote.length};
+}
+async function syncNow(){
+ const button=$("syncNowBtn"),field=$("syncPassphrase");if(button)button.disabled=true;
+ try{
+  const passphrase=String(field&&field.value||"");
+  if(passphrase.length<20)throw Error("Mật khẩu đồng bộ phải có ít nhất 20 ký tự. Không dùng lại mật khẩu tài khoản.");
+  const url=syncApiUrl(),token=sessionStorage.getItem(AI_TOKEN_KEY)||"";
+  if(!token)throw Error("Thiếu mã truy cập backend trong phiên này. Hãy lưu lại trong mục Kết nối mô hình AI.");
+  if(!window.UniversalBrainBackup)throw Error("Backup Engine chưa tải.");
+  const syncId=await syncNamespace(passphrase),localRows=await all();
+  if(localRows.length>10000)throw Error("Vượt giới hạn 10.000 bản ghi của đồng bộ.");
+  let attempt=0;
+  while(attempt<3){
+   attempt++;
+   const remote=await syncRequest(url,token,{action:"get",syncId});
+   const version=Number(remote.version)||0;let remoteRows=[];
+   if(remote.payload){
+    const decoded=await window.UniversalBrainBackup.decryptBackup(remote.payload,passphrase);
+    remoteRows=(await window.UniversalBrainBackup.validateBackup(decoded)).records;
+   }
+   const merged=await mergeSyncRecords(localRows,remoteRows);
+   const encrypted=await window.UniversalBrainBackup.createEncryptedBackup(merged.records,{database:DB_NAME,schemaVersion:DB_VERSION,passphrase});
+   try{
+    const saved=await syncRequest(url,token,{action:"put",syncId,expectedVersion:version,payload:encrypted});
+    await upsertMany(merged.records);await refresh();await refreshStorageHealth();
+    say("syncStatus","Đồng bộ thành công · phiên bản máy chủ "+saved.version+" · "+merged.records.length+" bản ghi chung · "+merged.conflicts.length+" xung đột giữ lại để rà soát."+(attempt>1?" · Đã tự hòa giải thay đổi đồng thời.":""));
+    return;
+   }catch(error){if(error.status!==409||attempt>=3)throw error;}
+  }
+  throw Error("Có thay đổi đồng thời liên tục; chưa ghi đè dữ liệu. Hãy đồng bộ lại.");
+ }catch(error){say("syncStatus","Đồng bộ chưa hoàn tất: "+error.message);}
+ finally{if(field)field.value="";if(button)button.disabled=false;}
+}
+
 function initOfflineSupport(){
  const state=$("runtimeStatus");
  const update=()=>{if(state)state.textContent=navigator.onLine?"Đang trực tuyến · bộ nhớ lưu trên thiết bị":"Ngoại tuyến · ứng dụng dùng dữ liệu đã lưu trên thiết bị";};
