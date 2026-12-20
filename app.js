@@ -120,30 +120,32 @@ $("thinkBtn").onclick=async()=>{
 $("savePredictionBtn").onclick=async()=>{const btn=$("savePredictionBtn");btn.disabled=true;try{const rec=window.UniversalBrainPrediction.createPrediction({id:uid(),goal:$("predictionGoal").value,expected:$("predictionExpected").value,criterion:$("predictionCriterion").value,category:$("predictionCategory").value,source:$("predictionSource").value});await put(rec);$("predictionGoal").value=$("predictionExpected").value=$("predictionCriterion").value=$("predictionSource").value="";await refresh();say("predictionStatus","Đã lưu dự đoán ở trạng thái chờ. Kết quả chưa được ghi trước.");}catch(e){say("predictionStatus","Không lưu được dự đoán: "+e.message);}finally{btn.disabled=false;}};
 $("saveOutcomeBtn").onclick=async()=>{const btn=$("saveOutcomeBtn");btn.disabled=true;try{const rows=await all(),id=$("predictionSelect").value,p=rows.find(r=>r.id===id&&r.type==="prediction");if(!p)throw Error("Hãy chọn một dự đoán đang chờ.");if(rows.some(r=>r.type==="outcome"&&r.outcome&&r.outcome.predictionId===id))throw Error("Dự đoán này đã được đánh giá.");const rec=window.UniversalBrainPrediction.createOutcome({id:uid(),prediction:p,observed:$("observedOutcome").value,status:$("outcomeStatus").value,evidence:$("outcomeEvidence").value});await put(rec);$("observedOutcome").value=$("outcomeEvidence").value="";await refresh();say("predictionStatus","Đã lưu kết quả riêng và liên kết với dự đoán gốc.");}catch(e){say("predictionStatus","Không lưu được kết quả: "+e.message);}finally{btn.disabled=false;}};
 $("searchInput").oninput=async()=>{try{render(await all());}catch(e){say("status","Lỗi đọc bộ nhớ: "+e.message);}};$("filterType").onchange=async()=>{try{render(await all());}catch(e){say("status","Lỗi đọc bộ nhớ: "+e.message);}};
-$("exportBtn").onclick=async()=>{try{const records=await all();const payload={app:"Universal Brain",edition:"Core",formatVersion:1,schemaVersion:DB_VERSION,recordCount:records.length,exportedAt:new Date().toISOString(),database:DB_NAME,records};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="universal-brain-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);say("status","Đã xuất bản sao lưu. Hãy lưu file ngoài trình duyệt.");}catch(e){say("status","Không thể xuất bản sao lưu: "+e.message);}};
+$("exportBtn").onclick=async()=>{
+ try{
+  const records=await all();
+  if(!window.UniversalBrainBackup)throw Error("Backup Engine chưa tải.");
+  const payload=await window.UniversalBrainBackup.createBackup(records,{database:DB_NAME,schemaVersion:DB_VERSION});
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download="universal-brain-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  say("status","Đã xuất "+records.length+" bản ghi kèm SHA-256 để phát hiện file hỏng. Hãy lưu file ngoài trình duyệt.");
+ }catch(e){say("status","Không thể xuất bản sao lưu: "+e.message);}
+};
 $("importFile").onchange=async e=>{
  const file=e.target.files[0];if(!file)return;
  try{
   if(file.size>20*1024*1024)throw Error("File vượt giới hạn 20 MB.");
-  const parsed=JSON.parse(await file.text()),rows=Array.isArray(parsed)?parsed:parsed.records;
-  if(!Array.isArray(rows))throw Error("File không có mảng records.");
-  if(rows.length>10000)throw Error("File vượt giới hạn 10.000 bản ghi.");
-  const current=await all(),known=new Set(current.map(r=>r.id)),seen=new Set(),batch=[];
-  for(const old of rows){
-   if(!old||typeof old!=="object"||Array.isArray(old))continue;
-   const id=String(old.id||uid()),type=String(old.type||"memory");
-   if(!labels[type])throw Error("Loại bản ghi không được hỗ trợ: "+type);
-   if(known.has(id)||seen.has(id))continue;
-   const content=String(old.content||old.text||old.lesson||old.source||"").trim();
-   if(!content)continue;
-   const conf=["unverified","partial","verified"].includes(old.confidence)?old.confidence:"unverified";
-   const created=Number(old.createdAt)||Date.now();
-   batch.push({...old,id,type,title:String(old.title||old.lesson||""),content,evidence:String(old.evidence||""),confidence:conf,createdAt:created,updatedAt:Number(old.updatedAt)||created,schemaVersion:2});
-   seen.add(id);
-  }
-  await putMany(batch);await refresh();
-  say("status","Đã nhập thêm "+batch.length+" bản ghi mới; bỏ qua "+(rows.length-batch.length)+" mục trùng hoặc không hợp lệ. Bản ghi đang có không bị ghi đè.");
- }catch(err){say("status","Không thể nhập JSON: "+err.message);}
+  if(!window.UniversalBrainBackup)throw Error("Backup Engine chưa tải.");
+  const parsed=JSON.parse(await file.text());
+  const checked=await window.UniversalBrainBackup.validateBackup(parsed);
+  const current=await all();
+  const plan=window.UniversalBrainBackup.planImport(checked.records,current,DB_VERSION);
+  if(!plan.added.length){say("status","Bản sao lưu hợp lệ; không có bản ghi mới. Đã bỏ qua "+plan.skippedExisting+" ID đã tồn tại.");return;}
+  await putMany(plan.added);
+  await refresh();
+  const integrity=checked.integrity==="verified"?"SHA-256 hợp lệ": "bản sao lưu cũ không có checksum";
+  say("status","Đã nhập an toàn "+plan.added.length+" bản ghi ("+integrity+"); bỏ qua "+plan.skippedExisting+" ID đã có. Dữ liệu hiện tại không bị ghi đè.");
+  refreshStorageHealth();
+ }catch(err){say("status","Không thể nhập JSON; không có bản ghi nào được thêm: "+err.message);}
  finally{e.target.value="";}
 };
 async function seedStarterKnowledge(){
@@ -358,12 +360,36 @@ async function callRemoteModel(query,rows){
 initAiSettings();
 
 // Installable/offline shell. User records remain in the same on-device IndexedDB.
+async function refreshStorageHealth(){
+ const host=$("storageHealth");if(!host)return;
+ if(!navigator.storage){host.textContent="Trình duyệt không cung cấp Storage Manager; hãy sao lưu JSON định kỳ.";return;}
+ const parts=[];
+ try{
+  if(typeof navigator.storage.persisted==="function"){
+   const persistent=await navigator.storage.persisted();
+   parts.push(persistent?"Lưu trữ persistent đã được cấp":"Lưu trữ persistent chưa được cấp");
+  }else parts.push("Không thể xác định trạng thái persistent");
+ }catch(_){parts.push("Không đọc được trạng thái lưu trữ");}
+ try{
+  if(typeof navigator.storage.estimate==="function"){
+   const estimate=await navigator.storage.estimate();
+   const mb=n=>Number.isFinite(n)?(n/1024/1024).toFixed(1)+" MB":"không rõ";
+   parts.push("Đang dùng "+mb(estimate.usage)+" / "+mb(estimate.quota));
+  }
+ }catch(_){parts.push("Không đọc được quota");}
+ host.textContent=parts.join(" · ")+". Persistent không thay thế sao lưu ngoài thiết bị.";
+}
 function initOfflineSupport(){
  const state=$("runtimeStatus");
  const update=()=>{if(state)state.textContent=navigator.onLine?"Đang trực tuyến · bộ nhớ lưu trên thiết bị":"Ngoại tuyến · ứng dụng dùng dữ liệu đã lưu trên thiết bị";};
  window.addEventListener("online",update);window.addEventListener("offline",update);update();
+ refreshStorageHealth();
  if("storage" in navigator&&navigator.storage&&navigator.storage.persist){
-  navigator.storage.persist().then(granted=>{if(state&&granted)state.textContent+=" · đã yêu cầu bảo vệ lưu trữ";}).catch(()=>{});
+  navigator.storage.persist().then(async granted=>{
+   const host=$("storageHealth");
+   if(host&&granted)host.textContent="Trình duyệt đã cấp persistent storage. "+host.textContent;
+   else if(host)host.textContent="Trình duyệt chưa cấp persistent storage. Hãy xuất và lưu backup bên ngoài thiết bị. "+host.textContent;
+  }).catch(()=>{});
  }
  if("serviceWorker" in navigator&&location.protocol==="https:"){
   navigator.serviceWorker.register("./sw.js",{scope:"./"}).then(()=>{if(state)state.textContent+=" · hỗ trợ ngoại tuyến";}).catch(()=>{if(state)state.textContent+=" · chưa bật cache ngoại tuyến";});

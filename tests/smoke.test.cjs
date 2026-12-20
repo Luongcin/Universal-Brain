@@ -4,12 +4,14 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
 const vm=require("node:vm");
+const {webcrypto}=require("node:crypto");
+const backup=require("../core/backup-engine.js");
 const root=path.resolve(__dirname,"..");
 const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const context=vm.createContext({console,Date,Math,Set,Map,Array,Object,String,Number,RegExp,Error,JSON});
 context.window=context;context.globalThis=context;
 const modules=[
- "core/cognitive-core.js","core/learning-engine.js","core/world-model.js",
+ "core/backup-engine.js","core/cognitive-core.js","core/learning-engine.js","core/world-model.js",
  "core/experience-loop.js","core/planning-engine.js","core/prediction-engine.js",
  "core/memory-consolidation.js","core/knowledge-distillation.js",
  "core/assessment-engine.js","core/knowledge-graph.js","core/evidence-engine.js","core/cognitive-cycle.js","core/benchmark-engine.js"
@@ -74,11 +76,11 @@ test("offline shell references only files that exist",()=>{
  const files=[...block[1].matchAll(/"([^"]+)"/g)].map(m=>m[1]);
  for(const file of files){const rel=file.replace(/^\.\//,"");assert.ok(fs.existsSync(path.join(root,rel))||file==="./",file+" missing");}
 });
-test("backup import is additive and uses non-overwriting add()",()=>{
+test("backup engine validates SHA-256, accepts legacy files and imports additively",async()=>{\n const records=[{id:"a",type:"knowledge",title:"A",content:"Alpha",confidence:"unverified",createdAt:1},{id:"b",type:"memory",title:"B",content:"Beta",confidence:"partial",createdAt:2}];\n const payload=await backup.createBackup(records,{crypto:webcrypto,database:"universal-brain-v03",schemaVersion:2});\n assert.equal(payload.formatVersion,2);\n const checked=await backup.validateBackup(payload,{crypto:webcrypto});\n assert.equal(checked.integrity,"verified");assert.equal(checked.records.length,2);\n const tampered=structuredClone(payload);tampered.records[0].content="changed";\n await assert.rejects(()=>backup.validateBackup(tampered,{crypto:webcrypto}),/checksum|SHA-256/i);\n const legacy=await backup.validateBackup({records,recordCount:2},{crypto:webcrypto});\n assert.equal(legacy.integrity,"legacy-unverified");\n const plan=backup.planImport(records,[{id:"a",type:"knowledge",content:"keep"}],2);\n assert.equal(plan.added.length,1);assert.equal(plan.skippedExisting,1);assert.equal(plan.added[0].id,"b");\n assert.throws(()=>backup.planImport([{id:"dup",type:"memory",content:"1"},{id:"dup",type:"memory",content:"2"}],[],2),/trùng ID/i);\n});\ntest("backup import is additive and uses non-overwriting add()",()=>{
  const app=read("app.js");
  assert.match(app,/async function putMany\(records\)/);
  assert.match(app,/store\.add\(record\)/);
- assert.match(app,/if\(known\.has\(id\)\|\|seen\.has\(id\)\)continue/);
+ assert.match(app,/UniversalBrainBackup\.validateBackup/);\n assert.match(app,/store\.add\(record\)/);
 });
 
 test("PWA manifest and offline assets are valid JSON and present",()=>{
@@ -146,7 +148,7 @@ test("new cognitive modules are loaded and cached for offline use",()=>{
  for(const f of ["core/evidence-engine.js","core/cognitive-cycle.js","core/benchmark-engine.js"])assert.ok(html.includes(f),f+" missing from HTML");
  for(const f of ["./core/evidence-engine.js","./core/cognitive-cycle.js","./core/benchmark-engine.js"])assert.ok(sw.includes(f),f+" missing from offline cache");
  assert.match(html,/assessment-engine\.js\?v=20261221assessment2/);
- assert.match(sw,/ub-shell-v6/);
+ assert.match(sw,/ub-shell-v7/);\n assert.ok(sw.includes("./core/backup-engine.js"));
 });
 test("practice UI passes assessment history into adaptive scheduler",()=>{
  const app=read("app.js");

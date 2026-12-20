@@ -212,3 +212,10 @@ Gateway `api/chat.js` đã được củng cố:
 **Điều chưa thể tự hoàn tất từ repository:** backend vẫn cần được deploy lên một nhà cung cấp serverless và cần người quản trị cấu hình `OPENAI_API_KEY`, `OPENAI_MODEL`, `UB_ACCESS_TOKEN` bằng secret của nhà cung cấp. Không được commit các secret này vào Git. Chưa có secret hoặc quyền deploy tương ứng thì không thể tuyên bố AI backend đang chạy.
 
 **Giới hạn benchmark:** bộ benchmark hiện nằm trong mã nguồn tĩnh để chạy trên trình duyệt, vì vậy không phải bộ đề bí mật/held-out chống rò rỉ. Nó là bài kiểm tra baseline tái lập cho pipeline cục bộ; điểm số là độ bao phủ từ khóa, không phải độ đúng ngữ nghĩa hay trí tuệ. Muốn có đánh giá held-out thực sự cần bộ đề riêng được bảo vệ phía server hoặc do người đánh giá độc lập quản lý, cùng rubric chấm ngữ nghĩa.
+
+
+## Sao lưu v2 và kiểm tra tính toàn vẹn
+
+`core/backup-engine.js` tạo backup JSON v2 có SHA-256 trên mảng `records`. Khi nhập, ứng dụng xác minh checksum, số lượng bản ghi, định dạng, loại bản ghi, ID duy nhất và nội dung trước khi ghi bất kỳ dữ liệu nào. Giao dịch nhập chỉ thêm ID chưa có bằng IndexedDB `add()`; dữ liệu hiện hữu không bị ghi đè. Các bản sao lưu cũ không có checksum vẫn có thể nhập và được gắn trạng thái `legacy-unverified`. SHA-256 chỉ phát hiện hỏng/thay đổi ngoài ý muốn; không phải chữ ký số và không chứng minh người tạo backup là đáng tin.
+
+Giao diện cũng hiển thị trạng thái persistent storage (nếu trình duyệt hỗ trợ) và ước tính quota. Yêu cầu persistent storage có thể bị trình duyệt từ chối; vì vậy vẫn cần lưu bản sao lưu bên ngoài thiết bị. Việc này không tạo thêm database và không thay đổi tên DB `universal-brain-v03`.
