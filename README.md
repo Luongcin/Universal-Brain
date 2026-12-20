@@ -81,3 +81,16 @@ Tệp `core/planning-engine.js` tạo bản nháp kế hoạch có mục tiêu, 
 - Tích hợp vào truy xuất nâng cao và phản hồi cục bộ; bổ sung tự kiểm tra trong chẩn đoán.
 
 Đây là bộ lập kế hoạch theo mẫu có giới hạn, chưa phải tác nhân tự trị hay bộ lập kế hoạch dựa trên mô hình thế giới đầy đủ.
+
+
+## Prediction & Evaluation Engine — dự đoán và đo lường kết quả (v1.0.0)
+
+Tệp `core/prediction-engine.js` bổ sung vòng đánh giá dự đoán:
+- Lưu mục tiêu, kết quả dự kiến, tiêu chí kiểm tra, nhóm và cơ sở dự đoán trước khi biết kết quả.
+- Khi có quan sát, lưu bản ghi `outcome` riêng, liên kết về dự đoán gốc; không sửa nội dung dự đoán đã ghi.
+- Người dùng đánh giá theo tiêu chí đã đặt: đạt (1), một phần (0.5), không đạt (0), hoặc chưa đủ dữ liệu (không tính điểm).
+- Tổng hợp số dự đoán, kết quả và điểm trung bình trên những lượt có đánh giá; điểm phản ánh nhãn do người dùng ghi nhận, không phải độ chính xác khách quan.
+- Yêu cầu bằng chứng với các nhãn đạt/một phần/không đạt; giao diện chặn đánh giá một dự đoán nhiều lần.
+- Cùng sử dụng IndexedDB `universal-brain-v03` và store `records`; không tạo database mới.
+
+Đây là nền tảng đo lường có kiểm soát. Hệ thống chưa tự xác minh kết quả bên ngoài và chưa tự cập nhật chiến lược dựa trên điểm số.
