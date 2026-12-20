@@ -33,7 +33,8 @@ module.exports = async function handler(req, res) {
         " | Trạng thái: " + String(x.confidence || "unverified"))
       .join("\n");
 
-    const base = (process.env.OPENAI_BASE_URL || "https://api.openai.com/v1").replace(/\\/$/, "");
+    const rawBase = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
+    const base = rawBase.endsWith("/") ? rawBase.slice(0, -1) : rawBase;
     const model = process.env.OPENAI_MODEL;
     if (!model) return res.status(503).json({ error: "Máy chủ chưa cấu hình OPENAI_MODEL." });
     const messages = [
