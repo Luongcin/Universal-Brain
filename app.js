@@ -135,6 +135,7 @@ async function runDiagnostics(){
    const world=window.UniversalBrainWorld.selfTest();
    for(const item of world)check("Thế giới & giả thuyết · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");
   } else check("World Model",false,"Không tải được core/world-model.js");
+  if(window.UniversalBrainExperience){const exp=window.UniversalBrainExperience.selfTest();for(const item of exp)check("Vòng trải nghiệm · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Experience Loop",false,"Không tải được core/experience-loop.js");
   const testId="ub-diagnostic-"+uid(),now=Date.now();
   try{await put({id:testId,type:"memory",title:"Diagnostic temporary record",content:"Temporary read write test",confidence:"unverified",createdAt:now,updatedAt:now,schemaVersion:DB_VERSION,source:"diagnostic"});const got=await transact("readonly",s=>s.get(testId));check("Ghi và đọc thử",!!got&&got.id===testId,got?"Ghi/đọc thành công":"Không đọc lại được bản ghi thử");}
   finally{await remove(testId);}
