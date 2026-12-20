@@ -168,3 +168,22 @@ Knowledge Graph Engine bổ sung kiểm toán có thể tái lập từ dữ li�
 - Hiển thị số lượng và tối đa 30 vấn đề đầu tiên trong giao diện; không tự sửa, xóa hoặc nâng trạng thái xác minh của bản ghi.
 
 Đây là kiểm toán cấu trúc/độ bao phủ, không kết luận nội dung sai hoặc đúng. Một kiến thức cô lập có thể hoàn toàn hợp lệ; thiếu trường nguồn chỉ có nghĩa là thiếu provenance trong bản ghi, không chứng minh không tồn tại nguồn bên ngoài.
+
+
+## Adaptive Assessment Engine v1.1.0 — học theo lịch ôn
+
+- So sánh câu trả lời bằng độ bao phủ, precision, F1 và trùng chuỗi; các số đo này không phải chấm hiểu biết ngữ nghĩa.
+- Ghi nhận tự đánh giá understood, review, unsure và lịch ôn gợi ý ngay trong mỗi bản ghi assessment.
+- Ưu tiên câu người dùng yêu cầu ôn, câu có tín hiệu bao phủ thấp và câu chưa từng luyện; khi tất cả câu đã có lịch, chọn lần ôn đến hạn sớm nhất.
+- Lịch gợi ý tăng dần theo chuỗi tự đánh giá đã hiểu; lịch có thể sai vì tín hiệu đầu vào mang tính chủ quan.
+- Dữ liệu lịch ôn nằm cùng store records, không cần migration hay database mới.
+
+## Evidence Review Engine v1.0.0 — rà soát xuất xứ
+
+- Tóm tắt bản ghi có/thiếu trường evidence, nhãn xác thực, liên kết mâu thuẫn được khai báo và nhãn nguồn lặp lại.
+- Rà soát các bản ghi được truy xuất, hiển thị nguồn và trạng thái cần xem lại.
+- Không tải web, không kiểm chứng nguồn, không suy ra hai nguồn độc lập chỉ từ hai chuỗi khác nhau, không tự thay đổi confidence.
+
+## Unified Cognitive Cycle v1.0.0 — vòng nhận thức thống nhất
+
+Mỗi phản hồi cục bộ điều phối: đầu vào → truy xuất bộ nhớ → mở rộng liên kết → rà soát bằng chứng → mô hình thế giới → phân tích mẫu học → lập kế hoạch nháp → thống kê luyện tập. Engine trả trạng thái, giai đoạn và hành động tiếp theo để người dùng rà soát. Mọi kế hoạch vẫn chỉ là bản nháp; không thực thi hành động bên ngoài.
