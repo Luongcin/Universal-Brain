@@ -110,12 +110,12 @@ Tệp `core/memory-consolidation.js` rà soát kho bản ghi hiện có và tạ
 
 ## Knowledge Distillation Engine — nạp và chưng cất kiến thức (v1.1.0)
 
-Tệp `core/knowledge-distillation.js` kiểm tra schema và chuyển các learning unit có cấu trúc thành bản ghi kiến thức trong cùng IndexedDB `universal-brain-v03`, store `records`:
+Tệp `core/knowledge-distillation.js` (engine v1.2.0) kiểm tra schema và chuyển các learning unit có cấu trúc thành bản ghi kiến thức trong cùng IndexedDB `universal-brain-v03`, store `records`:
 - Kiểm tra ID, lĩnh vực, chủ đề, khái niệm, giải thích, phạm vi và giới hạn; từ chối gói thiếu trường bắt buộc.
 - Lưu ví dụ, kiến thức tiền đề, câu hỏi/đáp án tự kiểm tra, nguồn tham khảo, provenance và phiên bản engine.
 - ID ổn định giúp nạp lặp không tạo bản sao; bản ghi có sẵn không bị ghi đè.
 - Mọi mục mới bắt đầu ở trạng thái `unverified`; phải đối chiếu nguồn độc lập trước khi đánh dấu đã kiểm chứng.
-- Gói `knowledge/seed-foundations-v1.json` hiện có 187 đơn vị thuộc 23 lĩnh vực, gồm 34 mục do mô hình giáo viên tổng hợp không gắn nguồn tham khảo: toán/logic, vật lý/hóa học, sinh học/thần kinh, ngôn ngữ, lập trình, AI, kinh tế/tài chính, lịch sử/địa lý, tâm lý, triết học/tư duy phản biện, phương pháp khoa học và giải quyết vấn đề/sáng tạo.
+- Gói `knowledge/seed-foundations-v1.json` hiện có 567 đơn vị thuộc 29 lĩnh vực: 153 mục có liên kết tham khảo nhưng chưa đối chiếu nội dung và 414 mục do mô hình giáo viên tổng hợp không gắn nguồn ngoài; toàn bộ đều chưa được thẩm định độc lập.
 - Nút **Nạp bộ kiến thức nền tảng** tải gói tĩnh từ repository và hợp nhất vào kho hiện tại; không tạo database hoặc ứng dụng mới.
 
 Đây là chưng cất nội dung thành tri thức có cấu trúc để truy xuất và tự kiểm tra, **không phải huấn luyện trọng số mô hình**. Nguồn trong gói đầu tiên là chỉ dẫn/tài liệu giáo trình theo lĩnh vực, chưa phải trích dẫn ấn bản cụ thể; vì vậy mọi mục đều chưa kiểm chứng. Engine chưa hiểu ngữ nghĩa sâu; câu hỏi được lưu làm curriculum và được đưa vào mô-đun luyện tập bên dưới. Việc nạp không huấn luyện trọng số mô hình.
@@ -123,7 +123,7 @@ Tệp `core/knowledge-distillation.js` kiểm tra schema và chuyển các learn
 
 ### Mở rộng giáo trình và câu hỏi tự kiểm tra (Knowledge Distillation Engine v1.1.0)
 
-Gói nền tảng được mở rộng thành 187 learning units trong 23 lĩnh vực. Mỗi learning unit có thêm một bản ghi `question` cho từng câu hỏi/đáp án kỳ vọng. Bản ghi câu hỏi liên kết về kiến thức gốc bằng quan hệ `tests`. Nạp lặp là idempotent theo ID ổn định; không ghi đè bản ghi đã tồn tại. Câu hỏi là tài liệu luyện tập, chưa phải hệ thống chấm tự động và chưa chứng minh mô hình đã học/hiểu.
+Gói nền tảng hiện có 567 learning units trong 29 lĩnh vực. Mỗi learning unit có thêm một bản ghi `question` cho từng câu hỏi/đáp án kỳ vọng. Bản ghi câu hỏi liên kết về kiến thức gốc bằng quan hệ `tests`. Nạp lặp là idempotent theo ID ổn định; không ghi đè bản ghi đã tồn tại. Câu hỏi là tài liệu luyện tập, chưa phải hệ thống chấm tự động và chưa chứng minh mô hình đã học/hiểu.
 
 
 ## Assessment Engine — luyện tập và tự đánh giá (v1.0.0)
@@ -260,3 +260,10 @@ The API code and tests do not prove production credentials are present. Live rea
 Gói `knowledge/seed-foundations-v1.json` hiện có **340 đơn vị tri thức thuộc 23 lĩnh vực**, tăng từ 187 lên 340 trong đợt mở rộng này. 153 đơn vị mới bao phủ toán học, vật lý-hóa học, sinh học, khoa học máy tính, AI, kinh tế, tâm lý, triết học, phương pháp nghiên cứu, tư duy hệ thống, học tập, kiến trúc nhận thức, ra quyết định, giao tiếp và quản trị.
 
 Các mục do mô hình tổng hợp được gắn `provenance.kind=teacher-generated`, `verificationState=unverified` và không có nguồn tham khảo giả tạo. Đây là tri thức ứng viên để học và thẩm định, **không phải sự thật đã xác minh hoặc dữ liệu được phép đưa thẳng vào huấn luyện trọng số**. Việc tăng số lượng không thay thế kiểm tra nội dung, tìm phản ví dụ, kiểm tra trùng lặp và đánh giá bởi người có chuyên môn.
+
+
+## Chưng cất tri thức cơ bản — đợt mở rộng tiếp theo
+
+Gói seed hiện có **567 đơn vị tri thức trong 29 lĩnh vực**, gồm **414 mục do mô hình giáo viên tổng hợp** và **153 mục có liên kết tham khảo**. Lô mới nhất bổ sung 227 khái niệm nền tảng, bao gồm các nhánh về khoa học Trái Đất, thiên văn học, kỹ thuật, nông nghiệp, nghệ thuật và hiểu biết pháp lý bên cạnh các lĩnh vực cốt lõi.
+
+Các mục tổng hợp được chia nhỏ theo khái niệm và giữ provenance `teacher-generated`, `externalReferences=false`, `verificationState=unverified`. Những mục có URL cũng chỉ được coi là có liên kết tham khảo, không phải đã xác minh nội dung. Engine chuyển chúng thành bản ghi kiến thức và câu hỏi tự kiểm tra; đây chưa phải mô hình tự học trọng số và chưa tạo ra tập dữ liệu huấn luyện được phê duyệt.
