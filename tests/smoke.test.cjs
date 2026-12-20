@@ -453,3 +453,16 @@ test("new sync, backend health, benchmark human-review UI is wired",()=>{
  assert.match(app,/humanVerification:\{decision:"approve"/);
  assert.match(app,/sourceRefs\.map\(source=>\(\{\.\.\.source,reviewStatus:"content-verified"/);
 });
+
+
+test("knowledge distillation preserves quality review flags and unverified status",()=>{
+ const engine=context.UniversalBrainDistillation;
+ const pkg={packageId:"quality-test",items:[{id:"micro-quality",domain:"logic",topic:"logic",title:"Micro quality",concept:"Generic concept",explanation:"Generic explanation",scope:"Scope",limitations:"Limits",qualityStatus:"needs-substantive-review",qualityIssues:["Needs a concrete definition"],questions:[]}]};
+ const result=engine.distill(pkg,[],123);
+ const record=result.added.find(x=>x.type==="knowledge");
+ assert.equal(record.qualityStatus,"needs-substantive-review");
+ assert.deepEqual(record.qualityIssues,["Needs a concrete definition"]);
+ assert.equal(record.confidence,"unverified");
+ assert.equal(record.verificationState,"unverified");
+ assert.equal(record.provenance.qualityStatus,"needs-substantive-review");
+});
