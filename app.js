@@ -2,7 +2,7 @@
 "use strict";
 const DB_NAME="universal-brain-v03", DB_VERSION=2, STORE="records";
 const $=id=>document.getElementById(id); let db=null, dbReady=null;
-const labels={memory:"Ký ức",question:"Tò mò",reflection:"Phản tư",knowledge:"Kiến thức",skill:"Kỹ năng",conversation:"Hội thoại"};
+const labels={memory:"Ký ức",question:"Tò mò",reflection:"Phản tư",knowledge:"Kiến thức",skill:"Kỹ năng",experience:"Trải nghiệm",conversation:"Hội thoại"};
 const confidence={unverified:"Chưa kiểm chứng",partial:"Kiểm tra một phần",verified:"Đã kiểm chứng trong phạm vi ghi rõ"};
 function uid(){return crypto.randomUUID?crypto.randomUUID():"ub-"+Date.now()+"-"+Math.random().toString(16).slice(2);}
 function openDB(){return new Promise((resolve,reject)=>{if(!("indexedDB" in window)){reject(Error("Trình duyệt hiện tại không hỗ trợ IndexedDB."));return;}const r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=()=>{const d=r.result;let s;if(!d.objectStoreNames.contains(STORE))s=d.createObjectStore(STORE,{keyPath:"id"});else s=r.transaction.objectStore(STORE);if(!s.indexNames.contains("type"))s.createIndex("type","type",{unique:false});if(!s.indexNames.contains("createdAt"))s.createIndex("createdAt","createdAt",{unique:false});};r.onsuccess=()=>{db=r.result;db.onversionchange=()=>{db.close();db=null;};resolve(db);};r.onerror=()=>reject(r.error||Error("Không thể mở cơ sở dữ liệu."));r.onblocked=()=>say("status","Cơ sở dữ liệu đang bị một tab khác giữ. Hãy đóng các tab Universal Brain khác rồi tải lại.");});}
@@ -200,12 +200,12 @@ function addChatBubble(role,content,stamp){
  const host=$("chatMessages"),wrap=document.createElement("article");wrap.className="message "+(role==="user"?"user-message":"assistant-message");
  const avatar=document.createElement("div");avatar.className="message-avatar";avatar.textContent=role==="user"?"B":"U";
  const body=document.createElement("div");body.className="message-body";const who=document.createElement("div");who.className="message-who";who.textContent=role==="user"?"Bạn":"Universal Brain";
- const txt=document.createElement("div");txt.className="message-text";txt.textContent=content;body.append(who,txt);if(stamp)body.append(safeText("small",new Date(stamp).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}),"message-time"));wrap.append(avatar,body);host.append(wrap);host.scrollTop=host.scrollHeight;
+ const txt=document.createElement("div");txt.className="message-text";txt.textContent=content;body.append(who,txt);if(stamp)body.append(safeText("small",new Date(stamp).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}),"message-time"));if(role==="assistant"&&messageId&&feedbackContext){const actions=document.createElement("div");actions.className="experience-feedback";for(const item of [{rating:"helpful",label:"Hữu ích"},{rating:"incorrect",label:"Chưa đúng"}]){const b=safeText("button",item.label,"secondary");b.type="button";b.onclick=async()=>{b.disabled=true;try{const rec=window.UniversalBrainExperience.createFeedback({id:uid(),rating:item.rating,prompt:feedbackContext.prompt,answer:content,conversationId:messageId});await put(rec);b.textContent="Đã ghi nhận";say("status","Đã lưu phản hồi vào bộ nhớ trải nghiệm. Bài học chỉ được đề xuất khi có đủ tín hiệu.");}catch(e){b.disabled=false;say("status","Không lưu được phản hồi: "+e.message);}};actions.append(b);}body.append(actions);}wrap.append(avatar,body);host.append(wrap);host.scrollTop=host.scrollHeight;
 }
 async function loadThread(){
  const rows=(await all()).filter(r=>r.type==="conversation"&&r.threadId===currentThread).sort((a,b)=>a.createdAt-b.createdAt);
  $("chatMessages").replaceChildren();$("welcome").hidden=rows.length>0;
- for(const r of rows)addChatBubble(r.role||"assistant",r.content,r.createdAt);
+ for(const r of rows){const previous=rows.filter(x=>x.role==="user"&&x.createdAt<=r.createdAt).slice(-1)[0];addChatBubble(r.role||"assistant",r.content,r.createdAt,r.id,r.role==="assistant"&&previous?{prompt:previous.content}:null);}
 }
 function localReply(query,rows){
  if(!window.UniversalBrainCore) return "Lõi nhận thức chưa tải được. Hãy tải lại trang sau khi kiểm tra tệp core/cognitive-core.js.";
