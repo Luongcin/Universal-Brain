@@ -1,8 +1,8 @@
 {
   "packageId": "universal-foundations-2026-12",
   "title": "Giáo trình nền tảng liên ngành — tổng hợp từ mô hình giáo viên",
-  "description": "1.000 đơn vị trong 29 lĩnh vực; 10 mục đã được biên soạn sâu hơn ở vòng đầu, 837 mục tổng hợp khác vẫn cần rà soát nội dung; toàn bộ tri thức tổng hợp vẫn unverified.",
-  "version": 13,
+  "description": "1.000 đơn vị trong 29 lĩnh vực; 20 mục đã được biên soạn sâu hơn, vẫn là bản thảo cần thẩm định độc lập; các mục còn lại cần rà soát nội dung.",
+  "version": 14,
   "items": [
     {
       "id": "logic-propositions",
@@ -5798,18 +5798,29 @@
       "domain": "Kiến trúc nhận thức",
       "topic": "Các loại bộ nhớ",
       "title": "Bộ nhớ sự kiện và bộ nhớ ngữ nghĩa",
-      "concept": "Bộ nhớ sự kiện lưu trải nghiệm gắn với bối cảnh; bộ nhớ ngữ nghĩa lưu khái niệm và tri thức khái quát.",
-      "explanation": "Một hệ thống trợ lý nên phân biệt điều đã xảy ra, điều người dùng xác nhận và tri thức tổng quát. Khi tổng quát hóa từ nhiều sự kiện, cần giữ liên kết ngược để truy nguyên và tránh biến một trải nghiệm thành quy luật chung.",
+      "concept": "Bộ nhớ sự kiện (episodic) lưu các sự kiện đã trải qua cùng dấu mốc thời gian, bối cảnh và vai trò; bộ nhớ ngữ nghĩa lưu khái niệm, sự kiện đã khái quát và quan hệ không nhất thiết gắn với một lần trải nghiệm.",
+      "explanation": "Trong hệ AI, một sự kiện nên được lưu như bản ghi có tác nhân, thời điểm, bối cảnh, nội dung, nguồn và độ tin cậy. Tri thức ngữ nghĩa có thể được rút ra từ nhiều sự kiện, nhưng phải giữ liên kết về các bản ghi gốc và điều kiện áp dụng. Truy xuất một ký ức cần phân biệt lời người dùng đã xác nhận, suy luận của hệ thống và thông tin bên ngoài.",
       "examples": [
-        "Ghi nhớ một lần người dùng chọn phương án A là sự kiện; kết luận người dùng luôn thích A là khái quát chưa đủ bằng chứng."
+        "Ghi 'ngày X người dùng chọn phương án A cho tác vụ B' là ký ức sự kiện; chỉ sau nhiều lần có bằng chứng mới cân nhắc giả thuyết 'người dùng thường ưu tiên A trong tác vụ B'.",
+        "Một hệ thống ghi lại lỗi triển khai, phiên bản mã và log là lưu sự kiện; quy tắc chung về nguyên nhân lỗi là tri thức ngữ nghĩa cần kiểm chứng."
       ],
-      "prerequisites": [],
-      "scope": "Thiết kế bộ nhớ AI.",
-      "limitations": "Phân loại bộ nhớ là mô hình chức năng; ranh giới thực tế có thể chồng lấn.",
+      "prerequisites": [
+        "Bản ghi dữ liệu, nguồn gốc dữ liệu và khái niệm độ tin cậy"
+      ],
+      "scope": "Mô hình chức năng cho bộ nhớ AI, hệ thống trợ lý và kho tri thức có lịch sử.",
+      "limitations": "Đây là phép tương tự kỹ thuật với các phân loại trí nhớ trong tâm lý học; không chứng minh hệ AI có trải nghiệm chủ quan. Ranh giới episodic/semantic có thể mờ khi tổng hợp.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Một hệ thống trợ lý nên phân biệt điều đã xảy ra, điều người dùng xác nhận và tri thức tổng quát. Khi tổng quát hóa từ nhiều sự kiện, cần giữ liên kết ngược để truy nguyên và tránh biến một trải nghiệm thành quy luật chung."
+          "question": "Hãy định nghĩa Bộ nhớ sự kiện và bộ nhớ ngữ nghĩa, mô tả cơ chế hoạt động và phân biệt với khái niệm gần nhất.",
+          "expectedAnswer": "Trong hệ AI, một sự kiện nên được lưu như bản ghi có tác nhân, thời điểm, bối cảnh, nội dung, nguồn và độ tin cậy. Tri thức ngữ nghĩa có thể được rút ra từ nhiều sự kiện, nhưng phải giữ liên kết về các bản ghi gốc và điều kiện áp dụng. Truy xuất một ký ức cần phân biệt lời người dùng đã xác nhận, suy luận của hệ thống và thông tin bên ngoài."
+        },
+        {
+          "question": "Nêu một trường hợp áp dụng và một phản ví dụ; giải thích vì sao quy tắc không áp dụng cho phản ví dụ.",
+          "expectedAnswer": "Áp dụng: Ghi 'ngày X người dùng chọn phương án A cho tác vụ B' là ký ức sự kiện; chỉ sau nhiều lần có bằng chứng mới cân nhắc giả thuyết 'người dùng thường ưu tiên A trong tác vụ B'. Phản ví dụ: Một định nghĩa từ điển không phải ký ức sự kiện chỉ vì nó được đọc vào một ngày cụ thể; ngày đọc có thể là metadata, còn nội dung là tri thức ngữ nghĩa."
+        },
+        {
+          "question": "Những điều kiện và giới hạn nào cần được ghi lại khi áp dụng khái niệm này?",
+          "expectedAnswer": "Đây là phép tương tự kỹ thuật với các phân loại trí nhớ trong tâm lý học; không chứng minh hệ AI có trải nghiệm chủ quan. Ranh giới episodic/semantic có thể mờ khi tổng hợp."
         }
       ],
       "provenance": {
@@ -5817,14 +5828,23 @@
         "basis": "general-model-knowledge-synthesis",
         "externalReferences": false,
         "verificationState": "unverified",
-        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+        "note": "Bản thảo được tổng hợp bằng mô hình giáo viên; chưa được chuyên gia thẩm định độc lập. Không phải nội dung đã xác minh."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
+      ],
+      "counterexamples": [
+        "Một định nghĩa từ điển không phải ký ức sự kiện chỉ vì nó được đọc vào một ngày cụ thể; ngày đọc có thể là metadata, còn nội dung là tri thức ngữ nghĩa."
+      ],
+      "misconceptions": [
+        "Không được biến một lựa chọn đơn lẻ thành sở thích lâu dài.",
+        "Ký ức có dấu thời gian không mặc nhiên chính xác; cần lưu nguồn và mức xác thực."
+      ],
+      "applications": [
+        "Trợ lý cá nhân: lưu sự kiện riêng tư theo sự cho phép, rồi suy ra sở thích có điều kiện và có thể sửa.",
+        "Agent: liên kết kết quả tác vụ với trạng thái môi trường để học từ trải nghiệm."
       ]
     },
     {
@@ -5832,18 +5852,29 @@
       "domain": "Kiến trúc nhận thức",
       "topic": "Củng cố trí nhớ",
       "title": "Củng cố và tổng hợp ký ức",
-      "concept": "Củng cố là quá trình làm ổn định hoặc tái tổ chức biểu diễn ký ức theo thời gian và trải nghiệm.",
-      "explanation": "Một hệ thống nhân tạo có thể mô phỏng bằng cách gom bản ghi liên quan, phát hiện trùng lặp, trích xuất khái niệm chung và giữ ngoại lệ. Không nên xóa dữ kiện gốc khi tổng hợp; phải giữ nguồn gốc và phiên bản.",
+      "concept": "Củng cố ký ức là quá trình làm ổn định hoặc tái tổ chức biểu diễn sau khi hình thành; trong hệ thống tri thức nhân tạo, nó được mô phỏng bằng gom nhóm, khử trùng lặp, rút mẫu hình và tạo bản tóm lược có liên kết nguồn.",
+      "explanation": "Một pipeline an toàn phát hiện các bản ghi có liên quan, so sánh nội dung và điều kiện, tạo đề xuất khái quát, rồi giữ nguyên bản ghi gốc. Bản tổng hợp phải chứa liên kết nguồn, phiên bản, thời điểm, mức tin cậy và ngoại lệ. Việc hợp nhất chỉ nên diễn ra khi hai bản ghi tương thích về thực thể, phạm vi và thời gian; trường hợp chưa chắc cần giữ riêng.",
       "examples": [
-        "Nhiều lần quan sát cùng một lỗi phần mềm có thể tạo bài học chung, nhưng vẫn giữ từng sự cố."
+        "Ba sự cố có cùng lỗi timeout ở cùng dịch vụ có thể tạo giả thuyết chung về giới hạn thời gian chờ; mỗi sự cố gốc vẫn được giữ để kiểm tra.",
+        "Các ghi chú lặp lại về một khái niệm có thể được gom thành một mục chuẩn, nhưng các điều kiện khác biệt vẫn lưu thành biến thể."
       ],
-      "prerequisites": [],
-      "scope": "Bộ nhớ dài hạn và tri thức tổ chức.",
-      "limitations": "Tổng hợp sai có thể làm mất điều kiện và ngoại lệ quan trọng.",
+      "prerequisites": [
+        "Bộ nhớ sự kiện/ngữ nghĩa, provenance, định danh ổn định và quản lý phiên bản"
+      ],
+      "scope": "Tổ chức và duy trì bộ nhớ dài hạn trong hệ thống học liên tục.",
+      "limitations": "Thuật toán tương đồng có thể gộp nhầm; tổng hợp có thể làm mất ngoại lệ hoặc tạo kết luận vượt quá bằng chứng.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Một hệ thống nhân tạo có thể mô phỏng bằng cách gom bản ghi liên quan, phát hiện trùng lặp, trích xuất khái niệm chung và giữ ngoại lệ. Không nên xóa dữ kiện gốc khi tổng hợp; phải giữ nguồn gốc và phiên bản."
+          "question": "Hãy định nghĩa Củng cố và tổng hợp ký ức, mô tả cơ chế hoạt động và phân biệt với khái niệm gần nhất.",
+          "expectedAnswer": "Một pipeline an toàn phát hiện các bản ghi có liên quan, so sánh nội dung và điều kiện, tạo đề xuất khái quát, rồi giữ nguyên bản ghi gốc. Bản tổng hợp phải chứa liên kết nguồn, phiên bản, thời điểm, mức tin cậy và ngoại lệ. Việc hợp nhất chỉ nên diễn ra khi hai bản ghi tương thích về thực thể, phạm vi và thời gian; trường hợp chưa chắc cần giữ riêng."
+        },
+        {
+          "question": "Nêu một trường hợp áp dụng và một phản ví dụ; giải thích vì sao quy tắc không áp dụng cho phản ví dụ.",
+          "expectedAnswer": "Áp dụng: Ba sự cố có cùng lỗi timeout ở cùng dịch vụ có thể tạo giả thuyết chung về giới hạn thời gian chờ; mỗi sự cố gốc vẫn được giữ để kiểm tra. Phản ví dụ: Không gộp hai bản ghi chỉ vì chúng có nhiều từ khóa giống nhau nếu chúng nói về hai phiên bản sản phẩm khác nhau."
+        },
+        {
+          "question": "Những điều kiện và giới hạn nào cần được ghi lại khi áp dụng khái niệm này?",
+          "expectedAnswer": "Thuật toán tương đồng có thể gộp nhầm; tổng hợp có thể làm mất ngoại lệ hoặc tạo kết luận vượt quá bằng chứng."
         }
       ],
       "provenance": {
@@ -5851,14 +5882,24 @@
         "basis": "general-model-knowledge-synthesis",
         "externalReferences": false,
         "verificationState": "unverified",
-        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+        "note": "Bản thảo được tổng hợp bằng mô hình giáo viên; chưa được chuyên gia thẩm định độc lập. Không phải nội dung đã xác minh."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
+      ],
+      "counterexamples": [
+        "Không gộp hai bản ghi chỉ vì chúng có nhiều từ khóa giống nhau nếu chúng nói về hai phiên bản sản phẩm khác nhau.",
+        "Không xóa dữ liệu gốc sau khi tạo tóm tắt; tóm tắt có thể bỏ sót ngoại lệ."
+      ],
+      "misconceptions": [
+        "Củng cố không đồng nghĩa nén dữ liệu bằng cách xóa mọi chi tiết.",
+        "Tần suất xuất hiện cao không phải bằng chứng duy nhất về tính đúng."
+      ],
+      "applications": [
+        "Tạo tri thức bền vững từ lịch sử tác vụ.",
+        "Giảm trùng lặp trong kho nhớ mà vẫn bảo toàn khả năng truy nguyên và hoàn tác."
       ]
     },
     {
@@ -5866,18 +5907,29 @@
       "domain": "Kiến trúc nhận thức",
       "topic": "Quản trị trí nhớ",
       "title": "Quên có kiểm soát",
-      "concept": "Quên có kiểm soát là loại bỏ hoặc giảm ưu tiên thông tin hết hạn, trùng lặp, không liên quan hoặc không còn được phép lưu.",
-      "explanation": "Cần phân biệt xóa dữ liệu, lưu trữ lạnh và giảm trọng số truy xuất. Chính sách phải tôn trọng quyền riêng tư, thời hạn lưu, yêu cầu pháp lý và khả năng khôi phục khi phù hợp.",
+      "concept": "Quên có kiểm soát trong hệ thống thông tin là chính sách quyết định dữ liệu nào bị xóa, lưu trữ lạnh, hết hạn hoặc giảm ưu tiên truy xuất, dựa trên mục đích, quyền cho phép, thời hạn và rủi ro.",
+      "explanation": "Cần tách ít nhất bốn thao tác: xóa vật lý/logic, hết hạn theo TTL, lưu trữ lạnh và giảm trọng số truy xuất. Mỗi thao tác có hậu quả khác nhau. Chính sách phải xét nghĩa vụ lưu giữ, quyền riêng tư, yêu cầu xóa, bản sao lưu, chỉ mục và dữ liệu dẫn xuất. Một bản ghi không được xóa chỉ vì ít được truy cập; cũng không được giữ chỉ vì có thể hữu ích trong tương lai.",
       "examples": [
-        "Bản cache cũ được xóa nhưng hồ sơ giao dịch cần giữ theo quy định."
+        "Cache kết quả tìm kiếm hết hạn có thể bị xóa theo TTL; hồ sơ kế toán có thể phải lưu theo thời hạn pháp luật.",
+        "Khi người dùng yêu cầu xóa dữ liệu cá nhân, cần xử lý cả bản chính, chỉ mục và bản sao lưu theo chính sách đã công bố."
       ],
-      "prerequisites": [],
-      "scope": "Thiết kế bộ nhớ bền vững.",
-      "limitations": "Không được tự suy diễn rằng thông tin ít truy cập là vô giá trị hoặc được phép xóa.",
+      "prerequisites": [
+        "Phân loại dữ liệu, quyền truy cập, vòng đời dữ liệu và yêu cầu tuân thủ"
+      ],
+      "scope": "Quản trị vòng đời dữ liệu và bộ nhớ của phần mềm.",
+      "limitations": "Yêu cầu pháp lý thay đổi theo khu vực và loại dữ liệu; phải xác minh với chính sách và luật áp dụng, không dùng quy tắc chung thay tư vấn pháp lý.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Cần phân biệt xóa dữ liệu, lưu trữ lạnh và giảm trọng số truy xuất. Chính sách phải tôn trọng quyền riêng tư, thời hạn lưu, yêu cầu pháp lý và khả năng khôi phục khi phù hợp."
+          "question": "Hãy định nghĩa Quên có kiểm soát, mô tả cơ chế hoạt động và phân biệt với khái niệm gần nhất.",
+          "expectedAnswer": "Cần tách ít nhất bốn thao tác: xóa vật lý/logic, hết hạn theo TTL, lưu trữ lạnh và giảm trọng số truy xuất. Mỗi thao tác có hậu quả khác nhau. Chính sách phải xét nghĩa vụ lưu giữ, quyền riêng tư, yêu cầu xóa, bản sao lưu, chỉ mục và dữ liệu dẫn xuất. Một bản ghi không được xóa chỉ vì ít được truy cập; cũng không được giữ chỉ vì có thể hữu ích trong tương lai."
+        },
+        {
+          "question": "Nêu một trường hợp áp dụng và một phản ví dụ; giải thích vì sao quy tắc không áp dụng cho phản ví dụ.",
+          "expectedAnswer": "Áp dụng: Cache kết quả tìm kiếm hết hạn có thể bị xóa theo TTL; hồ sơ kế toán có thể phải lưu theo thời hạn pháp luật. Phản ví dụ: Giảm điểm truy xuất không phải xóa dữ liệu; bản ghi vẫn tồn tại và có thể được tìm lại."
+        },
+        {
+          "question": "Những điều kiện và giới hạn nào cần được ghi lại khi áp dụng khái niệm này?",
+          "expectedAnswer": "Yêu cầu pháp lý thay đổi theo khu vực và loại dữ liệu; phải xác minh với chính sách và luật áp dụng, không dùng quy tắc chung thay tư vấn pháp lý."
         }
       ],
       "provenance": {
@@ -5885,14 +5937,24 @@
         "basis": "general-model-knowledge-synthesis",
         "externalReferences": false,
         "verificationState": "unverified",
-        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+        "note": "Bản thảo được tổng hợp bằng mô hình giáo viên; chưa được chuyên gia thẩm định độc lập. Không phải nội dung đã xác minh."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
+      ],
+      "counterexamples": [
+        "Giảm điểm truy xuất không phải xóa dữ liệu; bản ghi vẫn tồn tại và có thể được tìm lại.",
+        "Lưu trữ lạnh không đáp ứng yêu cầu xóa nếu dữ liệu vẫn được giữ trái với chính sách."
+      ],
+      "misconceptions": [
+        "Ít dùng không có nghĩa là vô giá trị hoặc được phép xóa.",
+        "Xóa khỏi giao diện không chứng minh dữ liệu đã bị xóa khỏi bản sao lưu."
+      ],
+      "applications": [
+        "TTL cho cache và dữ liệu tạm.",
+        "Thiết kế quyền riêng tư, vòng đời dữ liệu và chính sách lưu trữ."
       ]
     },
     {
@@ -5900,18 +5962,29 @@
       "domain": "Kiến trúc tác tử",
       "topic": "Mục tiêu và lập kế hoạch",
       "title": "Phân rã mục tiêu thành kế hoạch",
-      "concept": "Lập kế hoạch chuyển mục tiêu thành các bước có thứ tự, điều kiện hoàn thành và phụ thuộc.",
-      "explanation": "Mỗi bước cần đầu vào, đầu ra, tiêu chí thành công, chi phí và phương án khi thất bại. Tác tử cần phân biệt kế hoạch dự kiến với hành động đã thực hiện và cập nhật khi quan sát thay đổi.",
+      "concept": "Phân rã mục tiêu là chuyển một mục tiêu cấp cao thành các mục tiêu con và hành động có quan hệ phụ thuộc, điều kiện tiên quyết, tiêu chí hoàn thành và ràng buộc tài nguyên.",
+      "explanation": "Agent nên biểu diễn mỗi bước bằng đầu vào, đầu ra mong đợi, điều kiện trước/sau, công cụ được phép, chi phí, rủi ro và cách xác minh. Các bước có thể tạo thành đồ thị phụ thuộc chứ không chỉ danh sách tuyến tính. Sau mỗi hành động, agent so sánh trạng thái quan sát với tiêu chí; nếu lệch thì lập kế hoạch lại thay vì tiếp tục mù quáng. Kế hoạch là giả thuyết hành động, không phải bằng chứng rằng công việc đã hoàn thành.",
       "examples": [
-        "Mục tiêu triển khai ứng dụng được tách thành kiểm tra mã, test, build, deploy và xác minh."
+        "Triển khai ứng dụng: kiểm tra cấu hình → chạy test → build → deploy → gọi endpoint kiểm tra → xác nhận đúng commit và URL.",
+        "Mục tiêu 'tìm nguyên nhân lỗi' được phân rã thành tái hiện lỗi, thu log, lập giả thuyết, thử nghiệm phân biệt và ghi kết luận kèm bằng chứng."
       ],
-      "prerequisites": [],
-      "scope": "Agent và quản lý dự án.",
-      "limitations": "Kế hoạch ban đầu không phải cam kết chắc chắn; môi trường có thể thay đổi.",
+      "prerequisites": [
+        "Biểu diễn mục tiêu, trạng thái, điều kiện logic và chi phí hành động"
+      ],
+      "scope": "Lập kế hoạch có mục tiêu trong agent và tự động hóa.",
+      "limitations": "Kế hoạch phụ thuộc chất lượng mô hình môi trường và quan sát; thế giới mở có thể có trạng thái ẩn và kết quả không dự đoán được.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Mỗi bước cần đầu vào, đầu ra, tiêu chí thành công, chi phí và phương án khi thất bại. Tác tử cần phân biệt kế hoạch dự kiến với hành động đã thực hiện và cập nhật khi quan sát thay đổi."
+          "question": "Hãy định nghĩa Phân rã mục tiêu thành kế hoạch, mô tả cơ chế hoạt động và phân biệt với khái niệm gần nhất.",
+          "expectedAnswer": "Agent nên biểu diễn mỗi bước bằng đầu vào, đầu ra mong đợi, điều kiện trước/sau, công cụ được phép, chi phí, rủi ro và cách xác minh. Các bước có thể tạo thành đồ thị phụ thuộc chứ không chỉ danh sách tuyến tính. Sau mỗi hành động, agent so sánh trạng thái quan sát với tiêu chí; nếu lệch thì lập kế hoạch lại thay vì tiếp tục mù quáng. Kế hoạch là giả thuyết hành động, không phải bằng chứng rằng công việc đã hoàn thành."
+        },
+        {
+          "question": "Nêu một trường hợp áp dụng và một phản ví dụ; giải thích vì sao quy tắc không áp dụng cho phản ví dụ.",
+          "expectedAnswer": "Áp dụng: Triển khai ứng dụng: kiểm tra cấu hình → chạy test → build → deploy → gọi endpoint kiểm tra → xác nhận đúng commit và URL. Phản ví dụ: Một checklist không có điều kiện thành công hay xác minh đầu ra chỉ là danh sách việc, chưa phải kế hoạch có thể kiểm soát."
+        },
+        {
+          "question": "Những điều kiện và giới hạn nào cần được ghi lại khi áp dụng khái niệm này?",
+          "expectedAnswer": "Kế hoạch phụ thuộc chất lượng mô hình môi trường và quan sát; thế giới mở có thể có trạng thái ẩn và kết quả không dự đoán được."
         }
       ],
       "provenance": {
@@ -5919,14 +5992,24 @@
         "basis": "general-model-knowledge-synthesis",
         "externalReferences": false,
         "verificationState": "unverified",
-        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+        "note": "Bản thảo được tổng hợp bằng mô hình giáo viên; chưa được chuyên gia thẩm định độc lập. Không phải nội dung đã xác minh."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
+      ],
+      "counterexamples": [
+        "Một checklist không có điều kiện thành công hay xác minh đầu ra chỉ là danh sách việc, chưa phải kế hoạch có thể kiểm soát.",
+        "Không coi bước 'gửi yêu cầu deploy' là tương đương 'triển khai thành công'."
+      ],
+      "misconceptions": [
+        "Nhiều bước hơn không làm kế hoạch tốt hơn nếu thiếu phụ thuộc và tiêu chí.",
+        "Kế hoạch tối ưu ban đầu có thể trở nên sai khi môi trường thay đổi."
+      ],
+      "applications": [
+        "Workflow dài hạn có thể phục hồi sau gián đoạn.",
+        "Agent đa công cụ có thể lập kế hoạch, theo dõi tiến độ và yêu cầu phê duyệt tại các bước rủi ro."
       ]
     },
     {
@@ -5934,18 +6017,29 @@
       "domain": "Kiến trúc tác tử",
       "topic": "Quyền hành động",
       "title": "Ranh giới giữa suy nghĩ và hành động",
-      "concept": "Một tác tử an toàn phải tách việc đề xuất hành động khỏi việc thực thi hành động có hậu quả.",
-      "explanation": "Mô hình có thể lập kế hoạch nhưng bộ điều khiển cần xác thực quyền, kiểm tra trạng thái, yêu cầu phê duyệt khi cần và ghi nhận kết quả thực tế. Không được suy ra hành động thành công chỉ vì đã phát lệnh.",
+      "concept": "Ranh giới suy nghĩ–hành động là lớp kiểm soát tách việc mô hình đề xuất hoặc lập kế hoạch khỏi việc hệ thống thực thi công cụ có tác động bên ngoài.",
+      "explanation": "Mỗi lệnh cần được kiểm tra danh tính, quyền, phạm vi, tham số, trạng thái hiện tại và mức độ rủi ro. Hành động chỉ được thực thi khi chính sách cho phép; thao tác nhạy cảm hoặc khó đảo ngược cần phê duyệt rõ ràng. Bộ điều khiển phải ghi lại yêu cầu, kết quả công cụ và bằng chứng hậu kiểm. Nếu công cụ timeout, trạng thái phải là 'chưa xác định' cho tới khi đối soát, không được tự báo thành công hay thử lại thao tác không idempotent một cách mù quáng.",
       "examples": [
-        "Agent đề xuất xóa tệp; hệ thống kiểm tra quyền và xin xác nhận trước khi xóa."
+        "Agent soạn đề xuất xóa tệp; lớp chính sách xác minh quyền và yêu cầu người dùng duyệt trước khi gọi công cụ xóa.",
+        "Agent yêu cầu thanh toán; hệ thống kiểm tra hạn mức, người nhận, số tiền và xác nhận riêng trước khi thực hiện."
       ],
-      "prerequisites": [],
-      "scope": "Tác tử dùng công cụ và tự động hóa.",
-      "limitations": "Phê duyệt không thay thế kiểm tra tính hợp lệ và khả năng đảo ngược.",
+      "prerequisites": [
+        "Xác thực/ủy quyền, mô hình đe dọa, quản lý trạng thái và nhật ký kiểm toán"
+      ],
+      "scope": "Agent sử dụng công cụ, hệ thống tự động hóa và phần mềm có tác động thực.",
+      "limitations": "Không có lớp kiểm soát đơn lẻ nào loại bỏ mọi rủi ro; cần bảo vệ cả prompt injection, lỗi công cụ, quyền quá rộng và sai lệch trạng thái.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Mô hình có thể lập kế hoạch nhưng bộ điều khiển cần xác thực quyền, kiểm tra trạng thái, yêu cầu phê duyệt khi cần và ghi nhận kết quả thực tế. Không được suy ra hành động thành công chỉ vì đã phát lệnh."
+          "question": "Hãy định nghĩa Ranh giới giữa suy nghĩ và hành động, mô tả cơ chế hoạt động và phân biệt với khái niệm gần nhất.",
+          "expectedAnswer": "Mỗi lệnh cần được kiểm tra danh tính, quyền, phạm vi, tham số, trạng thái hiện tại và mức độ rủi ro. Hành động chỉ được thực thi khi chính sách cho phép; thao tác nhạy cảm hoặc khó đảo ngược cần phê duyệt rõ ràng. Bộ điều khiển phải ghi lại yêu cầu, kết quả công cụ và bằng chứng hậu kiểm. Nếu công cụ timeout, trạng thái phải là 'chưa xác định' cho tới khi đối soát, không được tự báo thành công hay thử lại thao tác không idempotent một cách mù quáng."
+        },
+        {
+          "question": "Nêu một trường hợp áp dụng và một phản ví dụ; giải thích vì sao quy tắc không áp dụng cho phản ví dụ.",
+          "expectedAnswer": "Áp dụng: Agent soạn đề xuất xóa tệp; lớp chính sách xác minh quyền và yêu cầu người dùng duyệt trước khi gọi công cụ xóa. Phản ví dụ: Một câu trả lời văn bản mô tả lệnh không đồng nghĩa lệnh đã chạy."
+        },
+        {
+          "question": "Những điều kiện và giới hạn nào cần được ghi lại khi áp dụng khái niệm này?",
+          "expectedAnswer": "Không có lớp kiểm soát đơn lẻ nào loại bỏ mọi rủi ro; cần bảo vệ cả prompt injection, lỗi công cụ, quyền quá rộng và sai lệch trạng thái."
         }
       ],
       "provenance": {
@@ -5953,14 +6047,24 @@
         "basis": "general-model-knowledge-synthesis",
         "externalReferences": false,
         "verificationState": "unverified",
-        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+        "note": "Bản thảo được tổng hợp bằng mô hình giáo viên; chưa được chuyên gia thẩm định độc lập. Không phải nội dung đã xác minh."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
+      ],
+      "counterexamples": [
+        "Một câu trả lời văn bản mô tả lệnh không đồng nghĩa lệnh đã chạy.",
+        "Phê duyệt của người dùng không hợp thức hóa một hành động vượt quyền hoặc tham số không hợp lệ."
+      ],
+      "misconceptions": [
+        "Mô hình có thể tự kiểm soát mọi rủi ro chỉ bằng prompt.",
+        "Có phản hồi 'đã gửi' không chứng minh hệ thống đích đã hoàn tất hành động."
+      ],
+      "applications": [
+        "Sandbox và allowlist công cụ.",
+        "Phê duyệt theo rủi ro, audit log, xác thực hậu điều kiện và cơ chế rollback."
       ]
     },
     {
@@ -5968,18 +6072,29 @@
       "domain": "Kiến trúc tác tử",
       "topic": "Quản lý trạng thái",
       "title": "Trạng thái tác vụ bền vững",
-      "concept": "Trạng thái tác vụ mô tả mục tiêu, tiến độ, kết quả từng bước, lỗi và các quyết định cần tiếp tục sau gián đoạn.",
-      "explanation": "Cần lưu trạng thái theo sự kiện hoặc snapshot có phiên bản, hỗ trợ idempotency và phục hồi. Tránh ghi trạng thái hoàn tất trước khi tác vụ được xác nhận ở hệ thống đích.",
+      "concept": "Trạng thái tác vụ bền vững là biểu diễn được lưu qua các lần chạy về mục tiêu, bước hiện tại, đầu vào/đầu ra, quyết định, lỗi và bằng chứng để workflow tiếp tục hoặc đối soát sau gián đoạn.",
+      "explanation": "Có thể lưu event log bất biến kết hợp snapshot có phiên bản. Mỗi bước nên có ID ổn định, trạng thái rõ (pending/running/succeeded/failed/unknown), thời điểm và tham chiếu kết quả. Idempotency key giúp retry không lặp tác động; với hệ thống ngoài không hỗ trợ idempotency, cần truy vấn đối soát trước khi thử lại. Chỉ chuyển sang succeeded khi có bằng chứng từ hệ thống đích.",
       "examples": [
-        "Sau khi tải tệp nhưng chưa xác nhận lưu, tác vụ phải tiếp tục từ bước kiểm tra chứ không báo hoàn thành."
+        "Sau khi gửi yêu cầu deploy nhưng mất kết nối, tác vụ chuyển sang unknown; nó truy vấn trạng thái deployment trước khi gửi lại.",
+        "Một tác vụ tải tệp lưu hash và ID tệp đích để tránh tạo bản sao khi chạy lại."
       ],
-      "prerequisites": [],
-      "scope": "Agent dài hạn và workflow.",
-      "limitations": "Trạng thái lưu trữ có thể lệch hệ thống ngoài; cần đối soát.",
+      "prerequisites": [
+        "Máy trạng thái hữu hạn, giao dịch, event log, idempotency và đối soát"
+      ],
+      "scope": "Tác vụ dài hạn, agent và hệ thống phân tán.",
+      "limitations": "Không thể đảm bảo exactly-once chung cho mọi hệ thống ngoài; thường phải thiết kế at-least-once kết hợp idempotency và reconciliation.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Cần lưu trạng thái theo sự kiện hoặc snapshot có phiên bản, hỗ trợ idempotency và phục hồi. Tránh ghi trạng thái hoàn tất trước khi tác vụ được xác nhận ở hệ thống đích."
+          "question": "Hãy định nghĩa Trạng thái tác vụ bền vững, mô tả cơ chế hoạt động và phân biệt với khái niệm gần nhất.",
+          "expectedAnswer": "Có thể lưu event log bất biến kết hợp snapshot có phiên bản. Mỗi bước nên có ID ổn định, trạng thái rõ (pending/running/succeeded/failed/unknown), thời điểm và tham chiếu kết quả. Idempotency key giúp retry không lặp tác động; với hệ thống ngoài không hỗ trợ idempotency, cần truy vấn đối soát trước khi thử lại. Chỉ chuyển sang succeeded khi có bằng chứng từ hệ thống đích."
+        },
+        {
+          "question": "Nêu một trường hợp áp dụng và một phản ví dụ; giải thích vì sao quy tắc không áp dụng cho phản ví dụ.",
+          "expectedAnswer": "Áp dụng: Sau khi gửi yêu cầu deploy nhưng mất kết nối, tác vụ chuyển sang unknown; nó truy vấn trạng thái deployment trước khi gửi lại. Phản ví dụ: Lưu biến 'done=true' trước khi giao dịch bên ngoài commit không tạo ra trạng thái bền vững đáng tin."
+        },
+        {
+          "question": "Những điều kiện và giới hạn nào cần được ghi lại khi áp dụng khái niệm này?",
+          "expectedAnswer": "Không thể đảm bảo exactly-once chung cho mọi hệ thống ngoài; thường phải thiết kế at-least-once kết hợp idempotency và reconciliation."
         }
       ],
       "provenance": {
@@ -5987,14 +6102,24 @@
         "basis": "general-model-knowledge-synthesis",
         "externalReferences": false,
         "verificationState": "unverified",
-        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+        "note": "Bản thảo được tổng hợp bằng mô hình giáo viên; chưa được chuyên gia thẩm định độc lập. Không phải nội dung đã xác minh."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
+      ],
+      "counterexamples": [
+        "Lưu biến 'done=true' trước khi giao dịch bên ngoài commit không tạo ra trạng thái bền vững đáng tin.",
+        "Chỉ lưu bước hiện tại mà không lưu đầu vào và kết quả khiến việc phục hồi khó tái lập."
+      ],
+      "misconceptions": [
+        "Database ghi thành công không đồng nghĩa hành động bên ngoài thành công.",
+        "Retry luôn an toàn là giả định sai với thao tác tạo thanh toán, gửi thư hoặc xóa dữ liệu."
+      ],
+      "applications": [
+        "Workflow nhiều bước có khả năng resume.",
+        "Theo dõi tiến độ agent qua nhiều phiên và phát hiện tác vụ mắc kẹt."
       ]
     },
     {
@@ -6002,18 +6127,29 @@
       "domain": "Quản trị tri thức",
       "topic": "Mô hình khái niệm",
       "title": "Ontology và phân loại tri thức",
-      "concept": "Ontology mô tả các khái niệm trong một miền, thuộc tính và quan hệ giữa chúng theo cách có cấu trúc.",
-      "explanation": "Phân biệt lớp, cá thể, thuộc tính, quan hệ và ràng buộc. Phân loại nhóm nội dung; ontology diễn tả ý nghĩa và liên hệ. Cần quản lý từ đồng nghĩa, phiên bản và bất đồng giữa các miền.",
+      "concept": "Ontology là mô hình hình thức của một miền tri thức, xác định các lớp/khái niệm, cá thể, thuộc tính, quan hệ và một số ràng buộc để các bên chia sẻ cách diễn giải.",
+      "explanation": "Thiết kế ontology bắt đầu từ phạm vi và câu hỏi năng lực cần trả lời. Sau đó xác định lớp, quan hệ, thuộc tính, phân cấp, miền/miền giá trị và ràng buộc; kiểm tra bằng ví dụ và phản ví dụ. Cần phân biệt lớp với cá thể, quan hệ phân loại với quan hệ bộ phận, và từ đồng nghĩa với hai khái niệm khác nhau. Ontology nên có phiên bản và ánh xạ khi tích hợp các miền.",
       "examples": [
-        "Khái niệm 'neuron' thuộc sinh học và có quan hệ với 'synapse' qua quan hệ truyền tín hiệu."
+        "Trong miền sinh học, Neuron có thể là lớp, một tế bào thần kinh cụ thể là cá thể; Synapse là một khái niệm liên quan qua quan hệ kết nối.",
+        "Trong Universal Brain, một KnowledgeRecord có thể liên kết Source, Claim và Evidence bằng quan hệ được định nghĩa rõ."
       ],
-      "prerequisites": [],
-      "scope": "Đồ thị tri thức và tìm kiếm.",
-      "limitations": "Ontology là mô hình do con người thiết kế; có thể bỏ sót hoặc áp đặt cách phân loại.",
+      "prerequisites": [
+        "Logic vị từ cơ bản, mô hình dữ liệu và phân biệt lớp/cá thể/quan hệ"
+      ],
+      "scope": "Mô hình hóa tri thức có cấu trúc và liên thông dữ liệu.",
+      "limitations": "Ontology phản ánh lựa chọn thiết kế và góc nhìn của miền; có thể không đầy đủ, gây tranh luận hoặc cần cập nhật.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Phân biệt lớp, cá thể, thuộc tính, quan hệ và ràng buộc. Phân loại nhóm nội dung; ontology diễn tả ý nghĩa và liên hệ. Cần quản lý từ đồng nghĩa, phiên bản và bất đồng giữa các miền."
+          "question": "Hãy định nghĩa Ontology và phân loại tri thức, mô tả cơ chế hoạt động và phân biệt với khái niệm gần nhất.",
+          "expectedAnswer": "Thiết kế ontology bắt đầu từ phạm vi và câu hỏi năng lực cần trả lời. Sau đó xác định lớp, quan hệ, thuộc tính, phân cấp, miền/miền giá trị và ràng buộc; kiểm tra bằng ví dụ và phản ví dụ. Cần phân biệt lớp với cá thể, quan hệ phân loại với quan hệ bộ phận, và từ đồng nghĩa với hai khái niệm khác nhau. Ontology nên có phiên bản và ánh xạ khi tích hợp các miền."
+        },
+        {
+          "question": "Nêu một trường hợp áp dụng và một phản ví dụ; giải thích vì sao quy tắc không áp dụng cho phản ví dụ.",
+          "expectedAnswer": "Áp dụng: Trong miền sinh học, Neuron có thể là lớp, một tế bào thần kinh cụ thể là cá thể; Synapse là một khái niệm liên quan qua quan hệ kết nối. Phản ví dụ: Danh sách từ khóa có nhóm chủ đề chưa đủ là ontology nếu không định nghĩa ý nghĩa và quan hệ."
+        },
+        {
+          "question": "Những điều kiện và giới hạn nào cần được ghi lại khi áp dụng khái niệm này?",
+          "expectedAnswer": "Ontology phản ánh lựa chọn thiết kế và góc nhìn của miền; có thể không đầy đủ, gây tranh luận hoặc cần cập nhật."
         }
       ],
       "provenance": {
@@ -6021,14 +6157,24 @@
         "basis": "general-model-knowledge-synthesis",
         "externalReferences": false,
         "verificationState": "unverified",
-        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+        "note": "Bản thảo được tổng hợp bằng mô hình giáo viên; chưa được chuyên gia thẩm định độc lập. Không phải nội dung đã xác minh."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
+      ],
+      "counterexamples": [
+        "Danh sách từ khóa có nhóm chủ đề chưa đủ là ontology nếu không định nghĩa ý nghĩa và quan hệ.",
+        "Không nên mô hình hóa 'là một phần của' thành 'là một loại của'; hai quan hệ có ý nghĩa khác nhau."
+      ],
+      "misconceptions": [
+        "Ontology không phải một taxonomy đơn thuần; taxonomy thường chỉ biểu diễn phân cấp.",
+        "Một ontology nhất quán về cú pháp vẫn có thể sai hoặc không phù hợp thực tế."
+      ],
+      "applications": [
+        "Chuẩn hóa dữ liệu nhiều miền và hỗ trợ truy vấn đồ thị tri thức.",
+        "Phát hiện quan hệ thiếu, dữ liệu không phù hợp và tích hợp nguồn khác nhau."
       ]
     },
     {
@@ -6036,18 +6182,29 @@
       "domain": "Quản trị tri thức",
       "topic": "Nguồn gốc tri thức",
       "title": "Truy nguyên nguồn gốc và biến đổi tri thức",
-      "concept": "Provenance ghi lại tri thức đến từ đâu, ai hoặc hệ thống nào tạo ra, đã biến đổi ra sao và dựa trên bằng chứng nào.",
-      "explanation": "Phân biệt tác giả, nguồn dữ liệu, phương pháp suy ra, thời điểm, phiên bản và người phê duyệt. Mọi bản tóm tắt hoặc tổng hợp nên liên kết tới bản ghi đầu vào để có thể kiểm tra.",
+      "concept": "Provenance là thông tin có cấu trúc mô tả nguồn gốc, tác nhân, quy trình tạo lập, biến đổi và quan hệ phụ thuộc của một dữ liệu hoặc khẳng định.",
+      "explanation": "Một hồ sơ provenance nên phân biệt nguồn gốc dữ liệu, người/tác nhân tạo, thời điểm, phương pháp, phiên bản, phép biến đổi, bằng chứng và người phê duyệt. Với tri thức tổng hợp, lưu liên kết tới các bản ghi đầu vào và ghi rõ phần nào là trích dẫn, suy luận hay giả thuyết. Provenance cần được truyền qua các bước tóm tắt và biến đổi để tránh mất dấu nguồn.",
       "examples": [
-        "Một kết luận tổng hợp liên kết tới ba quan sát gốc và quy tắc suy luận."
+        "Khẳng định C được suy ra từ quan sát A và B bằng quy tắc R; bản ghi C lưu ID của A, B, phiên bản R và người duyệt.",
+        "Một câu trả lời AI có thể lưu model/version, nguồn truy xuất và thời điểm tạo để hỗ trợ tái kiểm tra."
       ],
-      "prerequisites": [],
-      "scope": "Kiểm toán tri thức và dữ liệu AI.",
-      "limitations": "Nguồn gốc rõ ràng không tự bảo đảm nội dung đúng.",
+      "prerequisites": [
+        "Định danh ổn định, versioning, metadata và mô hình bằng chứng"
+      ],
+      "scope": "Quản trị dữ liệu, khoa học tái lập và hệ thống AI có thể kiểm toán.",
+      "limitations": "Provenance có thể thiếu hoặc bị làm giả; nó hỗ trợ kiểm tra chứ không tự xác minh sự thật.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Phân biệt tác giả, nguồn dữ liệu, phương pháp suy ra, thời điểm, phiên bản và người phê duyệt. Mọi bản tóm tắt hoặc tổng hợp nên liên kết tới bản ghi đầu vào để có thể kiểm tra."
+          "question": "Hãy định nghĩa Truy nguyên nguồn gốc và biến đổi tri thức, mô tả cơ chế hoạt động và phân biệt với khái niệm gần nhất.",
+          "expectedAnswer": "Một hồ sơ provenance nên phân biệt nguồn gốc dữ liệu, người/tác nhân tạo, thời điểm, phương pháp, phiên bản, phép biến đổi, bằng chứng và người phê duyệt. Với tri thức tổng hợp, lưu liên kết tới các bản ghi đầu vào và ghi rõ phần nào là trích dẫn, suy luận hay giả thuyết. Provenance cần được truyền qua các bước tóm tắt và biến đổi để tránh mất dấu nguồn."
+        },
+        {
+          "question": "Nêu một trường hợp áp dụng và một phản ví dụ; giải thích vì sao quy tắc không áp dụng cho phản ví dụ.",
+          "expectedAnswer": "Áp dụng: Khẳng định C được suy ra từ quan sát A và B bằng quy tắc R; bản ghi C lưu ID của A, B, phiên bản R và người duyệt. Phản ví dụ: Chỉ lưu URL không chứng minh nội dung trang đã được đọc hoặc hỗ trợ khẳng định."
+        },
+        {
+          "question": "Những điều kiện và giới hạn nào cần được ghi lại khi áp dụng khái niệm này?",
+          "expectedAnswer": "Provenance có thể thiếu hoặc bị làm giả; nó hỗ trợ kiểm tra chứ không tự xác minh sự thật."
         }
       ],
       "provenance": {
@@ -6055,14 +6212,24 @@
         "basis": "general-model-knowledge-synthesis",
         "externalReferences": false,
         "verificationState": "unverified",
-        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+        "note": "Bản thảo được tổng hợp bằng mô hình giáo viên; chưa được chuyên gia thẩm định độc lập. Không phải nội dung đã xác minh."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
+      ],
+      "counterexamples": [
+        "Chỉ lưu URL không chứng minh nội dung trang đã được đọc hoặc hỗ trợ khẳng định.",
+        "Ghi tên người tạo không đủ provenance nếu không có dữ liệu, phương pháp và lịch sử biến đổi."
+      ],
+      "misconceptions": [
+        "Nguồn gốc rõ ràng không đồng nghĩa nội dung đúng.",
+        "Một nguồn có thẩm quyền vẫn có thể lỗi thời hoặc không áp dụng đúng ngữ cảnh."
+      ],
+      "applications": [
+        "Audit tri thức, truy vết dữ liệu huấn luyện và kiểm tra câu trả lời.",
+        "Phân tích tác động khi nguồn hoặc quy tắc suy luận thay đổi."
       ]
     },
     {
@@ -6070,18 +6237,29 @@
       "domain": "Quản trị tri thức",
       "topic": "Mâu thuẫn tri thức",
       "title": "Quản lý tri thức mâu thuẫn",
-      "concept": "Hai bản ghi mâu thuẫn khi chúng đưa ra khẳng định không thể đồng thời đúng trong cùng phạm vi và điều kiện.",
-      "explanation": "Trước khi gắn cờ, chuẩn hóa thời gian, đơn vị, đối tượng, ngữ cảnh và định nghĩa. Có thể hai phát biểu đều đúng ở điều kiện khác nhau. Giữ cả hai quan điểm, bằng chứng và trạng thái phân xử.",
+      "concept": "Mâu thuẫn tri thức tồn tại khi hai khẳng định không thể cùng đúng trong cùng cách diễn giải, thời điểm, đối tượng, đơn vị và điều kiện áp dụng.",
+      "explanation": "Trước khi đánh dấu mâu thuẫn, chuẩn hóa thực thể, thuộc tính, thời gian, địa điểm, đơn vị, định nghĩa và điều kiện. Phân loại thành mâu thuẫn thực, khác biệt theo thời gian, khác biệt ngữ cảnh, khác biệt đo lường hoặc bất đồng nguồn. Lưu cả hai khẳng định, provenance và trạng thái xử lý; chọn kết luận chỉ khi có tiêu chí bằng chứng phù hợp.",
       "examples": [
-        "Nước sôi ở nhiệt độ khác nhau khi áp suất khác nhau; đây không phải mâu thuẫn nếu điều kiện được ghi rõ."
+        "Hai nguồn nêu dân số khác nhau có thể do năm thống kê khác nhau; cần chuẩn hóa thời điểm trước khi kết luận mâu thuẫn.",
+        "Một nguồn nói nước tinh khiết sôi ở 100°C tại áp suất chuẩn, nguồn khác nêu nhiệt độ thấp hơn ở vùng cao; điều kiện áp suất giải thích khác biệt."
       ],
-      "prerequisites": [],
-      "scope": "Đồ thị tri thức và hệ thống hỏi đáp.",
-      "limitations": "Không giải quyết mâu thuẫn chỉ bằng cách chọn bản ghi mới hơn hoặc có nhiều lượt nhắc.",
+      "prerequisites": [
+        "Chuẩn hóa dữ liệu, logic mệnh đề, provenance và đánh giá nguồn"
+      ],
+      "scope": "Đối chiếu khẳng định trong kho tri thức và hệ thống ra quyết định.",
+      "limitations": "Một số tranh chấp phụ thuộc định nghĩa hoặc phương pháp đo; có thể cần chuyên gia miền để phân xử.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "Trước khi gắn cờ, chuẩn hóa thời gian, đơn vị, đối tượng, ngữ cảnh và định nghĩa. Có thể hai phát biểu đều đúng ở điều kiện khác nhau. Giữ cả hai quan điểm, bằng chứng và trạng thái phân xử."
+          "question": "Hãy định nghĩa Quản lý tri thức mâu thuẫn, mô tả cơ chế hoạt động và phân biệt với khái niệm gần nhất.",
+          "expectedAnswer": "Trước khi đánh dấu mâu thuẫn, chuẩn hóa thực thể, thuộc tính, thời gian, địa điểm, đơn vị, định nghĩa và điều kiện. Phân loại thành mâu thuẫn thực, khác biệt theo thời gian, khác biệt ngữ cảnh, khác biệt đo lường hoặc bất đồng nguồn. Lưu cả hai khẳng định, provenance và trạng thái xử lý; chọn kết luận chỉ khi có tiêu chí bằng chứng phù hợp."
+        },
+        {
+          "question": "Nêu một trường hợp áp dụng và một phản ví dụ; giải thích vì sao quy tắc không áp dụng cho phản ví dụ.",
+          "expectedAnswer": "Áp dụng: Hai nguồn nêu dân số khác nhau có thể do năm thống kê khác nhau; cần chuẩn hóa thời điểm trước khi kết luận mâu thuẫn. Phản ví dụ: Hai giá trị đo khác nhau trong hai thời điểm không tự động là mâu thuẫn."
+        },
+        {
+          "question": "Những điều kiện và giới hạn nào cần được ghi lại khi áp dụng khái niệm này?",
+          "expectedAnswer": "Một số tranh chấp phụ thuộc định nghĩa hoặc phương pháp đo; có thể cần chuyên gia miền để phân xử."
         }
       ],
       "provenance": {
@@ -6089,14 +6267,24 @@
         "basis": "general-model-knowledge-synthesis",
         "externalReferences": false,
         "verificationState": "unverified",
-        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+        "note": "Bản thảo được tổng hợp bằng mô hình giáo viên; chưa được chuyên gia thẩm định độc lập. Không phải nội dung đã xác minh."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
+      ],
+      "counterexamples": [
+        "Hai giá trị đo khác nhau trong hai thời điểm không tự động là mâu thuẫn.",
+        "Hai câu dùng cùng từ nhưng định nghĩa khác nhau không thể so sánh trực tiếp."
+      ],
+      "misconceptions": [
+        "Bản ghi mới hơn không mặc nhiên đúng hơn.",
+        "Số lượng nguồn lặp lại cùng một thông tin không thay thế việc kiểm tra nguồn độc lập."
+      ],
+      "applications": [
+        "Hệ thống RAG giữ nhiều quan điểm và cảnh báo bất đồng.",
+        "Knowledge graph lưu claim cạnh evidence, thời gian và trạng thái phân xử."
       ]
     },
     {
@@ -6104,18 +6292,29 @@
       "domain": "Quản trị tri thức",
       "topic": "Khái quát hóa",
       "title": "Trừu tượng hóa từ ví dụ",
-      "concept": "Trừu tượng hóa tìm cấu trúc chung giữa nhiều trường hợp nhưng giữ điều kiện giới hạn và ngoại lệ.",
-      "explanation": "So sánh các ví dụ, xác định thuộc tính bất biến, loại bỏ chi tiết không liên quan và thử quy tắc trên trường hợp mới. Cần giữ ví dụ phản chứng để tránh khái quát quá mức.",
+      "concept": "Trừu tượng hóa là xây dựng biểu diễn ở mức khái quát bằng cách giữ các thuộc tính/quan hệ quan trọng cho mục tiêu, đồng thời lược bỏ chi tiết không liên quan và ghi rõ phạm vi áp dụng.",
+      "explanation": "Quy trình gồm xác định mục tiêu, so sánh nhiều trường hợp, tìm đặc trưng bất biến, tạo khái niệm hoặc quy tắc, rồi thử trên ví dụ mới và phản ví dụ. Mức trừu tượng phù hợp phụ thuộc câu hỏi: một mô hình quá chi tiết khó tổng quát, mô hình quá thô có thể mất yếu tố quyết định. Cần giữ liên kết tới ví dụ nguồn và các điều kiện ngoại lệ.",
       "examples": [
-        "Từ nhiều loại xe có thể rút ra nguyên tắc chung về chuyển động, nhưng không suy ra mọi xe có cùng nguồn năng lượng."
+        "Từ nhiều loại xe có thể trừu tượng hóa khái niệm phương tiện vận chuyển, nhưng nếu mục tiêu là phân tích phát thải thì loại động cơ và nguồn năng lượng không thể bị lược bỏ.",
+        "Từ nhiều lỗi timeout có thể tạo lớp sự cố liên quan thời gian chờ, nhưng phải giữ dịch vụ, tải và cấu hình để phân tích nguyên nhân."
       ],
-      "prerequisites": [],
-      "scope": "Học khái niệm và nén tri thức.",
-      "limitations": "Một số ví dụ ít hoặc thiên lệch có thể tạo quy tắc sai.",
+      "prerequisites": [
+        "So sánh trường hợp, phân loại, quy nạp và kiểm tra phản ví dụ"
+      ],
+      "scope": "Học khái niệm, mô hình hóa và nén tri thức có mục tiêu.",
+      "limitations": "Kết quả phụ thuộc lựa chọn mục tiêu và dữ liệu quan sát; khái quát hóa quá mức có thể loại bỏ yếu tố nhân quả quan trọng.",
       "questions": [
         {
-          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
-          "expectedAnswer": "So sánh các ví dụ, xác định thuộc tính bất biến, loại bỏ chi tiết không liên quan và thử quy tắc trên trường hợp mới. Cần giữ ví dụ phản chứng để tránh khái quát quá mức."
+          "question": "Hãy định nghĩa Trừu tượng hóa từ ví dụ, mô tả cơ chế hoạt động và phân biệt với khái niệm gần nhất.",
+          "expectedAnswer": "Quy trình gồm xác định mục tiêu, so sánh nhiều trường hợp, tìm đặc trưng bất biến, tạo khái niệm hoặc quy tắc, rồi thử trên ví dụ mới và phản ví dụ. Mức trừu tượng phù hợp phụ thuộc câu hỏi: một mô hình quá chi tiết khó tổng quát, mô hình quá thô có thể mất yếu tố quyết định. Cần giữ liên kết tới ví dụ nguồn và các điều kiện ngoại lệ."
+        },
+        {
+          "question": "Nêu một trường hợp áp dụng và một phản ví dụ; giải thích vì sao quy tắc không áp dụng cho phản ví dụ.",
+          "expectedAnswer": "Áp dụng: Từ nhiều loại xe có thể trừu tượng hóa khái niệm phương tiện vận chuyển, nhưng nếu mục tiêu là phân tích phát thải thì loại động cơ và nguồn năng lượng không thể bị lược bỏ. Phản ví dụ: Khái quát 'mọi xe đều dùng nhiên liệu hóa thạch' thất bại trước xe điện."
+        },
+        {
+          "question": "Những điều kiện và giới hạn nào cần được ghi lại khi áp dụng khái niệm này?",
+          "expectedAnswer": "Kết quả phụ thuộc lựa chọn mục tiêu và dữ liệu quan sát; khái quát hóa quá mức có thể loại bỏ yếu tố nhân quả quan trọng."
         }
       ],
       "provenance": {
@@ -6123,14 +6322,24 @@
         "basis": "general-model-knowledge-synthesis",
         "externalReferences": false,
         "verificationState": "unverified",
-        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+        "note": "Bản thảo được tổng hợp bằng mô hình giáo viên; chưa được chuyên gia thẩm định độc lập. Không phải nội dung đã xác minh."
       },
-      "qualityStatus": "needs-substantive-review",
+      "qualityStatus": "substantive-draft-needs-fact-review",
       "qualityIssues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Cần đối chiếu độc lập với tài liệu chuyên môn và kiểm tra thuật ngữ theo ngữ cảnh miền.",
+        "Ví dụ và phản ví dụ cần được rà soát bởi người có chuyên môn trước khi dùng làm dữ liệu huấn luyện."
+      ],
+      "counterexamples": [
+        "Khái quát 'mọi xe đều dùng nhiên liệu hóa thạch' thất bại trước xe điện.",
+        "Một trung bình chung có thể che khuất hai nhóm dữ liệu có phân phối rất khác nhau."
+      ],
+      "misconceptions": [
+        "Trừu tượng hóa không phải chỉ rút ngắn văn bản.",
+        "Một quy tắc đúng trên ví dụ huấn luyện chưa chắc đúng với trường hợp mới."
+      ],
+      "applications": [
+        "Thiết kế ontology và API ổn định.",
+        "Tạo khái niệm có thể tái sử dụng trong học máy, lập trình và suy luận."
       ]
     },
     {
