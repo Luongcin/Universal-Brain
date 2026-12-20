@@ -13,6 +13,17 @@ Universal Brain Core là nguyên mẫu local-first để lưu trải nghiệm, c
 - Có thể nhập JSON 0.1/0.2/0.3; nhập hợp nhất theo ID, giữ ID cũ khi có. Nếu trùng ID, bản ghi trong file nhập sẽ cập nhật bản ghi cùng ID.
 - Dữ liệu cục bộ trên trình duyệt/thiết bị; GitHub Pages chỉ phân phối file tĩnh, không cung cấp backend hay đồng bộ đám mây.
 
+## Lõi nhận thức cục bộ (v1.0.0)
+
+Tệp `core/cognitive-core.js` cung cấp các mô-đun thuần, chạy ngay trên thiết bị:
+- Chuẩn hóa và tách từ tiếng Việt; xếp hạng ký ức theo tiêu đề, nội dung, nguồn, thẻ và độ mới.
+- Mở rộng truy xuất qua các liên kết đã lưu trong cùng kho dữ liệu.
+- Phản tư về độ bao phủ bằng chứng, trạng thái kiểm chứng và liên kết mâu thuẫn tiềm năng.
+- Đề xuất câu hỏi tò mò khi thiếu dữ liệu hoặc bằng chứng.
+- Tự kiểm tra các chức năng cốt lõi khi chạy chẩn đoán.
+
+Đây là nhận thức biểu tượng/heuristic có giới hạn, không phải LLM, không tự thu thập sự thật và không chứng minh được nhân quả. Điểm liên quan không phải xác suất đúng.
+
 ## Vòng nhận thức hiện có
 1. Ghi nhận trải nghiệm, câu hỏi, phản tư, kiến thức hoặc kỹ năng.
 2. Lưu trong một kho dữ liệu có cấu trúc: ID, loại, thời gian, nội dung, nguồn/bằng chứng, độ tin cậy, schema version.
