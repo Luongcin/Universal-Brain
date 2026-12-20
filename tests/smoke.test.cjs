@@ -85,3 +85,26 @@ test("PWA manifest and offline assets are valid JSON and present",()=>{
  assert.ok(manifest.icons.some(x=>fs.existsSync(path.join(root,x.src))));
  assert.ok(read("index.html").includes('rel="manifest"'));
 });
+
+
+test("knowledge graph audit identifies missing prerequisites, provenance and assessment coverage",()=>{
+ const rows=[
+  {id:"k1",type:"knowledge",title:"Kiến thức A",domain:"A",prerequisites:["Khái niệm chưa có"],confidence:"unverified"},
+  {id:"k2",type:"knowledge",title:"Kiến thức B",domain:"B",prerequisites:[],evidence:"Nguồn được ghi",confidence:"unverified"},
+  {id:"q2",type:"question",title:"Câu hỏi B",content:"CÂU HỎI: B là gì?\\nĐÁP ÁN KỲ VỌNG: B",links:[{id:"k2",relation:"tests"}]}
+ ];
+ const graph=context.UniversalBrainGraph.build(rows);
+ assert.ok(graph.audits.some(x=>x.kind==="unresolved-prerequisite"&&x.recordId==="k1"));
+ assert.ok(graph.audits.some(x=>x.kind==="missing-provenance"&&x.recordId==="k1"));
+ assert.ok(graph.audits.some(x=>x.kind==="missing-assessment"&&x.recordId==="k1"));
+ assert.equal(graph.auditSummary.issues,graph.audits.length);
+});
+test("practice and graph panels are wired to the existing unified store",()=>{
+ const app=read("app.js"),html=read("index.html");
+ assert.match(app,/UniversalBrainAssessment\.createAttempt/);
+ assert.match(app,/UniversalBrainGraph\.build/);
+ assert.match(app,/await put\(record\)/);
+ assert.match(html,/id="practiceQuestion"/);
+ assert.match(html,/id="knowledgeGraphResult"/);
+ assert.match(app,/DB_NAME="universal-brain-v03"/);
+});
