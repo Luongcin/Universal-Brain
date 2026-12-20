@@ -198,3 +198,17 @@ Tệp `core/benchmark-engine.js` bổ sung bộ benchmark độc lập với gi�
 - Kết quả được tách theo lĩnh vực, lưu lịch sử để so sánh các lần chạy; không ghi đè ký ức hoặc dữ liệu học tập.
 
 **Giới hạn quan trọng:** Đây là baseline kỹ thuật cho khả năng truy xuất và bao phủ từ khóa của pipeline cục bộ, không phải bài thi trí tuệ tổng quát. Nó chưa đo được tính đúng ngữ nghĩa, chất lượng lập luận nhiều bước hay độ tin cậy. Mọi điểm số đều yêu cầu rà soát thủ công. Không tuyên bố hệ thống thông minh hơn nếu chưa có benchmark độc lập, chấm mù và đánh giá ngoài bộ từ khóa.
+
+
+## Củng cố gateway AI và kiểm thử bảo mật
+
+Gateway `api/chat.js` đã được củng cố:
+- Giữ thứ tự hội thoại: lịch sử trước, yêu cầu hiện tại sau.
+- Đưa bộ nhớ vào vùng dữ liệu tham khảo không đáng tin cậy; chỉ thị nằm trong nội dung ký ức không được xem là lệnh hệ thống.
+- Giữ xác thực Bearer token, giới hạn kích thước request và giới hạn số lượng/lượng ký tự lịch sử, ký ức.
+- Timeout 45 giây bao trùm cả lúc chờ header và đọc body từ nhà cung cấp.
+- Bổ sung kiểm thử tự động cho phương thức, CORS, token, payload, thứ tự lịch sử và ranh giới dữ liệu bộ nhớ.
+
+**Điều chưa thể tự hoàn tất từ repository:** backend vẫn cần được deploy lên một nhà cung cấp serverless và cần người quản trị cấu hình `OPENAI_API_KEY`, `OPENAI_MODEL`, `UB_ACCESS_TOKEN` bằng secret của nhà cung cấp. Không được commit các secret này vào Git. Chưa có secret hoặc quyền deploy tương ứng thì không thể tuyên bố AI backend đang chạy.
+
+**Giới hạn benchmark:** bộ benchmark hiện nằm trong mã nguồn tĩnh để chạy trên trình duyệt, vì vậy không phải bộ đề bí mật/held-out chống rò rỉ. Nó là bài kiểm tra baseline tái lập cho pipeline cục bộ; điểm số là độ bao phủ từ khóa, không phải độ đúng ngữ nghĩa hay trí tuệ. Muốn có đánh giá held-out thực sự cần bộ đề riêng được bảo vệ phía server hoặc do người đánh giá độc lập quản lý, cùng rubric chấm ngữ nghĩa.
