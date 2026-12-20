@@ -106,3 +106,16 @@ Tệp `core/memory-consolidation.js` rà soát kho bản ghi hiện có và tạ
 - Dùng chung IndexedDB `universal-brain-v03`, store `records`; không tạo cơ sở dữ liệu hay ứng dụng mới.
 
 Đây là công cụ rà soát có kiểm soát, không phải tự học ngữ nghĩa hay tự xác minh sự thật. Việc duyệt chỉ xác nhận người dùng cho phép tạo bản tổng hợp, không làm nội dung trở thành sự thật đã kiểm chứng.
+
+
+## Knowledge Distillation Engine — nạp và chưng cất kiến thức (v1.0.0)
+
+Tệp `core/knowledge-distillation.js` kiểm tra schema và chuyển các learning unit có cấu trúc thành bản ghi kiến thức trong cùng IndexedDB `universal-brain-v03`, store `records`:
+- Kiểm tra ID, lĩnh vực, chủ đề, khái niệm, giải thích, phạm vi và giới hạn; từ chối gói thiếu trường bắt buộc.
+- Lưu ví dụ, kiến thức tiền đề, câu hỏi/đáp án tự kiểm tra, nguồn tham khảo, provenance và phiên bản engine.
+- ID ổn định giúp nạp lặp không tạo bản sao; bản ghi có sẵn không bị ghi đè.
+- Mọi mục mới bắt đầu ở trạng thái `unverified`; phải đối chiếu nguồn độc lập trước khi đánh dấu đã kiểm chứng.
+- Gói đầu tiên `knowledge/seed-foundations-v1.json` có 24 đơn vị thuộc 12 lĩnh vực: toán/logic, vật lý/hóa học, sinh học/thần kinh, ngôn ngữ, lập trình, AI, kinh tế/tài chính, lịch sử/địa lý, tâm lý, triết học/tư duy phản biện, phương pháp khoa học và giải quyết vấn đề/sáng tạo.
+- Nút **Nạp bộ kiến thức nền tảng** tải gói tĩnh từ repository và hợp nhất vào kho hiện tại; không tạo database hoặc ứng dụng mới.
+
+Đây là chưng cất nội dung thành tri thức có cấu trúc để truy xuất và tự kiểm tra, **không phải huấn luyện trọng số mô hình**. Nguồn trong gói đầu tiên là chỉ dẫn/tài liệu giáo trình theo lĩnh vực, chưa phải trích dẫn ấn bản cụ thể; vì vậy mọi mục đều chưa kiểm chứng. Engine chưa hiểu ngữ nghĩa sâu và câu hỏi tự kiểm tra hiện được lưu làm curriculum, chưa có bộ chấm tự động.
