@@ -1,8 +1,8 @@
 {
   "packageId": "universal-foundations-2026-02",
   "title": "Giáo trình nền tảng liên ngành — mở rộng",
-  "description": "48 đơn vị kiến thức thuộc 12 lĩnh vực. Gói gồm 24 đơn vị nhập môn và 24 đơn vị mở rộng; nội dung do AI biên soạn, cần đối chiếu nguồn chuyên ngành trước khi xác thực.",
-  "version": 2,
+  "description": "48 đơn vị kiến thức thuộc 12 lĩnh vực. Mỗi mục có liên kết tham khảo cụ thể; việc gắn liên kết không đồng nghĩa nội dung đã được đối chiếu hoặc xác minh. Mọi mục vẫn ở trạng thái chưa kiểm chứng.",
+  "version": 3,
   "items": [
     {
       "id": "logic-propositions",
@@ -28,6 +28,15 @@
       ],
       "sources": [
         "Giáo trình logic hình thức nhập môn; cần bổ sung tài liệu cụ thể khi thẩm định."
+      ],
+      "sourceRefs": [
+        {
+          "title": "forall x: Calgary — Open Logic Project",
+          "url": "https://forallx.openlogicproject.org/",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -54,6 +63,22 @@
       ],
       "sources": [
         "Tài liệu xác suất thống kê nhập môn."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Introduction to Probability and Inductive Logic — Cambridge University Press",
+          "url": "https://www.cambridge.org/highereducation/books/an-introduction-to-probability-and-inductive-logic/EA38518337057366AD690C789DD546B8",
+          "sourceType": "academic-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        },
+        {
+          "title": "Introductory Statistics — OpenStax",
+          "url": "https://openstax.org/books/introductory-statistics/pages/1-introduction",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -81,6 +106,15 @@
       ],
       "sources": [
         "Giáo trình vật lý đại cương — cơ học."
+      ],
+      "sourceRefs": [
+        {
+          "title": "5.1 Forces — University Physics Volume 1, OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/5-1-forces",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -107,6 +141,15 @@
       ],
       "sources": [
         "Giáo trình hóa học đại cương."
+      ],
+      "sourceRefs": [
+        {
+          "title": "4.3 Reaction Stoichiometry — Chemistry 2e, OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -133,6 +176,15 @@
       ],
       "sources": [
         "Giáo trình sinh học tế bào."
+      ],
+      "sourceRefs": [
+        {
+          "title": "4.1 Studying Cells — Biology 2e, OpenStax",
+          "url": "https://openstax.org/books/biology-2e/pages/4-1-studying-cells",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -159,6 +211,15 @@
       ],
       "sources": [
         "Giáo trình khoa học thần kinh nhập môn."
+      ],
+      "sourceRefs": [
+        {
+          "title": "8.1 How Memory Functions — Psychology 2e, OpenStax (related context)",
+          "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -185,6 +246,15 @@
       ],
       "sources": [
         "Giáo trình ngôn ngữ học đại cương."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Pragmatics — Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/pragmatics/",
+          "sourceType": "academic-reference",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -211,6 +281,15 @@
       ],
       "sources": [
         "Tài liệu ngữ nghĩa học và xử lý ngôn ngữ tự nhiên."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Pragmatics — Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/pragmatics/",
+          "sourceType": "academic-reference",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -237,6 +316,15 @@
       ],
       "sources": [
         "Giáo trình khoa học máy tính và kỹ nghệ phần mềm."
+      ],
+      "sourceRefs": [
+        {
+          "title": "The Python Tutorial — Python Documentation",
+          "url": "https://docs.python.org/3/tutorial/",
+          "sourceType": "official-documentation",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -264,6 +352,15 @@
       ],
       "sources": [
         "Tài liệu kiểm thử phần mềm."
+      ],
+      "sourceRefs": [
+        {
+          "title": "The Practical Test Pyramid — Martin Fowler",
+          "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+          "sourceType": "technical-reference",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -290,6 +387,22 @@
       ],
       "sources": [
         "Tài liệu học máy và hệ thống truy xuất tăng cường."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+          "url": "https://arxiv.org/abs/2005.11401",
+          "sourceType": "research-paper",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        },
+        {
+          "title": "Machine Learning Crash Course — Google for Developers",
+          "url": "https://developers.google.com/machine-learning/crash-course",
+          "sourceType": "official-training",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -316,6 +429,15 @@
       ],
       "sources": [
         "Tài liệu đánh giá học máy."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Overfitting — Machine Learning Crash Course, Google",
+          "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+          "sourceType": "official-training",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -342,6 +464,15 @@
       ],
       "sources": [
         "Giáo trình kinh tế học vi mô."
+      ],
+      "sourceRefs": [
+        {
+          "title": "2.1 How Individuals Make Choices Based on Their Budget Constraint — OpenStax",
+          "url": "https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -368,6 +499,15 @@
       ],
       "sources": [
         "Giáo trình tài chính và quản trị rủi ro."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Introductory Statistics — OpenStax",
+          "url": "https://openstax.org/books/introductory-statistics/pages/1-introduction",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -394,6 +534,15 @@
       ],
       "sources": [
         "Phương pháp nghiên cứu lịch sử."
+      ],
+      "sourceRefs": [
+        {
+          "title": "History in the Raw — U.S. National Archives",
+          "url": "https://www.archives.gov/education/history-in-the-raw.html",
+          "sourceType": "government-education",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -420,6 +569,15 @@
       ],
       "sources": [
         "Giáo trình địa lý bản đồ."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Topographic Mapping — U.S. Geological Survey",
+          "url": "https://www.usgs.gov/educational-resources/topographic-mapping",
+          "sourceType": "government-education",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -446,6 +604,15 @@
       ],
       "sources": [
         "Tài liệu tâm lý học nhận thức."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Chapter 7 Key Terms — Psychology 2e, OpenStax",
+          "url": "https://openstax.org/books/psychology-2e/pages/7-key-terms",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -472,6 +639,15 @@
       ],
       "sources": [
         "Nghiên cứu khoa học học tập và tâm lý giáo dục."
+      ],
+      "sourceRefs": [
+        {
+          "title": "8.4 Ways to Enhance Memory — Psychology 2e, OpenStax",
+          "url": "https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -498,6 +674,15 @@
       ],
       "sources": [
         "Giáo trình tư duy phản biện."
+      ],
+      "sourceRefs": [
+        {
+          "title": "forall x: Calgary — Open Logic Project",
+          "url": "https://forallx.openlogicproject.org/",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -524,6 +709,15 @@
       ],
       "sources": [
         "Triết học khoa học nhập môn."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Karl Popper — Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/popper/",
+          "sourceType": "academic-reference",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -550,6 +744,15 @@
       ],
       "sources": [
         "Phương pháp nghiên cứu khoa học."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Reproducibility and Replicability in Science — National Academies",
+          "url": "https://nap.nationalacademies.org/catalog/25303/reproducibility-and-replicability-in-science",
+          "sourceType": "research-report",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -576,6 +779,15 @@
       ],
       "sources": [
         "Giáo trình thống kê và suy luận nhân quả."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Causal Inference: What If — Hernán & Robins",
+          "url": "https://miguelhernan.org/whatifbook",
+          "sourceType": "academic-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -602,6 +814,15 @@
       ],
       "sources": [
         "Kỹ nghệ hệ thống và phương pháp giải quyết vấn đề."
+      ],
+      "sourceRefs": [
+        {
+          "title": "NASA Systems Engineering Handbook: Appendix",
+          "url": "https://www.nasa.gov/reference/system-engineering-handbook-appendix/",
+          "sourceType": "government-handbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -628,6 +849,15 @@
       ],
       "sources": [
         "Tài liệu thiết kế và tư duy sáng tạo."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Design Thinking Bootleg — Stanford d.school",
+          "url": "https://dschool.stanford.edu/tools/design-thinking-bootleg",
+          "sourceType": "academic-toolkit",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -653,6 +883,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "The Python Tutorial — Python Documentation",
+          "url": "https://docs.python.org/3/tutorial/",
+          "sourceType": "official-documentation",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -678,6 +917,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Tutorial — NetworkX Documentation",
+          "url": "https://networkx.org/documentation/stable/tutorial.html",
+          "sourceType": "official-documentation",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -703,6 +951,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Introductory Statistics — OpenStax",
+          "url": "https://openstax.org/books/introductory-statistics/pages/1-introduction",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -728,6 +985,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Preface / coverage — University Physics Volume 1, OpenStax",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/preface",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -753,6 +1019,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "13.2 Equilibrium Constants — Chemistry 2e, OpenStax",
+          "url": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -778,6 +1053,22 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "15.1 The Genetic Code — Biology 2e, OpenStax",
+          "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        },
+        {
+          "title": "16.1 Regulation of Gene Expression — Biology 2e",
+          "url": "https://openstax.org/books/biology-2e/pages/16-1-regulation-of-gene-expression",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -803,6 +1094,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "8.1 How Memory Functions — Psychology 2e, OpenStax",
+          "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -828,6 +1128,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Pragmatics — Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/pragmatics/",
+          "sourceType": "academic-reference",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -853,6 +1162,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Transactions — PostgreSQL Documentation",
+          "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
+          "sourceType": "official-documentation",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -878,6 +1196,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Authorization Cheat Sheet — OWASP",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+          "sourceType": "security-standard",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -903,6 +1230,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Machine Learning Crash Course — Google for Developers",
+          "url": "https://developers.google.com/machine-learning/crash-course",
+          "sourceType": "official-training",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -928,6 +1264,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Overfitting — Machine Learning Crash Course, Google",
+          "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
+          "sourceType": "official-training",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -953,6 +1298,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+          "url": "https://arxiv.org/abs/2005.11401",
+          "sourceType": "research-paper",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -978,6 +1332,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "2.1 Individual Choices and Opportunity Costs — OpenStax",
+          "url": "https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -1003,6 +1366,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Compound Interest Calculator — Investor.gov",
+          "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+          "sourceType": "government-tool",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -1028,6 +1400,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "History in the Raw — U.S. National Archives",
+          "url": "https://www.archives.gov/education/history-in-the-raw.html",
+          "sourceType": "government-education",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -1053,6 +1434,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Climate Education — NOAA",
+          "url": "https://www.noaa.gov/climate-education",
+          "sourceType": "government-education",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -1078,6 +1468,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "8.1 How Memory Functions — Psychology 2e, OpenStax",
+          "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -1103,6 +1502,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "8.4 Ways to Enhance Memory — Psychology 2e, OpenStax",
+          "url": "https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory",
+          "sourceType": "open-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -1128,6 +1536,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Virtue Ethics — Stanford Encyclopedia of Philosophy",
+          "url": "https://plato.stanford.edu/entries/ethics-virtue/",
+          "sourceType": "academic-reference",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -1153,6 +1570,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Reproducibility and Replicability in Science — National Academies",
+          "url": "https://nap.nationalacademies.org/catalog/25303/reproducibility-and-replicability-in-science",
+          "sourceType": "research-report",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -1178,6 +1604,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Causal Inference: What If — Hernán & Robins",
+          "url": "https://miguelhernan.org/whatifbook",
+          "sourceType": "academic-textbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -1203,6 +1638,15 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Systems Engineering Handbook: Appendix — NASA",
+          "url": "https://www.nasa.gov/reference/system-engineering-handbook-appendix/",
+          "sourceType": "government-handbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     },
     {
@@ -1228,7 +1672,26 @@
       ],
       "sources": [
         "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ],
+      "sourceRefs": [
+        {
+          "title": "Systems Engineering Handbook: Appendix — NASA",
+          "url": "https://www.nasa.gov/reference/system-engineering-handbook-appendix/",
+          "sourceType": "government-handbook",
+          "checkedAt": "2026-12-21",
+          "reviewStatus": "reference-only-not-content-verified"
+        }
       ]
     }
-  ]
+  ],
+  "sourcePolicy": {
+    "status": "reference-links-only",
+    "reviewStatus": "not-content-verified",
+    "verificationRequires": [
+      "Người rà soát mở và đối chiếu nội dung tại từng nguồn",
+      "Ghi rõ reviewer, thời điểm, phạm vi và bằng chứng",
+      "Chỉ nâng verificationState sau phê duyệt tường minh"
+    ],
+    "automaticVerification": false
+  }
 }
