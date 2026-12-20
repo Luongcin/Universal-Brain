@@ -134,7 +134,7 @@ Tệp `core/assessment-engine.js` chọn câu hỏi từ các bản ghi `questio
 - Tín hiệu bao phủ từ khóa chỉ để tham khảo, không phải chấm đúng/sai ngữ nghĩa. Người dùng tự đánh giá mức độ hiểu.
 - Có self-test cho tách câu hỏi/đáp án, tính tín hiệu, tạo bản ghi và thống kê.
 
-## Knowledge Graph Engine — mạng liên kết kiến thức (v1.0.0)
+## Knowledge Graph Engine — mạng liên kết kiến thức (v1.1.0)
 
 Tệp `core/knowledge-graph.js` tạo đồ thị từ bản ghi hiện có:
 - Dùng các tiền đề được khai báo để tìm liên kết prerequisite khi tên khớp với tiêu đề/chủ đề/khái niệm đã có.
