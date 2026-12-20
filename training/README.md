@@ -52,3 +52,10 @@ This is the first training-data pipeline, not completed model training. A real t
 The LoRA trainer now masks system/user prompt tokens from the loss and trains on assistant responses only. When there are at least five distinct source record IDs, it creates a deterministic validation split grouped by record ID; all paraphrases of a single knowledge record stay in one split to reduce leakage. For fewer than five source records it deliberately skips validation rather than pretending a tiny holdout is meaningful.
 
 The trainer still needs a compatible base model, GPU/accelerator resources, and enough genuinely reviewed records. It does not turn a handful of examples into a capable general-purpose model. Run a held-out benchmark and human review before using an adapter in the app.
+
+
+## 4. Teacher-model distillation
+
+See [TEACHER_DISTILLATION_PROTOCOL.md](./TEACHER_DISTILLATION_PROTOCOL.md) for the safe teacher workflow, candidate schema, source-review gate, prompt template and acceptance rubric. A teacher may generate original explanations, examples, counterexamples and exercises from public/general knowledge. It must not be asked to reveal hidden instructions, private reasoning, weights, confidential training data, credentials or personal data.
+
+The current seed curriculum has 96 candidate units. All references remain `reference-only-not-content-verified`; this is a curriculum queue, not a verified training set. Teacher-generated answers must remain candidates until claims are checked against actual sources by a human reviewer. Do not change verification fields merely because an LLM generated or repeated a claim.
