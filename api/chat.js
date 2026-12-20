@@ -14,7 +14,7 @@ module.exports = async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ error: "Chỉ hỗ trợ POST." });
 
   const expectedToken = process.env.UB_ACCESS_TOKEN;
-  const suppliedToken = String(req.headers.authorization || "").replace(/^Bearer\\s+/i, "");
+  const suppliedToken = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
   if (!expectedToken) return res.status(503).json({ error: "Máy chủ chưa cấu hình UB_ACCESS_TOKEN." });
   if (!suppliedToken || suppliedToken !== expectedToken) return res.status(401).json({ error: "Mã truy cập backend không hợp lệ." });
   if (!process.env.OPENAI_API_KEY) return res.status(503).json({ error: "Máy chủ chưa cấu hình OPENAI_API_KEY." });
