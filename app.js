@@ -10,6 +10,17 @@ function ready(){if(db)return Promise.resolve(db);if(!dbReady)dbReady=openDB().c
 function transact(mode,action){return ready().then(database=>new Promise((resolve,reject)=>{let tx;try{tx=database.transaction(STORE,mode);const req=action(tx.objectStore(STORE));let result;req.onsuccess=()=>{result=req.result;};req.onerror=()=>reject(req.error||Error("Thao tác cơ sở dữ liệu thất bại."));tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error||Error("Không thể hoàn tất giao dịch lưu dữ liệu."));tx.onabort=()=>reject(tx.error||Error("Giao dịch đã bị hủy."));}catch(e){reject(e);}}));}
 async function all(){return transact("readonly",s=>s.getAll());}
 async function put(record){return transact("readwrite",s=>s.put(record));}
+async function putMany(records){
+ const batch=Array.isArray(records)?records:[];
+ if(!batch.length)return 0;
+ return ready().then(database=>new Promise((resolve,reject)=>{
+  const tx=database.transaction(STORE,"readwrite"),store=tx.objectStore(STORE);
+  for(const record of batch)store.add(record);
+  tx.oncomplete=()=>resolve(batch.length);
+  tx.onerror=()=>reject(tx.error||Error("Không thể nhập lô dữ liệu."));
+  tx.onabort=()=>reject(tx.error||Error("Giao dịch nhập dữ liệu đã bị hủy."));
+ }));
+}
 async function remove(id){return transact("readwrite",s=>s.delete(id));}
 function normalize(s){return String(s||"").toLocaleLowerCase("vi").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
 function tokens(s){return [...new Set(normalize(s).split(/[^a-z0-9]+/).filter(x=>x.length>1))];}
@@ -98,8 +109,32 @@ $("thinkBtn").onclick=async()=>{
 $("savePredictionBtn").onclick=async()=>{const btn=$("savePredictionBtn");btn.disabled=true;try{const rec=window.UniversalBrainPrediction.createPrediction({id:uid(),goal:$("predictionGoal").value,expected:$("predictionExpected").value,criterion:$("predictionCriterion").value,category:$("predictionCategory").value,source:$("predictionSource").value});await put(rec);$("predictionGoal").value=$("predictionExpected").value=$("predictionCriterion").value=$("predictionSource").value="";await refresh();say("predictionStatus","Đã lưu dự đoán ở trạng thái chờ. Kết quả chưa được ghi trước.");}catch(e){say("predictionStatus","Không lưu được dự đoán: "+e.message);}finally{btn.disabled=false;}};
 $("saveOutcomeBtn").onclick=async()=>{const btn=$("saveOutcomeBtn");btn.disabled=true;try{const rows=await all(),id=$("predictionSelect").value,p=rows.find(r=>r.id===id&&r.type==="prediction");if(!p)throw Error("Hãy chọn một dự đoán đang chờ.");if(rows.some(r=>r.type==="outcome"&&r.outcome&&r.outcome.predictionId===id))throw Error("Dự đoán này đã được đánh giá.");const rec=window.UniversalBrainPrediction.createOutcome({id:uid(),prediction:p,observed:$("observedOutcome").value,status:$("outcomeStatus").value,evidence:$("outcomeEvidence").value});await put(rec);$("observedOutcome").value=$("outcomeEvidence").value="";await refresh();say("predictionStatus","Đã lưu kết quả riêng và liên kết với dự đoán gốc.");}catch(e){say("predictionStatus","Không lưu được kết quả: "+e.message);}finally{btn.disabled=false;}};
 $("searchInput").oninput=async()=>{try{render(await all());}catch(e){say("status","Lỗi đọc bộ nhớ: "+e.message);}};$("filterType").onchange=async()=>{try{render(await all());}catch(e){say("status","Lỗi đọc bộ nhớ: "+e.message);}};
-$("exportBtn").onclick=async()=>{try{const payload={app:"Universal Brain",edition:"Core",schemaVersion:2,exportedAt:new Date().toISOString(),database:DB_NAME,records:await all()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="universal-brain-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);say("status","Đã xuất bản sao lưu. Hãy lưu file ngoài trình duyệt.");}catch(e){say("status","Không thể xuất bản sao lưu: "+e.message);}};
-$("importFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text()),rows=Array.isArray(parsed)?parsed:parsed.records;if(!Array.isArray(rows))throw Error("File không có mảng records.");let count=0;for(const old of rows){if(!old||typeof old!=="object")continue;const id=String(old.id||uid()),type=labels[old.type]?old.type:"memory";const record={...old,id,type,title:String(old.title||old.lesson||""),content:String(old.content||old.text||old.lesson||old.source||""),evidence:String(old.evidence||""),confidence:old.confidence||"unverified",createdAt:Number(old.createdAt)||Date.now(),updatedAt:Number(old.updatedAt)||Number(old.createdAt)||Date.now(),schemaVersion:2};await put(record);count++;}await refresh();say("status","Đã hợp nhất "+count+" bản ghi. ID cũ được giữ nếu có; dữ liệu trùng ID được cập nhật.");}catch(err){say("status","Không thể nhập JSON: "+err.message);}finally{e.target.value="";}};
+$("exportBtn").onclick=async()=>{try{const records=await all();const payload={app:"Universal Brain",edition:"Core",formatVersion:1,schemaVersion:DB_VERSION,recordCount:records.length,exportedAt:new Date().toISOString(),database:DB_NAME,records};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="universal-brain-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);say("status","Đã xuất bản sao lưu. Hãy lưu file ngoài trình duyệt.");}catch(e){say("status","Không thể xuất bản sao lưu: "+e.message);}};
+$("importFile").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  if(file.size>20*1024*1024)throw Error("File vượt giới hạn 20 MB.");
+  const parsed=JSON.parse(await file.text()),rows=Array.isArray(parsed)?parsed:parsed.records;
+  if(!Array.isArray(rows))throw Error("File không có mảng records.");
+  if(rows.length>10000)throw Error("File vượt giới hạn 10.000 bản ghi.");
+  const current=await all(),known=new Set(current.map(r=>r.id)),seen=new Set(),batch=[];
+  for(const old of rows){
+   if(!old||typeof old!=="object"||Array.isArray(old))continue;
+   const id=String(old.id||uid()),type=String(old.type||"memory");
+   if(!labels[type])throw Error("Loại bản ghi không được hỗ trợ: "+type);
+   if(known.has(id)||seen.has(id))continue;
+   const content=String(old.content||old.text||old.lesson||old.source||"").trim();
+   if(!content)continue;
+   const conf=["unverified","partial","verified"].includes(old.confidence)?old.confidence:"unverified";
+   const created=Number(old.createdAt)||Date.now();
+   batch.push({...old,id,type,title:String(old.title||old.lesson||""),content,evidence:String(old.evidence||""),confidence:conf,createdAt:created,updatedAt:Number(old.updatedAt)||created,schemaVersion:2});
+   seen.add(id);
+  }
+  await putMany(batch);await refresh();
+  say("status","Đã nhập thêm "+batch.length+" bản ghi mới; bỏ qua "+(rows.length-batch.length)+" mục trùng hoặc không hợp lệ. Bản ghi đang có không bị ghi đè.");
+ }catch(err){say("status","Không thể nhập JSON: "+err.message);}
+ finally{e.target.value="";}
+};
 async function seedStarterKnowledge(){
  const existing=await all();
  const existingIds=new Set(existing.map(record=>record.id));
@@ -234,7 +269,7 @@ function getAiEndpoint(){ return (localStorage.getItem(AI_ENDPOINT_KEY) || "").t
 function initAiSettings(){
   const field=$("aiEndpoint"), saved=getAiEndpoint();
   if(field) field.value=saved;
-  $("aiAccessToken").value=localStorage.getItem(AI_TOKEN_KEY)||"";
+  $("aiAccessToken").value=sessionStorage.getItem(AI_TOKEN_KEY)||"";
   if(saved) say("aiConnectionStatus","Đã lưu backend. Gửi tin nhắn để kiểm tra kết nối.");
   $("saveAiEndpoint").onclick=()=>{
     let value=field.value.trim();
@@ -244,8 +279,8 @@ function initAiSettings(){
     if(value&&!valid){ say("aiConnectionStatus","Địa chỉ phải có dạng https://ten-du-an.vercel.app/api/chat"); return; }
     const token=$("aiAccessToken").value.trim();
     if(value&&!token){ say("aiConnectionStatus","Hãy nhập mã truy cập trùng với UB_ACCESS_TOKEN trên Vercel."); return; }
-    if(value){ localStorage.setItem(AI_ENDPOINT_KEY,value); localStorage.setItem(AI_TOKEN_KEY,token); }
-    else { localStorage.removeItem(AI_ENDPOINT_KEY); localStorage.removeItem(AI_TOKEN_KEY); }
+    if(value){ localStorage.setItem(AI_ENDPOINT_KEY,value); sessionStorage.setItem(AI_TOKEN_KEY,token); }
+    else { localStorage.removeItem(AI_ENDPOINT_KEY); sessionStorage.removeItem(AI_TOKEN_KEY); }
     say("aiConnectionStatus",value?"Đã lưu cấu hình backend trên thiết bị.":"Đã xóa cấu hình backend.");
   };
 }
@@ -259,7 +294,7 @@ async function callRemoteModel(query,rows){
   const history=(await all()).filter(r=>r.type==="conversation"&&r.threadId===currentThread)
     .sort((a,b)=>a.createdAt-b.createdAt).slice(-17,-1)
     .map(r=>({role:r.role,content:r.content}));
-  const token=localStorage.getItem(AI_TOKEN_KEY)||"";
+  const token=sessionStorage.getItem(AI_TOKEN_KEY)||"";
   const response=await fetch(endpoint,{
     method:"POST",
     headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
@@ -271,6 +306,20 @@ async function callRemoteModel(query,rows){
   return data.reply;
 }
 initAiSettings();
+
+// Installable/offline shell. User records remain in the same on-device IndexedDB.
+function initOfflineSupport(){
+ const state=$("runtimeStatus");
+ const update=()=>{if(state)state.textContent=navigator.onLine?"Đang trực tuyến · bộ nhớ lưu trên thiết bị":"Ngoại tuyến · ứng dụng dùng dữ liệu đã lưu trên thiết bị";};
+ window.addEventListener("online",update);window.addEventListener("offline",update);update();
+ if("storage" in navigator&&navigator.storage&&navigator.storage.persist){
+  navigator.storage.persist().then(granted=>{if(state&&granted)state.textContent+=" · đã yêu cầu bảo vệ lưu trữ";}).catch(()=>{});
+ }
+ if("serviceWorker" in navigator&&location.protocol==="https:"){
+  navigator.serviceWorker.register("./sw.js",{scope:"./"}).then(()=>{if(state)state.textContent+=" · hỗ trợ ngoại tuyến";}).catch(()=>{if(state)state.textContent+=" · chưa bật cache ngoại tuyến";});
+ }
+}
+initOfflineSupport();
 
 /* Chat-first interface: remote AI when configured, local memory fallback otherwise. */
 let currentThread=localStorage.getItem("ub-current-thread")||uid();
