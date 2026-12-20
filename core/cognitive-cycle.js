@@ -1,29 +1,59 @@
-/* Universal Brain — Unified Cognitive Cycle v1.0.0 */
+/* Universal Brain — Unified Cognitive Cycle v1.1.0 */
 (function(root){
-"use strict";
-const text=v=>String(v==null?"":v).trim();
-function run(query,records,options){
- const q=text(query),rows=Array.isArray(records)?records:[],opts=options||{};if(!q)throw Error("Cần có đầu vào cho vòng nhận thức.");
- const limit=Math.max(1,Math.min(10,Number(opts.limit)||6)),core=root.UniversalBrainCore;if(!core)throw Error("Lõi nhận thức chưa tải.");
- const cognition=core.process(q,rows,{limit,now:opts.now});
- const world=root.UniversalBrainWorld?root.UniversalBrainWorld.analyze(q,rows):null,graph=root.UniversalBrainGraph?root.UniversalBrainGraph.build(rows):null;
- const evidence=root.UniversalBrainEvidence?root.UniversalBrainEvidence.review(q,cognition.retrieved,rows):null,evidenceAudit=root.UniversalBrainEvidence?root.UniversalBrainEvidence.audit(rows):null;
- const learning=root.UniversalBrainLearning?root.UniversalBrainLearning.analyze(rows):null,plan=root.UniversalBrainPlanning?root.UniversalBrainPlanning.plan(q,rows):null;
- const assessment=root.UniversalBrainAssessment?root.UniversalBrainAssessment.summarize(rows,Number(opts.now)||Date.now()):null;
- const stages=[{name:"input",status:"complete"},{name:"memory-retrieval",status:cognition.retrieved.length?"complete":"insufficient"},{name:"associations",status:"complete"},{name:"evidence-review",status:evidence?"complete":"unavailable"},{name:"world-model",status:world?"complete":"unavailable"},{name:"learning-analysis",status:learning?"complete":"unavailable"},{name:"planning",status:plan?"draft-only":"unavailable"},{name:"evaluation",status:assessment?"complete":"unavailable"}],nextActions=[];
- if(!cognition.retrieved.length)nextActions.push("Bổ sung dữ liệu hoặc nguồn liên quan cho câu hỏi này.");
- if(evidence&&evidence.summary.withoutEvidence)nextActions.push("Tìm và lưu nguồn cụ thể cho các bản ghi liên quan đang thiếu bằng chứng.");
- if(evidence&&evidence.summary.explicitConflictFlags)nextActions.push("Đọc hai phía của các liên kết mâu thuẫn đã khai báo trước khi kết luận.");
- if(graph&&graph.auditSummary&&graph.auditSummary.unresolvedPrerequisites)nextActions.push("Rà soát tiền đề chưa khớp bản ghi kiến thức.");
- if(graph&&graph.auditSummary&&graph.auditSummary.missingAssessment)nextActions.push("Tạo câu hỏi kiểm tra cho kiến thức chưa có bài luyện tập.");
- if(assessment&&assessment.needsReview)nextActions.push("Ưu tiên ôn lại câu hỏi có tự đánh giá cần ôn hoặc tín hiệu bao phủ thấp.");
- if(!nextActions.length)nextActions.push("Đối chiếu nội dung với nguồn độc lập và kiểm tra phạm vi áp dụng.");
- const status=!cognition.retrieved.length?"insufficient-memory":(evidence&&(evidence.summary.withoutEvidence||evidence.summary.explicitConflictFlags)||cognition.reflection.confidence!=="moderate")?"review-required":"ready-for-human-review";
- return {version:"1.0.0",input:q,createdAt:Number(opts.now)||Date.now(),status,stages,cognition,world,graph,evidence,evidenceAudit,learning,plan,assessment,nextActions,warning:"Vòng nhận thức điều phối thuật toán cục bộ có giới hạn; không có xác minh web, hiểu ngữ nghĩa tổng quát, suy luận nhân quả hoặc hành động tự động."};
-}
-function selfTest(){
- const rows=[{id:"k1",type:"knowledge",title:"Bộ nhớ thống nhất",content:"Lưu ký ức và tri thức",evidence:"Tài liệu thiết kế",confidence:"verified",createdAt:1,links:[]}],r=run("bộ nhớ thống nhất",rows,{now:100});
- return [{name:"Điều phối truy xuất và phản tư",ok:!!r.cognition&&r.cognition.retrieved.length>0},{name:"Tích hợp rà soát bằng chứng",ok:!!r.evidence&&r.evidence.summary.retrieved>0},{name:"Có trạng thái minh bạch",ok:["insufficient-memory","review-required","ready-for-human-review"].includes(r.status)},{name:"Có các giai đoạn và hành động tiếp theo",ok:r.stages.length===8&&r.nextActions.length>0},{name:"Không tuyên bố tự xác minh hoặc tự thực thi",ok:r.warning.includes("không có xác minh web")&&r.plan&&r.plan.requiresApproval===true}];
-}
-root.UniversalBrainCycle=Object.freeze({VERSION:"1.0.0",run,selfTest});
+ "use strict";
+ const text=v=>String(v==null?"":v).trim();
+ function run(query,records,options){
+  const q=text(query),rows=Array.isArray(records)?records:[],opts=options||{};if(!q)throw Error("Cần có đầu vào cho vòng nhận thức.");
+  const platform=root.UniversalBrainPlatform?root.UniversalBrainPlatform.profile(opts.environment||root):{tier:"balanced",limits:{retrievalLimit:8,maxCandidates:3500,maxGraphNodes:150,maxReasoningNodes:48,maxConsolidationDocuments:550,maxCandidatePairs:9000}};
+  const budget=platform.limits||{},limit=Math.max(1,Math.min(Number(opts.limit)||budget.retrievalLimit||8,budget.retrievalLimit||8)),core=root.UniversalBrainCore;if(!core)throw Error("Lõi nhận thức chưa tải.");
+  const cognition=core.process(q,rows,{limit,now:opts.now,maxCandidates:budget.maxCandidates});
+  const world=root.UniversalBrainWorld?root.UniversalBrainWorld.analyze(q,rows,{limit,maxCandidates:budget.maxCandidates,maxNodes:budget.maxGraphNodes,maxReasoningNodes:budget.maxReasoningNodes}):null;
+  const graph=root.UniversalBrainGraph?root.UniversalBrainGraph.build(rows):null;
+  const evidence=root.UniversalBrainEvidence?root.UniversalBrainEvidence.review(q,cognition.retrieved,rows):null;
+  const evidenceAudit=root.UniversalBrainEvidence?root.UniversalBrainEvidence.audit(rows):null;
+  const learning=root.UniversalBrainLearning?root.UniversalBrainLearning.analyze(rows):null;
+  const plan=root.UniversalBrainPlanning?root.UniversalBrainPlanning.plan(q,rows):null;
+  const assessment=root.UniversalBrainAssessment?root.UniversalBrainAssessment.summarize(rows,Number(opts.now)||Date.now()):null;
+  const experience=root.UniversalBrainExperience?root.UniversalBrainExperience.summarize(rows):null;
+  const reasoning=world&&world.reasoning?world.reasoning:null;
+  const metacognition=root.UniversalBrainMetacognition?root.UniversalBrainMetacognition.analyze({cognition,evidence,reasoning,feedback:experience}):null;
+  const stages=[
+   {name:"input",status:"complete"},
+   {name:"memory-retrieval",status:cognition.retrieved.length?"complete":"insufficient"},
+   {name:"associations",status:"complete"},
+   {name:"evidence-review",status:evidence?"complete":"unavailable"},
+   {name:"world-model-and-reasoning",status:world?"complete":"unavailable"},
+   {name:"learning-analysis",status:learning?"complete":"unavailable"},
+   {name:"experience-feedback",status:experience?"complete":"unavailable"},
+   {name:"metacognition",status:metacognition?"complete":"unavailable"},
+   {name:"planning",status:plan?"draft-only":"unavailable"},
+   {name:"evaluation",status:assessment?"complete":"unavailable"}
+  ];
+  const nextActions=[];
+  if(!cognition.retrieved.length)nextActions.push("Bổ sung dữ liệu hoặc nguồn liên quan; thử cách diễn đạt khác hoặc làm rõ câu hỏi.");
+  if(evidence&&evidence.summary.withoutEvidence)nextActions.push("Tìm và lưu nguồn cụ thể cho các bản ghi liên quan đang thiếu bằng chứng.");
+  if(evidence&&evidence.summary.explicitConflictFlags)nextActions.push("Đọc hai phía của các liên kết mâu thuẫn đã khai báo trước khi kết luận.");
+  if(reasoning&&reasoning.contradicting.length)nextActions.push("So sánh từng bản ghi ủng hộ và phản bác theo điều kiện, thời điểm và phạm vi.");
+  if(graph&&graph.auditSummary&&graph.auditSummary.unresolvedPrerequisites)nextActions.push("Rà soát tiền đề chưa khớp bản ghi kiến thức.");
+  if(graph&&graph.auditSummary&&graph.auditSummary.missingAssessment)nextActions.push("Tạo câu hỏi kiểm tra cho kiến thức chưa có bài luyện tập.");
+  if(assessment&&assessment.needsReview)nextActions.push("Ưu tiên ôn lại câu hỏi có tự đánh giá cần ôn hoặc tín hiệu bao phủ thấp.");
+  if(metacognition)for(const item of metacognition.strategies.slice(0,3))if(!nextActions.some(s=>s===item.action))nextActions.push(item.action);
+  if(!nextActions.length)nextActions.push("Đối chiếu nội dung với nguồn độc lập và kiểm tra phạm vi áp dụng.");
+  const status=!cognition.retrieved.length?"insufficient-memory":(evidence&&(evidence.summary.withoutEvidence||evidence.summary.explicitConflictFlags)||cognition.reflection.confidence!=="moderate")?"review-required":"ready-for-human-review";
+  return {version:"1.1.0",input:q,createdAt:Number(opts.now)||Date.now(),status,stages,cognition,world,graph,evidence,evidenceAudit,learning,experience,metacognition,plan,assessment,platform,nextActions,warning:"Vòng nhận thức điều phối thuật toán cục bộ có giới hạn; không có xác minh web, hiểu ngữ nghĩa tổng quát, suy luận nhân quả hoặc hành động tự động."};
+ }
+ function selfTest(){
+  const rows=[{id:"k1",type:"knowledge",title:"Bộ nhớ thống nhất",content:"Lưu ký ức và tri thức",evidence:"Tài liệu thiết kế",confidence:"verified",createdAt:1,links:[]}],r=run("bộ nhớ thống nhất",rows,{now:100,environment:{navigator:{deviceMemory:2,hardwareConcurrency:2,maxTouchPoints:1}}});
+  return [
+   {name:"Điều phối truy xuất và phản tư",ok:!!r.cognition&&r.cognition.retrieved.length>0},
+   {name:"Tích hợp rà soát bằng chứng",ok:!!r.evidence&&r.evidence.summary.retrieved>0},
+   {name:"Có trạng thái minh bạch",ok:["insufficient-memory","review-required","ready-for-human-review"].includes(r.status)},
+   {name:"Có đủ các giai đoạn nhận thức",ok:r.stages.length===10&&r.stages.some(s=>s.name==="metacognition")},
+   {name:"Có mô hình thế giới và reasoning",ok:!!r.world&&!!r.world.reasoning&&r.world.reasoning.verdict==="undetermined"},
+   {name:"Có chiến lược tự đánh giá",ok:!!r.metacognition&&r.metacognition.strategies.length>0},
+   {name:"Thích nghi ngân sách phần cứng",ok:r.platform.tier==="conservative"&&r.platform.limits.maxCandidates<3500},
+   {name:"Không tuyên bố tự xác minh hoặc tự thực thi",ok:r.warning.includes("không có xác minh web")&&r.plan&&r.plan.requiresApproval===true}
+  ];
+ }
+ root.UniversalBrainCycle=Object.freeze({VERSION:"1.1.0",run,selfTest});
 })(typeof window!=="undefined"?window:globalThis);

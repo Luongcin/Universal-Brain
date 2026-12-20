@@ -224,3 +224,16 @@ Giao diện cũng hiển thị trạng thái persistent storage (nếu trình du
 ### Cấu hình rate limit cho AI gateway
 
 Tạo một database Redis tương thích Upstash REST và đặt hai secret `UPSTASH_REDIS_REST_URL` và `UPSTASH_REDIS_REST_TOKEN` trong project Vercel. Có thể tùy chỉnh giới hạn bằng `UB_RATE_LIMIT_MAX` và `UB_RATE_LIMIT_WINDOW_SECONDS`. Gateway dùng HMAC để tạo khóa giới hạn từ địa chỉ IP; không ghi địa chỉ IP nguyên bản vào Redis. Nếu Redis chưa cấu hình, bị lỗi hoặc timeout, gateway trả HTTP 503 và không gọi nhà cung cấp AI (fail-closed). Đây là giới hạn theo IP, không thay thế hệ thống tài khoản/người dùng riêng.
+
+## Sáu lớp hoàn thiện vòng đời nhận thức — v1.2.0
+
+1. **Truy xuất bộ nhớ theo ngữ cảnh:** BM25 xếp hạng tiêu đề, nội dung, thẻ và trường nguồn; hỗ trợ lọc loại, ngữ cảnh phụ và giới hạn ứng viên theo thiết bị. Điểm liên quan không phải độ đúng hoặc xác suất.
+2. **Học từ trải nghiệm:** phản hồi tương tự được gom thành cụm; khi có ít nhất hai phản hồi và tín hiệu chưa đúng trội hơn, hệ thống tạo bài học đề xuất. Bài học lưu riêng ở trạng thái chưa kiểm chứng, có liên kết về episode gốc và cần người dùng duyệt.
+3. **Mô hình thế giới và suy luận có giới hạn:** mở rộng đồ thị tối đa hai bước, tách liên kết ủng hộ, phản bác và liên quan; hiển thị nguồn thiếu, đường liên kết và kế hoạch kiểm tra. Kết luận vẫn là chưa xác định; không suy ra quan hệ nhân quả.
+4. **Siêu nhận thức:** nhận diện truy xuất yếu, thiếu nguồn, mâu thuẫn, ký ức chưa kiểm chứng và phản hồi tiêu cực lặp lại; đề xuất chiến lược có thể đảo ngược. Không tự sửa ký ức, độ tin cậy hoặc trọng số mô hình.
+5. **Củng cố và ôn tập:** tìm cặp có thể trùng bằng chỉ mục từ khóa và giới hạn số cặp so sánh; tạo đề xuất ôn tập khi assessment đến hạn. Ký ức nguồn không bị gộp hoặc xóa tự động.
+6. **Riêng tư, phục hồi và thích nghi thiết bị:** bộ điều hợp chọn ngân sách truy xuất/đồ thị/củng cố theo thông số phần cứng trình duyệt có thể quan sát; không tạo định danh thiết bị. Backup có thể mã hóa AES-256-GCM với khóa dẫn xuất PBKDF2-SHA-256; checksum được xác minh sau giải mã. Nhập vẫn chỉ thêm ID mới vào cùng IndexedDB. Chuyển thiết bị hiện thực hiện bằng sao lưu/khôi phục; chưa có đồng bộ nhiều thiết bị.
+
+### Ranh giới quan trọng
+
+Các lớp trên làm vòng nhận thức thống nhất hơn và giới hạn khối lượng cho thiết bị yếu. Chúng **không** biến heuristic thành mô hình ngôn ngữ tổng quát, không tự xác minh nguồn, không đảm bảo trình duyệt không bị hệ điều hành dọn dữ liệu và không tạo đồng bộ đám mây. Backup mã hóa bảo vệ file khi lưu/chia sẻ; mất mật khẩu thì không thể giải mã. Hãy giữ bản sao lưu ở nơi an toàn ngoài điện thoại.

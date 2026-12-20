@@ -11,13 +11,16 @@ const read=p=>fs.readFileSync(path.join(root,p),"utf8");
 const context=vm.createContext({console,Date,Math,Set,Map,Array,Object,String,Number,RegExp,Error,JSON});
 context.window=context;context.globalThis=context;
 const modules=[
- "core/backup-engine.js","core/cognitive-core.js","core/learning-engine.js","core/world-model.js",
- "core/experience-loop.js","core/planning-engine.js","core/prediction-engine.js",
+ "core/backup-engine.js","core/retrieval-engine.js","core/platform-adapter.js","core/cognitive-core.js","core/learning-engine.js","core/world-model.js",
+ "core/experience-loop.js","core/metacognition-engine.js","core/planning-engine.js","core/prediction-engine.js",
  "core/memory-consolidation.js","core/knowledge-distillation.js",
  "core/assessment-engine.js","core/knowledge-graph.js","core/evidence-engine.js","core/cognitive-cycle.js","core/benchmark-engine.js"
 ];
 for(const file of modules)vm.runInContext(read(file),context,{filename:file});
 const engines=[
+ ["UniversalBrainRetrieval","Truy xuất BM25"],
+ ["UniversalBrainPlatform","Bộ điều hợp thiết bị"],
+ ["UniversalBrainMetacognition","Siêu nhận thức"],
  ["UniversalBrainCore","Lõi nhận thức"],
  ["UniversalBrainLearning","Học tập"],
  ["UniversalBrainWorld","Mô hình thế giới"],
@@ -154,16 +157,16 @@ test("unified cognitive cycle combines local stages and bounded next actions",()
  const result=cycle.run("bộ nhớ",rows,{now:100});
  assert.ok(result.cognition.retrieved.length);
  assert.ok(result.evidence&&result.world&&result.graph&&result.plan);
- assert.equal(result.stages.length,8);
+ assert.equal(result.stages.length,10);
  assert.ok(result.nextActions.length);
  assert.match(result.warning,/không có xác minh web/);
 });
 test("new cognitive modules are loaded and cached for offline use",()=>{
  const html=read("index.html"),sw=read("sw.js");
- for(const f of ["core/evidence-engine.js","core/cognitive-cycle.js","core/benchmark-engine.js"])assert.ok(html.includes(f),f+" missing from HTML");
- for(const f of ["./core/evidence-engine.js","./core/cognitive-cycle.js","./core/benchmark-engine.js"])assert.ok(sw.includes(f),f+" missing from offline cache");
+ for(const f of ["core/retrieval-engine.js","core/platform-adapter.js","core/metacognition-engine.js","core/evidence-engine.js","core/cognitive-cycle.js","core/benchmark-engine.js"])assert.ok(html.includes(f),f+" missing from HTML");
+ for(const f of ["./core/retrieval-engine.js","./core/platform-adapter.js","./core/metacognition-engine.js","./core/evidence-engine.js","./core/cognitive-cycle.js","./core/benchmark-engine.js"])assert.ok(sw.includes(f),f+" missing from offline cache");
  assert.match(html,/assessment-engine\.js\?v=20261221assessment2/);
- assert.match(sw,/ub-shell-v7/);
+ assert.match(sw,/ub-shell-v9/);
  assert.ok(sw.includes("./core/backup-engine.js"));
 });
 test("practice UI passes assessment history into adaptive scheduler",()=>{
@@ -190,4 +193,55 @@ test("benchmark questions are not imported by knowledge distillation",()=>{
  const ids=new Set(pkg.items.map(x=>x.id));
  for(const category of benchmark.categories)for(const item of category.items)assert.equal(ids.has(item.id),false);
  const source=read("app.js");assert.match(source,/type===\"benchmark_run\"/);
+});
+
+test("six completion layers are active in the same browser app",()=>{
+ const html=read("index.html"),app=read("app.js"),sw=read("sw.js");
+ for(const file of ["core/retrieval-engine.js","core/platform-adapter.js","core/metacognition-engine.js"])assert.ok(html.includes(file)&&sw.includes("./"+file),file+" must load and cache offline");
+ assert.match(app,/UniversalBrainExperience\.createLessonProposal/);
+ assert.match(app,/UniversalBrainMetacognition/);
+ assert.match(app,/UniversalBrainPlatform\.profile/);
+ assert.match(app,/UniversalBrainRetrieval\.retrieve/);
+ assert.match(app,/UniversalBrainConsolidation\.propose/);
+ assert.ok(html.includes('id="experienceProposals"'));
+ assert.ok(html.includes('id="deviceProfile"'));
+});
+test("encrypted backup round-trips and rejects wrong passphrases",async()=>{
+ const records=[{id:"private-1",type:"memory",title:"Private",content:"Nội dung riêng tư",confidence:"unverified"}];
+ const envelope=await backup.createEncryptedBackup(records,{crypto:webcrypto,database:"universal-brain-v03",schemaVersion:2,passphrase:"correct horse battery"});
+ assert.equal(envelope.encrypted,true);assert.equal(envelope.encryption.algorithm,"AES-256-GCM");
+ await assert.rejects(()=>backup.decryptBackup(envelope,"wrong password",{crypto:webcrypto}),/mật khẩu sai|thay đổi/i);
+ const payload=await backup.decryptBackup(envelope,"correct horse battery",{crypto:webcrypto});
+ const checked=await backup.validateBackup(payload,{crypto:webcrypto});
+ assert.equal(checked.integrity,"verified");assert.equal(checked.records[0].content,records[0].content);
+});
+test("BM25 retrieval excludes conversations and preserves provenance labels",()=>{
+ const rows=[{id:"a",type:"knowledge",title:"Bộ nhớ",content:"Lưu ký ức",evidence:"Nguồn A",confidence:"unverified"},{id:"b",type:"knowledge",title:"Trí tuệ nhân tạo",content:"Mô hình học máy",confidence:"verified"},{id:"c",type:"conversation",title:"Bộ nhớ",content:"private chat"}];
+ const direct=context.UniversalBrainRetrieval.retrieve("bộ nhớ",rows,{limit:5});
+ assert.ok(direct.length);assert.ok(direct.every(x=>x.type!=="conversation"&&x.retrievalMethod==="bm25"));
+ assert.equal(direct[0].id,"a");assert.equal(direct[0].retrievalMeta.hasEvidence,true);
+});
+test("world reasoning separates support and contradiction relations",()=>{
+ const rows=[{id:"a",type:"knowledge",title:"A",content:"nhiệt độ tốc độ phản ứng",links:[{id:"b",relation:"supports"}]},{id:"b",type:"knowledge",title:"B",content:"nhiệt độ tốc độ phản ứng",links:[{id:"a",relation:"possible_conflict"}]}];
+ const result=context.UniversalBrainWorld.reason("nhiệt độ tốc độ phản ứng",rows);
+ assert.ok(result.supporting.length>0);assert.ok(result.contradicting.length>0);assert.equal(result.verdict,"undetermined");
+});
+test("metacognition recommends review strategies without automatic changes",()=>{
+ const result=context.UniversalBrainMetacognition.analyze({cognition:{retrieved:[{relevance:.1,confidence:"unverified"}]},evidence:{summary:{withoutEvidence:1,explicitConflictFlags:1}},feedback:{incorrect:4,helpful:1}});
+ assert.ok(result.issues.some(x=>x.id==="conflicting-memory"));
+ assert.ok(result.strategies.some(x=>x.id==="feedback-review"));
+ assert.equal(result.governance.automaticChanges,0);
+});
+test("platform adapter creates bounded profiles without fingerprinting devices",()=>{
+ const low=context.UniversalBrainPlatform.profile({navigator:{deviceMemory:2,hardwareConcurrency:2,maxTouchPoints:5}});
+ const high=context.UniversalBrainPlatform.profile({navigator:{deviceMemory:16,hardwareConcurrency:12}});
+ assert.equal(low.tier,"conservative");assert.equal(high.tier,"high");
+ assert.ok(low.limits.maxCandidatePairs<high.limits.maxCandidatePairs);
+ assert.equal(low.deviceIdentity,"not-collected");assert.equal(low.crossDeviceSync,"not-configured");
+});
+test("consolidation search is bounded and adds due spaced-review proposals",()=>{
+ const rows=[{id:"q",type:"question",title:"Q",content:"CÂU HỎI: Q?\\nĐÁP ÁN KỲ VỌNG: A",links:[{id:"k",relation:"tests"}]},{id:"k",type:"knowledge",title:"K",content:"A"},{id:"a",type:"assessment",questionId:"q",nextReviewAt:10,createdAt:1},...Array.from({length:140},(_,i)=>({id:"x"+i,type:"knowledge",title:"Unique "+i,content:"Unrelated term "+i}))];
+ const report=context.UniversalBrainConsolidation.propose(rows,20,{maxDocuments:70,maxCandidatePairs:60});
+ assert.ok(report.proposals.some(p=>p.proposalKind==="spaced-review-due"));
+ assert.equal(report.stats.recordsConsidered,70);assert.equal(report.stats.truncated,true);
 });
