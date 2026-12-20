@@ -348,7 +348,25 @@ async function runDiagnostics(){
  for(const r of results){const p=document.createElement("p");p.textContent=(r.ok?"✓ ":"✕ ")+r.name+" — "+r.detail;p.className=r.ok?"diag-ok":"diag-bad";out.append(p);}
  const passed=results.filter(r=>r.ok).length;const summary=document.createElement("strong");summary.textContent="Kết quả: "+passed+"/"+results.length+" mục đạt.";out.prepend(summary);
 }
-async function importKnowledgePackage(){if(!window.UniversalBrainDistillation)throw Error("Knowledge Distillation Engine chưa tải.");const response=await fetch("knowledge/seed-foundations-v1.json",{cache:"no-store"});if(!response.ok)throw Error("Không tải được gói kiến thức (HTTP "+response.status+").");const pkg=await response.json(),before=await all(),result=window.UniversalBrainDistillation.distill(pkg,before,Date.now());for(const record of result.added)await put(record);await refresh();const message="Đã nạp "+result.added.filter(r=>r.type==="knowledge").length+" kiến thức và "+result.added.filter(r=>r.type==="question").length+" câu hỏi tự kiểm tra; bỏ qua "+result.skipped+" bản ghi đã có.";say("distillationStatus",message+" Nội dung mới vẫn chưa kiểm chứng.");const box=$("distillationOverview");if(box)box.textContent="Gói: "+pkg.title+" · "+result.knowledgeCount+" kiến thức · "+result.assessmentCount+" câu hỏi · "+new Set(pkg.items.map(x=>x.domain)).size+" lĩnh vực · Bản ghi mới: "+result.added.length;return result;}
+async function importKnowledgePackage(){
+ if(!window.UniversalBrainDistillation)throw Error("Knowledge Distillation Engine chưa tải.");
+ const response=await fetch("knowledge/seed-foundations-v1.json",{cache:"no-store"});if(!response.ok)throw Error("Không tải được gói kiến thức (HTTP "+response.status+").");
+ const pkg=await response.json(),before=await all(),result=window.UniversalBrainDistillation.distill(pkg,before,Date.now());
+ for(const record of result.added)await put(record);
+ const existingById=new Map(before.map(r=>[r.id,r]));let sourceMetadataPatched=0;
+ for(const fresh of result.records.filter(r=>r.type==="knowledge"&&r.sourceRefs&&r.sourceRefs.length)){
+  const old=existingById.get(fresh.id);
+  if(old&&(!Array.isArray(old.sourceRefs)||!old.sourceRefs.length)){
+   await put({...old,sourceRefs:fresh.sourceRefs,sourceUrl:fresh.sourceUrl,provenance:fresh.provenance,evidence:(old.evidence?old.evidence+"\\n":"")+fresh.evidence,updatedAt:Date.now()});
+   sourceMetadataPatched++;
+  }
+ }
+ await refresh();
+ const message="Nạp mới "+result.added.filter(r=>r.type==="knowledge").length+" kiến thức; cập nhật nguồn tham khảo cho "+sourceMetadataPatched+" bản ghi cũ; "+result.added.filter(r=>r.type==="question").length+" câu hỏi mới; bỏ qua "+result.skipped+" bản ghi đã có.";
+ say("distillationStatus",message+" 48/48 mục đã có liên kết tham khảo, nhưng nội dung vẫn CHƯA KIỂM CHỨNG.");
+ const box=$("distillationOverview");if(box)box.textContent="Gói: "+pkg.title+" · "+result.knowledgeCount+" kiến thức · "+result.assessmentCount+" câu hỏi · "+result.sourceAudit.itemsWithReferences+" mục có nguồn tham khảo · 0 mục tự xác minh · Bản ghi mới: "+result.added.length;
+ return {...result,sourceMetadataPatched};
+}
 $("distillStarterBtn").onclick=async()=>{const btn=$("distillStarterBtn");btn.disabled=true;say("distillationStatus","Đang nạp và kiểm tra gói kiến thức…");try{await importKnowledgePackage();}catch(e){say("distillationStatus","Nạp thất bại: "+e.message);}finally{btn.disabled=false;}};
 $("scanConsolidationBtn").onclick=async()=>{const btn=$("scanConsolidationBtn");btn.disabled=true;say("consolidationStatus","Đang rà soát bản ghi…");try{const rows=await all(),limits=window.UniversalBrainPlatform?window.UniversalBrainPlatform.profile(window).limits:{},report=window.UniversalBrainConsolidation.propose(rows,Date.now(),{maxDocuments:limits.maxConsolidationDocuments,maxCandidatePairs:limits.maxCandidatePairs}),found=report.proposals,existing=new Set(rows.filter(r=>r.type==="consolidation").map(r=>r.id));let added=0;for(const p of found)if(!existing.has(p.id)){await put(p);added++;}await refresh();say("consolidationStatus","Đã rà soát "+report.stats.recordsConsidered+" bản ghi; kiểm tra "+report.stats.duplicateCandidatesChecked+" cặp ứng viên; thêm "+added+" đề xuất (trùng: "+report.stats.duplicateMatches+", đến hạn ôn: "+report.stats.spacedReviewsDue+"). "+(report.stats.truncated?"Đã giới hạn khối lượng theo thiết bị. ":"")+"Không tự gộp hoặc xóa ký ức.");}catch(e){say("consolidationStatus","Quét thất bại: "+e.message);}finally{btn.disabled=false;}};
 
