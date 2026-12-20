@@ -19,7 +19,7 @@ Tệp `core/cognitive-core.js` cung cấp các mô-đun thuần, chạy ngay tr�
 - Chuẩn hóa và tách từ tiếng Việt; xếp hạng ký ức theo tiêu đề, nội dung, nguồn, thẻ và độ mới.
 - Mở rộng truy xuất qua các liên kết đã lưu trong cùng kho dữ liệu.
 - Phản tư về độ bao phủ bằng chứng, trạng thái kiểm chứng và liên kết mâu thuẫn tiềm năng.
-- Đề xuất câu hỏi tò mò khi thiếu dữ liệu hoặc bằng chứng.
+- Đề xuất câu hỏi tò mò khi thiếu dữ liệu hoặc bằng chứng.\n- Phát hiện khái niệm lặp lại qua nhiều bản ghi và đề xuất cặp có thể trùng để người dùng rà soát; không tự gộp hay ghi đè ký ức.
 - Tự kiểm tra các chức năng cốt lõi khi chạy chẩn đoán.
 
 Đây là nhận thức biểu tượng/heuristic có giới hạn, không phải LLM, không tự thu thập sự thật và không chứng minh được nhân quả. Điểm liên quan không phải xác suất đúng.
