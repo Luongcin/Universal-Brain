@@ -87,7 +87,8 @@ function refreshExperiencePanel(rows){
   if(audit.issues.length)card.append(safeText("p","Cần chú ý: "+audit.issues.map(x=>x.code).join(", "),"muted"));
   else card.append(safeText("p","Đủ điều kiện chuyển tới người duyệt; chưa xác minh sự thật.","muted"));
   if(monitor.needsReview&&lesson.lesson&&lesson.lesson.approved===true){
-   const reopen=safeText("button","Tạm ngưng áp dụng và mở rà soát","secondary");\n   reopen.onclick=async()=>{const note=prompt("Ghi chú vì sao cần rà soát lại bài học:");if(!note||!note.trim())return;reopen.disabled=true;try{const current=await all(),target=current.find(x=>x.id===lesson.id);if(!target)throw Error("Không tìm thấy bài học.");const updated=window.UniversalBrainExperience.reviewLessonProposal(target,"reopen-review",note);await put(updated);await refresh();say("status","Đã tạm ngưng bài học khỏi trạng thái được duyệt và mở lại rà soát.");}catch(err){reopen.disabled=false;say("status","Không thể mở rà soát: "+err.message);}};card.append(reopen);
+   const reopen=safeText("button","Tạm ngưng áp dụng và mở rà soát","secondary");
+   reopen.onclick=async()=>{const note=prompt("Ghi chú vì sao cần rà soát lại bài học:");if(!note||!note.trim())return;reopen.disabled=true;try{const current=await all(),target=current.find(x=>x.id===lesson.id);if(!target)throw Error("Không tìm thấy bài học.");const updated=window.UniversalBrainExperience.reviewLessonProposal(target,"reopen-review",note);await put(updated);await refresh();say("status","Đã tạm ngưng bài học khỏi trạng thái được duyệt và mở lại rà soát.");}catch(err){reopen.disabled=false;say("status","Không thể mở rà soát: "+err.message);}};card.append(reopen);
   }
   if(!lesson.lesson||!lesson.lesson.review){
    for(const choice of [{decision:"approve",label:"Duyệt hướng dẫn"},{decision:"reject",label:"Từ chối"},{decision:"request-more-evidence",label:"Yêu cầu thêm bằng chứng"}]){
