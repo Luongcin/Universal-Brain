@@ -208,7 +208,7 @@ async function runDiagnostics(){
   try{await put({id:testId,type:"memory",title:"Diagnostic temporary record",content:"Temporary read write test",confidence:"unverified",createdAt:now,updatedAt:now,schemaVersion:DB_VERSION,source:"diagnostic"});const got=await transact("readonly",s=>s.get(testId));check("Ghi và đọc thử",!!got&&got.id===testId,got?"Ghi/đọc thành công":"Không đọc lại được bản ghi thử");}
   finally{await remove(testId);}
   check("Xóa bản ghi thử",true,"Đã dọn bản ghi kiểm tra tạm");
-  check("Learning Engine",true,"Liên kết theo độ trùng từ khóa; chưa có mô hình AI hoặc xác minh sự thật");
+  check("Giới hạn chế độ cục bộ",true,"Truy xuất theo từ khóa; chưa có mô hình AI tích hợp hoặc xác minh sự thật độc lập.");
  }catch(e){check("Kiểm tra hệ thống",false,e&&e.message?e.message:String(e));}
  for(const r of results){const p=document.createElement("p");p.textContent=(r.ok?"✓ ":"✕ ")+r.name+" — "+r.detail;p.className=r.ok?"diag-ok":"diag-bad";out.append(p);}
  const passed=results.filter(r=>r.ok).length;const summary=document.createElement("strong");summary.textContent="Kết quả: "+passed+"/"+results.length+" mục đạt.";out.prepend(summary);
