@@ -119,3 +119,8 @@ Tệp `core/knowledge-distillation.js` kiểm tra schema và chuyển các learn
 - Nút **Nạp bộ kiến thức nền tảng** tải gói tĩnh từ repository và hợp nhất vào kho hiện tại; không tạo database hoặc ứng dụng mới.
 
 Đây là chưng cất nội dung thành tri thức có cấu trúc để truy xuất và tự kiểm tra, **không phải huấn luyện trọng số mô hình**. Nguồn trong gói đầu tiên là chỉ dẫn/tài liệu giáo trình theo lĩnh vực, chưa phải trích dẫn ấn bản cụ thể; vì vậy mọi mục đều chưa kiểm chứng. Engine chưa hiểu ngữ nghĩa sâu và câu hỏi tự kiểm tra hiện được lưu làm curriculum, chưa có bộ chấm tự động.
+
+
+### Mở rộng giáo trình và câu hỏi tự kiểm tra (Knowledge Distillation Engine v1.1.0)
+
+Gói nền tảng được mở rộng thành 48 learning units trong 12 lĩnh vực. Mỗi learning unit có thêm một bản ghi `question` cho từng câu hỏi/đáp án kỳ vọng. Bản ghi câu hỏi liên kết về kiến thức gốc bằng quan hệ `tests`. Nạp lặp là idempotent theo ID ổn định; không ghi đè bản ghi đã tồn tại. Câu hỏi là tài liệu luyện tập, chưa phải hệ thống chấm tự động và chưa chứng minh mô hình đã học/hiểu.
