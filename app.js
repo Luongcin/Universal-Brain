@@ -118,8 +118,10 @@ function initAiSettings(){
  if(field)field.value=saved;
  if(saved)say("aiConnectionStatus","Đã lưu địa chỉ backend. Chưa xác nhận máy chủ cho đến khi gửi thử tin nhắn.");
  $("saveAiEndpoint").onclick=()=>{
-  const value=field.value.trim().replace(/\\/$/,"");
-  if(value&&!/^https:\\/\\/[^\\s]+\\/api\\/chat$/.test(value)){say("aiConnectionStatus","Địa chỉ phải có dạng https://ten-du-an.vercel.app/api/chat");return;}
+  let value=field.value.trim();
+  while(value.endsWith("/"))value=value.slice(0,-1);
+  let valid=false;try{const parsed=new URL(value);valid=parsed.protocol==="https:"&&parsed.pathname==="/api/chat"&&!parsed.search&&!parsed.hash;}catch{}
+  if(value&&!valid){say("aiConnectionStatus","Địa chỉ phải có dạng https://ten-du-an.vercel.app/api/chat");return;}
   if(value)localStorage.setItem(AI_ENDPOINT_KEY,value);else localStorage.removeItem(AI_ENDPOINT_KEY);
   say("aiConnectionStatus",value?"Đã lưu địa chỉ backend trên thiết bị.":"Đã xóa địa chỉ backend.");
  };
