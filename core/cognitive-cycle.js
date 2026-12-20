@@ -11,6 +11,7 @@
   const graph=root.UniversalBrainGraph?root.UniversalBrainGraph.build(rows):null;
   const evidence=root.UniversalBrainEvidence?root.UniversalBrainEvidence.review(q,cognition.retrieved,rows):null;
   const evidenceAudit=root.UniversalBrainEvidence?root.UniversalBrainEvidence.audit(rows):null;
+  const storedEvidenceComparison=evidenceAudit&&evidenceAudit.storedEvidenceComparison?evidenceAudit.storedEvidenceComparison:null;
   const potentialContradictions=evidenceAudit&&evidenceAudit.potentialContradictions?evidenceAudit.potentialContradictions:null;
   const lessonImpacts=root.UniversalBrainExperience?rows.filter(r=>r&&r.lesson&&r.lesson.approved).map(r=>root.UniversalBrainExperience.evaluateLessonImpact(r,rows)).slice(0,20):[];
   const learning=root.UniversalBrainLearning?root.UniversalBrainLearning.analyze(rows):null;
@@ -44,7 +45,7 @@
   if(metacognition)for(const item of metacognition.strategies.slice(0,3))if(!nextActions.some(s=>s===item.action))nextActions.push(item.action);
   if(!nextActions.length)nextActions.push("Đối chiếu nội dung với nguồn độc lập và kiểm tra phạm vi áp dụng.");
   const status=!cognition.retrieved.length?"insufficient-memory":(evidence&&(evidence.summary.withoutEvidence||evidence.summary.explicitConflictFlags)||cognition.reflection.confidence!=="moderate")?"review-required":"ready-for-human-review";
-  return {version:"1.2.0",input:q,createdAt:Number(opts.now)||Date.now(),status,stages,cognition,world,graph,evidence,evidenceAudit,potentialContradictions,lessonImpacts,learning,experience,metacognition,plan,assessment,platform,nextActions,warning:"Vòng nhận thức điều phối thuật toán cục bộ có giới hạn; không có xác minh web, hiểu ngữ nghĩa tổng quát, suy luận nhân quả hoặc hành động tự động."};
+  return {version:"1.2.0",input:q,createdAt:Number(opts.now)||Date.now(),status,stages,cognition,world,graph,evidence,evidenceAudit,storedEvidenceComparison,potentialContradictions,lessonImpacts,learning,experience,metacognition,plan,assessment,platform,nextActions,warning:"Vòng nhận thức điều phối thuật toán cục bộ có giới hạn; không có xác minh web, hiểu ngữ nghĩa tổng quát, suy luận nhân quả hoặc hành động tự động."};
  }
  function selfTest(){
   const rows=[{id:"k1",type:"knowledge",title:"Bộ nhớ thống nhất",content:"Lưu ký ức và tri thức",evidence:"Tài liệu thiết kế",confidence:"verified",createdAt:1,links:[]}],r=run("bộ nhớ thống nhất",rows,{now:100,environment:{navigator:{deviceMemory:2,hardwareConcurrency:2,maxTouchPoints:1}}});
