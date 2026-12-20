@@ -24,7 +24,8 @@ $("searchInput").oninput=async()=>{try{render(await all());}catch(e){say("status
 $("exportBtn").onclick=async()=>{try{const payload={app:"Universal Brain",edition:"Core",schemaVersion:2,exportedAt:new Date().toISOString(),database:DB_NAME,records:await all()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="universal-brain-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);say("status","Đã xuất bản sao lưu. Hãy lưu file ngoài trình duyệt.");}catch(e){say("status","Không thể xuất bản sao lưu: "+e.message);}};
 $("importFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const parsed=JSON.parse(await file.text()),rows=Array.isArray(parsed)?parsed:parsed.records;if(!Array.isArray(rows))throw Error("File không có mảng records.");let count=0;for(const old of rows){if(!old||typeof old!=="object")continue;const id=String(old.id||uid()),type=labels[old.type]?old.type:"memory";const record={...old,id,type,title:String(old.title||old.lesson||""),content:String(old.content||old.text||old.lesson||old.source||""),evidence:String(old.evidence||""),confidence:old.confidence||"unverified",createdAt:Number(old.createdAt)||Date.now(),updatedAt:Number(old.updatedAt)||Number(old.createdAt)||Date.now(),schemaVersion:2};await put(record);count++;}await refresh();say("status","Đã hợp nhất "+count+" bản ghi. ID cũ được giữ nếu có; dữ liệu trùng ID được cập nhật.");}catch(err){say("status","Không thể nhập JSON: "+err.message);}finally{e.target.value="";}};
 async function seedStarterKnowledge(){
- const existing=await all(); if(existing.length)return 0;
+ const existing=await all();
+ const existingIds=new Set(existing.map(record=>record.id));
  const now=Date.now();
  const rows=[
  ["knowledge","Universal Brain là gì","Universal Brain là kiến trúc phần mềm thử nghiệm gồm bộ nhớ thống nhất, mô-đun nhận thức và bộ điều hợp thiết bị. Chưa phải trí tuệ tổng quát hay hệ thống có ý thức.","Phạm vi dự án; cần kiểm thử thực tế."],
@@ -48,8 +49,14 @@ async function seedStarterKnowledge(){
  ["question","Khi nào giảm trọng số ký ức?","Cần chính sách xử lý thông tin lỗi thời, mâu thuẫn, trùng lặp hoặc bị bác bỏ, đồng thời giữ lịch sử nguồn gốc để kiểm toán.","Câu hỏi thiết kế bộ nhớ."],
  ["question","Phát hiện dữ liệu mô phỏng ra sao?","Ghi provenance gồm endpoint, thời điểm, môi trường/chain, trạng thái phản hồi, dấu hiệu mock và kiểm tra chéo. Thiếu bằng chứng thì đánh dấu chưa xác thực.","Câu hỏi kỹ thuật cần triển khai."]
  ];
- for(const [type,title,content,evidence] of rows) await put({id:"ub-starter-"+normalize(title).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),type,title,content,evidence,confidence:"unverified",source:"starter-knowledge-pack",createdAt:now,updatedAt:now,schemaVersion:2,tags:["starter","foundational"],links:[]});
- return rows.length;
+ let added=0;
+ for(const [type,title,content,evidence] of rows){
+  const id="ub-starter-"+normalize(title).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  if(existingIds.has(id))continue;
+  await put({id,type,title,content,evidence,confidence:"unverified",source:"starter-knowledge-pack",createdAt:now,updatedAt:now,schemaVersion:2,tags:["starter","foundational"],links:[]});
+  added++;
+ }
+ return added;
 }
 
 (async()=>{try{await ready();const added=await seedStarterKnowledge();await refresh();say("status",added?"Đã tự nạp "+added+" kiến thức nền tảng ban đầu vào bộ nhớ. Bạn không cần nhập từng mục. DB: "+DB_NAME+" · schema v2.":"Bộ nhớ cũ được giữ nguyên; không tự ghi đè dữ liệu. DB: "+DB_NAME+" · schema v2.");}catch(e){say("status","LỖI MỞ BỘ NHỚ: "+e.message);say("saveStatus","Chưa kết nối được cơ sở dữ liệu: "+e.message);}})();
