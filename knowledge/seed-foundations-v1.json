@@ -1,8 +1,8 @@
 {
   "packageId": "universal-foundations-2026-12",
-  "title": "Giáo trình nền tảng liên ngành — mở rộng 2026-12",
-  "description": "68 đơn vị kiến thức thuộc 12 lĩnh vực: 48 mục nền tảng ban đầu và 20 mục mở rộng mới. Nội dung là bản tổng hợp diễn giải, có liên kết tham khảo công khai; các liên kết chưa được rà soát nội dung và xác nhận bởi người duyệt trong ứng dụng. Không mục nào tự được đánh dấu đã xác minh.",
-  "version": 4,
+  "title": "Giáo trình nền tảng liên ngành — mở rộng đợt 2",
+  "description": "88 đơn vị kiến thức thuộc 12 lĩnh vực. Nội dung là bản tổng hợp diễn giải có liên kết tham khảo công khai; liên kết chưa được đối chiếu đầy đủ với từng tuyên bố và chưa được người duyệt xác nhận. Không mục nào tự được đánh dấu đã xác minh.",
+  "version": 5,
   "items": [
     {
       "id": "logic-propositions",
@@ -2398,6 +2398,666 @@
           "title": "Stanford Encyclopedia of Philosophy — Epistemology",
           "url": "https://plato.stanford.edu/entries/epistemology/",
           "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "math-confidence-interval",
+      "domain": "Toán học và logic",
+      "topic": "Thống kê",
+      "title": "Khoảng tin cậy và bất định ước lượng",
+      "concept": "Khoảng tin cậy là một phương pháp tạo khoảng từ dữ liệu mẫu theo thủ tục có độ bao phủ dài hạn xác định.",
+      "explanation": "Khoảng tin cậy 95% theo cách diễn giải tần suất nghĩa là nếu lặp lại quy trình lấy mẫu và tính khoảng nhiều lần, khoảng 95% các khoảng thu được sẽ bao phủ tham số cố định. Nó không có nghĩa xác suất tham số nằm trong một khoảng cụ thể đã tính là 95% theo diễn giải tần suất. Độ rộng phụ thuộc cỡ mẫu, biến thiên và mức tin cậy.",
+      "examples": [
+        "Khoảng tin cậy hẹp hơn thường cần mẫu lớn hơn hoặc biến thiên thấp hơn.",
+        "Không diễn giải khoảng tin cậy như xác suất hậu nghiệm nếu không dùng mô hình Bayes."
+      ],
+      "prerequisites": [],
+      "scope": "Báo cáo ước lượng từ dữ liệu mẫu.",
+      "limitations": "Khoảng tin cậy không sửa được thiên lệch chọn mẫu hoặc sai mô hình.",
+      "questions": [
+        {
+          "question": "Khoảng tin cậy 95% theo diễn giải tần suất nghĩa là gì?",
+          "expectedAnswer": "Khoảng 95% các khoảng tạo bởi quy trình lấy mẫu lặp lại sẽ bao phủ tham số cố định."
+        }
+      ],
+      "sources": [
+        "NIST/SEMATECH — Confidence Limits"
+      ],
+      "sourceRefs": [
+        {
+          "title": "NIST/SEMATECH — Confidence Limits",
+          "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "math-correlation",
+      "domain": "Toán học và logic",
+      "topic": "Thống kê",
+      "title": "Hệ số tương quan và giới hạn diễn giải",
+      "concept": "Hệ số tương quan đo mức độ và hướng liên hệ thống kê giữa hai biến theo một định nghĩa cụ thể.",
+      "explanation": "Tương quan Pearson đo liên hệ tuyến tính và nhạy với ngoại lệ; tương quan Spearman dựa trên thứ hạng và đo liên hệ đơn điệu. Tương quan gần 0 không loại trừ quan hệ phi tuyến; tương quan cao không chứng minh nhân quả.",
+      "examples": [
+        "Một quan hệ hình chữ U có thể có Pearson gần 0.",
+        "Ngoại lệ có thể làm thay đổi mạnh Pearson."
+      ],
+      "prerequisites": [],
+      "scope": "Khám phá dữ liệu và phân tích quan hệ giữa biến.",
+      "limitations": "Tương quan phụ thuộc mẫu, thang đo và dạng quan hệ; không chứng minh nguyên nhân.",
+      "questions": [
+        {
+          "question": "Tương quan Pearson gần 0 có chứng minh hai biến độc lập không?",
+          "expectedAnswer": "Không; vẫn có thể tồn tại quan hệ phi tuyến hoặc cấu trúc phụ thuộc khác."
+        }
+      ],
+      "sources": [
+        "NIST — Measures of Association"
+      ],
+      "sourceRefs": [
+        {
+          "title": "NIST — Measures of Association",
+          "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda35.htm",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-unit-testing",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Kiểm thử phần mềm",
+      "title": "Unit test và kiểm thử hồi quy",
+      "concept": "Unit test kiểm tra hành vi của một đơn vị phần mềm trong điều kiện xác định; regression test phát hiện lỗi mới làm hỏng chức năng cũ.",
+      "explanation": "Kiểm thử tốt bao gồm ca bình thường, biên, dữ liệu sai và lỗi phụ thuộc. Test nên có kết quả mong đợi rõ, độc lập và ổn định; mock chỉ dùng khi cô lập phụ thuộc là mục tiêu, không thay thế kiểm thử tích hợp. Test xanh chỉ chứng minh các ca đã chạy đạt, không chứng minh không còn lỗi.",
+      "examples": [
+        "Kiểm tra hàm chuẩn hóa chuỗi với tiếng Việt có dấu.",
+        "Kiểm tra API từ chối payload sai schema."
+      ],
+      "prerequisites": [],
+      "scope": "Phát triển phần mềm đáng tin cậy.",
+      "limitations": "Độ bao phủ dòng lệnh cao không đảm bảo test kiểm tra đúng hành vi quan trọng.",
+      "questions": [
+        {
+          "question": "Unit test nhằm kiểm tra điều gì?",
+          "expectedAnswer": "Hành vi của một đơn vị phần mềm trong các điều kiện đầu vào xác định."
+        }
+      ],
+      "sources": [
+        "Python Documentation — unittest"
+      ],
+      "sourceRefs": [
+        {
+          "title": "Python Documentation — unittest",
+          "url": "https://docs.python.org/3/library/unittest.html",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-property-based-testing",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Kiểm thử phần mềm",
+      "title": "Property-based testing",
+      "concept": "Property-based testing kiểm tra các thuộc tính tổng quát của chương trình trên nhiều đầu vào được sinh tự động.",
+      "explanation": "Thay vì chỉ nêu vài ví dụ cố định, người viết xác định bất biến hoặc quan hệ phải luôn đúng, rồi công cụ tạo nhiều trường hợp để tìm phản ví dụ. Khi tìm thấy lỗi, công cụ có thể thu nhỏ đầu vào để tạo ca tái hiện đơn giản hơn.",
+      "examples": [
+        "Với hàm sắp xếp, đầu ra phải có cùng phần tử và không giảm theo thứ tự.",
+        "Serialize rồi parse phải khôi phục cấu trúc tương đương trong phạm vi hỗ trợ."
+      ],
+      "prerequisites": [],
+      "scope": "Kiểm thử parser, thuật toán và xử lý dữ liệu.",
+      "limitations": "Property cần được viết đúng; một thuộc tính sai có thể loại nhầm hành vi hợp lệ.",
+      "questions": [
+        {
+          "question": "Property-based testing khác test ví dụ cố định thế nào?",
+          "expectedAnswer": "Nó kiểm tra thuộc tính tổng quát trên nhiều đầu vào được sinh, thay vì chỉ vài ca viết tay."
+        }
+      ],
+      "sources": [
+        "Hypothesis — Property-based Testing"
+      ],
+      "sourceRefs": [
+        {
+          "title": "Hypothesis — Property-based Testing",
+          "url": "https://hypothesis.readthedocs.io/en/latest/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-continuous-integration",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "DevOps",
+      "title": "Continuous integration và pipeline kiểm thử",
+      "concept": "Continuous integration tự động tích hợp thay đổi mã thường xuyên và chạy các kiểm tra để phát hiện lỗi sớm.",
+      "explanation": "Pipeline CI thường checkout mã, cài phụ thuộc, chạy lint/test/build và lưu artifact hoặc báo cáo. Pipeline phải dùng phiên bản phụ thuộc có thể tái lập, hạn chế quyền token và không in secrets vào log. CI xanh không thay thế kiểm thử sản xuất hoặc đánh giá bảo mật.",
+      "examples": [
+        "Chạy npm test trên mỗi pull request.",
+        "Chặn merge nếu kiểm thử bắt buộc thất bại."
+      ],
+      "prerequisites": [],
+      "scope": "Phát triển phần mềm theo nhóm và phát hành thường xuyên.",
+      "limitations": "Pipeline có thể xanh nhưng thiếu test, thiếu môi trường tương đồng hoặc dùng dependency bị xâm nhập.",
+      "questions": [
+        {
+          "question": "CI giúp phát hiện vấn đề gì?",
+          "expectedAnswer": "Lỗi tích hợp và hồi quy sớm thông qua các bước kiểm tra tự động."
+        }
+      ],
+      "sources": [
+        "GitHub Docs — About Continuous Integration"
+      ],
+      "sourceRefs": [
+        {
+          "title": "GitHub Docs — About Continuous Integration",
+          "url": "https://docs.github.com/en/actions/about-github-actions/understanding-github-actions",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-containers",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Triển khai phần mềm",
+      "title": "Container và tính nhất quán môi trường",
+      "concept": "Container đóng gói ứng dụng cùng các phụ thuộc cần thiết trong môi trường chạy được cô lập ở mức hệ điều hành.",
+      "explanation": "Image là mẫu bất biến để tạo container; container chia sẻ kernel host nhưng có namespace và cgroup để cô lập tiến trình, mạng và tài nguyên. Container không phải máy ảo đầy đủ và không tự đảm bảo an toàn. Image cần tối thiểu hóa, quét lỗ hổng, pin digest và chạy quyền thấp.",
+      "examples": [
+        "Một image chứa runtime và thư viện để chạy cùng ứng dụng ở nhiều môi trường.",
+        "Không chạy tiến trình trong container bằng root nếu không cần."
+      ],
+      "prerequisites": [],
+      "scope": "Triển khai ứng dụng nhất quán qua môi trường.",
+      "limitations": "Container chia sẻ kernel host; cấu hình sai hoặc image độc hại vẫn có thể gây rủi ro.",
+      "questions": [
+        {
+          "question": "Container khác máy ảo ở điểm cốt lõi nào?",
+          "expectedAnswer": "Container thường chia sẻ kernel host và cô lập tiến trình, còn VM chạy hệ điều hành khách riêng."
+        }
+      ],
+      "sources": [
+        "Docker Docs — What is a container?"
+      ],
+      "sourceRefs": [
+        {
+          "title": "Docker Docs — What is a container?",
+          "url": "https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-caching",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Hiệu năng hệ thống",
+      "title": "Cache và tính nhất quán dữ liệu",
+      "concept": "Cache lưu tạm kết quả hoặc dữ liệu thường dùng để giảm độ trễ và tải lên nguồn gốc.",
+      "explanation": "Cache có thể ở trình duyệt, CDN, ứng dụng hoặc database. Thiết kế cần xác định TTL, key, invalidation, quyền truy cập và chiến lược stale data. Cache sai key có thể làm lộ dữ liệu giữa người dùng; cache invalidation khó vì dữ liệu nguồn có thể thay đổi ngoài dự kiến.",
+      "examples": [
+        "Cache file tĩnh có hash trong tên để thời gian sống dài.",
+        "Không cache phản hồi cá nhân nếu cache key không tách biệt người dùng."
+      ],
+      "prerequisites": [],
+      "scope": "Tối ưu hệ thống phân tán và ứng dụng web.",
+      "limitations": "Cache tăng độ phức tạp và có thể trả dữ liệu cũ; phải xác định chấp nhận stale đến mức nào.",
+      "questions": [
+        {
+          "question": "Hai rủi ro thiết kế cache quan trọng là gì?",
+          "expectedAnswer": "Dữ liệu cũ do invalidation sai và rò rỉ dữ liệu do cache key hoặc phân quyền sai."
+        }
+      ],
+      "sources": [
+        "MDN — HTTP Caching"
+      ],
+      "sourceRefs": [
+        {
+          "title": "MDN — HTTP Caching",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-rate-limiting",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Bảo vệ API",
+      "title": "Rate limiting và chống lạm dụng",
+      "concept": "Rate limiting giới hạn tần suất hoặc lượng yêu cầu mà một chủ thể có thể gửi trong khoảng thời gian xác định.",
+      "explanation": "Các thuật toán phổ biến gồm fixed window, sliding window, token bucket và leaky bucket. Giới hạn có thể dựa trên tài khoản, API key hoặc fingerprint, nhưng cần cân nhắc NAT, người dùng hợp pháp và khả năng giả mạo định danh. Rate limit cần phản hồi rõ, thường dùng HTTP 429 và có thể kèm Retry-After.",
+      "examples": [
+        "Token bucket cho phép burst giới hạn rồi bổ sung token theo thời gian.",
+        "Áp dụng hạn mức theo user ID đã xác thực thay vì chỉ IP khi phù hợp."
+      ],
+      "prerequisites": [],
+      "scope": "API công khai và dịch vụ có nguy cơ bị spam.",
+      "limitations": "Rate limit không thay thế xác thực, chống bot, giám sát hoặc giới hạn chi phí phía provider.",
+      "questions": [
+        {
+          "question": "Rate limiting nhằm bảo vệ điều gì?",
+          "expectedAnswer": "Giới hạn tốc độ sử dụng để giảm lạm dụng, quá tải và tiêu hao tài nguyên."
+        }
+      ],
+      "sources": [
+        "IETF RFC 6585 — Additional HTTP Status Codes"
+      ],
+      "sourceRefs": [
+        {
+          "title": "IETF RFC 6585 — Additional HTTP Status Codes",
+          "url": "https://datatracker.ietf.org/doc/html/rfc6585",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-dns",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Mạng máy tính",
+      "title": "DNS và phân giải tên miền",
+      "concept": "DNS là hệ thống phân tán ánh xạ tên miền thành thông tin như địa chỉ IP và các bản ghi dịch vụ.",
+      "explanation": "Resolver truy vấn theo cache và hệ thống phân cấp DNS. TTL quy định thời gian bản ghi có thể được cache; thay đổi DNS không nhất thiết có hiệu lực đồng thời trên mọi resolver. DNSSEC bổ sung xác thực dữ liệu DNS nhưng không mã hóa truy vấn DNS.",
+      "examples": [
+        "Bản ghi A ánh xạ tên sang IPv4; AAAA sang IPv6.",
+        "TTL dài giảm truy vấn nhưng làm thay đổi cấu hình lan truyền chậm hơn."
+      ],
+      "prerequisites": [],
+      "scope": "Truy cập dịch vụ mạng và vận hành domain.",
+      "limitations": "DNS không tự xác thực ứng dụng hoặc mã hóa toàn bộ lưu lượng.",
+      "questions": [
+        {
+          "question": "DNS dùng để làm gì?",
+          "expectedAnswer": "Phân giải tên miền thành thông tin định tuyến và dịch vụ như địa chỉ IP."
+        }
+      ],
+      "sources": [
+        "ICANN — DNS Basics"
+      ],
+      "sourceRefs": [
+        {
+          "title": "ICANN — DNS Basics",
+          "url": "https://www.icann.org/resources/pages/dns-basics-2014-03-14-en",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-concurrency",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Hệ thống đồng thời",
+      "title": "Concurrency, race condition và đồng bộ hóa",
+      "concept": "Concurrency cho phép nhiều tác vụ tiến triển chồng lấn; race condition xảy ra khi kết quả phụ thuộc thứ tự thực thi không được kiểm soát.",
+      "explanation": "Tác vụ đồng thời có thể chia sẻ trạng thái và tạo lỗi lost update, deadlock hoặc đọc trạng thái chưa hoàn tất. Mutex, atomic operation, transaction, message passing và immutable data là các kỹ thuật kiểm soát. Đồng thời không đồng nghĩa chạy song song trên nhiều lõi.",
+      "examples": [
+        "Hai thao tác cùng tăng biến đếm có thể làm mất cập nhật nếu không atomic.",
+        "Dùng transaction để cập nhật cặp trường cần nhất quán."
+      ],
+      "prerequisites": [],
+      "scope": "Backend, hệ điều hành, ứng dụng và cơ sở dữ liệu.",
+      "limitations": "Khóa quá rộng làm giảm throughput; khóa sai thứ tự có thể gây deadlock.",
+      "questions": [
+        {
+          "question": "Race condition là gì?",
+          "expectedAnswer": "Lỗi mà kết quả phụ thuộc thứ tự hoặc thời điểm thực thi các tác vụ cạnh tranh tài nguyên."
+        }
+      ],
+      "sources": [
+        "Python Documentation — Threading"
+      ],
+      "sourceRefs": [
+        {
+          "title": "Python Documentation — Threading",
+          "url": "https://docs.python.org/3/library/threading.html",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-distributed-systems",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Hệ thống phân tán",
+      "title": "Hệ thống phân tán và lỗi mạng",
+      "concept": "Hệ thống phân tán gồm nhiều tiến trình hoặc máy tính độc lập phối hợp qua mạng để cung cấp chức năng chung.",
+      "explanation": "Mạng có độ trễ, mất gói, phân vùng và lỗi từng phần; một node có thể không phản hồi mà chưa chắc đã chết. Thiết kế cần timeout, retry có backoff, idempotency, consensus hoặc chiến lược nhất quán phù hợp. Không thể giả định thao tác từ xa giống gọi hàm cục bộ.",
+      "examples": [
+        "Retry một POST không idempotent có thể tạo bản ghi trùng.",
+        "Timeout giúp giới hạn chờ nhưng không chứng minh thao tác phía server chưa thực hiện."
+      ],
+      "prerequisites": [],
+      "scope": "Cloud, đồng bộ nhiều thiết bị và dịch vụ backend.",
+      "limitations": "Không có một mô hình nhất quán hoặc cơ chế retry phù hợp cho mọi workload.",
+      "questions": [
+        {
+          "question": "Vì sao gọi API từ xa khác gọi hàm cục bộ?",
+          "expectedAnswer": "Vì mạng có độ trễ, mất kết nối và lỗi từng phần; kết quả có thể không rõ dù server đã xử lý."
+        }
+      ],
+      "sources": [
+        "Martin Kleppmann — Designing Data-Intensive Applications"
+      ],
+      "sourceRefs": [
+        {
+          "title": "Martin Kleppmann — Designing Data-Intensive Applications",
+          "url": "https://dataintensive.net/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "security-hashing",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Mật mã cơ bản",
+      "title": "Hàm băm mật mã và tính toàn vẹn",
+      "concept": "Hàm băm mật mã ánh xạ dữ liệu độ dài tùy ý thành digest độ dài cố định với các tính chất bảo mật nhất định.",
+      "explanation": "Hàm băm tốt cần khó tìm tiền ảnh, khó tìm va chạm và khó tìm tiền ảnh thứ hai theo mục tiêu thiết kế. Hash hỗ trợ kiểm tra toàn vẹn và định danh nội dung; không phải mã hóa vì không có thao tác giải mã. Lưu mật khẩu cần password hashing chuyên dụng có salt và chi phí tính toán, không chỉ SHA-256.",
+      "examples": [
+        "So checksum của file tải về với digest được công bố qua kênh tin cậy.",
+        "Dùng Argon2id hoặc thuật toán password hashing phù hợp để lưu mật khẩu."
+      ],
+      "prerequisites": [],
+      "scope": "Kiểm tra toàn vẹn, chữ ký số và xác thực mật khẩu.",
+      "limitations": "Hash không chứng minh nguồn gốc nếu digest cũng bị thay; hash nhanh không phù hợp lưu mật khẩu.",
+      "questions": [
+        {
+          "question": "Hash khác encryption ở đâu?",
+          "expectedAnswer": "Hash là phép một chiều tạo digest; encryption được thiết kế để giải mã bằng khóa."
+        }
+      ],
+      "sources": [
+        "NIST FIPS 180-4 — Secure Hash Standard"
+      ],
+      "sourceRefs": [
+        {
+          "title": "NIST FIPS 180-4 — Secure Hash Standard",
+          "url": "https://csrc.nist.gov/pubs/fips/180-4/upd1/final",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "security-encryption-basics",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Mật mã cơ bản",
+      "title": "Mã hóa đối xứng và bất đối xứng",
+      "concept": "Mã hóa biến bản rõ thành bản mã để chỉ bên có khóa phù hợp có thể khôi phục nội dung.",
+      "explanation": "Mã hóa đối xứng dùng cùng khóa bí mật để mã hóa và giải mã; mã hóa bất đối xứng dùng cặp khóa công khai/bí mật. Hệ thống thực tế thường dùng mã hóa lai: trao đổi hoặc thiết lập khóa phiên rồi dùng thuật toán đối xứng hiệu quả. Cần xác thực tính toàn vẹn, quản lý khóa và tránh tự thiết kế giao thức.",
+      "examples": [
+        "AES-GCM cung cấp mã hóa kèm xác thực khi dùng nonce đúng cách.",
+        "Khóa công khai có thể được chia sẻ, khóa riêng phải được bảo vệ."
+      ],
+      "prerequisites": [],
+      "scope": "Bảo vệ dữ liệu lưu trữ và truyền thông.",
+      "limitations": "Mã hóa không bảo vệ dữ liệu sau khi endpoint đã giải mã hoặc khóa bị lộ.",
+      "questions": [
+        {
+          "question": "Mã hóa đối xứng khác bất đối xứng thế nào?",
+          "expectedAnswer": "Đối xứng dùng chung khóa bí mật; bất đối xứng dùng cặp khóa công khai và riêng."
+        }
+      ],
+      "sources": [
+        "NIST — Cryptographic Standards and Guidelines"
+      ],
+      "sourceRefs": [
+        {
+          "title": "NIST — Cryptographic Standards and Guidelines",
+          "url": "https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "security-authentication-authorization",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Bảo mật ứng dụng",
+      "title": "Xác thực và phân quyền",
+      "concept": "Xác thực xác định danh tính chủ thể; phân quyền quyết định chủ thể được phép làm gì trên tài nguyên.",
+      "explanation": "Đăng nhập thành công không có nghĩa người dùng được quyền truy cập mọi bản ghi. Kiểm soát cần kiểm tra từng hành động và tài nguyên ở phía server, áp dụng nguyên tắc quyền tối thiểu, thu hồi phiên và bảo vệ token.",
+      "examples": [
+        "Người dùng có thể đọc hồ sơ của mình nhưng không được sửa vai trò quản trị.",
+        "API phải kiểm tra owner ID của bản ghi trước khi trả dữ liệu."
+      ],
+      "prerequisites": [],
+      "scope": "Ứng dụng nhiều người dùng và API.",
+      "limitations": "Ẩn nút trên giao diện không phải phân quyền; token hợp lệ có thể bị đánh cắp.",
+      "questions": [
+        {
+          "question": "Authentication và authorization khác nhau thế nào?",
+          "expectedAnswer": "Authentication xác định danh tính; authorization quyết định quyền thực hiện hành động."
+        }
+      ],
+      "sources": [
+        "OWASP — Authentication Cheat Sheet"
+      ],
+      "sourceRefs": [
+        {
+          "title": "OWASP — Authentication Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "security-privacy-minimization",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Quyền riêng tư dữ liệu",
+      "title": "Giảm thiểu dữ liệu và giới hạn mục đích",
+      "concept": "Giảm thiểu dữ liệu là chỉ thu thập và lưu dữ liệu cần thiết cho mục đích xác định.",
+      "explanation": "Thiết kế quyền riêng tư cần xác định mục đích, cơ sở xử lý, thời hạn lưu, quyền truy cập và cách xóa. Thu thập ít dữ liệu hơn giảm tác động khi rò rỉ và giảm gánh nặng quản trị. Dữ liệu có thể tái nhận dạng khi kết hợp với nguồn khác nên loại bỏ tên không luôn đủ ẩn danh.",
+      "examples": [
+        "Không ghi token và nội dung riêng tư vào log debug.",
+        "Chỉ giữ telemetry cần thiết trong thời gian xác định."
+      ],
+      "prerequisites": [],
+      "scope": "Thiết kế hệ thống có dữ liệu cá nhân.",
+      "limitations": "Ẩn danh hóa khó bảo đảm tuyệt đối; yêu cầu pháp lý phụ thuộc khu vực và loại dữ liệu.",
+      "questions": [
+        {
+          "question": "Giảm thiểu dữ liệu yêu cầu điều gì?",
+          "expectedAnswer": "Chỉ thu thập và lưu dữ liệu cần thiết cho mục đích rõ ràng."
+        }
+      ],
+      "sources": [
+        "European Commission — Data Protection Principles"
+      ],
+      "sourceRefs": [
+        {
+          "title": "European Commission — Data Protection Principles",
+          "url": "https://commission.europa.eu/law/law-topic/data-protection/rules-business-and-organisations/principles-gdpr_en",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "research-data-bias",
+      "domain": "Phương pháp khoa học và nghiên cứu",
+      "topic": "Chất lượng dữ liệu",
+      "title": "Thiên lệch lấy mẫu và đại diện dữ liệu",
+      "concept": "Thiên lệch lấy mẫu xảy ra khi cơ chế chọn mẫu làm mẫu không đại diện cho quần thể mục tiêu theo cách ảnh hưởng kết luận.",
+      "explanation": "Các dạng gồm coverage bias, nonresponse bias và survivorship bias. Tăng kích thước mẫu không tự sửa sai lệch hệ thống; cần hiểu khung lấy mẫu, tỷ lệ phản hồi, trọng số và phạm vi suy rộng. Dữ liệu lớn vẫn có thể sai lệch.",
+      "examples": [
+        "Khảo sát online có thể bỏ sót người không dùng internet.",
+        "Chỉ phân tích khách hàng còn hoạt động gây survivorship bias."
+      ],
+      "prerequisites": [],
+      "scope": "Khảo sát, nghiên cứu xã hội và xây dựng dataset AI.",
+      "limitations": "Điều chỉnh trọng số không khắc phục mọi sai lệch nếu thiếu biến hoặc cơ chế chọn mẫu không biết.",
+      "questions": [
+        {
+          "question": "Vì sao mẫu rất lớn vẫn có thể không đại diện?",
+          "expectedAnswer": "Vì cơ chế chọn mẫu có thể tạo thiên lệch hệ thống không biến mất chỉ nhờ tăng kích thước."
+        }
+      ],
+      "sources": [
+        "NIST — Engineering Statistics Handbook: Sampling"
+      ],
+      "sourceRefs": [
+        {
+          "title": "NIST — Engineering Statistics Handbook: Sampling",
+          "url": "https://www.itl.nist.gov/div898/handbook/ppc/section2/ppc22.htm",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "research-data-documentation",
+      "domain": "Phương pháp khoa học và nghiên cứu",
+      "topic": "Quản trị dữ liệu nghiên cứu",
+      "title": "Data provenance và tài liệu hóa dữ liệu",
+      "concept": "Data provenance ghi lại nguồn gốc, biến đổi và lịch sử dữ liệu để người khác hiểu dữ liệu được tạo ra như thế nào.",
+      "explanation": "Tài liệu hóa cần ghi nguồn, thời gian, giấy phép, phương pháp thu thập, bước làm sạch, phiên bản và giới hạn. Dataset card hoặc datasheet giúp người dùng hiểu mục đích phù hợp và rủi ro. Provenance hỗ trợ truy vết nhưng không tự xác nhận nội dung đúng.",
+      "examples": [
+        "Ghi hash file đầu vào và phiên bản script biến đổi.",
+        "Ghi rõ dữ liệu tổng hợp hay dữ liệu quan sát."
+      ],
+      "prerequisites": [],
+      "scope": "Kho tri thức, pipeline ML và nghiên cứu có thể kiểm toán.",
+      "limitations": "Metadata có thể thiếu hoặc sai; cần kiểm tra nguồn và quy trình thực tế.",
+      "questions": [
+        {
+          "question": "Provenance trả lời câu hỏi nào?",
+          "expectedAnswer": "Dữ liệu đến từ đâu, được biến đổi ra sao và đã qua những bước nào."
+        }
+      ],
+      "sources": [
+        "Gebru et al. — Datasheets for Datasets"
+      ],
+      "sourceRefs": [
+        {
+          "title": "Gebru et al. — Datasheets for Datasets",
+          "url": "https://arxiv.org/abs/1803.09010",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-model-card",
+      "domain": "Trí tuệ nhân tạo",
+      "topic": "Quản trị mô hình",
+      "title": "Model card và mô tả giới hạn mô hình",
+      "concept": "Model card là tài liệu mô tả mục đích, đánh giá, giới hạn và điều kiện sử dụng của mô hình học máy.",
+      "explanation": "Model card nên nêu mô hình dự định dùng cho việc gì, không nên dùng ở đâu, dữ liệu đánh giá, nhóm được kiểm tra, metric và rủi ro đã biết. Tài liệu cần được cập nhật theo phiên bản; model card không thay thế kiểm thử hoặc giám sát thực tế.",
+      "examples": [
+        "Ghi rõ mô hình chỉ hỗ trợ phân loại văn bản, không dùng quyết định y tế.",
+        "Công bố kết quả theo từng nhóm thay vì chỉ điểm trung bình."
+      ],
+      "prerequisites": [],
+      "scope": "Phát hành, mua sắm và quản trị mô hình AI.",
+      "limitations": "Tài liệu do nhà phát triển viết có thể thiếu sót; cần đối chiếu độc lập.",
+      "questions": [
+        {
+          "question": "Model card giúp người dùng hiểu điều gì?",
+          "expectedAnswer": "Mục đích, dữ liệu đánh giá, hiệu năng, giới hạn và điều kiện sử dụng mô hình."
+        }
+      ],
+      "sources": [
+        "Mitchell et al. — Model Cards for Model Reporting"
+      ],
+      "sourceRefs": [
+        {
+          "title": "Mitchell et al. — Model Cards for Model Reporting",
+          "url": "https://arxiv.org/abs/1810.03993",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "systems-observability",
+      "domain": "Giải quyết vấn đề và sáng tạo",
+      "topic": "Vận hành hệ thống",
+      "title": "Observability: logs, metrics và traces",
+      "concept": "Observability là khả năng suy luận trạng thái bên trong hệ thống từ tín hiệu mà hệ thống phát ra.",
+      "explanation": "Logs ghi sự kiện, metrics đo xu hướng định lượng, traces nối đường đi của yêu cầu qua nhiều dịch vụ. Cần gắn correlation ID, tránh dữ liệu nhạy cảm, chuẩn hóa tên metric và đặt cảnh báo theo tác động người dùng. Có telemetry không đồng nghĩa đã hiểu nguyên nhân lỗi.",
+      "examples": [
+        "Trace một yêu cầu từ frontend qua API tới Redis.",
+        "Metric latency p95 cho biết trải nghiệm ở đuôi phân phối."
+      ],
+      "prerequisites": [],
+      "scope": "Vận hành dịch vụ và điều tra sự cố.",
+      "limitations": "Log quá nhiều gây chi phí và rủi ro riêng tư; metric trung bình có thể che tail latency.",
+      "questions": [
+        {
+          "question": "Ba tín hiệu observability phổ biến là gì?",
+          "expectedAnswer": "Logs, metrics và distributed traces."
+        }
+      ],
+      "sources": [
+        "OpenTelemetry — Documentation"
+      ],
+      "sourceRefs": [
+        {
+          "title": "OpenTelemetry — Documentation",
+          "url": "https://opentelemetry.io/docs/",
+          "sourceType": "public-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "systems-failure-modes",
+      "domain": "Giải quyết vấn đề và sáng tạo",
+      "topic": "Độ tin cậy hệ thống",
+      "title": "Failure mode analysis và mức độ nghiêm trọng",
+      "concept": "Failure mode analysis liệt kê cách một thành phần có thể thất bại, nguyên nhân, hậu quả và biện pháp kiểm soát.",
+      "explanation": "FMEA giúp nhóm ưu tiên rủi ro theo mức nghiêm trọng, khả năng xảy ra và khả năng phát hiện tùy phương pháp. Phải xem xét lỗi tương tác và lỗi chung nguyên nhân, không chỉ từng thành phần riêng lẻ. Điểm số FMEA là công cụ ưu tiên, không phải xác suất chính xác.",
+      "examples": [
+        "API có thể lỗi do timeout, token hết hạn hoặc Redis không khả dụng.",
+        "Backup có thể tồn tại nhưng restore thất bại."
+      ],
+      "prerequisites": [],
+      "scope": "Thiết kế và vận hành hệ thống quan trọng.",
+      "limitations": "FMEA phụ thuộc hiểu biết nhóm và có thể bỏ sót kịch bản hiếm hoặc tương tác phức tạp.",
+      "questions": [
+        {
+          "question": "FMEA giúp nhóm làm gì?",
+          "expectedAnswer": "Liệt kê và ưu tiên các kiểu lỗi tiềm năng, hậu quả và biện pháp giảm thiểu."
+        }
+      ],
+      "sources": [
+        "ASQ — Failure Mode and Effects Analysis"
+      ],
+      "sourceRefs": [
+        {
+          "title": "ASQ — Failure Mode and Effects Analysis",
+          "url": "https://asq.org/quality-resources/fmea",
+          "sourceType": "public-reference",
           "reviewStatus": "reference-only-not-content-verified",
           "linkedAt": "2026-12-21"
         }
