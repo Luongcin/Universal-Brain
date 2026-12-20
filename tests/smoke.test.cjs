@@ -42,31 +42,37 @@ test("all cognitive engines expose passing self-tests",()=>{
   for(const item of checks)assert.equal(item.ok,true,label+": "+item.name);
  }
 });
-test("curriculum package validates and is idempotent",()=>{
+test("curriculum package validates provenance and is idempotent",()=>{
  const pkg=JSON.parse(read("knowledge/seed-foundations-v1.json"));
  const engine=context.UniversalBrainDistillation;
  assert.equal(engine.validate(pkg).ok,true);
  const questionCount=pkg.items.reduce((n,item)=>n+(Array.isArray(item.questions)?item.questions.length:0),0);
- assert.ok(pkg.items.length>=48);
- assert.ok(pkg.items.every(item=>Array.isArray(item.sourceRefs)&&item.sourceRefs.length>0&&item.sourceRefs.every(source=>source.url.startsWith("https://")&&source.reviewStatus==="reference-only-not-content-verified")));
+ assert.ok(pkg.items.length>=500);
+ assert.equal(new Set(pkg.items.map(item=>item.id)).size,pkg.items.length);
+ const linked=pkg.items.filter(item=>Array.isArray(item.sourceRefs)&&item.sourceRefs.length>0);
+ const generated=pkg.items.filter(item=>item.provenance&&item.provenance.kind==="teacher-generated");
+ assert.ok(linked.length>0&&generated.length>0);
+ assert.ok(linked.every(item=>item.sourceRefs.every(source=>source.url.startsWith("https://")&&source.reviewStatus==="reference-only-not-content-verified")));
+ assert.ok(generated.every(item=>item.provenance.externalReferences===false&&item.provenance.verificationState==="unverified"));
  const first=engine.distill(pkg,[],123);
  assert.equal(first.knowledgeCount,pkg.items.length);
- assert.equal(first.sourceAudit.itemsWithReferences,pkg.items.length);
+ assert.equal(first.sourceAudit.itemsWithReferences,linked.length);
  assert.equal(first.sourceAudit.contentVerified,0);
- assert.ok(first.records.filter(r=>r.type==="knowledge").every(r=>r.confidence==="unverified"&&r.verificationState==="unverified"&&r.provenance.status==="reference-linked-not-content-verified"));
+ assert.ok(first.records.filter(r=>r.type==="knowledge").every(r=>r.confidence==="unverified"&&r.verificationState==="unverified"&&["reference-linked-not-content-verified","teacher-generated-not-source-verified"].includes(r.provenance.status)));
  assert.equal(first.assessmentCount,questionCount);
  const second=engine.distill(pkg,first.records,456);
  assert.equal(second.added.length,0);
  assert.equal(second.skipped,first.records.length);
 });
-test("knowledge graph reports 23 knowledge domains, not the question node type",()=>{
+test("knowledge graph reports all current knowledge domains, not the question node type",()=>{
  const pkg=JSON.parse(read("knowledge/seed-foundations-v1.json"));
  const questionCount=pkg.items.reduce((n,item)=>n+(Array.isArray(item.questions)?item.questions.length:0),0);
  const records=context.UniversalBrainDistillation.distill(pkg,[],123).records;
  const graph=context.UniversalBrainGraph.build(records);
  assert.equal(graph.summary.knowledge,pkg.items.length);
  assert.equal(graph.summary.questions,questionCount);
- assert.equal(graph.summary.domains,23);
+ assert.equal(graph.summary.domains,new Set(pkg.items.map(item=>item.domain)).size);
+ assert.ok(graph.summary.domains>=25);
  assert.ok(graph.nodes.some(n=>n.kind==="question"));
 });
 test("browser app and backend scripts parse",()=>{
