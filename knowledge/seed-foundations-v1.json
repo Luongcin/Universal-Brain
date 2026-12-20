@@ -1,8 +1,8 @@
 {
-  "packageId": "universal-foundations-2026-02",
-  "title": "Giáo trình nền tảng liên ngành — mở rộng",
-  "description": "48 đơn vị kiến thức thuộc 12 lĩnh vực. Mỗi mục có liên kết tham khảo cụ thể; việc gắn liên kết không đồng nghĩa nội dung đã được đối chiếu hoặc xác minh. Mọi mục vẫn ở trạng thái chưa kiểm chứng.",
-  "version": 3,
+  "packageId": "universal-foundations-2026-12",
+  "title": "Giáo trình nền tảng liên ngành — mở rộng 2026-12",
+  "description": "68 đơn vị kiến thức thuộc 12 lĩnh vực: 48 mục nền tảng ban đầu và 20 mục mở rộng mới. Nội dung là bản tổng hợp diễn giải, có liên kết tham khảo công khai; các liên kết chưa được rà soát nội dung và xác nhận bởi người duyệt trong ứng dụng. Không mục nào tự được đánh dấu đã xác minh.",
+  "version": 4,
   "items": [
     {
       "id": "logic-propositions",
@@ -1678,6 +1678,726 @@
           "title": "Systems Engineering Handbook: Appendix — NASA",
           "url": "https://www.nasa.gov/reference/system-engineering-handbook-appendix/",
           "sourceType": "government-handbook",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-risk-lifecycle",
+      "domain": "Trí tuệ nhân tạo",
+      "topic": "Quản trị hệ thống AI",
+      "title": "Quản trị rủi ro AI theo vòng đời",
+      "concept": "Rủi ro của hệ thống AI cần được nhận diện, đo lường, xử lý và giám sát trong toàn bộ vòng đời, không chỉ trước khi phát hành.",
+      "explanation": "NIST AI RMF 1.0 tổ chức công việc thành bốn chức năng: GOVERN thiết lập văn hóa, vai trò và chính sách quản trị; MAP xác định bối cảnh và rủi ro; MEASURE đánh giá, phân tích và theo dõi rủi ro; MANAGE ưu tiên và xử lý rủi ro. GOVERN có tính xuyên suốt, còn các chức năng khác được áp dụng theo bối cảnh hệ thống. Đây là khung hướng dẫn tự nguyện, không phải chứng nhận rằng một AI chắc chắn an toàn.",
+      "examples": [
+        "Trước khi phát hành chatbot, xác định người dùng, dữ liệu nhạy cảm, tác hại có thể xảy ra và cách đo lường lỗi.",
+        "Sau khi triển khai, theo dõi sự cố và phản hồi để cập nhật biện pháp kiểm soát."
+      ],
+      "prerequisites": [
+        "Quản trị rủi ro",
+        "Vòng đời AI"
+      ],
+      "scope": "Thiết kế, mua sắm, triển khai, đánh giá và giám sát hệ thống AI.",
+      "limitations": "Khung quản trị không thay thế luật áp dụng, kiểm thử kỹ thuật hoặc trách nhiệm của tổ chức; một lần đánh giá không đủ cho hệ thống thay đổi liên tục.",
+      "questions": [
+        {
+          "question": "AI RMF nêu bốn chức năng cốt lõi nào?",
+          "expectedAnswer": "GOVERN, MAP, MEASURE và MANAGE; quản trị rủi ro phải liên tục theo vòng đời."
+        }
+      ],
+      "sources": [
+        "NIST AI RMF Core — AIRC"
+      ],
+      "sourceRefs": [
+        {
+          "title": "NIST AI RMF Core — AIRC",
+          "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-responsible-design",
+      "domain": "Trí tuệ nhân tạo",
+      "topic": "Đạo đức và trách nhiệm AI",
+      "title": "Nguyên tắc phát triển AI có trách nhiệm",
+      "concept": "AI có trách nhiệm đòi hỏi đánh giá tác động tới con người và xã hội cùng với hiệu năng kỹ thuật.",
+      "explanation": "Khuyến nghị đạo đức AI của UNESCO nhấn mạnh phẩm giá và quyền con người, tính tương xứng và tránh gây hại, an toàn và bảo mật, quyền riêng tư và bảo vệ dữ liệu, đa dạng và bao trùm. Các nguyên tắc này cần chuyển thành quyết định thiết kế, giới hạn sử dụng, giám sát của con người và cơ chế khắc phục. Việc gắn nhãn AI là có trách nhiệm không tự chứng minh hệ thống đáp ứng các nguyên tắc.",
+      "examples": [
+        "Một hệ thống nhận diện nên được kiểm tra sai lệch trên các nhóm người dùng khác nhau trước khi sử dụng trong quyết định quan trọng.",
+        "Thu thập dữ liệu tối thiểu cần thiết thay vì lưu mọi dữ liệu có thể lấy được."
+      ],
+      "prerequisites": [
+        "Đạo đức học",
+        "Quản trị AI"
+      ],
+      "scope": "Định hướng thiết kế, mua sắm, sử dụng và quản trị AI trong bối cảnh xã hội cụ thể.",
+      "limitations": "Các nguyên tắc chung không tự giải quyết xung đột giữa các quyền; cần đánh giá pháp lý, bối cảnh và bên chịu tác động.",
+      "questions": [
+        {
+          "question": "UNESCO nêu những nhóm nguyên tắc nào cần được bảo vệ trong AI?",
+          "expectedAnswer": "Quyền con người, tránh gây hại, an toàn, quyền riêng tư, đa dạng và bao trùm là các nhóm nguyên tắc cốt lõi."
+        }
+      ],
+      "sources": [
+        "UNESCO — Recommendation on the Ethics of Artificial Intelligence"
+      ],
+      "sourceRefs": [
+        {
+          "title": "UNESCO — Recommendation on the Ethics of Artificial Intelligence",
+          "url": "https://www.unesco.org/ethics-ai/en/recommendation",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-finetuning-vs-pretraining",
+      "domain": "Trí tuệ nhân tạo",
+      "topic": "Huấn luyện mô hình",
+      "title": "Phân biệt tiền huấn luyện và tinh chỉnh",
+      "concept": "Tiền huấn luyện xây dựng năng lực nền từ trọng số khởi tạo; tinh chỉnh tiếp tục huấn luyện một mô hình đã có trên dữ liệu hoặc mục tiêu chuyên biệt.",
+      "explanation": "Fine-tuning bắt đầu từ trọng số đã được học, dùng tập dữ liệu hẹp hơn để điều chỉnh mô hình cho nhiệm vụ hoặc miền cụ thể. Điều này khác huấn luyện từ đầu, vốn phải học trọng số nền từ khởi tạo. Tinh chỉnh thường cần ít tài nguyên hơn tiền huấn luyện nhưng chất lượng vẫn phụ thuộc dữ liệu, lựa chọn mô hình, giấy phép và đánh giá độc lập.",
+      "examples": [
+        "Dạy mô hình nền trả lời theo định dạng hỗ trợ khách hàng là tinh chỉnh; không phải huấn luyện nền tảng từ đầu.",
+        "Một tập dữ liệu nhỏ có thể cải thiện một nhiệm vụ hẹp nhưng không tự tạo ra tri thức tổng quát đáng tin cậy."
+      ],
+      "prerequisites": [
+        "Mạng nơ-ron",
+        "Dữ liệu huấn luyện"
+      ],
+      "scope": "Thích nghi mô hình nền đã được huấn luyện cho nhiệm vụ hoặc miền cụ thể.",
+      "limitations": "Tinh chỉnh có thể làm giảm khả năng cũ, khuếch đại lỗi dữ liệu hoặc không cải thiện tổng quát hóa; cần đánh giá hồi quy và giấy phép mô hình.",
+      "questions": [
+        {
+          "question": "Fine-tuning bắt đầu từ đâu và khác huấn luyện từ đầu ở điểm nào?",
+          "expectedAnswer": "Nó tiếp tục huấn luyện từ trọng số của mô hình đã có, thay vì khởi tạo toàn bộ trọng số ngẫu nhiên."
+        }
+      ],
+      "sources": [
+        "Hugging Face Transformers — Fine-tuning"
+      ],
+      "sourceRefs": [
+        {
+          "title": "Hugging Face Transformers — Fine-tuning",
+          "url": "https://huggingface.co/docs/transformers/main/training",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-lora-adaptation",
+      "domain": "Trí tuệ nhân tạo",
+      "topic": "Tinh chỉnh tiết kiệm tham số",
+      "title": "LoRA và bộ thích nghi mô hình",
+      "concept": "LoRA điều chỉnh một mô hình nền bằng cách thêm các ma trận cập nhật hạng thấp có thể huấn luyện, thay vì cập nhật toàn bộ trọng số.",
+      "explanation": "Trong cách dùng LoRA phổ biến, trọng số nền được giữ cố định và các ma trận hạng thấp được huấn luyện để thích nghi một số lớp. Điều này giảm số tham số cần cập nhật và thường giảm chi phí bộ nhớ, lưu trữ và huấn luyện so với fine-tuning toàn bộ. Adapter LoRA không tự là mô hình nền độc lập: khi sử dụng vẫn cần mô hình nền tương thích và cấu hình/tokenizer thích hợp.",
+      "examples": [
+        "Một adapter chuyên về thuật ngữ kỹ thuật có thể được gắn với đúng phiên bản mô hình nền mà nó được huấn luyện trên.",
+        "Lưu manifest ghi lại tên mô hình nền, phiên bản dữ liệu, cấu hình LoRA và giấy phép."
+      ],
+      "prerequisites": [
+        "Ma trận và phép nhân ma trận",
+        "Mô hình nền"
+      ],
+      "scope": "Thích nghi mô hình lớn khi tài nguyên huấn luyện hạn chế.",
+      "limitations": "Hiệu năng tương đương fine-tuning toàn phần không được bảo đảm; adapter có thể không tương thích với kiến trúc hoặc phiên bản mô hình nền khác.",
+      "questions": [
+        {
+          "question": "Vì sao adapter LoRA không đồng nghĩa một mô hình nền độc lập?",
+          "expectedAnswer": "LoRA chỉ lưu phần tham số cập nhật; nó vẫn phụ thuộc trọng số mô hình nền tương thích để suy luận."
+        }
+      ],
+      "sources": [
+        "Hugging Face PEFT — LoRA"
+      ],
+      "sourceRefs": [
+        {
+          "title": "Hugging Face PEFT — LoRA",
+          "url": "https://huggingface.co/docs/peft/main/package_reference/lora",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-grouped-validation",
+      "domain": "Trí tuệ nhân tạo",
+      "topic": "Kiểm định dữ liệu",
+      "title": "Chia tập kiểm định theo nhóm nguồn",
+      "concept": "Khi nhiều mẫu có chung nguồn gốc hoặc thực thể, chúng nên được giữ cùng một nhóm khi chia dữ liệu huấn luyện và kiểm định.",
+      "explanation": "Chia ngẫu nhiên từng mẫu có thể khiến các bản diễn đạt gần giống hoặc mẫu của cùng một đối tượng xuất hiện ở cả hai tập, làm điểm đánh giá lạc quan. GroupKFold giữ mỗi nhóm ở một phía trong từng lượt chia, giúp kiểm tra khả năng tổng quát hóa sang nhóm chưa thấy. Nhóm phù hợp phụ thuộc dữ liệu, chẳng hạn ID người, tài liệu gốc, dự án hoặc nguồn tri thức.",
+      "examples": [
+        "Các câu hỏi được tạo từ cùng một bản ghi kiến thức cần nằm cùng một nhóm khi chia train/validation.",
+        "Dữ liệu y tế có nhiều mẫu trên mỗi bệnh nhân nên chia theo bệnh nhân khi mục tiêu là tổng quát hóa sang bệnh nhân mới."
+      ],
+      "prerequisites": [
+        "Chia dữ liệu train/validation",
+        "Đánh giá mô hình"
+      ],
+      "scope": "Đánh giá mô hình với dữ liệu có các mẫu phụ thuộc hoặc nhiều biến thể cùng nguồn.",
+      "limitations": "Nếu có rất ít nhóm, không thể tạo tập kiểm định có ý nghĩa; cần báo cáo giới hạn thay vì khẳng định mô hình đã được kiểm định tốt.",
+      "questions": [
+        {
+          "question": "GroupKFold bảo đảm điều gì về các mẫu cùng một nhóm?",
+          "expectedAnswer": "Các mẫu cùng nhóm không xuất hiện đồng thời ở tập huấn luyện và tập kiểm định trong cùng một lượt chia."
+        }
+      ],
+      "sources": [
+        "scikit-learn — Cross-validation for grouped data"
+      ],
+      "sourceRefs": [
+        {
+          "title": "scikit-learn — Cross-validation for grouped data",
+          "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "ai-data-leakage",
+      "domain": "Trí tuệ nhân tạo",
+      "topic": "Chất lượng dữ liệu",
+      "title": "Rò rỉ dữ liệu trong học máy",
+      "concept": "Rò rỉ dữ liệu xảy ra khi thông tin không được phép biết tại thời điểm dự đoán lọt vào quá trình xây dựng hoặc đánh giá mô hình.",
+      "explanation": "Rò rỉ có thể xảy ra khi dùng tập kiểm định để chọn mô hình, chuẩn hóa dữ liệu trước khi chia tập, hoặc đưa bản sao gần giống của mẫu kiểm định vào tập huấn luyện. Điều này làm điểm số có vẻ tốt hơn hiệu năng trên dữ liệu mới. Quy trình an toàn là chia tập trước, chỉ fit bước tiền xử lý trên tập huấn luyện rồi áp dụng phép biến đổi đã học cho validation/test.",
+      "examples": [
+        "Tính trung bình và độ lệch chuẩn từ train, không tính từ toàn bộ dữ liệu trước khi chia.",
+        "Không chọn siêu tham số dựa trên tập test cuối cùng."
+      ],
+      "prerequisites": [
+        "Tiền xử lý dữ liệu",
+        "Tổng quát hóa"
+      ],
+      "scope": "Huấn luyện, chọn mô hình và đánh giá dự báo trên dữ liệu chưa thấy.",
+      "limitations": "Không phải mọi chênh lệch giữa điểm kiểm định và sản xuất đều do leakage; còn có thể do phân phối dữ liệu thay đổi hoặc quy trình triển khai.",
+      "questions": [
+        {
+          "question": "Vì sao không được dùng tập test để fit bước tiền xử lý?",
+          "expectedAnswer": "Vì thống kê từ test sẽ rò rỉ thông tin vào quá trình huấn luyện và làm đánh giá lạc quan."
+        }
+      ],
+      "sources": [
+        "scikit-learn — Common pitfalls: Data leakage"
+      ],
+      "sourceRefs": [
+        {
+          "title": "scikit-learn — Common pitfalls: Data leakage",
+          "url": "https://scikit-learn.org/stable/common_pitfalls.html",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-indexeddb",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Cơ sở dữ liệu trình duyệt",
+      "title": "IndexedDB làm kho dữ liệu có cấu trúc trên thiết bị",
+      "concept": "IndexedDB là cơ sở dữ liệu hướng đối tượng, bất đồng bộ, dùng để lưu và truy xuất lượng dữ liệu có cấu trúc đáng kể trong trình duyệt.",
+      "explanation": "Dữ liệu được tổ chức trong object store và có thể lập chỉ mục để truy vấn. Đọc/ghi diễn ra trong transaction, giúp gom các thao tác theo một đơn vị nhất quán. IndexedDB tuân theo same-origin policy; dữ liệu thường chỉ truy cập được trong cùng origin. Trình duyệt có giới hạn dung lượng và chính sách xóa dữ liệu, vì vậy dữ liệu quan trọng vẫn cần sao lưu hoặc đồng bộ có kiểm soát.",
+      "examples": [
+        "Universal Brain có thể lưu bản ghi kiến thức trong IndexedDB để hoạt động cục bộ.",
+        "Một transaction có thể thêm nhiều bản ghi liên quan và xử lý lỗi nếu thao tác thất bại."
+      ],
+      "prerequisites": [
+        "JavaScript bất đồng bộ",
+        "Giao dịch cơ sở dữ liệu"
+      ],
+      "scope": "Ứng dụng web cần lưu bản ghi, tài liệu hoặc dữ liệu ngoại tuyến trên cùng thiết bị.",
+      "limitations": "Không phải kho lưu trữ bền vững tuyệt đối; hạn mức và eviction phụ thuộc trình duyệt/thiết bị, và dữ liệu không tự đồng bộ giữa các domain.",
+      "questions": [
+        {
+          "question": "IndexedDB khác Web Storage ở điểm quan trọng nào?",
+          "expectedAnswer": "IndexedDB phù hợp hơn cho lượng dữ liệu có cấu trúc lớn, hỗ trợ index và transaction bất đồng bộ."
+        }
+      ],
+      "sources": [
+        "MDN — IndexedDB API"
+      ],
+      "sourceRefs": [
+        {
+          "title": "MDN — IndexedDB API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-same-origin-isolation",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Bảo mật trình duyệt",
+      "title": "Same-origin policy và ranh giới dữ liệu",
+      "concept": "Trình duyệt dùng same-origin policy để giới hạn cách tài liệu và script từ một origin tương tác với tài nguyên origin khác.",
+      "explanation": "Origin thường được xác định bởi bộ ba scheme, host và port. Cơ chế này giúp cô lập dữ liệu và giảm khả năng trang web khác đọc trực tiếp dữ liệu riêng của ứng dụng. Vì IndexedDB gắn với origin, dữ liệu ở một domain không tự xuất hiện ở domain khác. Muốn đồng bộ nhiều thiết bị hoặc domain phải thiết kế API có xác thực, phân quyền và mã hóa phù hợp.",
+      "examples": [
+        "Dữ liệu trong IndexedDB của một domain không thể được đọc tự động từ một domain khác.",
+        "Đồng bộ dữ liệu Universal Brain qua API cần kiểm tra danh tính và quyền sở hữu bản ghi."
+      ],
+      "prerequisites": [
+        "Origin và URL",
+        "Kiểm soát truy cập"
+      ],
+      "scope": "Thiết kế lưu trữ web, CORS và các luồng đồng bộ giữa ứng dụng.",
+      "limitations": "Same-origin policy không thay thế xác thực máy chủ, và cấu hình CORS quá rộng có thể làm tăng rủi ro.",
+      "questions": [
+        {
+          "question": "IndexedDB có tự chia sẻ dữ liệu giữa hai domain khác nhau không?",
+          "expectedAnswer": "Không; IndexedDB tuân theo same-origin policy nên việc chia sẻ phải qua cơ chế đồng bộ được cấp quyền."
+        }
+      ],
+      "sources": [
+        "MDN — IndexedDB API"
+      ],
+      "sourceRefs": [
+        {
+          "title": "MDN — IndexedDB API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "js-promises-async",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "JavaScript bất đồng bộ",
+      "title": "Promise và quản lý kết quả bất đồng bộ",
+      "concept": "Promise biểu diễn kết quả có thể hoàn tất thành công hoặc thất bại trong tương lai của một thao tác bất đồng bộ.",
+      "explanation": "Promise cho phép nối chuỗi xử lý qua then/catch/finally hoặc dùng async/await để viết luồng dễ đọc hơn. Lỗi phát sinh trong một chuỗi cần được truyền tới nơi xử lý thích hợp; bỏ qua rejection có thể khiến giao diện báo thành công dù thao tác đã thất bại. Tác vụ phụ thuộc nhau nên được chờ theo đúng thứ tự, còn các tác vụ độc lập có thể chạy song song có kiểm soát.",
+      "examples": [
+        "Chờ kết quả đọc IndexedDB trước khi hiển thị thống kê bộ nhớ.",
+        "Bắt lỗi khi tải gói tri thức để người dùng biết nạp dữ liệu không thành công."
+      ],
+      "prerequisites": [
+        "JavaScript cơ bản",
+        "Xử lý ngoại lệ"
+      ],
+      "scope": "Giao tiếp mạng, cơ sở dữ liệu, đọc file và các thao tác trình duyệt mất thời gian.",
+      "limitations": "Promise không tự hủy tác vụ hoặc bảo đảm thứ tự giữa các tác vụ không được nối quan hệ.",
+      "questions": [
+        {
+          "question": "Promise biểu diễn trạng thái nào của một thao tác?",
+          "expectedAnswer": "Kết quả chưa hoàn tất có thể hoàn tất thành công hoặc thất bại trong tương lai."
+        }
+      ],
+      "sources": [
+        "MDN — Using Promises"
+      ],
+      "sourceRefs": [
+        {
+          "title": "MDN — Using Promises",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "js-fetch-response",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Giao tiếp mạng",
+      "title": "Kiểm tra phản hồi khi dùng Fetch API",
+      "concept": "Fetch API cung cấp giao diện dựa trên Promise để gửi yêu cầu mạng và nhận đối tượng Response.",
+      "explanation": "fetch() thường chỉ reject với lỗi mạng hoặc lỗi khiến yêu cầu không thể hoàn thành; các mã HTTP như 404 hoặc 500 vẫn có thể tạo ra Response được resolve. Vì vậy ứng dụng phải kiểm tra response.ok hoặc status trước khi đọc và sử dụng dữ liệu. Cần xử lý riêng lỗi mạng, lỗi HTTP, lỗi JSON và dữ liệu trả về không đúng schema.",
+      "examples": [
+        "Sau fetch('/knowledge.json'), kiểm tra response.ok trước khi gọi response.json().",
+        "Nếu máy chủ trả HTTP 503, hiển thị thông báo dịch vụ tạm thời không khả dụng thay vì coi như dữ liệu rỗng."
+      ],
+      "prerequisites": [
+        "HTTP",
+        "Promise"
+      ],
+      "scope": "Tải API, gói JSON, tài liệu và tài nguyên web.",
+      "limitations": "Fetch không tự xử lý xác thực, retry, giới hạn tốc độ hoặc xác thực nội dung trả về; các bước đó phải do ứng dụng thiết kế.",
+      "questions": [
+        {
+          "question": "Vì sao fetch() không reject tự động khi máy chủ trả HTTP 404?",
+          "expectedAnswer": "Vì phản hồi HTTP vẫn là một Response hợp lệ; ứng dụng phải kiểm tra response.ok hoặc status."
+        }
+      ],
+      "sources": [
+        "MDN — Fetch API"
+      ],
+      "sourceRefs": [
+        {
+          "title": "MDN — Fetch API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-http-semantics",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Giao thức web",
+      "title": "HTTP là giao thức yêu cầu–phản hồi không trạng thái",
+      "concept": "HTTP là giao thức tầng ứng dụng theo mô hình request/response, trong đó mỗi yêu cầu có ngữ nghĩa phương thức, đích và metadata riêng.",
+      "explanation": "HTTP cung cấp giao diện thống nhất để client gửi yêu cầu tới tài nguyên và server trả phản hồi chứa status, header và representation. Tính không trạng thái nghĩa là ngữ nghĩa giao thức không mặc định lưu lịch sử ứng dụng giữa các yêu cầu; trạng thái phiên thường được xây bằng cookie, token hoặc kho dữ liệu phía server. Mã trạng thái phải được diễn giải cùng với nội dung và header.",
+      "examples": [
+        "GET thường dùng để lấy representation; POST thường gửi dữ liệu để xử lý tài nguyên theo ngữ nghĩa được định nghĩa.",
+        "API cần kiểm tra status code, không chỉ xem kết nối mạng có thành công hay không."
+      ],
+      "prerequisites": [
+        "Mạng máy tính",
+        "API"
+      ],
+      "scope": "Thiết kế API, proxy, cache và giao tiếp client–server.",
+      "limitations": "HTTP semantics không tự đảm bảo quyền truy cập, tính bí mật hay tính toàn vẹn; cần cơ chế bảo mật tầng khác.",
+      "questions": [
+        {
+          "question": "HTTP không trạng thái có nghĩa là gì?",
+          "expectedAnswer": "Mỗi yêu cầu có thể được xử lý độc lập ở tầng giao thức; trạng thái ứng dụng phải được quản lý bằng cơ chế riêng."
+        }
+      ],
+      "sources": [
+        "IETF RFC 9110 — HTTP Semantics"
+      ],
+      "sourceRefs": [
+        {
+          "title": "IETF RFC 9110 — HTTP Semantics",
+          "url": "https://datatracker.ietf.org/doc/html/rfc9110",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-tls13-current",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Bảo mật truyền thông",
+      "title": "TLS 1.3 và kênh truyền thông an toàn",
+      "concept": "TLS 1.3 là giao thức bảo mật nhằm tạo kênh truyền dữ liệu giữa hai đầu giao tiếp, chống nghe lén, sửa đổi và giả mạo thông điệp.",
+      "explanation": "TLS bảo vệ dữ liệu khi truyền qua mạng bằng cơ chế mật mã đã được tiêu chuẩn hóa. RFC 9846, công bố tháng 7 năm 2026, là phiên bản TLS 1.3 cập nhật và thay thế RFC 8446. Triển khai thực tế cần thư viện đã được kiểm chứng, xác thực chứng thư đúng cách và quản lý khóa an toàn.",
+      "examples": [
+        "API nên dùng HTTPS để bảo vệ token và dữ liệu trong quá trình truyền.",
+        "Không tắt xác minh chứng thư để sửa lỗi kết nối trong sản phẩm thật."
+      ],
+      "prerequisites": [
+        "Mật mã cơ bản",
+        "HTTP và mạng"
+      ],
+      "scope": "Kết nối client–server qua mạng không đáng tin cậy.",
+      "limitations": "TLS không ngăn được ứng dụng endpoint bị xâm nhập, phân quyền sai hoặc khóa bị lộ; HTTPS không đồng nghĩa mọi dữ liệu được lưu an toàn.",
+      "questions": [
+        {
+          "question": "RFC 9846 xác định TLS 1.3 nhằm bảo vệ điều gì?",
+          "expectedAnswer": "Tạo kênh giao tiếp được thiết kế để chống nghe lén, sửa đổi và giả mạo thông điệp."
+        }
+      ],
+      "sources": [
+        "IETF RFC 9846 — The Transport Layer Security Protocol Version 1.3"
+      ],
+      "sourceRefs": [
+        {
+          "title": "IETF RFC 9846 — The Transport Layer Security Protocol Version 1.3",
+          "url": "https://datatracker.ietf.org/doc/rfc9846/",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-server-access-control",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Kiểm soát truy cập",
+      "title": "Phân quyền phải được thực thi ở phía máy chủ",
+      "concept": "Kiểm soát truy cập xác định chủ thể nào được phép thực hiện hành động nào trên tài nguyên nào.",
+      "explanation": "Nguyên tắc an toàn là mặc định từ chối và chỉ cấp quyền cần thiết. Quyết định phải được kiểm tra tại mã tin cậy phía server/API, cho từng tài nguyên và hành động; không thể dựa vào việc ẩn nút trên giao diện vì client có thể bị sửa. Cần kiểm tra quyền đọc, tạo, sửa và xóa, đồng thời ghi nhận các lần từ chối bất thường.",
+      "examples": [
+        "API không được cho phép người dùng sửa ID trong URL để đọc bản ghi của người khác.",
+        "Mỗi route POST, PUT hoặc DELETE cần xác minh quyền thay vì chỉ dựa vào việc người dùng đã đăng nhập."
+      ],
+      "prerequisites": [
+        "Xác thực",
+        "API"
+      ],
+      "scope": "Ứng dụng nhiều người dùng, API, dữ liệu cá nhân và chức năng quản trị.",
+      "limitations": "Xác thực danh tính không đồng nghĩa có quyền trên mọi tài nguyên; CORS không phải hệ thống phân quyền.",
+      "questions": [
+        {
+          "question": "Vì sao không thể chỉ ẩn nút sửa dữ liệu ở giao diện để bảo vệ quyền?",
+          "expectedAnswer": "Client có thể bị sửa hoặc gọi API trực tiếp; quyền phải được kiểm tra trong mã tin cậy phía server."
+        }
+      ],
+      "sources": [
+        "OWASP Top 10:2025 — A01 Broken Access Control"
+      ],
+      "sourceRefs": [
+        {
+          "title": "OWASP Top 10:2025 — A01 Broken Access Control",
+          "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control/",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "cs-cryptographic-failures",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Mật mã và quản lý khóa",
+      "title": "Tránh lỗi mật mã và lộ khóa",
+      "concept": "Lỗi mật mã gồm thiếu mã hóa, thuật toán yếu, nguồn ngẫu nhiên không đủ an toàn hoặc để lộ khóa bí mật.",
+      "explanation": "An toàn mật mã phụ thuộc toàn bộ vòng đời khóa: sinh khóa bằng nguồn ngẫu nhiên an toàn, lưu giữ hạn chế, xoay vòng, thu hồi và tránh ghi khóa vào log hoặc mã nguồn. Dùng thư viện và giao thức tiêu chuẩn đã được kiểm chứng thay vì tự thiết kế thuật toán. Dữ liệu khi truyền và dữ liệu khi lưu có yêu cầu bảo vệ khác nhau.",
+      "examples": [
+        "API key không được đặt trong JavaScript công khai hoặc commit lên kho Git.",
+        "Mã hóa snapshot phía client không đủ nếu mật khẩu yếu hoặc khóa giải mã bị lưu cạnh bản mã."
+      ],
+      "prerequisites": [
+        "Mật mã cơ bản",
+        "Quản lý bí mật"
+      ],
+      "scope": "Bảo vệ thông tin xác thực, dữ liệu cá nhân và bản sao lưu.",
+      "limitations": "Mã hóa không giải quyết toàn bộ quyền truy cập; mất khóa có thể làm mất dữ liệu, còn endpoint bị chiếm quyền vẫn có thể đọc dữ liệu sau giải mã.",
+      "questions": [
+        {
+          "question": "Ba nhóm sai sót mật mã phổ biến là gì?",
+          "expectedAnswer": "Thiếu hoặc dùng mật mã yếu, ngẫu nhiên không an toàn và rò rỉ khóa bí mật."
+        }
+      ],
+      "sources": [
+        "OWASP Top 10:2025 — A04 Cryptographic Failures"
+      ],
+      "sourceRefs": [
+        {
+          "title": "OWASP Top 10:2025 — A04 Cryptographic Failures",
+          "url": "https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures/",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "python-exception-handling",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Độ tin cậy chương trình",
+      "title": "Xử lý ngoại lệ có kiểm soát trong Python",
+      "concept": "Ngoại lệ là lỗi được phát hiện khi chương trình thực thi và có thể được xử lý bằng cơ chế exception.",
+      "explanation": "Một biểu thức có thể hợp lệ về cú pháp nhưng vẫn thất bại khi chạy, ví dụ chia cho không, dùng tên chưa định nghĩa hoặc cộng các kiểu không tương thích. Chương trình nên bắt ngoại lệ cụ thể tại ranh giới có thể phục hồi, ghi thông tin chẩn đoán cần thiết và cho người gọi biết thao tác thất bại. Không nên bắt mọi lỗi rồi bỏ qua vì như vậy che giấu hỏng hóc.",
+      "examples": [
+        "Bắt FileNotFoundError khi đọc file cấu hình bị thiếu và đưa ra thông báo chỉ dẫn.",
+        "Không bắt Exception rồi trả về dữ liệu giả như thể thao tác đã thành công."
+      ],
+      "prerequisites": [
+        "Python cơ bản",
+        "Luồng điều khiển"
+      ],
+      "scope": "Chương trình cần đọc file, gọi mạng, xử lý JSON hoặc làm việc với hệ thống bên ngoài.",
+      "limitations": "Không phải ngoại lệ nào cũng phục hồi được; retry mù có thể lặp tác dụng phụ hoặc che giấu lỗi logic.",
+      "questions": [
+        {
+          "question": "Vì sao nên bắt ngoại lệ cụ thể thay vì bỏ qua mọi lỗi?",
+          "expectedAnswer": "Để giữ được nguyên nhân lỗi, xử lý đúng trường hợp có thể phục hồi và tránh che giấu lỗi logic."
+        }
+      ],
+      "sources": [
+        "Python Documentation — Errors and Exceptions"
+      ],
+      "sourceRefs": [
+        {
+          "title": "Python Documentation — Errors and Exceptions",
+          "url": "https://docs.python.org/3/tutorial/errors.html",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "biology-evolution-selection",
+      "domain": "Sinh học và thần kinh học",
+      "topic": "Tiến hóa",
+      "title": "Tiến hóa và chọn lọc tự nhiên",
+      "concept": "Tiến hóa sinh học mô tả sự thay đổi đặc điểm di truyền của quần thể qua các thế hệ.",
+      "explanation": "Biến dị di truyền, đột biến, di truyền và các quá trình như chọn lọc tự nhiên, phiêu bạt di truyền và dòng gene góp phần làm thay đổi quần thể. Chọn lọc tự nhiên làm thay đổi tần suất đặc điểm khi khác biệt di truyền liên quan đến sống sót hoặc sinh sản trong một môi trường nhất định. Tiến hóa không có mục tiêu định trước; đặc điểm có lợi trong bối cảnh này có thể bất lợi trong bối cảnh khác.",
+      "examples": [
+        "Một đặc điểm giúp sinh vật sống sót trong môi trường khô hạn có thể không có lợi trong môi trường ngập nước.",
+        "Đột biến tạo biến dị; chọn lọc tự nhiên không tạo ra đột biến theo nhu cầu của sinh vật."
+      ],
+      "prerequisites": [
+        "Di truyền học",
+        "Sinh thái học"
+      ],
+      "scope": "Giải thích đa dạng sinh học, thích nghi và quan hệ tiến hóa của quần thể.",
+      "limitations": "Không nên diễn giải tiến hóa như một tiến trình hướng tới sự hoàn hảo hoặc như thay đổi có chủ đích của cá thể.",
+      "questions": [
+        {
+          "question": "Chọn lọc tự nhiên tác động lên điều gì qua các thế hệ?",
+          "expectedAnswer": "Nó làm thay đổi tần suất các biến thể di truyền trong quần thể thông qua khác biệt về sinh sản và sống sót."
+        }
+      ],
+      "sources": [
+        "OpenStax Biology 2e — Evolution and Population Genetics"
+      ],
+      "sourceRefs": [
+        {
+          "title": "OpenStax Biology 2e — Evolution and Population Genetics",
+          "url": "https://openstax.org/books/biology-2e/pages/19-introduction",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "chemistry-stoichiometry",
+      "domain": "Vật lý và hóa học",
+      "topic": "Tính toán hóa học",
+      "title": "Tỉ lượng trong phản ứng hóa học",
+      "concept": "Tỉ lượng hóa học dùng phương trình đã cân bằng để xác định quan hệ định lượng giữa chất phản ứng và sản phẩm.",
+      "explanation": "Hệ số trong phương trình hóa học biểu thị tỉ lệ số hạt hoặc số mol của các chất. Khi tính toán, có thể đổi từ khối lượng sang mol, dùng tỉ lệ mol từ hệ số, rồi đổi sang đại lượng cần tìm. Phải cân bằng số nguyên tử mỗi nguyên tố trước khi dùng hệ số để tính; không được sửa chỉ số trong công thức để làm phương trình cân bằng.",
+      "examples": [
+        "Trong 2H₂ + O₂ → 2H₂O, tỉ lệ mol H₂:O₂:H₂O là 2:1:2.",
+        "Nếu có 3 mol O₂ và đủ H₂, phương trình cho phép tính lượng H₂O tối đa theo tỉ lệ hệ số."
+      ],
+      "prerequisites": [
+        "Mol và khối lượng mol",
+        "Cân bằng phương trình"
+      ],
+      "scope": "Phản ứng hóa học và các phép tính khối lượng, mol, nồng độ.",
+      "limitations": "Phép tính theo phương trình lý tưởng không tự tính đến phản ứng phụ, độ tinh khiết, hiệu suất hoặc cân bằng khi các điều kiện đó quan trọng.",
+      "questions": [
+        {
+          "question": "Hệ số của phương trình hóa học biểu thị điều gì trong tỉ lượng?",
+          "expectedAnswer": "Tỉ lệ số mol tương đối giữa các chất tham gia và sản phẩm trong phương trình đã cân bằng."
+        }
+      ],
+      "sources": [
+        "OpenStax Chemistry 2e — Reaction Stoichiometry"
+      ],
+      "sourceRefs": [
+        {
+          "title": "OpenStax Chemistry 2e — Reaction Stoichiometry",
+          "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "physics-mechanical-energy",
+      "domain": "Vật lý và hóa học",
+      "topic": "Cơ học và năng lượng",
+      "title": "Bảo toàn cơ năng và công của lực không bảo toàn",
+      "concept": "Cơ năng là tổng động năng và thế năng; nó được bảo toàn khi không có công của lực không bảo toàn tác dụng lên hệ đã chọn.",
+      "explanation": "Với hệ cơ học thích hợp, E = K + U. Nếu lực không bảo toàn như ma sát thực hiện công, cơ năng có thể chuyển thành dạng khác và độ biến thiên cơ năng bằng công của các lực không bảo toàn theo quy ước dấu. Cần xác định hệ nghiên cứu và các lực thực hiện công trước khi áp dụng định luật.",
+      "examples": [
+        "Vật rơi không có lực cản: thế năng giảm và động năng tăng, tổng cơ năng giữ nguyên.",
+        "Có ma sát: cơ năng giảm nhưng năng lượng toàn phần vẫn được chuyển hóa, không biến mất."
+      ],
+      "prerequisites": [
+        "Động năng và thế năng",
+        "Công của lực"
+      ],
+      "scope": "Giải bài toán cơ học cổ điển với hệ và điều kiện được xác định.",
+      "limitations": "Không được đồng nhất bảo toàn cơ năng với mọi dạng năng lượng; phải xét công của lực ngoài, lực ma sát và hệ đang xét.",
+      "questions": [
+        {
+          "question": "Khi nào cơ năng K + U được bảo toàn?",
+          "expectedAnswer": "Khi công của các lực không bảo toàn lên hệ bằng không."
+        }
+      ],
+      "sources": [
+        "OpenStax University Physics Volume 1 — Conservation of Energy"
+      ],
+      "sourceRefs": [
+        {
+          "title": "OpenStax University Physics Volume 1 — Conservation of Energy",
+          "url": "https://openstax.org/books/university-physics-volume-1/pages/8-3-conservation-of-energy",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "environment-climate-evidence",
+      "domain": "Lịch sử và địa lý",
+      "topic": "Khoa học khí hậu",
+      "title": "Đọc bằng chứng đánh giá về biến đổi khí hậu",
+      "concept": "Đánh giá khí hậu cần phân biệt quan trắc, quy kết nguyên nhân, dự báo và các lựa chọn thích ứng hoặc giảm nhẹ.",
+      "explanation": "Báo cáo tổng hợp AR6 của IPCC kết luận ảnh hưởng của con người đã làm ấm khí quyển, đại dương và đất liền; tác động khí hậu đã ảnh hưởng tới các cực đoan thời tiết ở nhiều khu vực. Giảm phát thải làm giảm rủi ro trong tương lai, trong khi thích ứng giúp giảm tổn thất nhưng có giới hạn trong một thế giới ấm lên. Khi trích dẫn số liệu phải ghi rõ kỳ quan sát, đường cơ sở và độ tin cậy.",
+      "examples": [
+        "Khi so sánh nhiệt độ, nêu rõ khoảng thời gian và giai đoạn tham chiếu.",
+        "Một kế hoạch thích ứng cần xét tính linh hoạt, nhiều ngành và nhóm dễ bị tổn thương."
+      ],
+      "prerequisites": [
+        "Thời tiết và khí hậu",
+        "Đọc dữ liệu"
+      ],
+      "scope": "Giáo dục khí hậu, đánh giá rủi ro và hoạch định chính sách dựa trên báo cáo khoa học.",
+      "limitations": "AR6 là một đánh giá theo kỳ; số liệu và dự báo phải được gắn với thời điểm phát hành, kịch bản và phạm vi cụ thể.",
+      "questions": [
+        {
+          "question": "Vì sao không nên trích một con số nhiệt độ mà thiếu đường cơ sở và kỳ quan sát?",
+          "expectedAnswer": "Vì con số chỉ có ý nghĩa khi biết nó được so sánh với giai đoạn nào và đo trong khoảng thời gian nào."
+        }
+      ],
+      "sources": [
+        "IPCC AR6 Synthesis Report — Headline Statements"
+      ],
+      "sourceRefs": [
+        {
+          "title": "IPCC AR6 Synthesis Report — Headline Statements",
+          "url": "https://report.ipcc.ch/ar6syr/headline.html",
+          "sourceType": "official-reference",
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
+        }
+      ]
+    },
+    {
+      "id": "philosophy-epistemic-justification",
+      "domain": "Triết học và tư duy phản biện",
+      "topic": "Nhận thức luận",
+      "title": "Tri thức, niềm tin và sự biện minh",
+      "concept": "Nhận thức luận nghiên cứu tri thức, niềm tin và những điều kiện khiến một niềm tin có cơ sở đáng tin cậy.",
+      "explanation": "Một phát biểu có thể tình cờ đúng mà người tin không có lý do đáng tin cậy để chấp nhận nó. Khi đánh giá tri thức cần xem xét nguồn bằng chứng, độ tin cậy của phương pháp, sự độc lập giữa các nguồn và khả năng có thiên lệch. Các nhà triết học còn tranh luận về định nghĩa tri thức và điều kiện đủ; vì vậy không nên biến một lý thuyết triết học thành định nghĩa duy nhất không tranh cãi.",
+      "examples": [
+        "Một tin đồn đúng tình cờ không có giá trị bằng kết luận được hỗ trợ bởi nguồn đáng tin và phương pháp có thể kiểm tra.",
+        "Hai trang cùng sao chép một thông cáo không phải hai nguồn độc lập."
+      ],
+      "prerequisites": [
+        "Logic",
+        "Phương pháp khoa học"
+      ],
+      "scope": "Đánh giá độ tin cậy của thông tin, bằng chứng và tuyên bố tri thức.",
+      "limitations": "Không có một thang nguồn duy nhất phù hợp mọi lĩnh vực; độ tin cậy còn tùy vào câu hỏi và phương pháp.",
+      "questions": [
+        {
+          "question": "Vì sao một niềm tin đúng chưa chắc đã là tri thức đáng tin cậy?",
+          "expectedAnswer": "Vì nó có thể đúng do may mắn mà không có bằng chứng hoặc nguồn đáng tin hỗ trợ."
+        }
+      ],
+      "sources": [
+        "Stanford Encyclopedia of Philosophy — Epistemology"
+      ],
+      "sourceRefs": [
+        {
+          "title": "Stanford Encyclopedia of Philosophy — Epistemology",
+          "url": "https://plato.stanford.edu/entries/epistemology/",
+          "sourceType": "official-reference",
           "reviewStatus": "reference-only-not-content-verified",
           "linkedAt": "2026-12-21"
         }
