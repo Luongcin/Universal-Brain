@@ -9,7 +9,7 @@ function overlap(a,b){const A=new Set(terms(a)),B=new Set(terms(b));if(!A.size||
 function bounded(value,min,max,fallback){const n=Number(value);return Number.isFinite(n)?Math.max(min,Math.min(max,Math.floor(n))):fallback;}
 function build(rows,options){
  const all=Array.isArray(rows)?rows:[],opts=options||{},allKnowledge=all.filter(r=>r&&r.type==="knowledge"),allQuestions=all.filter(r=>r&&r.type==="question");
- const maxKnowledgeNodes=bounded(opts.maxKnowledgeNodes,1,1000,300),maxQuestionNodes=bounded(opts.maxQuestionNodes,1,3000,maxKnowledgeNodes*3),maxCandidatePairs=bounded(opts.maxCandidatePairs,10,30000,9000);
+ const maxKnowledgeNodes=bounded(opts.maxKnowledgeNodes,1,1000,1000),maxQuestionNodes=bounded(opts.maxQuestionNodes,1,3000,maxKnowledgeNodes*3),maxCandidatePairs=bounded(opts.maxCandidatePairs,10,30000,9000);
  const knowledge=allKnowledge.slice().sort((a,b)=>(Number(b.updatedAt||b.createdAt)||0)-(Number(a.updatedAt||a.createdAt)||0)).slice(0,maxKnowledgeNodes);
  const knowledgeIds=new Set(knowledge.map(r=>r.id)),questions=allQuestions.filter(q=>(q.links||[]).some(l=>l&&knowledgeIds.has(l.id))).sort((a,b)=>(Number(b.updatedAt||b.createdAt)||0)-(Number(a.updatedAt||a.createdAt)||0)).slice(0,maxQuestionNodes);
  const nodes=knowledge.map(r=>({id:r.id,title:r.title||r.id,kind:"knowledge",domain:r.domain||"Chưa phân loại",topic:r.topic||"",confidence:r.confidence||"unverified"})).concat(questions.map(r=>({id:r.id,title:r.title||r.id,kind:"question",domain:"Câu hỏi",topic:"",confidence:r.confidence||"unverified"}))),edges=[],candidates=[];
