@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <title>Universal Brain — Prototype 0.1</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="eyebrow">ARTIFICIAL COGNITIVE SYSTEM · PROTOTYPE 0.1</div>
+    <h1>Universal Brain</h1>
+    <p>Một bộ não · Nhiều cơ thể · Một vòng đời phát triển</p>
+    <div class="status"><span class="dot"></span><span id="status">Bộ não đang hoạt động trên cơ thể trình duyệt</span></div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="section-head"><div><div class="eyebrow">01 / MEMORY</div><h2>Trí nhớ</h2></div><span class="count" id="memoryCount">0 ký ức</span></div>
+      <label for="memoryText">Ghi lại điều bộ não vừa học</label>
+      <textarea id="memoryText" rows="3" placeholder="Ví dụ: Lực tác dụng lên vật có thể làm thay đổi chuyển động..."></textarea>
+      <div class="row">
+        <select id="memoryType" aria-label="Loại ký ức">
+          <option value="semantic">Kiến thức</option>
+          <option value="episodic">Trải nghiệm</option>
+          <option value="procedural">Kỹ năng / Quy trình</option>
+          <option value="question">Câu hỏi chưa giải quyết</option>
+        </select>
+        <button id="saveMemory">Lưu ký ức</button>
+      </div>
+      <input id="searchMemory" placeholder="Tìm trong trí nhớ..." />
+      <div id="memoryList" class="items empty">Chưa có ký ức. Hãy bắt đầu bằng một điều bạn muốn bộ não học.</div>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">02 / CURIOSITY</div><h2>Động cơ tò mò</h2>
+      <p class="muted">Tạo câu hỏi nghiên cứu từ những điều còn chưa biết. Đây là bản đầu tiên: câu hỏi do người dùng nhập, sau đó hệ thống lưu thành mục tiêu học.</p>
+      <label for="questionText">Bộ não nên tìm hiểu điều gì tiếp theo?</label>
+      <input id="questionText" placeholder="Ví dụ: Vì sao vật rơi nhanh dần?" />
+      <button id="addQuestion" class="wide">Thêm vào danh sách nghiên cứu</button>
+      <div id="questionList" class="items empty">Chưa có câu hỏi nghiên cứu.</div>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">03 / REFLECTION</div><h2>Tự đánh giá</h2>
+      <p class="muted">Sau khi học, ghi lại điều đã hiểu, điều chưa chắc chắn và cách kiểm chứng. Hệ thống không tự coi thông tin chưa kiểm chứng là sự thật.</p>
+      <label for="reflectionText">Bài học / kết quả kiểm chứng</label>
+      <textarea id="reflectionText" rows="3" placeholder="Tôi đã hiểu... Tôi chưa chắc... Tôi sẽ kiểm chứng bằng cách..."></textarea>
+      <button id="saveReflection" class="wide">Lưu bài học</button>
+      <div id="reflectionList" class="items empty">Chưa có bài tự đánh giá.</div>
+    </section>
+
+    <section class="panel">
+      <div class="eyebrow">04 / DEVELOPMENT</div><h2>Hồ sơ trưởng thành</h2>
+      <div class="stats">
+        <div><strong id="statMemories">0</strong><span>Ký ức</span></div>
+        <div><strong id="statQuestions">0</strong><span>Câu hỏi</span></div>
+        <div><strong id="statReflections">0</strong><span>Bài học</span></div>
+      </div>
+      <p class="muted small">Các con số chỉ phản ánh dữ liệu đã lưu, không phải thước đo trí thông minh. Bản 0.1 chưa có mô hình ngôn ngữ, tự nghiên cứu trên Internet hay tự cập nhật trọng số.</p>
+      <button id="exportData" class="secondary wide">Xuất dữ liệu bộ não (JSON)</button>
+    </section>
+  </main>
+  <footer>Universal Brain · Local-first prototype · Dữ liệu lưu trên thiết bị/trình duyệt này</footer>
+  <script src="app.js"></script>
+</body>
+</html>
