@@ -1,10 +1,11 @@
 {
-  "auditId": "teacher-generated-847-quality-audit-v1",
+  "auditId": "teacher-generated-847-quality-audit-v2",
   "generatedAt": "2026-12-21",
-  "scope": "847 teacher-generated units in seed-foundations-v1.json, including 433 newly added micro units.",
+  "scope": "847 teacher-generated units; first ten have substantive draft enrichment, remaining 837 remain flagged for substantive review.",
   "summary": {
     "audited": 847,
-    "needsSubstantiveReview": 847,
+    "needsSubstantiveReview": 837,
+    "substantiveDraftNeedsFactReview": 10,
     "contentVerified": 0,
     "trainingEligible": 0
   },
@@ -20,120 +21,90 @@
       "id": "reasoning-abduction",
       "title": "Suy luận quy nạp giả thuyết",
       "domain": "Tư duy và suy luận",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Biên soạn sâu hơn; vẫn cần chuyên gia và nguồn độc lập rà soát."
       ]
     },
     {
       "id": "reasoning-bayes",
       "title": "Tư duy Bayes",
       "domain": "Tư duy và suy luận",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Biên soạn sâu hơn; vẫn cần chuyên gia và nguồn độc lập rà soát."
       ]
     },
     {
       "id": "reasoning-counterfactual",
       "title": "Suy nghĩ phản thực",
       "domain": "Tư duy và suy luận",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Biên soạn sâu hơn; vẫn cần chuyên gia và nguồn độc lập rà soát."
       ]
     },
     {
       "id": "reasoning-calibration",
       "title": "Hiệu chuẩn mức độ tự tin",
       "domain": "Tư duy và suy luận",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Biên soạn sâu hơn; vẫn cần chuyên gia và nguồn độc lập rà soát."
       ]
     },
     {
       "id": "reasoning-falsification",
       "title": "Tìm cách bác bỏ giả thuyết",
       "domain": "Tư duy và suy luận",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Biên soạn sâu hơn; vẫn cần chuyên gia và nguồn độc lập rà soát."
       ]
     },
     {
       "id": "systems-emergence",
       "title": "Tính chất nổi trội của hệ thống",
       "domain": "Tư duy hệ thống",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Biên soạn sâu hơn; vẫn cần chuyên gia và nguồn độc lập rà soát."
       ]
     },
     {
       "id": "systems-bottleneck",
       "title": "Lý thuyết nút thắt",
       "domain": "Tư duy hệ thống",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Biên soạn sâu hơn; vẫn cần chuyên gia và nguồn độc lập rà soát."
       ]
     },
     {
       "id": "systems-resilience",
       "title": "Khả năng chống chịu và phục hồi",
       "domain": "Tư duy hệ thống",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Biên soạn sâu hơn; vẫn cần chuyên gia và nguồn độc lập rà soát."
       ]
     },
     {
       "id": "learning-retrieval",
       "title": "Luyện truy hồi chủ động",
       "domain": "Học tập và trí nhớ",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Biên soạn sâu hơn; vẫn cần chuyên gia và nguồn độc lập rà soát."
       ]
     },
     {
       "id": "learning-interleave",
       "title": "Luyện tập xen kẽ",
       "domain": "Học tập và trí nhớ",
-      "status": "needs-substantive-review",
+      "status": "substantive-draft-needs-fact-review",
       "issues": [
-        "Định nghĩa hiện còn dùng khuôn mẫu chung, chưa nêu điều kiện cần/đủ hoặc cấu trúc riêng của khái niệm.",
-        "Giải thích chưa mô tả cơ chế hoặc lập luận đặc thù đủ sâu.",
-        "Ví dụ chưa có dữ kiện cụ thể để kiểm tra khả năng áp dụng.",
-        "Chưa có phản ví dụ hoặc trường hợp biên đặc thù."
+        "Biên soạn sâu hơn; vẫn cần chuyên gia và nguồn độc lập rà soát."
       ]
     },
     {
