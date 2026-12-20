@@ -146,7 +146,7 @@ test("new cognitive modules are loaded and cached for offline use",()=>{
  for(const f of ["core/evidence-engine.js","core/cognitive-cycle.js","core/benchmark-engine.js"])assert.ok(html.includes(f),f+" missing from HTML");
  for(const f of ["./core/evidence-engine.js","./core/cognitive-cycle.js","./core/benchmark-engine.js"])assert.ok(sw.includes(f),f+" missing from offline cache");
  assert.match(html,/assessment-engine\.js\?v=20261221assessment2/);
- assert.match(sw,/ub-shell-v5/);
+ assert.match(sw,/ub-shell-v6/);
 });
 test("practice UI passes assessment history into adaptive scheduler",()=>{
  const app=read("app.js");
