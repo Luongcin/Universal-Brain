@@ -72,4 +72,4 @@ Score each dimension 0–2: correctness against sources, clarity, completeness, 
 
 ## Current project status
 
-The foundation package currently contains 96 candidate units. Their source references are marked reference-only and have not been individually content-verified. They are useful as a curriculum queue, not as a verified training corpus. No teacher output in this protocol should automatically change a record to verified or trigger model training.
+The foundation package currently contains 153 candidate units. Their source references are marked reference-only and have not been individually content-verified. They are useful as a curriculum queue, not as a verified training corpus. No teacher output in this protocol should automatically change a record to verified or trigger model training.
