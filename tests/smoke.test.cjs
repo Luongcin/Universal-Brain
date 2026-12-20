@@ -76,7 +76,21 @@ test("offline shell references only files that exist",()=>{
  const files=[...block[1].matchAll(/"([^"]+)"/g)].map(m=>m[1]);
  for(const file of files){const rel=file.replace(/^\.\//,"");assert.ok(fs.existsSync(path.join(root,rel))||file==="./",file+" missing");}
 });
-test("backup engine validates SHA-256, accepts legacy files and imports additively",async()=>{\n const records=[{id:"a",type:"knowledge",title:"A",content:"Alpha",confidence:"unverified",createdAt:1},{id:"b",type:"memory",title:"B",content:"Beta",confidence:"partial",createdAt:2}];\n const payload=await backup.createBackup(records,{crypto:webcrypto,database:"universal-brain-v03",schemaVersion:2});\n assert.equal(payload.formatVersion,2);\n const checked=await backup.validateBackup(payload,{crypto:webcrypto});\n assert.equal(checked.integrity,"verified");assert.equal(checked.records.length,2);\n const tampered=structuredClone(payload);tampered.records[0].content="changed";\n await assert.rejects(()=>backup.validateBackup(tampered,{crypto:webcrypto}),/checksum|SHA-256/i);\n const legacy=await backup.validateBackup({records,recordCount:2},{crypto:webcrypto});\n assert.equal(legacy.integrity,"legacy-unverified");\n const plan=backup.planImport(records,[{id:"a",type:"knowledge",content:"keep"}],2);\n assert.equal(plan.added.length,1);assert.equal(plan.skippedExisting,1);assert.equal(plan.added[0].id,"b");\n assert.throws(()=>backup.planImport([{id:"dup",type:"memory",content:"1"},{id:"dup",type:"memory",content:"2"}],[],2),/trùng ID/i);\n});\ntest("backup import is additive and uses non-overwriting add()",()=>{
+test("backup engine validates SHA-256, accepts legacy files and imports additively",async()=>{
+ const records=[{id:"a",type:"knowledge",title:"A",content:"Alpha",confidence:"unverified",createdAt:1},{id:"b",type:"memory",title:"B",content:"Beta",confidence:"partial",createdAt:2}];
+ const payload=await backup.createBackup(records,{crypto:webcrypto,database:"universal-brain-v03",schemaVersion:2});
+ assert.equal(payload.formatVersion,2);
+ const checked=await backup.validateBackup(payload,{crypto:webcrypto});
+ assert.equal(checked.integrity,"verified");assert.equal(checked.records.length,2);
+ const tampered=structuredClone(payload);tampered.records[0].content="changed";
+ await assert.rejects(()=>backup.validateBackup(tampered,{crypto:webcrypto}),/checksum|SHA-256/i);
+ const legacy=await backup.validateBackup({records,recordCount:2},{crypto:webcrypto});
+ assert.equal(legacy.integrity,"legacy-unverified");
+ const plan=backup.planImport(records,[{id:"a",type:"knowledge",content:"keep"}],2);
+ assert.equal(plan.added.length,1);assert.equal(plan.skippedExisting,1);assert.equal(plan.added[0].id,"b");
+ assert.throws(()=>backup.planImport([{id:"dup",type:"memory",content:"1"},{id:"dup",type:"memory",content:"2"}],[],2),/trùng ID/i);
+});
+test("backup import is additive and uses non-overwriting add()",()=>{
  const app=read("app.js");
  assert.match(app,/async function putMany\(records\)/);
  assert.match(app,/store\.add\(record\)/);
