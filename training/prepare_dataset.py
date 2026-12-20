@@ -47,16 +47,22 @@ def eligibility(record: dict[str, Any]) -> tuple[bool, list[str]]:
     if not isinstance(refs, list) or not refs:
         reasons.append("missing-source-references")
     else:
+        all_refs_verified = True
         for source in refs:
             if not isinstance(source, dict):
+                all_refs_verified = False
                 continue
             url = str(source.get("url", "")).strip()
+            title = str(source.get("title", "")).strip()
             is_https = url.startswith("https://") and len(url) > 8
-            if (is_https and source.get("reviewStatus") == "content-verified"
+            if (is_https and title and source.get("reviewStatus") == "content-verified"
                     and source.get("verifiedAt")):
-                valid_refs.append({"title": str(source.get("title", "")).strip(), "url": url})
-        if not valid_refs:
+                valid_refs.append({"title": title, "url": url})
+            else:
+                all_refs_verified = False
+        if not valid_refs or not all_refs_verified:
             reasons.append("no-content-verified-https-source")
+            valid_refs = []
 
     if not str(record.get("title", "")).strip():
         reasons.append("missing-title")
@@ -71,6 +77,7 @@ def make_example(record: dict[str, Any]) -> dict[str, Any]:
         for item in record.get("sourceRefs", [])
         if isinstance(item, dict)
         and str(item.get("url", "")).startswith("https://")
+        and str(item.get("title", "")).strip()
         and item.get("reviewStatus") == "content-verified"
         and item.get("verifiedAt")
     ]
