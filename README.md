@@ -94,3 +94,15 @@ Tệp `core/prediction-engine.js` bổ sung vòng đánh giá dự đoán:
 - Cùng sử dụng IndexedDB `universal-brain-v03` và store `records`; không tạo database mới.
 
 Đây là nền tảng đo lường có kiểm soát. Hệ thống chưa tự xác minh kết quả bên ngoài và chưa tự cập nhật chiến lược dựa trên điểm số.
+
+
+## Memory Consolidation Engine — củng cố trí nhớ (v1.0.0)
+
+Tệp `core/memory-consolidation.js` rà soát kho bản ghi hiện có và tạo đề xuất:
+- Phát hiện cặp bản ghi có thể trùng dựa trên độ giao nhau từ khóa; đây là heuristic, không hiểu ngữ nghĩa và không kết luận hai bản ghi thực sự giống nhau.
+- Chỉ đánh dấu đến hạn rà soát khi bản ghi có trường `reviewAfter` hoặc `validUntil` rõ ràng. Tuổi của bản ghi đơn thuần không bị xem là dấu hiệu lỗi thời.
+- Đề xuất tổng hợp mới có trích ID nguồn. Khi người dùng duyệt, hệ thống tạo một bản ghi kiến thức mới ở trạng thái chưa kiểm chứng; bản ghi gốc vẫn nguyên vẹn.
+- Có thể bỏ qua đề xuất mà không sửa bản ghi nguồn. ID đề xuất ổn định để quét lại không tạo bản sao.
+- Dùng chung IndexedDB `universal-brain-v03`, store `records`; không tạo cơ sở dữ liệu hay ứng dụng mới.
+
+Đây là công cụ rà soát có kiểm soát, không phải tự học ngữ nghĩa hay tự xác minh sự thật. Việc duyệt chỉ xác nhận người dùng cho phép tạo bản tổng hợp, không làm nội dung trở thành sự thật đã kiểm chứng.
