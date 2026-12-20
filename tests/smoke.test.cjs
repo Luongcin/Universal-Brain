@@ -346,3 +346,18 @@ test("evidence source diversity counts distinct domains only and never upgrades 
  assert.equal(a.confidence,"unverified");
  assert.match(diverse.warning,/không chứng minh độc lập/);
 });
+
+test("evidence engine flags possible lexical contradictions without deciding truth",()=>{
+ const e=context.UniversalBrainEvidence;
+ const rows=[
+  {id:"claim-yes",type:"knowledge",title:"Nước sôi ở 100 độ C",content:"Nước sôi ở 100 độ C trong điều kiện áp suất chuẩn",confidence:"unverified"},
+  {id:"claim-no",type:"knowledge",title:"Nước không sôi ở 100 độ C",content:"Nước không sôi ở 100 độ C trong điều kiện áp suất chuẩn",confidence:"unverified"}
+ ];
+ const result=e.detectPotentialContradictions(rows);
+ assert.equal(result.candidates.length,1);
+ assert.equal(result.candidates[0].status,"possible-contradiction-needs-human-review");
+ assert.equal(result.candidates[0].verdict,"undetermined");
+ assert.equal(rows[0].confidence,"unverified");
+ assert.equal(rows[1].confidence,"unverified");
+ assert.match(result.warning,/không phải bộ hiểu ngữ nghĩa/);
+});
