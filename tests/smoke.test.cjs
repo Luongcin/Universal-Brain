@@ -12,7 +12,7 @@ const modules=[
  "core/cognitive-core.js","core/learning-engine.js","core/world-model.js",
  "core/experience-loop.js","core/planning-engine.js","core/prediction-engine.js",
  "core/memory-consolidation.js","core/knowledge-distillation.js",
- "core/assessment-engine.js","core/knowledge-graph.js"
+ "core/assessment-engine.js","core/knowledge-graph.js","core/evidence-engine.js","core/cognitive-cycle.js"
 ];
 for(const file of modules)vm.runInContext(read(file),context,{filename:file});
 const engines=[
@@ -25,7 +25,9 @@ const engines=[
  ["UniversalBrainConsolidation","Củng cố trí nhớ"],
  ["UniversalBrainDistillation","Chưng cất kiến thức"],
  ["UniversalBrainAssessment","Luyện tập"],
- ["UniversalBrainGraph","Đồ thị kiến thức"]
+ ["UniversalBrainGraph","Đồ thị kiến thức"],
+ ["UniversalBrainEvidence","Rà soát bằng chứng"],
+ ["UniversalBrainCycle","Vòng nhận thức"]
 ];
 test("all cognitive engines expose passing self-tests",()=>{
  for(const [key,label] of engines){
@@ -107,4 +109,48 @@ test("practice and graph panels are wired to the existing unified store",()=>{
  assert.match(html,/id="practiceQuestion"/);
  assert.match(html,/id="knowledgeGraphResult"/);
  assert.match(app,/DB_NAME="universal-brain-v03"/);
+});
+
+
+test("adaptive assessment prioritizes weak answers and schedules review",()=>{
+ const engine=context.UniversalBrainAssessment;
+ const q={id:"qweak",type:"question",title:"Weak",createdAt:1,content:"CÂU HỎI: A?\nĐÁP ÁN KỲ VỌNG: Đây là câu trả lời tham chiếu đầy đủ."};
+ const fresh={id:"qnew",type:"question",title:"Fresh",createdAt:2,content:"CÂU HỎI: B?\nĐÁP ÁN KỲ VỌNG: B"};
+ const weak={id:"a1",type:"assessment",questionId:"qweak",coverage:0.1,selfRating:"review",createdAt:5,nextReviewAt:10};
+ const selected=engine.nextQuestion([q,fresh,weak],{now:20});
+ assert.equal(selected.id,"qweak");
+ assert.equal(selected.selectionReason,"user-requested-review");
+ const attempt=engine.createAttempt({id:"a2",questionId:"qweak",answer:"cần học lại",expectedAnswer:"đáp án tham chiếu",selfRating:"review",history:[weak]},30);
+ assert.ok(attempt.nextReviewAt>30);
+ assert.equal(attempt.schedule.rule,"review-soon");
+});
+test("evidence engine reports provenance without changing verification labels",()=>{
+ const e=context.UniversalBrainEvidence,rows=[{id:"x",type:"knowledge",title:"X",confidence:"unverified",evidence:"A"},{id:"y",type:"knowledge",title:"Y",confidence:"verified",evidence:"A"}];
+ const audit=e.audit(rows),review=e.review("X",rows,rows);
+ assert.equal(audit.withEvidence,2);
+ assert.equal(audit.repeatedSources.length,1);
+ assert.equal(rows[0].confidence,"unverified");
+ assert.match(review.warning,/Có nguồn không đồng nghĩa nguồn đáng tin/);
+});
+test("unified cognitive cycle combines local stages and bounded next actions",()=>{
+ const cycle=context.UniversalBrainCycle,rows=[{id:"k1",type:"knowledge",title:"Bộ nhớ",content:"Lưu trữ ký ức",evidence:"Tài liệu",confidence:"verified",createdAt:1,links:[]}];
+ const result=cycle.run("bộ nhớ",rows,{now:100});
+ assert.ok(result.cognition.retrieved.length);
+ assert.ok(result.evidence&&result.world&&result.graph&&result.plan);
+ assert.equal(result.stages.length,8);
+ assert.ok(result.nextActions.length);
+ assert.match(result.warning,/không có xác minh web/);
+});
+test("new cognitive modules are loaded and cached for offline use",()=>{
+ const html=read("index.html"),sw=read("sw.js");
+ for(const f of ["core/evidence-engine.js","core/cognitive-cycle.js"])assert.ok(html.includes(f),f+" missing from HTML");
+ for(const f of ["./core/evidence-engine.js","./core/cognitive-cycle.js"])assert.ok(sw.includes(f),f+" missing from offline cache");
+ assert.match(html,/assessment-engine\.js\?v=20261221assessment2/);
+ assert.match(sw,/ub-shell-v4/);
+});
+test("practice UI passes assessment history into adaptive scheduler",()=>{
+ const app=read("app.js");
+ assert.match(app,/historyRows\.filter\(r=>r\.type==="assessment"\)/);
+ assert.match(app,/record\.nextReviewAt/);
+ assert.match(app,/UniversalBrainCycle\.run/);
 });
