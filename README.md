@@ -115,7 +115,7 @@ Tệp `core/knowledge-distillation.js` kiểm tra schema và chuyển các learn
 - Lưu ví dụ, kiến thức tiền đề, câu hỏi/đáp án tự kiểm tra, nguồn tham khảo, provenance và phiên bản engine.
 - ID ổn định giúp nạp lặp không tạo bản sao; bản ghi có sẵn không bị ghi đè.
 - Mọi mục mới bắt đầu ở trạng thái `unverified`; phải đối chiếu nguồn độc lập trước khi đánh dấu đã kiểm chứng.
-- Gói `knowledge/seed-foundations-v1.json` hiện có 48 đơn vị thuộc 12 lĩnh vực: toán/logic, vật lý/hóa học, sinh học/thần kinh, ngôn ngữ, lập trình, AI, kinh tế/tài chính, lịch sử/địa lý, tâm lý, triết học/tư duy phản biện, phương pháp khoa học và giải quyết vấn đề/sáng tạo.
+- Gói `knowledge/seed-foundations-v1.json` hiện có 68 đơn vị thuộc 12 lĩnh vực: toán/logic, vật lý/hóa học, sinh học/thần kinh, ngôn ngữ, lập trình, AI, kinh tế/tài chính, lịch sử/địa lý, tâm lý, triết học/tư duy phản biện, phương pháp khoa học và giải quyết vấn đề/sáng tạo.
 - Nút **Nạp bộ kiến thức nền tảng** tải gói tĩnh từ repository và hợp nhất vào kho hiện tại; không tạo database hoặc ứng dụng mới.
 
 Đây là chưng cất nội dung thành tri thức có cấu trúc để truy xuất và tự kiểm tra, **không phải huấn luyện trọng số mô hình**. Nguồn trong gói đầu tiên là chỉ dẫn/tài liệu giáo trình theo lĩnh vực, chưa phải trích dẫn ấn bản cụ thể; vì vậy mọi mục đều chưa kiểm chứng. Engine chưa hiểu ngữ nghĩa sâu; câu hỏi được lưu làm curriculum và được đưa vào mô-đun luyện tập bên dưới. Việc nạp không huấn luyện trọng số mô hình.
@@ -123,7 +123,7 @@ Tệp `core/knowledge-distillation.js` kiểm tra schema và chuyển các learn
 
 ### Mở rộng giáo trình và câu hỏi tự kiểm tra (Knowledge Distillation Engine v1.1.0)
 
-Gói nền tảng được mở rộng thành 48 learning units trong 12 lĩnh vực. Mỗi learning unit có thêm một bản ghi `question` cho từng câu hỏi/đáp án kỳ vọng. Bản ghi câu hỏi liên kết về kiến thức gốc bằng quan hệ `tests`. Nạp lặp là idempotent theo ID ổn định; không ghi đè bản ghi đã tồn tại. Câu hỏi là tài liệu luyện tập, chưa phải hệ thống chấm tự động và chưa chứng minh mô hình đã học/hiểu.
+Gói nền tảng được mở rộng thành 68 learning units trong 12 lĩnh vực. Mỗi learning unit có thêm một bản ghi `question` cho từng câu hỏi/đáp án kỳ vọng. Bản ghi câu hỏi liên kết về kiến thức gốc bằng quan hệ `tests`. Nạp lặp là idempotent theo ID ổn định; không ghi đè bản ghi đã tồn tại. Câu hỏi là tài liệu luyện tập, chưa phải hệ thống chấm tự động và chưa chứng minh mô hình đã học/hiểu.
 
 
 ## Assessment Engine — luyện tập và tự đánh giá (v1.0.0)
