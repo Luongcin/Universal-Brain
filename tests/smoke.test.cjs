@@ -14,7 +14,7 @@ const modules=[
  "core/backup-engine.js","core/retrieval-engine.js","core/platform-adapter.js","core/cognitive-core.js","core/learning-engine.js","core/world-model.js",
  "core/experience-loop.js","core/metacognition-engine.js","core/planning-engine.js","core/prediction-engine.js",
  "core/memory-consolidation.js","core/knowledge-distillation.js",
- "core/assessment-engine.js","core/knowledge-graph.js","core/evidence-engine.js","core/cognitive-cycle.js","core/benchmark-engine.js"
+ "core/assessment-engine.js","core/knowledge-graph.js","core/evidence-engine.js","core/cognitive-cycle.js","core/cycle-audit.js","core/benchmark-engine.js"
 ];
 for(const file of modules)vm.runInContext(read(file),context,{filename:file});
 const engines=[
@@ -32,7 +32,8 @@ const engines=[
  ["UniversalBrainAssessment","Luyện tập"],
  ["UniversalBrainGraph","Đồ thị kiến thức"],
  ["UniversalBrainEvidence","Rà soát bằng chứng"],
- ["UniversalBrainCycle","Vòng nhận thức"]
+ ["UniversalBrainCycle","Vòng nhận thức"],
+ ["UniversalBrainCycleAudit","Kiểm toán vòng nhận thức"]
 ];
 test("all cognitive engines expose passing self-tests",()=>{
  for(const [key,label] of engines){
@@ -160,6 +161,16 @@ test("unified cognitive cycle combines local stages and bounded next actions",()
  assert.equal(result.stages.length,10);
  assert.ok(result.nextActions.length);
  assert.match(result.warning,/không có xác minh web/);
+});
+test("integrated cognitive cycle passes data-flow audit with all local engines loaded",()=>{
+ const audit=context.UniversalBrainCycleAudit,cycle=context.UniversalBrainCycle;
+ const rows=[{id:"k1",type:"knowledge",title:"Bộ nhớ thống nhất",content:"Lưu trữ ký ức",evidence:"Tài liệu thiết kế",confidence:"unverified",createdAt:1,links:[]}];
+ const result=cycle.run("bộ nhớ thống nhất",rows,{now:100,environment:{navigator:{deviceMemory:2,hardwareConcurrency:2,maxTouchPoints:1}}});
+ const report=audit.audit(rows,result);
+ assert.equal(report.ok,true,JSON.stringify(report.checks));
+ assert.equal(report.passed,report.total);
+ assert.equal(rows[0].confidence,"unverified");
+ assert.equal(result.plan.requiresApproval,true);
 });
 test("new cognitive modules are loaded and cached for offline use",()=>{
  const html=read("index.html"),sw=read("sw.js");
