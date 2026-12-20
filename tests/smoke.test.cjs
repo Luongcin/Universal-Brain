@@ -94,7 +94,8 @@ test("backup import is additive and uses non-overwriting add()",()=>{
  const app=read("app.js");
  assert.match(app,/async function putMany\(records\)/);
  assert.match(app,/store\.add\(record\)/);
- assert.match(app,/UniversalBrainBackup\.validateBackup/);\n assert.match(app,/store\.add\(record\)/);
+ assert.match(app,/UniversalBrainBackup\.validateBackup/);
+ assert.match(app,/store\.add\(record\)/);
 });
 
 test("PWA manifest and offline assets are valid JSON and present",()=>{
@@ -162,7 +163,8 @@ test("new cognitive modules are loaded and cached for offline use",()=>{
  for(const f of ["core/evidence-engine.js","core/cognitive-cycle.js","core/benchmark-engine.js"])assert.ok(html.includes(f),f+" missing from HTML");
  for(const f of ["./core/evidence-engine.js","./core/cognitive-cycle.js","./core/benchmark-engine.js"])assert.ok(sw.includes(f),f+" missing from offline cache");
  assert.match(html,/assessment-engine\.js\?v=20261221assessment2/);
- assert.match(sw,/ub-shell-v7/);\n assert.ok(sw.includes("./core/backup-engine.js"));
+ assert.match(sw,/ub-shell-v7/);
+ assert.ok(sw.includes("./core/backup-engine.js"));
 });
 test("practice UI passes assessment history into adaptive scheduler",()=>{
  const app=read("app.js");
