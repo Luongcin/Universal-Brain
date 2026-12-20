@@ -382,5 +382,5 @@ test("lesson impact compares pre-context baseline with post-context feedback wit
  assert.equal(result.afterContext.helpfulRate,1);
  assert.equal(result.signal,"positive-association");
  assert.equal(result.causalConclusion,"not-established");
- assert.match(result.warning,/không chứng minh bài học gây ra thay đổi/);
+ assert.match(result.warning,/không chứng minh bài học gây ra thay đổi/i);
 });
