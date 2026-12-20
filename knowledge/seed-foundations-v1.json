@@ -1,8 +1,8 @@
 {
   "packageId": "universal-foundations-2026-12",
-  "title": "Giáo trình nền tảng liên ngành — mở rộng đợt 4",
-  "description": "153 đơn vị kiến thức thuộc 13 lĩnh vực. Đợt này bổ sung 57 mục về toán, khoa học tự nhiên, lập trình, AI, kinh tế, tâm lý, nghiên cứu và tư duy. Nguồn tham khảo chưa được đối chiếu đầy đủ với từng tuyên bố; mọi mục vẫn là ứng viên chưa xác minh.",
-  "version": 7,
+  "title": "Giáo trình nền tảng liên ngành — tổng hợp từ mô hình giáo viên",
+  "description": "187 đơn vị kiến thức thuộc 23 lĩnh vực. Gói gồm tri thức có liên kết tham khảo và 34 mục mới do mô hình giáo viên tự tổng hợp từ kiến thức tổng quát, không gắn nguồn tham khảo bên ngoài. Tất cả nội dung tổng hợp mới ở trạng thái chưa kiểm chứng; không được coi là dữ liệu huấn luyện đã phê duyệt.",
+  "version": 8,
   "items": [
     {
       "id": "logic-propositions",
@@ -5272,6 +5272,924 @@
           "linkedAt": "2026-12-21"
         }
       ]
+    },
+    {
+      "id": "reasoning-abduction",
+      "domain": "Tư duy và suy luận",
+      "topic": "Suy luận giả thuyết",
+      "title": "Suy luận quy nạp giả thuyết",
+      "concept": "Suy luận giả thuyết đề xuất lời giải thích khả dĩ nhất cho một tập quan sát.",
+      "explanation": "Khác với diễn dịch, kết luận không được bảo đảm đúng; khác với quy nạp, mục tiêu thường là tìm giả thuyết giải thích dữ kiện. Một giả thuyết tốt cần giải thích được nhiều quan sát, ít giả định tùy tiện, tạo dự đoán mới và có cách bị bác bỏ.",
+      "examples": [
+        "Thấy nhiều thiết bị cùng mất kết nối sau khi router khởi động lại, ta nghi router là nguyên nhân rồi kiểm tra giả thuyết."
+      ],
+      "prerequisites": [],
+      "scope": "Phân tích sự cố và nghiên cứu.",
+      "limitations": "Giải thích có vẻ hợp lý nhất hiện tại vẫn có thể sai; cần so sánh giả thuyết cạnh tranh.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Khác với diễn dịch, kết luận không được bảo đảm đúng; khác với quy nạp, mục tiêu thường là tìm giả thuyết giải thích dữ kiện. Một giả thuyết tốt cần giải thích được nhiều quan sát, ít giả định tùy tiện, tạo dự đoán mới và có cách bị bác bỏ."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "reasoning-bayes",
+      "domain": "Tư duy và suy luận",
+      "topic": "Cập nhật niềm tin",
+      "title": "Tư duy Bayes",
+      "concept": "Tư duy Bayes cập nhật mức tin vào giả thuyết khi có bằng chứng mới.",
+      "explanation": "Bắt đầu bằng niềm tin ban đầu, đánh giá bằng chứng có khả năng xuất hiện đến đâu nếu giả thuyết đúng hoặc sai, rồi cập nhật. Cần phân biệt xác suất giả thuyết với xác suất dữ kiện; bằng chứng độc lập có thể kết hợp, nhưng chỉ khi giả định độc lập hợp lý.",
+      "examples": [
+        "Một lỗi xuất hiện sau bản cập nhật làm tăng nghi ngờ bản cập nhật gây lỗi, nhưng cần so sánh các thay đổi khác."
+      ],
+      "prerequisites": [],
+      "scope": "Ra quyết định dưới bất định.",
+      "limitations": "Không biến xác suất chủ quan thành sự thật; chất lượng phụ thuộc prior, likelihood và mô hình.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Bắt đầu bằng niềm tin ban đầu, đánh giá bằng chứng có khả năng xuất hiện đến đâu nếu giả thuyết đúng hoặc sai, rồi cập nhật. Cần phân biệt xác suất giả thuyết với xác suất dữ kiện; bằng chứng độc lập có thể kết hợp, nhưng chỉ khi giả định độc lập hợp lý."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "reasoning-counterfactual",
+      "domain": "Tư duy và suy luận",
+      "topic": "Tư duy phản thực",
+      "title": "Suy nghĩ phản thực",
+      "concept": "Tư duy phản thực xem xét điều gì có thể xảy ra nếu một điều kiện hoặc hành động đã khác đi.",
+      "explanation": "Nó hỗ trợ học từ kết quả bằng cách so sánh thực tế với một kịch bản thay thế có kiểm soát. Phải giữ các điều kiện khác nhất quán và tránh tưởng tượng một kịch bản thuận tiện nhưng không khả thi.",
+      "examples": [
+        "Sau khi triển khai gây lỗi, hỏi nếu giữ phiên bản cũ thì lỗi có xảy ra không; kiểm tra bằng rollback."
+      ],
+      "prerequisites": [],
+      "scope": "Phân tích nguyên nhân và học từ trải nghiệm.",
+      "limitations": "Kịch bản phản thực không quan sát trực tiếp; nó phụ thuộc giả định.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Nó hỗ trợ học từ kết quả bằng cách so sánh thực tế với một kịch bản thay thế có kiểm soát. Phải giữ các điều kiện khác nhất quán và tránh tưởng tượng một kịch bản thuận tiện nhưng không khả thi."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "reasoning-calibration",
+      "domain": "Tư duy và suy luận",
+      "topic": "Độ tin cậy",
+      "title": "Hiệu chuẩn mức độ tự tin",
+      "concept": "Một hệ thống được hiệu chuẩn khi các dự đoán cùng mức tự tin có tỷ lệ đúng tương ứng trong dài hạn.",
+      "explanation": "Nếu dự đoán 80% được đưa ra nhiều lần trong tình huống tương tự, khoảng 80% nên đúng. Hiệu chuẩn khác độ phân biệt: mô hình có thể xếp hạng tốt nhưng tự tin quá mức. Cần đo trên dữ liệu đại diện.",
+      "examples": [
+        "Trong 100 dự đoán có mức tự tin 0,7, khoảng 70 dự đoán đúng là dấu hiệu hiệu chuẩn tốt."
+      ],
+      "prerequisites": [],
+      "scope": "Dự báo và đánh giá AI.",
+      "limitations": "Một nhóm nhỏ hoặc phân phối thay đổi khiến ước lượng hiệu chuẩn không ổn định.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Nếu dự đoán 80% được đưa ra nhiều lần trong tình huống tương tự, khoảng 80% nên đúng. Hiệu chuẩn khác độ phân biệt: mô hình có thể xếp hạng tốt nhưng tự tin quá mức. Cần đo trên dữ liệu đại diện."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "reasoning-falsification",
+      "domain": "Tư duy và suy luận",
+      "topic": "Phản biện",
+      "title": "Tìm cách bác bỏ giả thuyết",
+      "concept": "Tìm cách bác bỏ chủ động kiểm tra những điều kiện có thể làm giả thuyết thất bại thay vì chỉ gom ví dụ ủng hộ.",
+      "explanation": "Xác định dự đoán rủi ro nhất, trường hợp biên, giả định ẩn và dữ liệu trái chiều. Kết quả âm tính có thể do phép đo hoặc điều kiện sai, nên phải kiểm tra thiết kế trước khi kết luận.",
+      "examples": [
+        "Nếu cho rằng bộ nhớ truy xuất đúng, thử truy vấn mơ hồ, dữ liệu trùng và thông tin mâu thuẫn."
+      ],
+      "prerequisites": [],
+      "scope": "Kiểm thử lý thuyết và sản phẩm.",
+      "limitations": "Không phải mọi thất bại đều bác bỏ toàn bộ giả thuyết; xem xét điều kiện áp dụng.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Xác định dự đoán rủi ro nhất, trường hợp biên, giả định ẩn và dữ liệu trái chiều. Kết quả âm tính có thể do phép đo hoặc điều kiện sai, nên phải kiểm tra thiết kế trước khi kết luận."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "systems-emergence",
+      "domain": "Tư duy hệ thống",
+      "topic": "Tính nổi trội",
+      "title": "Tính chất nổi trội của hệ thống",
+      "concept": "Tính chất nổi trội là đặc điểm xuất hiện từ tương tác giữa các thành phần mà từng thành phần riêng lẻ không thể hiện.",
+      "explanation": "Muốn hiểu hành vi toàn hệ thống phải quan sát cấu trúc, quy tắc tương tác, luồng thông tin và điều kiện môi trường. Không thể luôn suy ra hiệu năng toàn cục bằng cách cộng hiệu năng bộ phận.",
+      "examples": [
+        "Một nhóm có thể phối hợp tạo ra năng lực giải quyết vấn đề mà từng cá nhân riêng lẻ không có."
+      ],
+      "prerequisites": [],
+      "scope": "Thiết kế tổ chức và hệ thống đa tác tử.",
+      "limitations": "Không nên dùng khái niệm nổi trội để thay cho giải thích cơ chế cụ thể.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Muốn hiểu hành vi toàn hệ thống phải quan sát cấu trúc, quy tắc tương tác, luồng thông tin và điều kiện môi trường. Không thể luôn suy ra hiệu năng toàn cục bằng cách cộng hiệu năng bộ phận."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "systems-bottleneck",
+      "domain": "Tư duy hệ thống",
+      "topic": "Nút thắt",
+      "title": "Lý thuyết nút thắt",
+      "concept": "Thông lượng của một quy trình thường bị giới hạn bởi công đoạn có năng lực thấp nhất hoặc hạn chế chi phối.",
+      "explanation": "Tối ưu một công đoạn không cải thiện toàn hệ thống nếu nút thắt nằm nơi khác. Cần đo thời gian chờ, hàng đợi, công suất và tỷ lệ lỗi; sau khi tháo nút thắt, điểm nghẽn có thể chuyển vị trí.",
+      "examples": [
+        "Tăng tốc giao diện không giúp người dùng nếu truy vấn cơ sở dữ liệu mới là phần chậm nhất."
+      ],
+      "prerequisites": [],
+      "scope": "Tối ưu hệ thống.",
+      "limitations": "Nút thắt thay đổi theo tải, dữ liệu và thời gian; cần đo lại.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Tối ưu một công đoạn không cải thiện toàn hệ thống nếu nút thắt nằm nơi khác. Cần đo thời gian chờ, hàng đợi, công suất và tỷ lệ lỗi; sau khi tháo nút thắt, điểm nghẽn có thể chuyển vị trí."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "systems-resilience",
+      "domain": "Tư duy hệ thống",
+      "topic": "Khả năng phục hồi",
+      "title": "Khả năng chống chịu và phục hồi",
+      "concept": "Khả năng chống chịu là năng lực duy trì chức năng quan trọng, thích nghi và phục hồi khi gặp gián đoạn.",
+      "explanation": "Thiết kế cần xác định chức năng cốt lõi, mức suy giảm chấp nhận được, phương án dự phòng, phát hiện sự cố và diễn tập khôi phục. Dư thừa tài nguyên có chi phí nhưng giảm điểm lỗi đơn.",
+      "examples": [
+        "Dịch vụ vẫn cho phép đọc dữ liệu khi hệ thống ghi tạm thời gặp sự cố."
+      ],
+      "prerequisites": [],
+      "scope": "Hạ tầng và tổ chức.",
+      "limitations": "Dự phòng không hiệu quả nếu các bản sao cùng phụ thuộc một điểm lỗi.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Thiết kế cần xác định chức năng cốt lõi, mức suy giảm chấp nhận được, phương án dự phòng, phát hiện sự cố và diễn tập khôi phục. Dư thừa tài nguyên có chi phí nhưng giảm điểm lỗi đơn."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "learning-retrieval",
+      "domain": "Học tập và trí nhớ",
+      "topic": "Học chủ động",
+      "title": "Luyện truy hồi chủ động",
+      "concept": "Luyện truy hồi là quá trình cố gắng lấy kiến thức từ trí nhớ mà không nhìn ngay đáp án.",
+      "explanation": "Nỗ lực nhớ lại giúp phát hiện lỗ hổng và củng cố khả năng truy cập kiến thức. Phản hồi sau lần thử giúp sửa sai. Câu hỏi nên kiểm tra hiểu và vận dụng, không chỉ nhận diện từ khóa.",
+      "examples": [
+        "Đóng tài liệu và tự giải thích định luật bằng lời của mình trước khi xem lại."
+      ],
+      "prerequisites": [],
+      "scope": "Thiết kế bài học và đào tạo.",
+      "limitations": "Truy hồi sai lặp lại mà không có phản hồi có thể củng cố hiểu nhầm.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Nỗ lực nhớ lại giúp phát hiện lỗ hổng và củng cố khả năng truy cập kiến thức. Phản hồi sau lần thử giúp sửa sai. Câu hỏi nên kiểm tra hiểu và vận dụng, không chỉ nhận diện từ khóa."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "learning-interleave",
+      "domain": "Học tập và trí nhớ",
+      "topic": "Chiến lược học",
+      "title": "Luyện tập xen kẽ",
+      "concept": "Luyện tập xen kẽ trộn các dạng bài hoặc kỹ năng liên quan thay vì luyện một dạng liên tục trong thời gian dài.",
+      "explanation": "Việc phải nhận diện loại bài và chọn chiến lược làm tăng khó khăn tức thời nhưng có thể cải thiện khả năng phân biệt và chuyển giao. Cần xây nền tảng ban đầu trước khi tăng mức xen kẽ.",
+      "examples": [
+        "Trộn bài nhận diện phương trình thay vì làm 20 bài cùng một dạng liên tiếp."
+      ],
+      "prerequisites": [],
+      "scope": "Học kỹ năng và giải quyết vấn đề.",
+      "limitations": "Không phải mọi nội dung đều phù hợp xen kẽ; quá khó có thể làm quá tải người mới.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Việc phải nhận diện loại bài và chọn chiến lược làm tăng khó khăn tức thời nhưng có thể cải thiện khả năng phân biệt và chuyển giao. Cần xây nền tảng ban đầu trước khi tăng mức xen kẽ."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "learning-transfer",
+      "domain": "Học tập và trí nhớ",
+      "topic": "Chuyển giao",
+      "title": "Chuyển giao kiến thức",
+      "concept": "Chuyển giao xảy ra khi người học sử dụng kiến thức hoặc kỹ năng đã học trong tình huống khác.",
+      "explanation": "Chuyển giao gần dùng trong bối cảnh tương tự; chuyển giao xa đòi hỏi nhận ra cấu trúc chung giữa bối cảnh khác biệt. Cần luyện nhiều ví dụ, so sánh tương đồng và giải thích nguyên lý sâu.",
+      "examples": [
+        "Dùng nguyên tắc cân bằng lực để giải bài cơ học khác hình thức bề ngoài."
+      ],
+      "prerequisites": [],
+      "scope": "Giáo dục và AI học tập.",
+      "limitations": "Biết định nghĩa không bảo đảm nhận diện được lúc nào cần áp dụng.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Chuyển giao gần dùng trong bối cảnh tương tự; chuyển giao xa đòi hỏi nhận ra cấu trúc chung giữa bối cảnh khác biệt. Cần luyện nhiều ví dụ, so sánh tương đồng và giải thích nguyên lý sâu."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "learning-mastery",
+      "domain": "Học tập và trí nhớ",
+      "topic": "Đánh giá năng lực",
+      "title": "Học đến mức thành thạo",
+      "concept": "Học đến mức thành thạo đặt tiêu chí năng lực rõ ràng và cho phép luyện tập, phản hồi, sửa sai trước khi chuyển tiếp.",
+      "explanation": "Tiêu chí cần đo hành vi có thể quan sát, không chỉ thời gian học. Người học có thể tiến với tốc độ khác nhau; đánh giá lại sau khoảng nghỉ để kiểm tra độ bền kiến thức.",
+      "examples": [
+        "Chỉ chuyển sang phép tính nâng cao khi giải thích và vận dụng được phép tính nền."
+      ],
+      "prerequisites": [],
+      "scope": "Thiết kế chương trình học.",
+      "limitations": "Đạt điểm một lần chưa chắc biểu thị kiến thức bền hoặc chuyển giao tốt.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Tiêu chí cần đo hành vi có thể quan sát, không chỉ thời gian học. Người học có thể tiến với tốc độ khác nhau; đánh giá lại sau khoảng nghỉ để kiểm tra độ bền kiến thức."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "memory-episodic",
+      "domain": "Kiến trúc nhận thức",
+      "topic": "Các loại bộ nhớ",
+      "title": "Bộ nhớ sự kiện và bộ nhớ ngữ nghĩa",
+      "concept": "Bộ nhớ sự kiện lưu trải nghiệm gắn với bối cảnh; bộ nhớ ngữ nghĩa lưu khái niệm và tri thức khái quát.",
+      "explanation": "Một hệ thống trợ lý nên phân biệt điều đã xảy ra, điều người dùng xác nhận và tri thức tổng quát. Khi tổng quát hóa từ nhiều sự kiện, cần giữ liên kết ngược để truy nguyên và tránh biến một trải nghiệm thành quy luật chung.",
+      "examples": [
+        "Ghi nhớ một lần người dùng chọn phương án A là sự kiện; kết luận người dùng luôn thích A là khái quát chưa đủ bằng chứng."
+      ],
+      "prerequisites": [],
+      "scope": "Thiết kế bộ nhớ AI.",
+      "limitations": "Phân loại bộ nhớ là mô hình chức năng; ranh giới thực tế có thể chồng lấn.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Một hệ thống trợ lý nên phân biệt điều đã xảy ra, điều người dùng xác nhận và tri thức tổng quát. Khi tổng quát hóa từ nhiều sự kiện, cần giữ liên kết ngược để truy nguyên và tránh biến một trải nghiệm thành quy luật chung."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "memory-consolidation",
+      "domain": "Kiến trúc nhận thức",
+      "topic": "Củng cố trí nhớ",
+      "title": "Củng cố và tổng hợp ký ức",
+      "concept": "Củng cố là quá trình làm ổn định hoặc tái tổ chức biểu diễn ký ức theo thời gian và trải nghiệm.",
+      "explanation": "Một hệ thống nhân tạo có thể mô phỏng bằng cách gom bản ghi liên quan, phát hiện trùng lặp, trích xuất khái niệm chung và giữ ngoại lệ. Không nên xóa dữ kiện gốc khi tổng hợp; phải giữ nguồn gốc và phiên bản.",
+      "examples": [
+        "Nhiều lần quan sát cùng một lỗi phần mềm có thể tạo bài học chung, nhưng vẫn giữ từng sự cố."
+      ],
+      "prerequisites": [],
+      "scope": "Bộ nhớ dài hạn và tri thức tổ chức.",
+      "limitations": "Tổng hợp sai có thể làm mất điều kiện và ngoại lệ quan trọng.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Một hệ thống nhân tạo có thể mô phỏng bằng cách gom bản ghi liên quan, phát hiện trùng lặp, trích xuất khái niệm chung và giữ ngoại lệ. Không nên xóa dữ kiện gốc khi tổng hợp; phải giữ nguồn gốc và phiên bản."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "memory-forgetting",
+      "domain": "Kiến trúc nhận thức",
+      "topic": "Quản trị trí nhớ",
+      "title": "Quên có kiểm soát",
+      "concept": "Quên có kiểm soát là loại bỏ hoặc giảm ưu tiên thông tin hết hạn, trùng lặp, không liên quan hoặc không còn được phép lưu.",
+      "explanation": "Cần phân biệt xóa dữ liệu, lưu trữ lạnh và giảm trọng số truy xuất. Chính sách phải tôn trọng quyền riêng tư, thời hạn lưu, yêu cầu pháp lý và khả năng khôi phục khi phù hợp.",
+      "examples": [
+        "Bản cache cũ được xóa nhưng hồ sơ giao dịch cần giữ theo quy định."
+      ],
+      "prerequisites": [],
+      "scope": "Thiết kế bộ nhớ bền vững.",
+      "limitations": "Không được tự suy diễn rằng thông tin ít truy cập là vô giá trị hoặc được phép xóa.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Cần phân biệt xóa dữ liệu, lưu trữ lạnh và giảm trọng số truy xuất. Chính sách phải tôn trọng quyền riêng tư, thời hạn lưu, yêu cầu pháp lý và khả năng khôi phục khi phù hợp."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "agent-goal",
+      "domain": "Kiến trúc tác tử",
+      "topic": "Mục tiêu và lập kế hoạch",
+      "title": "Phân rã mục tiêu thành kế hoạch",
+      "concept": "Lập kế hoạch chuyển mục tiêu thành các bước có thứ tự, điều kiện hoàn thành và phụ thuộc.",
+      "explanation": "Mỗi bước cần đầu vào, đầu ra, tiêu chí thành công, chi phí và phương án khi thất bại. Tác tử cần phân biệt kế hoạch dự kiến với hành động đã thực hiện và cập nhật khi quan sát thay đổi.",
+      "examples": [
+        "Mục tiêu triển khai ứng dụng được tách thành kiểm tra mã, test, build, deploy và xác minh."
+      ],
+      "prerequisites": [],
+      "scope": "Agent và quản lý dự án.",
+      "limitations": "Kế hoạch ban đầu không phải cam kết chắc chắn; môi trường có thể thay đổi.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Mỗi bước cần đầu vào, đầu ra, tiêu chí thành công, chi phí và phương án khi thất bại. Tác tử cần phân biệt kế hoạch dự kiến với hành động đã thực hiện và cập nhật khi quan sát thay đổi."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "agent-tool-boundary",
+      "domain": "Kiến trúc tác tử",
+      "topic": "Quyền hành động",
+      "title": "Ranh giới giữa suy nghĩ và hành động",
+      "concept": "Một tác tử an toàn phải tách việc đề xuất hành động khỏi việc thực thi hành động có hậu quả.",
+      "explanation": "Mô hình có thể lập kế hoạch nhưng bộ điều khiển cần xác thực quyền, kiểm tra trạng thái, yêu cầu phê duyệt khi cần và ghi nhận kết quả thực tế. Không được suy ra hành động thành công chỉ vì đã phát lệnh.",
+      "examples": [
+        "Agent đề xuất xóa tệp; hệ thống kiểm tra quyền và xin xác nhận trước khi xóa."
+      ],
+      "prerequisites": [],
+      "scope": "Tác tử dùng công cụ và tự động hóa.",
+      "limitations": "Phê duyệt không thay thế kiểm tra tính hợp lệ và khả năng đảo ngược.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Mô hình có thể lập kế hoạch nhưng bộ điều khiển cần xác thực quyền, kiểm tra trạng thái, yêu cầu phê duyệt khi cần và ghi nhận kết quả thực tế. Không được suy ra hành động thành công chỉ vì đã phát lệnh."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "agent-state",
+      "domain": "Kiến trúc tác tử",
+      "topic": "Quản lý trạng thái",
+      "title": "Trạng thái tác vụ bền vững",
+      "concept": "Trạng thái tác vụ mô tả mục tiêu, tiến độ, kết quả từng bước, lỗi và các quyết định cần tiếp tục sau gián đoạn.",
+      "explanation": "Cần lưu trạng thái theo sự kiện hoặc snapshot có phiên bản, hỗ trợ idempotency và phục hồi. Tránh ghi trạng thái hoàn tất trước khi tác vụ được xác nhận ở hệ thống đích.",
+      "examples": [
+        "Sau khi tải tệp nhưng chưa xác nhận lưu, tác vụ phải tiếp tục từ bước kiểm tra chứ không báo hoàn thành."
+      ],
+      "prerequisites": [],
+      "scope": "Agent dài hạn và workflow.",
+      "limitations": "Trạng thái lưu trữ có thể lệch hệ thống ngoài; cần đối soát.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Cần lưu trạng thái theo sự kiện hoặc snapshot có phiên bản, hỗ trợ idempotency và phục hồi. Tránh ghi trạng thái hoàn tất trước khi tác vụ được xác nhận ở hệ thống đích."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "knowledge-ontology",
+      "domain": "Quản trị tri thức",
+      "topic": "Mô hình khái niệm",
+      "title": "Ontology và phân loại tri thức",
+      "concept": "Ontology mô tả các khái niệm trong một miền, thuộc tính và quan hệ giữa chúng theo cách có cấu trúc.",
+      "explanation": "Phân biệt lớp, cá thể, thuộc tính, quan hệ và ràng buộc. Phân loại nhóm nội dung; ontology diễn tả ý nghĩa và liên hệ. Cần quản lý từ đồng nghĩa, phiên bản và bất đồng giữa các miền.",
+      "examples": [
+        "Khái niệm 'neuron' thuộc sinh học và có quan hệ với 'synapse' qua quan hệ truyền tín hiệu."
+      ],
+      "prerequisites": [],
+      "scope": "Đồ thị tri thức và tìm kiếm.",
+      "limitations": "Ontology là mô hình do con người thiết kế; có thể bỏ sót hoặc áp đặt cách phân loại.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Phân biệt lớp, cá thể, thuộc tính, quan hệ và ràng buộc. Phân loại nhóm nội dung; ontology diễn tả ý nghĩa và liên hệ. Cần quản lý từ đồng nghĩa, phiên bản và bất đồng giữa các miền."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "knowledge-provenance",
+      "domain": "Quản trị tri thức",
+      "topic": "Nguồn gốc tri thức",
+      "title": "Truy nguyên nguồn gốc và biến đổi tri thức",
+      "concept": "Provenance ghi lại tri thức đến từ đâu, ai hoặc hệ thống nào tạo ra, đã biến đổi ra sao và dựa trên bằng chứng nào.",
+      "explanation": "Phân biệt tác giả, nguồn dữ liệu, phương pháp suy ra, thời điểm, phiên bản và người phê duyệt. Mọi bản tóm tắt hoặc tổng hợp nên liên kết tới bản ghi đầu vào để có thể kiểm tra.",
+      "examples": [
+        "Một kết luận tổng hợp liên kết tới ba quan sát gốc và quy tắc suy luận."
+      ],
+      "prerequisites": [],
+      "scope": "Kiểm toán tri thức và dữ liệu AI.",
+      "limitations": "Nguồn gốc rõ ràng không tự bảo đảm nội dung đúng.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Phân biệt tác giả, nguồn dữ liệu, phương pháp suy ra, thời điểm, phiên bản và người phê duyệt. Mọi bản tóm tắt hoặc tổng hợp nên liên kết tới bản ghi đầu vào để có thể kiểm tra."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "knowledge-conflict",
+      "domain": "Quản trị tri thức",
+      "topic": "Mâu thuẫn tri thức",
+      "title": "Quản lý tri thức mâu thuẫn",
+      "concept": "Hai bản ghi mâu thuẫn khi chúng đưa ra khẳng định không thể đồng thời đúng trong cùng phạm vi và điều kiện.",
+      "explanation": "Trước khi gắn cờ, chuẩn hóa thời gian, đơn vị, đối tượng, ngữ cảnh và định nghĩa. Có thể hai phát biểu đều đúng ở điều kiện khác nhau. Giữ cả hai quan điểm, bằng chứng và trạng thái phân xử.",
+      "examples": [
+        "Nước sôi ở nhiệt độ khác nhau khi áp suất khác nhau; đây không phải mâu thuẫn nếu điều kiện được ghi rõ."
+      ],
+      "prerequisites": [],
+      "scope": "Đồ thị tri thức và hệ thống hỏi đáp.",
+      "limitations": "Không giải quyết mâu thuẫn chỉ bằng cách chọn bản ghi mới hơn hoặc có nhiều lượt nhắc.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Trước khi gắn cờ, chuẩn hóa thời gian, đơn vị, đối tượng, ngữ cảnh và định nghĩa. Có thể hai phát biểu đều đúng ở điều kiện khác nhau. Giữ cả hai quan điểm, bằng chứng và trạng thái phân xử."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "knowledge-abstraction",
+      "domain": "Quản trị tri thức",
+      "topic": "Khái quát hóa",
+      "title": "Trừu tượng hóa từ ví dụ",
+      "concept": "Trừu tượng hóa tìm cấu trúc chung giữa nhiều trường hợp nhưng giữ điều kiện giới hạn và ngoại lệ.",
+      "explanation": "So sánh các ví dụ, xác định thuộc tính bất biến, loại bỏ chi tiết không liên quan và thử quy tắc trên trường hợp mới. Cần giữ ví dụ phản chứng để tránh khái quát quá mức.",
+      "examples": [
+        "Từ nhiều loại xe có thể rút ra nguyên tắc chung về chuyển động, nhưng không suy ra mọi xe có cùng nguồn năng lượng."
+      ],
+      "prerequisites": [],
+      "scope": "Học khái niệm và nén tri thức.",
+      "limitations": "Một số ví dụ ít hoặc thiên lệch có thể tạo quy tắc sai.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "So sánh các ví dụ, xác định thuộc tính bất biến, loại bỏ chi tiết không liên quan và thử quy tắc trên trường hợp mới. Cần giữ ví dụ phản chứng để tránh khái quát quá mức."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "decision-reversibility",
+      "domain": "Ra quyết định",
+      "topic": "Quản trị quyết định",
+      "title": "Quyết định có thể đảo ngược và không thể đảo ngược",
+      "concept": "Quyết định có thể đảo ngược cho phép thử nghiệm và sửa đổi với chi phí thấp; quyết định khó đảo ngược cần thẩm định kỹ hơn.",
+      "explanation": "Phân loại quyết định theo chi phí sai, độ bất định, khả năng hoàn tác và thời gian. Với quyết định dễ đảo ngược, thử nghiệm nhỏ có thể tạo thông tin; với quyết định lớn, cần thêm bằng chứng và phê duyệt.",
+      "examples": [
+        "Thử giao diện với nhóm nhỏ dễ hoàn tác hơn di chuyển toàn bộ dữ liệu sản xuất."
+      ],
+      "prerequisites": [],
+      "scope": "Quản trị sản phẩm và vận hành.",
+      "limitations": "Khả năng đảo ngược phụ thuộc bối cảnh; một thử nghiệm nhỏ vẫn có thể gây hại.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Phân loại quyết định theo chi phí sai, độ bất định, khả năng hoàn tác và thời gian. Với quyết định dễ đảo ngược, thử nghiệm nhỏ có thể tạo thông tin; với quyết định lớn, cần thêm bằng chứng và phê duyệt."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "decision-value-info",
+      "domain": "Ra quyết định",
+      "topic": "Giá trị thông tin",
+      "title": "Giá trị của thông tin bổ sung",
+      "concept": "Giá trị thông tin là mức cải thiện kỳ vọng của quyết định nhờ có thêm dữ liệu, so với chi phí thu thập dữ liệu đó.",
+      "explanation": "Thông tin hữu ích khi có khả năng thay đổi lựa chọn hoặc giảm tổn thất đủ lớn. Trước khi nghiên cứu thêm, xác định quyết định nào sẽ thay đổi theo kết quả và ngưỡng hành động.",
+      "examples": [
+        "Đo tải máy chủ trước khi mua thêm máy có thể tránh đầu tư sai nếu nút thắt thực ra là truy vấn."
+      ],
+      "prerequisites": [],
+      "scope": "Ra quyết định và nghiên cứu.",
+      "limitations": "Không phải dữ liệu nhiều hơn luôn có giá trị; thông tin trễ hoặc không liên quan có thể vô ích.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Thông tin hữu ích khi có khả năng thay đổi lựa chọn hoặc giảm tổn thất đủ lớn. Trước khi nghiên cứu thêm, xác định quyết định nào sẽ thay đổi theo kết quả và ngưỡng hành động."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "creativity-analogy",
+      "domain": "Sáng tạo và giải quyết vấn đề",
+      "topic": "Tư duy tương tự",
+      "title": "Suy luận bằng phép tương tự",
+      "concept": "Suy luận tương tự chuyển cấu trúc quan hệ từ miền quen thuộc sang miền mới để tạo giả thuyết hoặc cách giải.",
+      "explanation": "So sánh quan hệ chứ không chỉ bề ngoài; xác định điểm tương đồng cấu trúc và nơi phép tương tự thất bại. Dùng tương tự để sinh ý tưởng rồi kiểm tra độc lập.",
+      "examples": [
+        "Hàng đợi ở quầy phục vụ giúp hình dung hàng đợi yêu cầu trong máy chủ."
+      ],
+      "prerequisites": [],
+      "scope": "Sáng tạo và giảng dạy.",
+      "limitations": "Phép tương tự có thể gây hiểu sai nếu khác biệt quan trọng bị bỏ qua.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "So sánh quan hệ chứ không chỉ bề ngoài; xác định điểm tương đồng cấu trúc và nơi phép tương tự thất bại. Dùng tương tự để sinh ý tưởng rồi kiểm tra độc lập."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "creativity-constraints",
+      "domain": "Sáng tạo và giải quyết vấn đề",
+      "topic": "Thiết kế sáng tạo",
+      "title": "Sáng tạo dưới ràng buộc",
+      "concept": "Ràng buộc xác định không gian giải pháp và có thể kích thích tìm kiếm phương án mới.",
+      "explanation": "Phân biệt ràng buộc cứng phải tuân thủ với tiêu chí mềm có thể đánh đổi. Thử thay đổi cách biểu diễn vấn đề, phân rã mục tiêu và đánh giá phương án theo nhiều tiêu chí.",
+      "examples": [
+        "Giới hạn RAM buộc thiết kế cache nhỏ và truy xuất theo lô thay vì giữ toàn bộ dữ liệu trong bộ nhớ."
+      ],
+      "prerequisites": [],
+      "scope": "Thiết kế sản phẩm và kỹ thuật.",
+      "limitations": "Ràng buộc sai hoặc quá chặt có thể loại bỏ phương án tốt.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Phân biệt ràng buộc cứng phải tuân thủ với tiêu chí mềm có thể đánh đổi. Thử thay đổi cách biểu diễn vấn đề, phân rã mục tiêu và đánh giá phương án theo nhiều tiêu chí."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "communication-active-listening",
+      "domain": "Giao tiếp và cộng tác",
+      "topic": "Lắng nghe",
+      "title": "Lắng nghe chủ động",
+      "concept": "Lắng nghe chủ động là quá trình chú ý, diễn giải, kiểm tra lại và phản hồi để hiểu đúng thông điệp của người khác.",
+      "explanation": "Tóm tắt lại ý, hỏi làm rõ điểm mơ hồ, phân biệt quan sát với suy đoán và xác nhận mục tiêu trước khi đề xuất giải pháp. Tránh giả định hiểu chỉ vì nghe được từ khóa.",
+      "examples": [
+        "Nhắc lại yêu cầu triển khai và hỏi xác nhận tiêu chí hoàn thành trước khi sửa hệ thống."
+      ],
+      "prerequisites": [],
+      "scope": "Hợp tác và hỗ trợ người dùng.",
+      "limitations": "Tóm tắt có thể vô tình thay đổi ý; cần để người nói hiệu chỉnh.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Tóm tắt lại ý, hỏi làm rõ điểm mơ hồ, phân biệt quan sát với suy đoán và xác nhận mục tiêu trước khi đề xuất giải pháp. Tránh giả định hiểu chỉ vì nghe được từ khóa."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "ethics-privacy-minimization",
+      "domain": "Đạo đức và quản trị",
+      "topic": "Quyền riêng tư",
+      "title": "Nguyên tắc tối thiểu hóa dữ liệu",
+      "concept": "Tối thiểu hóa dữ liệu chỉ thu thập và lưu những thông tin cần thiết cho mục đích xác định.",
+      "explanation": "Xác định mục đích, trường dữ liệu bắt buộc, thời hạn lưu, người được truy cập và cách xóa. Tránh thu thập 'phòng khi cần'; giảm khả năng tái nhận diện và hạn chế sao chép dữ liệu.",
+      "examples": [
+        "Ứng dụng chỉ lưu trạng thái hoàn thành thay vì ghi toàn bộ nội dung nhạy cảm của người dùng."
+      ],
+      "prerequisites": [],
+      "scope": "Thiết kế sản phẩm và quản trị dữ liệu.",
+      "limitations": "Dữ liệu tưởng vô danh có thể tái nhận diện khi kết hợp với nguồn khác.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Xác định mục đích, trường dữ liệu bắt buộc, thời hạn lưu, người được truy cập và cách xóa. Tránh thu thập 'phòng khi cần'; giảm khả năng tái nhận diện và hạn chế sao chép dữ liệu."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "ethics-fairness",
+      "domain": "Đạo đức và quản trị",
+      "topic": "Công bằng",
+      "title": "Công bằng trong hệ thống quyết định",
+      "concept": "Công bằng là tập hợp tiêu chí đánh giá liệu hệ thống có tạo ra khác biệt bất hợp lý giữa các nhóm hoặc cá nhân hay không.",
+      "explanation": "Các định nghĩa công bằng có thể xung đột; phải xác định bối cảnh, nhóm bị ảnh hưởng, loại lỗi, dữ liệu và mục tiêu. Đánh giá cần kết hợp chỉ số định lượng với tác động thực tế và cơ chế khiếu nại.",
+      "examples": [
+        "Một bộ lọc hồ sơ cần kiểm tra tỷ lệ loại nhầm giữa các nhóm có liên quan."
+      ],
+      "prerequisites": [],
+      "scope": "Đánh giá hệ thống tự động.",
+      "limitations": "Không có một chỉ số công bằng duy nhất phù hợp mọi bài toán.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Các định nghĩa công bằng có thể xung đột; phải xác định bối cảnh, nhóm bị ảnh hưởng, loại lỗi, dữ liệu và mục tiêu. Đánh giá cần kết hợp chỉ số định lượng với tác động thực tế và cơ chế khiếu nại."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "self-model-limits",
+      "domain": "Kiến trúc nhận thức",
+      "topic": "Tự mô hình hóa",
+      "title": "Mô hình hóa năng lực và giới hạn bản thân",
+      "concept": "Một tác tử có ích cần biểu diễn được việc nó làm tốt, làm kém, chưa biết và công cụ nào có thể giảm bất định.",
+      "explanation": "Tự đánh giá phải dựa trên kết quả đo, lịch sử hiệu suất và điều kiện nhiệm vụ; không dựa chỉ vào cảm giác tự tin. Khi thiếu năng lực hoặc dữ liệu, tác tử nên tìm trợ giúp hoặc từ chối kết luận.",
+      "examples": [
+        "Hệ thống biết phép tính số học đã được kiểm thử nhưng chưa có năng lực đọc biểu đồ ảnh."
+      ],
+      "prerequisites": [],
+      "scope": "Đánh giá năng lực AI.",
+      "limitations": "Tự mô hình hóa cũng có thể sai; cần hiệu chỉnh bằng benchmark và phản hồi bên ngoài.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Tự đánh giá phải dựa trên kết quả đo, lịch sử hiệu suất và điều kiện nhiệm vụ; không dựa chỉ vào cảm giác tự tin. Khi thiếu năng lực hoặc dữ liệu, tác tử nên tìm trợ giúp hoặc từ chối kết luận."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "self-reflection",
+      "domain": "Kiến trúc nhận thức",
+      "topic": "Phản tư",
+      "title": "Phản tư sau hành động",
+      "concept": "Phản tư là phân tích mục tiêu, dự đoán, hành động và kết quả để cập nhật cách làm ở lần sau.",
+      "explanation": "Ghi lại điều dự kiến, điều quan sát, chênh lệch, nguyên nhân giả định và thử nghiệm tiếp theo. Phân biệt lỗi thực thi với lỗi mô hình hoặc mục tiêu; không biến một lần thất bại thành quy luật.",
+      "examples": [
+        "Agent dự đoán truy vấn hoàn tất trong một giây nhưng thực tế mất mười giây; nó kiểm tra cache và tải hệ thống."
+      ],
+      "prerequisites": [],
+      "scope": "Học từ trải nghiệm và cải tiến tác tử.",
+      "limitations": "Phản tư không có dữ liệu đáng tin dễ trở thành câu chuyện hợp lý hóa sau sự kiện.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Ghi lại điều dự kiến, điều quan sát, chênh lệch, nguyên nhân giả định và thử nghiệm tiếp theo. Phân biệt lỗi thực thi với lỗi mô hình hoặc mục tiêu; không biến một lần thất bại thành quy luật."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "knowledge-decomposition",
+      "domain": "Quản trị tri thức",
+      "topic": "Cấu trúc bài học",
+      "title": "Phân cấp tri thức từ khái niệm đến năng lực",
+      "concept": "Một đơn vị tri thức hiệu quả liên kết định nghĩa, cơ chế, điều kiện áp dụng, ví dụ, ngoại lệ và khả năng vận dụng.",
+      "explanation": "Định nghĩa giúp nhận diện; cơ chế giải thích vì sao; điều kiện xác định khi nào; ví dụ cụ thể hóa; phản ví dụ chỉ ra ranh giới; bài tập kiểm tra chuyển giao. Các phần nên được liên kết thay vì lưu rời rạc.",
+      "examples": [
+        "Bài học về xác suất gồm định nghĩa, quy tắc, giả định, ví dụ và bài toán mới."
+      ],
+      "prerequisites": [],
+      "scope": "Giáo trình và cơ sở tri thức.",
+      "limitations": "Một cấu trúc bài học tốt không tự bảo đảm nội dung chính xác.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Định nghĩa giúp nhận diện; cơ chế giải thích vì sao; điều kiện xác định khi nào; ví dụ cụ thể hóa; phản ví dụ chỉ ra ranh giới; bài tập kiểm tra chuyển giao. Các phần nên được liên kết thay vì lưu rời rạc."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "uncertainty-aleatoric-epistemic",
+      "domain": "Tư duy và suy luận",
+      "topic": "Bất định",
+      "title": "Bất định ngẫu nhiên và bất định do thiếu hiểu biết",
+      "concept": "Bất định ngẫu nhiên đến từ biến thiên vốn có của quá trình; bất định nhận thức đến từ giới hạn dữ liệu hoặc mô hình.",
+      "explanation": "Bổ sung dữ liệu có thể giảm một phần bất định nhận thức nhưng không xóa biến thiên ngẫu nhiên. Cần nói rõ loại bất định để chọn cách giảm thiểu: đo thêm, cải thiện mô hình hay chấp nhận rủi ro.",
+      "examples": [
+        "Thời gian đến của xe buýt có biến thiên tự nhiên và ta cũng chưa biết chính xác lịch vận hành."
+      ],
+      "prerequisites": [],
+      "scope": "Dự báo và khoa học dữ liệu.",
+      "limitations": "Hai loại bất định khó tách biệt hoàn toàn trong mô hình thực tế.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Bổ sung dữ liệu có thể giảm một phần bất định nhận thức nhưng không xóa biến thiên ngẫu nhiên. Cần nói rõ loại bất định để chọn cách giảm thiểu: đo thêm, cải thiện mô hình hay chấp nhận rủi ro."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
+    },
+    {
+      "id": "uncertainty-sensitivity",
+      "domain": "Tư duy và suy luận",
+      "topic": "Phân tích độ nhạy",
+      "title": "Phân tích độ nhạy giả định",
+      "concept": "Phân tích độ nhạy xem kết luận thay đổi thế nào khi điều chỉnh các giả định hoặc tham số đầu vào.",
+      "explanation": "Thay đổi từng tham số hoặc dùng kịch bản đồng thời; xác định biến chi phối kết quả và vùng kết luận ổn định. Nếu kết luận đảo chiều với thay đổi nhỏ, cần báo cáo tính mong manh.",
+      "examples": [
+        "Thử các mức tăng trưởng khác nhau để xem kế hoạch tài chính có còn khả thi."
+      ],
+      "prerequisites": [],
+      "scope": "Mô hình hóa và lập kế hoạch.",
+      "limitations": "Kịch bản được chọn có thể bỏ sót tương tác và sự kiện ngoài dự kiến.",
+      "questions": [
+        {
+          "question": "Hãy giải thích nguyên lý, nêu một ứng dụng và chỉ ra giới hạn của khái niệm này.",
+          "expectedAnswer": "Thay đổi từng tham số hoặc dùng kịch bản đồng thời; xác định biến chi phối kết quả và vùng kết luận ổn định. Nếu kết luận đảo chiều với thay đổi nhỏ, cần báo cáo tính mong manh."
+        }
+      ],
+      "provenance": {
+        "kind": "teacher-generated",
+        "basis": "general-model-knowledge-synthesis",
+        "externalReferences": false,
+        "verificationState": "unverified",
+        "note": "Nội dung được mô hình giáo viên tổng hợp mới; không trích xuất trọng số, dữ liệu huấn luyện nội bộ hoặc thông tin bí mật."
+      }
     }
   ],
   "sourcePolicy": {
