@@ -187,3 +187,14 @@ Knowledge Graph Engine bổ sung kiểm toán có thể tái lập từ dữ li�
 ## Unified Cognitive Cycle v1.0.0 — vòng nhận thức thống nhất
 
 Mỗi phản hồi cục bộ điều phối: đầu vào → truy xuất bộ nhớ → mở rộng liên kết → rà soát bằng chứng → mô hình thế giới → phân tích mẫu học → lập kế hoạch nháp → thống kê luyện tập. Engine trả trạng thái, giai đoạn và hành động tiếp theo để người dùng rà soát. Mọi kế hoạch vẫn chỉ là bản nháp; không thực thi hành động bên ngoài.
+
+
+## Capability Benchmark — kiểm tra năng lực nền (v1.0.0)
+
+Tệp `core/benchmark-engine.js` bổ sung bộ benchmark độc lập với giáo trình:
+- 12 nhiệm vụ cố định thuộc 6 lĩnh vực: logic, toán học, ngôn ngữ, lập trình, khoa học và nhân quả/hệ thống.
+- Mỗi nhiệm vụ có ID ổn định và tập khái niệm dùng làm rubric sơ bộ. Bộ câu hỏi benchmark không được nhập vào kho kiến thức và không được dùng làm dữ liệu chưng cất.
+- Nút **Chạy benchmark năng lực cục bộ** chạy phản hồi từ pipeline cục bộ hiện có, đối chiếu độ bao phủ cụm từ khóa và lưu một bản ghi `benchmark_run` trong IndexedDB hiện tại.
+- Kết quả được tách theo lĩnh vực, lưu lịch sử để so sánh các lần chạy; không ghi đè ký ức hoặc dữ liệu học tập.
+
+**Giới hạn quan trọng:** Đây là baseline kỹ thuật cho khả năng truy xuất và bao phủ từ khóa của pipeline cục bộ, không phải bài thi trí tuệ tổng quát. Nó chưa đo được tính đúng ngữ nghĩa, chất lượng lập luận nhiều bước hay độ tin cậy. Mọi điểm số đều yêu cầu rà soát thủ công. Không tuyên bố hệ thống thông minh hơn nếu chưa có benchmark độc lập, chấm mù và đánh giá ngoài bộ từ khóa.
