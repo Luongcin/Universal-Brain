@@ -1,77 +1,23 @@
 <!doctype html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101827">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css">
-<title>Universal Brain 0.3</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
+<title>Universal Brain</title>
 </head>
 <body>
-<header>
-  <div class="eyebrow">COGNITIVE LEARNING ENGINE</div>
-  <h1>Universal Brain <span>0.3</span></h1>
-  <p>Một bộ não – Nhiều cơ thể – Một vòng đời phát triển</p>
-</header>
+<header><div class="eyebrow">ONE BRAIN · MANY BODIES · ONE LIFECYCLE</div><h1>Universal Brain <span>Core</span></h1><p>Bộ nhớ thống nhất · Học từ trải nghiệm · Tự đánh giá có kiểm soát</p></header>
 <main>
-  <section class="stats">
-    <div><b id="memoryCount">0</b><small>Memory</small></div>
-    <div><b id="questionCount">0</b><small>Curiosity</small></div>
-    <div><b id="reflectionCount">0</b><small>Reflection</small></div>
-    <div><b id="knowledgeCount">0</b><small>Knowledge</small></div>
-  </section>
-
-  <section class="panel">
-    <h2>1. Cognitive Learning</h2>
-    <p class="hint">Phân tích dữ liệu đã lưu để tạo ra bài học có thể kiểm tra. Hệ thống chưa tự xác minh sự thật bên ngoài.</p>
-    <label for="problem">Vấn đề hoặc câu hỏi mới</label>
-    <textarea id="problem" rows="3" placeholder="Ví dụ: Làm sao biết một kiến thức có thể áp dụng vào tình huống mới?"></textarea>
-    <button id="analyzeBtn">Phân tích và truy xuất ký ức</button>
-    <div id="analysisResult" class="result empty">Kết quả phân tích sẽ xuất hiện ở đây.</div>
-  </section>
-
-  <section class="panel">
-    <h2>2. Tạo kiến thức từ trải nghiệm</h2>
-    <label for="sourceText">Trải nghiệm / thông tin đầu vào</label>
-    <textarea id="sourceText" rows="3" placeholder="Ghi điều đã quan sát hoặc đã thử nghiệm..."></textarea>
-    <label for="lessonText">Bài học / quy luật rút ra</label>
-    <textarea id="lessonText" rows="3" placeholder="Tôi rút ra rằng..."></textarea>
-    <label for="evidenceText">Bằng chứng và cách kiểm tra</label>
-    <textarea id="evidenceText" rows="2" placeholder="Bằng chứng nào hỗ trợ? Có thể kiểm tra bằng cách nào?"></textarea>
-    <label for="confidence">Trạng thái</label>
-    <select id="confidence">
-      <option value="hypothesis">Giả thuyết – chưa kiểm chứng</option>
-      <option value="partial">Đã kiểm tra một phần</option>
-      <option value="verified">Đã kiểm chứng trong phạm vi ghi rõ</option>
-    </select>
-    <button id="saveKnowledgeBtn">Lưu kiến thức</button>
-  </section>
-
-  <section class="panel">
-    <h2>3. Thử áp dụng kiến thức</h2>
-    <label for="application">Tình huống mới</label>
-    <textarea id="application" rows="3" placeholder="Mô tả tình huống muốn áp dụng..."></textarea>
-    <button id="applyBtn">Tìm kiến thức phù hợp</button>
-    <div id="applicationResult" class="result empty">Các kiến thức liên quan sẽ xuất hiện ở đây.</div>
-  </section>
-
-  <section class="panel">
-    <h2>4. Kho kiến thức</h2>
-    <div id="knowledgeList" class="items"><p class="hint">Chưa có kiến thức được tạo.</p></div>
-  </section>
-
-  <section class="panel">
-    <h2>5. Dữ liệu và sao lưu</h2>
-    <p class="hint">Nhập dữ liệu JSON từ 0.1/0.2 hoặc sao lưu toàn bộ dữ liệu 0.3.</p>
-    <div class="actions">
-      <button id="exportBtn" class="secondary">Xuất JSON</button>
-      <label class="fileButton secondary">Nhập JSON<input id="importFile" type="file" accept=".json,application/json"></label>
-    </div>
-    <p id="status" class="status" aria-live="polite"></p>
-  </section>
-  <footer>Prototype 0.3 • Local-first • Dữ liệu lưu trên thiết bị này</footer>
-</main>
-<script src="app.js"></script>
-</body>
-</html>
+<section class="stats"><div><b id="memoryCount">0</b><small>Ký ức</small></div><div><b id="questionCount">0</b><small>Tò mò</small></div><div><b id="reflectionCount">0</b><small>Phản tư</small></div><div><b id="knowledgeCount">0</b><small>Kiến thức</small></div></section>
+<section class="panel"><h2>Vòng nhận thức</h2><p class="hint">Nhập một trải nghiệm. Hệ thống lưu lại, liên kết với dữ liệu cũ, truy xuất và hỗ trợ phản tư. Kết quả hiện tại là xử lý cục bộ theo từ khóa, chưa phải suy luận tổng quát.</p>
+<label for="recordType">Loại bản ghi</label><select id="recordType"><option value="memory">Ký ức / trải nghiệm</option><option value="question">Câu hỏi / tò mò</option><option value="reflection">Phản tư / tự đánh giá</option><option value="knowledge">Kiến thức / giả thuyết</option><option value="skill">Kỹ năng / quy trình</option></select>
+<label for="recordTitle">Tiêu đề</label><input id="recordTitle" placeholder="Tên ngắn cho trải nghiệm hoặc ý tưởng">
+<label for="recordContent">Nội dung</label><textarea id="recordContent" rows="4" placeholder="Ghi lại điều đã xảy ra, quan sát, câu hỏi hoặc bài học..."></textarea>
+<label for="recordEvidence">Bằng chứng / nguồn / cách kiểm tra (nếu có)</label><textarea id="recordEvidence" rows="2" placeholder="Ghi rõ nguồn và cách có thể kiểm tra."></textarea>
+<label for="recordConfidence">Mức độ xác thực</label><select id="recordConfidence"><option value="unverified">Chưa kiểm chứng</option><option value="partial">Kiểm tra một phần</option><option value="verified">Đã kiểm chứng trong phạm vi ghi rõ</option></select>
+<button id="saveBtn">Lưu vào bộ nhớ thống nhất</button><p id="saveStatus" class="status" aria-live="polite"></p></section>
+<section class="panel"><h2>Truy xuất và suy xét</h2><label for="query">Vấn đề hoặc tình huống mới</label><textarea id="query" rows="3" placeholder="Bạn muốn bộ não tìm lại điều gì?"></textarea><button id="thinkBtn">Truy xuất ký ức liên quan</button><div id="thinkResult" class="result empty">Kết quả sẽ hiển thị tại đây.</div></section>
+<section class="panel"><h2>Kho bộ nhớ</h2><div class="filters"><input id="searchInput" placeholder="Lọc bản ghi..."><select id="filterType"><option value="all">Tất cả loại</option><option value="memory">Ký ức</option><option value="question">Tò mò</option><option value="reflection">Phản tư</option><option value="knowledge">Kiến thức</option><option value="skill">Kỹ năng</option></select></div><div id="records" class="items"><p class="hint">Đang tải...</p></div></section>
+<section class="panel"><h2>Sao lưu và phục hồi</h2><p class="hint">Xuất JSON thường xuyên. Nhập sẽ hợp nhất theo ID, không xóa bản ghi đang có. Dữ liệu cũ được giữ nguyên; không tự xóa cơ sở dữ liệu legacy.</p><div class="actions"><button id="exportBtn" class="secondary">Xuất bản sao lưu</button><label class="fileButton secondary">Nhập JSON<input id="importFile" type="file" accept=".json,application/json"></label></div><p id="status" class="status" aria-live="polite"></p></section>
+<footer>Universal Brain Core · Local-first · Schema v2 · Không tự gửi dữ liệu ra ngoài</footer>
+</main><script src="app.js"></script></body></html>
