@@ -58,3 +58,14 @@ Mở GitHub Pages của repository. Trình duyệt cần hỗ trợ IndexedDB. i
 - Sau khi deploy backend, nhập URL đầy đủ `https://TEN-DU-AN.vercel.app/api/chat` trong mục **Kết nối mô hình AI** của ứng dụng.
 - Không bao giờ đưa khóa API vào GitHub, app.js, localStorage hoặc trình duyệt.
 - Nếu chưa cấu hình backend, ứng dụng tiếp tục dùng chế độ truy xuất bộ nhớ cục bộ. Nếu backend lỗi, ứng dụng hiển thị lỗi thay vì giả vờ đã suy luận bằng AI.
+
+
+## Vòng học từ trải nghiệm và phản hồi (v1.0.0)
+
+Tệp `core/experience-loop.js` tạo cấu trúc episode cho phản hồi do người dùng chủ động đánh dấu ở mỗi câu trả lời:
+- Lưu yêu cầu đầu vào, kết quả phản hồi, hành động tạo câu trả lời và đánh giá hữu ích/chưa đúng.
+- Gắn phản hồi với hội thoại gốc bằng liên kết `feedback_for`.
+- Tổng hợp số lượng phản hồi và chỉ đưa ra đề xuất rà soát khi một nhóm yêu cầu có ít nhất hai phản hồi, trong đó tín hiệu chưa đúng nhiều hơn hữu ích.
+- Không tự sửa ký ức, không tự thay đổi trọng số mô hình và không coi đánh giá chủ quan là sự thật độc lập.
+
+Các bản ghi trải nghiệm dùng chung IndexedDB `universal-brain-v03`, store `records`, không tạo database mới. Phản hồi chỉ được lưu khi người dùng nhấn nút **Hữu ích** hoặc **Chưa đúng** dưới câu trả lời.
