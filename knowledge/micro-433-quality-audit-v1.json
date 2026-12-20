@@ -1,7 +1,7 @@
 {
-  "auditId": "micro-433-quality-audit-v1",
+  "auditId": "teacher-generated-847-quality-audit-v1",
   "generatedAt": "2026-12-21",
-  "scope": "433 teacher-generated micro units in seed-foundations-v1.json",
+  "scope": "847 teacher-generated units in seed-foundations-v1.json, including 433 newly added micro units.",
   "summary": {
     "audited": 847,
     "needsSubstantiveReview": 847,
@@ -10181,5 +10181,5 @@
       ]
     }
   ],
-  "warning": "This is a quality triage, not a factual verification. The 433 entries remain useful as topic placeholders only; do not treat their generic prose as complete knowledge or training targets."
+  "warning": "This is a quality triage, not a factual verification. These 847 entries remain unverified; generic entries must not be treated as complete knowledge or training targets."
 }
