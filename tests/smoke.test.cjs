@@ -333,7 +333,7 @@ test("feedback links only lessons included in the actual prompt context",()=>{
 
 test("evidence source diversity counts distinct domains only and never upgrades truth labels",()=>{
  const engine=context.UniversalBrainEvidence;
- const a={id:"source-a",type:"knowledge",title:"Claim",confidence:"unverified",sourceUrl:"https://www.alpha.example/article"};
+ const a={id:"source-a",type:"knowledge",title:"Claim",confidence:"unverified",sourceUrl:"https://www.alpha.example/article",links:[{id:"source-b",relation:"supports"},{id:"source-c",relation:"supports"}]};
  const b={id:"source-b",type:"knowledge",title:"Claim copy",confidence:"unverified",sourceUrl:"https://www.alpha.example/another"};
  const c={id:"source-c",type:"knowledge",title:"Claim mirror",confidence:"unverified",sourceUrl:"https://beta.example/report"};
  const same=engine.assessSources(a,[a,b]);
