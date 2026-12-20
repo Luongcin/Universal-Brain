@@ -83,4 +83,29 @@ async function seedStarterKnowledge(){
  return added;
 }
 
-(async()=>{try{await ready();const added=await seedStarterKnowledge();await refresh();say("status",added?"Đã tự nạp "+added+" kiến thức nền tảng ban đầu vào bộ nhớ. Bạn không cần nhập từng mục. DB: "+DB_NAME+" · schema v2.":"Bộ nhớ cũ được giữ nguyên; không tự ghi đè dữ liệu. DB: "+DB_NAME+" · schema v2.");}catch(e){say("status","LỖI MỞ BỘ NHỚ: "+e.message);say("saveStatus","Chưa kết nối được cơ sở dữ liệu: "+e.message);}})();
+
+async function runDiagnostics(){
+ const out=$("diagnosticResult");out.replaceChildren();out.classList.remove("empty");
+ const results=[];const check=(name,ok,detail)=>results.push({name,ok,detail});
+ try{
+  await ready();check("Kết nối IndexedDB",true,"Mở được "+DB_NAME+" · schema v"+DB_VERSION);
+  const rows=await all();check("Đọc dữ liệu",true,rows.length+" bản ghi đọc được");
+  const ids=new Set();let duplicateIds=0,missingContent=0,unknownTypes=0,invalidConfidence=0,brokenLinks=0;
+  for(const r of rows){if(ids.has(r.id))duplicateIds++;ids.add(r.id);if(!String(r.content||"").trim())missingContent++;if(!labels[r.type])unknownTypes++;if(!confidence[r.confidence])invalidConfidence++;}
+  for(const r of rows)for(const link of (Array.isArray(r.links)?r.links:[]))if(link&&link.id&&!ids.has(link.id))brokenLinks++;
+  check("ID bản ghi",duplicateIds===0,duplicateIds?duplicateIds+" ID trùng":"Không phát hiện ID trùng");
+  check("Nội dung",missingContent===0,missingContent?missingContent+" bản ghi thiếu nội dung":"Các bản ghi đều có nội dung");
+  check("Loại và độ tin cậy",unknownTypes===0&&invalidConfidence===0,(unknownTypes+invalidConfidence)+" trường cần rà soát");
+  check("Liên kết bộ nhớ",brokenLinks===0,brokenLinks?brokenLinks+" liên kết không tìm thấy đích":"Không phát hiện liên kết hỏng");
+  const testId="ub-diagnostic-"+uid(),now=Date.now();
+  try{await put({id:testId,type:"memory",title:"Diagnostic temporary record",content:"Temporary read write test",confidence:"unverified",createdAt:now,updatedAt:now,schemaVersion:DB_VERSION,source:"diagnostic"});const got=await transact("readonly",s=>s.get(testId));check("Ghi và đọc thử",!!got&&got.id===testId,got?"Ghi/đọc thành công":"Không đọc lại được bản ghi thử");}
+  finally{await remove(testId);}
+  check("Xóa bản ghi thử",true,"Đã dọn bản ghi kiểm tra tạm");
+  check("Learning Engine",true,"Liên kết theo độ trùng từ khóa; chưa có mô hình AI hoặc xác minh sự thật");
+ }catch(e){check("Kiểm tra hệ thống",false,e&&e.message?e.message:String(e));}
+ for(const r of results){const p=document.createElement("p");p.textContent=(r.ok?"✓ ":"✕ ")+r.name+" — "+r.detail;p.className=r.ok?"diag-ok":"diag-bad";out.append(p);}
+ const passed=results.filter(r=>r.ok).length;const summary=document.createElement("strong");summary.textContent="Kết quả: "+passed+"/"+results.length+" mục đạt.";out.prepend(summary);
+}
+$("diagnoseBtn").onclick=runDiagnostics;
+
+(async()=>{try{await ready();const added=await seedStarterKnowledge();await refresh();await runDiagnostics();say("status",added?"Đã tự nạp "+added+" kiến thức nền tảng ban đầu vào bộ nhớ. Bạn không cần nhập từng mục. DB: "+DB_NAME+" · schema v2.":"Bộ nhớ cũ được giữ nguyên; không tự ghi đè dữ liệu. DB: "+DB_NAME+" · schema v2.");}catch(e){say("status","LỖI MỞ BỘ NHỚ: "+e.message);say("saveStatus","Chưa kết nối được cơ sở dữ liệu: "+e.message);}})();
