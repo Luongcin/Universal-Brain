@@ -37,7 +37,7 @@ Mở GitHub Pages của repository. Trình duyệt cần hỗ trợ IndexedDB. i
 
 ## Kết nối mô hình AI qua backend Vercel
 - Frontend GitHub Pages không chứa khóa API. Backend Node.js nằm trong `api/chat.js`.
-- Trên Vercel, import repository này và đặt biến môi trường `OPENAI_API_KEY`, `OPENAI_MODEL`; có thể đặt `OPENAI_BASE_URL` nếu dùng endpoint tương thích OpenAI.
+- Trên Vercel, import repository này và đặt các biến môi trường `OPENAI_API_KEY`, `OPENAI_MODEL`, `UB_ACCESS_TOKEN`; có thể đặt `OPENAI_BASE_URL` nếu dùng endpoint tương thích OpenAI. `UB_ACCESS_TOKEN` là mã truy cập tự tạo, dùng cùng mã trong phần cài đặt của ứng dụng.
 - Sau khi deploy backend, nhập URL đầy đủ `https://TEN-DU-AN.vercel.app/api/chat` trong mục **Kết nối mô hình AI** của ứng dụng.
 - Không bao giờ đưa khóa API vào GitHub, app.js, localStorage hoặc trình duyệt.
 - Nếu chưa cấu hình backend, ứng dụng tiếp tục dùng chế độ truy xuất bộ nhớ cục bộ. Nếu backend lỗi, ứng dụng hiển thị lỗi thay vì giả vờ đã suy luận bằng AI.
