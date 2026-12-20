@@ -163,7 +163,52 @@ function refreshExperiencePanel(rows){
  }
  if(!saved.length&&!summary.lessonProposals.length)host.append(safeText("p","Chưa đủ phản hồi tương tự để đề xuất bài học. Cần ít nhất hai lượt và tín hiệu chưa đúng nhiều hơn hữu ích.","hint"));
 }
-function render(rows){const q=$("searchInput").value.trim(),type=$("filterType").value,host=$("records");const visible=rows.filter(r=>(type==="all"||r.type===type)&&(!q||similarity(q,[r.title,r.content,r.evidence,r.source].join(" "))>0));host.replaceChildren();if(!visible.length)host.append(safeText("p","Chưa có bản ghi phù hợp.","hint"));else for(const r of visible){const card=document.createElement("article"),head=document.createElement("div");head.className="recordHead";head.append(safeText("strong",r.title||"(Không có tiêu đề)"),safeText("span",labels[r.type]||r.type,"tag"));card.append(head,safeText("p",r.content||""));if(r.evidence)card.append(safeText("p","Bằng chứng/nguồn: "+r.evidence,"muted"));card.append(safeText("small",(confidence[r.confidence]||confidence.unverified)+" · "+new Date(r.createdAt||Date.now()).toLocaleString("vi-VN"),"muted"));const del=safeText("button","Xóa bản ghi","delete");del.onclick=async()=>{if(confirm("Xóa bản ghi này?")){try{await remove(r.id);await refresh();}catch(e){say("status","Không thể xóa: "+e.message);}}};card.append(del);host.append(card);}refreshPredictionPanel(rows);refreshConsolidationPanel(rows);refreshPracticePanel(rows);refreshBenchmarkPanel(rows);refreshExperiencePanel(rows);}
+async function verifyKnowledgeSources(record){
+ if(!record||record.type!=="knowledge"||!Array.isArray(record.sourceRefs)||!record.sourceRefs.length)throw Error("Bản ghi này chưa có liên kết tham khảo.");
+ const allHttps=record.sourceRefs.every(source=>typeof source.url==="string"&&/^https:\/\//i.test(source.url));
+ if(!allHttps)throw Error("Có nguồn không dùng HTTPS; chưa thể xác nhận.");
+ const reviewer=prompt("Người rà soát (tên hoặc mã định danh):","Chủ dự án");
+ if(!reviewer||!reviewer.trim())return;
+ const scope=prompt("Phạm vi đã đối chiếu (ghi rõ nội dung nào được nguồn hỗ trợ):","");
+ if(!scope||!scope.trim())return;
+ const note=prompt("Ghi chú bằng chứng: đã mở và kiểm tra từng nguồn nào, giới hạn còn lại?","");
+ if(!note||!note.trim())return;
+ if(!confirm("Chỉ xác nhận sau khi bạn đã tự mở và đối chiếu TẤT CẢ liên kết với nội dung của mục này. Ghi nhận thẩm định?"))return;
+ const reviewedAt=new Date().toISOString(),sourceRefs=record.sourceRefs.map(source=>({...source,reviewStatus:"content-verified",verifiedAt:reviewedAt,reviewer:reviewer.trim()}));
+ const updated={...record,sourceRefs,confidence:"verified",verificationState:"verified",verifiedAt:reviewedAt,updatedAt:Date.now(),
+  humanVerification:{decision:"approve",reviewer:reviewer.trim(),reviewedAt,scope:scope.trim(),note:note.trim(),sourceUrls:sourceRefs.map(source=>source.url)}};
+ await put(updated);await refresh();
+ say("status","Đã ghi nhận thẩm định do con người khai báo. Hệ thống không tự xác minh sự thật; hãy chỉ dùng nhãn này khi nguồn thực sự hỗ trợ đúng phạm vi ghi nhận.");
+}
+function render(rows){
+ const q=$("searchInput").value.trim(),type=$("filterType").value,host=$("records");
+ const visible=rows.filter(r=>(type==="all"||r.type===type)&&(!q||similarity(q,[r.title,r.content,r.evidence,r.source].join(" "))>0));
+ host.replaceChildren();
+ if(!visible.length)host.append(safeText("p","Chưa có bản ghi phù hợp.","hint"));
+ else for(const r of visible){
+  const card=document.createElement("article"),head=document.createElement("div");head.className="recordHead";
+  head.append(safeText("strong",r.title||"(Không có tiêu đề)"),safeText("span",labels[r.type]||r.type,"tag"));
+  card.append(head,safeText("p",r.content||""));
+  if(r.evidence)card.append(safeText("p","Bằng chứng/nguồn: "+r.evidence,"muted"));
+  if(Array.isArray(r.sourceRefs)&&r.sourceRefs.length){
+   const sourceBox=document.createElement("div");sourceBox.append(safeText("strong","Nguồn tham khảo"));
+   for(const source of r.sourceRefs){
+    const link=safeText("a",source.title||source.url,"muted");link.href=source.url;link.target="_blank";link.rel="noopener noreferrer";sourceBox.append(link);
+    sourceBox.append(safeText("small",source.reviewStatus==="content-verified"?" · Đã được người dùng ghi nhận đã đối chiếu":" · Chỉ là liên kết tham khảo, chưa đối chiếu","muted"));
+   }
+   card.append(sourceBox);
+   if(r.confidence!=="verified"||r.verificationState!=="verified"){
+    const review=safeText("button","Rà soát và xác nhận nguồn","secondary");review.type="button";
+    review.onclick=async()=>{review.disabled=true;try{await verifyKnowledgeSources(r);}catch(e){say("status","Không ghi nhận được rà soát: "+e.message);}finally{review.disabled=false;}};
+    card.append(review);
+   }else card.append(safeText("p","Người rà soát: "+(r.humanVerification&&r.humanVerification.reviewer||"không rõ")+" · Phạm vi: "+(r.humanVerification&&r.humanVerification.scope||"không ghi rõ"),"muted"));
+  }
+  card.append(safeText("small",(confidence[r.confidence]||confidence.unverified)+" · "+new Date(r.createdAt||Date.now()).toLocaleString("vi-VN"),"muted"));
+  const del=safeText("button","Xóa bản ghi","delete");del.onclick=async()=>{if(confirm("Xóa bản ghi này?")){try{await remove(r.id);await refresh();}catch(e){say("status","Không thể xóa: "+e.message);}}};
+  card.append(del);host.append(card);
+ }
+ refreshPredictionPanel(rows);refreshConsolidationPanel(rows);refreshPracticePanel(rows);refreshBenchmarkPanel(rows);refreshExperiencePanel(rows);
+}
 
 function draftText(){return [$("recordTitle").value,$("recordContent").value,$("recordEvidence").value].join(" ").trim();}
 function analyzeDraft(rows){
@@ -512,7 +557,7 @@ async function refreshStorageHealth(){
  const host=$("storageHealth"),device=$("deviceProfile"),platform=window.UniversalBrainPlatform;
  if(!platform){if(host)host.textContent="Không tải được bộ điều hợp thiết bị; hãy sao lưu JSON định kỳ.";return;}
  const profile=platform.profile(window),health=await platform.storageHealth(window);
- if(device)device.textContent="Chế độ xử lý: "+profile.tier+" · CPU trình duyệt báo cáo: "+profile.logicalCores+" lõi · Ngân sách truy xuất: "+profile.limits.maxCandidates+" bản ghi · Đồ thị: "+profile.limits.maxGraphNodes+" nút · Củng cố: "+profile.limits.maxConsolidationDocuments+" mục · Đồng bộ nhiều thiết bị: backend được cấu hình ở mục Kết nối AI; hãy dùng nút Đồng bộ ngay. "+profile.warning;
+ if(device)device.textContent="Chế độ xử lý: "+profile.tier+" · CPU trình duyệt báo cáo: "+profile.logicalCores+" lõi · Ngân sách truy xuất: "+profile.limits.maxCandidates+" bản ghi · Đồ thị: "+profile.limits.maxGraphNodes+" nút · Củng cố: "+profile.limits.maxConsolidationDocuments+" mục · Đồng bộ nhiều thiết bị: mở mục Kết nối AI để xem trạng thái backend và chạy đồng bộ. "+profile.warning;
  if(!host)return;
  if(!health.supported){host.textContent=health.warning;return;}
  const mb=n=>Number.isFinite(n)?(n/1024/1024).toFixed(1)+" MB":"không rõ";
@@ -544,13 +589,17 @@ async function mergeSyncRecords(localRows,remoteRows){
   if(!remoteRecord){merged.set(localRecord.id,localRecord);continue;}
   const localHash=await window.UniversalBrainBackup.sha256(localRecord),remoteHash=await window.UniversalBrainBackup.sha256(remoteRecord);
   if(localHash===remoteHash)continue;
-  const winner=Number(localRecord.updatedAt||localRecord.createdAt||0)>=Number(remoteRecord.updatedAt||remoteRecord.createdAt||0)?localRecord:remoteRecord;
+  const localTime=Number(localRecord.updatedAt||localRecord.createdAt||0),remoteTime=Number(remoteRecord.updatedAt||remoteRecord.createdAt||0);
+  const winner=localTime>remoteTime?localRecord:remoteTime>localTime?remoteRecord:(localHash.localeCompare(remoteHash)<=0?localRecord:remoteRecord);
   merged.set(localRecord.id,winner);
-  const conflictId="ub-sync-conflict-"+(await window.UniversalBrainBackup.sha256({id:localRecord.id,localHash,remoteHash})).slice(0,40);
-  const conflict={id:conflictId,type:"reflection",title:"Xung đột đồng bộ cần rà soát: "+String(localRecord.title||localRecord.id).slice(0,140),
-   content:"Hai thiết bị đã sửa cùng một bản ghi với nội dung khác nhau. Bản có updatedAt mới hơn được giữ trong ID gốc; hai phiên bản đầy đủ được lưu ở conflictVariants để người dùng so sánh. Không tự kết luận phiên bản nào đúng.",
+  const variants=[{hash:localHash,record:localRecord},{hash:remoteHash,record:remoteRecord}].sort((a,b)=>a.hash.localeCompare(b.hash));
+  const conflictId="ub-sync-conflict-"+(await window.UniversalBrainBackup.sha256({id:localRecord.id,variantHashes:variants.map(v=>v.hash)})).slice(0,40);
+  const baseTitle=String([localRecord.title,remoteRecord.title].filter(Boolean).sort()[0]||localRecord.id).slice(0,140);
+  const stableTime=Math.max(localTime,remoteTime);
+  const conflict={id:conflictId,type:"reflection",title:"Xung đột đồng bộ cần rà soát: "+baseTitle,
+   content:"Hai thiết bị đã sửa cùng một bản ghi với nội dung khác nhau. Bản có updatedAt mới hơn được giữ trong ID gốc; nếu thời điểm bằng nhau, chọn theo mã nội dung ổn định. Hai phiên bản đầy đủ được lưu để so sánh. Không tự kết luận phiên bản nào đúng.",
    confidence:"unverified",verificationState:"unverified",source:"multi-device-sync-conflict",conflictOf:localRecord.id,
-   conflictVariants:{local:localRecord,remote:remoteRecord},createdAt:Date.now(),updatedAt:Date.now(),schemaVersion:DB_VERSION,links:[{id:localRecord.id,relation:"possible_conflict"}]};
+   conflictVariants:{versionA:variants[0].record,versionB:variants[1].record},createdAt:stableTime,updatedAt:stableTime,schemaVersion:DB_VERSION,links:[{id:localRecord.id,relation:"possible_conflict"}]};
   merged.set(conflictId,conflict);conflicts.push(conflictId);
  }
  const rows=[...merged.values()].sort((a,b)=>(a.createdAt||0)-(b.createdAt||0));
