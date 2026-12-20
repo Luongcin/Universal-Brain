@@ -204,6 +204,8 @@ async function runDiagnostics(){
   if(window.UniversalBrainDistillation){const distillation=window.UniversalBrainDistillation.selfTest();for(const item of distillation)check("Chưng cất kiến thức · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Knowledge Distillation Engine",false,"Không tải được core/knowledge-distillation.js");
   if(window.UniversalBrainAssessment){const assessment=window.UniversalBrainAssessment.selfTest();for(const item of assessment)check("Luyện tập · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Assessment Engine",false,"Không tải được core/assessment-engine.js");
   if(window.UniversalBrainGraph){const graph=window.UniversalBrainGraph.selfTest();for(const item of graph)check("Đồ thị kiến thức · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Knowledge Graph Engine",false,"Không tải được core/knowledge-graph.js");
+  if(window.UniversalBrainEvidence){const evidence=window.UniversalBrainEvidence.selfTest();for(const item of evidence)check("Bằng chứng · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Evidence Engine",false,"Không tải được core/evidence-engine.js");
+  if(window.UniversalBrainCycle){const cycle=window.UniversalBrainCycle.selfTest();for(const item of cycle)check("Vòng nhận thức · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");}else check("Cognitive Cycle",false,"Không tải được core/cognitive-cycle.js");
   const testId="ub-diagnostic-"+uid(),now=Date.now();
   try{await put({id:testId,type:"memory",title:"Diagnostic temporary record",content:"Temporary read write test",confidence:"unverified",createdAt:now,updatedAt:now,schemaVersion:DB_VERSION,source:"diagnostic"});const got=await transact("readonly",s=>s.get(testId));check("Ghi và đọc thử",!!got&&got.id===testId,got?"Ghi/đọc thành công":"Không đọc lại được bản ghi thử");}
   finally{await remove(testId);}
@@ -221,7 +223,7 @@ let currentPracticeQuestion=null;
 function refreshPracticePanel(rows){
  if(!window.UniversalBrainAssessment)return;
  const summary=window.UniversalBrainAssessment.summarize(rows),box=$("practiceSummary");
- if(box){box.replaceChildren();box.append(safeText("p","Lượt luyện tập: "+summary.attempts+" · Câu đã thử: "+summary.questionsPracticed));box.append(safeText("p","Tự đánh giá đã hiểu: "+summary.understood+" · Cần ôn: "+summary.review));}
+ if(box){box.replaceChildren();box.append(safeText("p","Lượt luyện tập: "+summary.attempts+" · Câu trong giáo trình: "+summary.questionsAvailable+" · Câu đã thử: "+summary.questionsPracticed));box.append(safeText("p","Đã nắm theo tự đánh giá: "+summary.mastered+" · Cần ôn: "+summary.needsReview+" · Đến hạn: "+summary.due));box.append(safeText("p",summary.warning,"muted"));}
  if(!currentPracticeQuestion||!rows.some(r=>r.id===currentPracticeQuestion.id&&r.type==="question"))showNextPracticeQuestion(rows);
 }
 function showNextPracticeQuestion(rows){
@@ -229,7 +231,7 @@ function showNextPracticeQuestion(rows){
  const host=$("practiceQuestion");if(!host)return;host.replaceChildren();
  if(!currentPracticeQuestion){host.append(safeText("p","Chưa có câu hỏi hợp lệ. Hãy nạp gói kiến thức nền tảng trước.","hint"));return;}
  host.append(safeText("small","Câu hỏi · "+currentPracticeQuestion.title,"muted"),safeText("p",currentPracticeQuestion.question));
- $("practiceAnswer").value="";say("practiceStatus","Số lượt đã thử câu này: "+currentPracticeQuestion.attempts+".");
+ $("practiceAnswer").value="";say("practiceStatus","Số lượt đã thử: "+currentPracticeQuestion.attempts+" · Lý do chọn: "+({ "new-question":"Câu mới","user-requested-review":"Bạn đã yêu cầu ôn lại","uncertain-answer":"Câu trả lời trước chưa chắc","low-coverage":"Thiếu ý theo tín hiệu từ khóa","scheduled-review":"Đến lịch ôn"}[currentPracticeQuestion.selectionReason]||"Lịch ôn thích ứng")+".");
 }
 $("nextPracticeBtn").onclick=async()=>{try{showNextPracticeQuestion(await all());}catch(e){say("practiceStatus","Không tải được câu hỏi: "+e.message);}};
 $("submitPracticeBtn").onclick=async()=>{
@@ -237,10 +239,10 @@ $("submitPracticeBtn").onclick=async()=>{
  btn.disabled=true;
  try{
   const answer=$("practiceAnswer").value.trim();if(!answer)throw Error("Hãy nhập câu trả lời trước.");
-  const record=window.UniversalBrainAssessment.createAttempt({questionId:currentPracticeQuestion.id,question:currentPracticeQuestion.question,answer,expectedAnswer:currentPracticeQuestion.expectedAnswer,knowledgeId:currentPracticeQuestion.knowledgeId,selfRating:$("practiceSelfRating").value});
+  const historyRows=await all();const record=window.UniversalBrainAssessment.createAttempt({id:uid(),questionId:currentPracticeQuestion.id,question:currentPracticeQuestion.question,answer,expectedAnswer:currentPracticeQuestion.expectedAnswer,knowledgeId:currentPracticeQuestion.knowledgeId,selfRating:$("practiceSelfRating").value,history:historyRows.filter(r=>r.type==="assessment")});
   await put(record);const score=Math.round(record.coverage*100);
   const host=$("practiceQuestion");host.replaceChildren(safeText("small","Đã lưu lượt luyện tập · Bao phủ từ khóa "+score+"%","muted"),safeText("p","Câu hỏi: "+currentPracticeQuestion.question),safeText("p","Đáp án tham chiếu: "+currentPracticeQuestion.expectedAnswer),safeText("p","Mức tự đánh giá: "+({understood:"Đã hiểu",review:"Cần ôn tập",unsure:"Chưa chắc"}[record.selfRating]||"Chưa rõ")),safeText("p","Lưu ý: "+record.assessment.warning,"muted"));
-  await refresh();say("practiceStatus","Đã lưu vào bộ nhớ thống nhất. Không có kiến thức gốc nào bị ghi đè.");
+  await refresh();say("practiceStatus","Đã lưu. Lịch ôn gợi ý tiếp theo: "+new Date(record.nextReviewAt).toLocaleString("vi-VN")+". Tín hiệu từ khóa và tự đánh giá không chứng minh đã hiểu.");
  }catch(e){say("practiceStatus","Chưa lưu được: "+e.message);}finally{btn.disabled=false;}
 };
 $("buildKnowledgeGraphBtn").onclick=async()=>{
@@ -341,22 +343,27 @@ async function loadThread(){
  for(const r of rows){const previous=rows.filter(x=>x.role==="user"&&x.createdAt<=r.createdAt).slice(-1)[0];addChatBubble(r.role||"assistant",r.content,r.createdAt,r.id,r.role==="assistant"&&previous?{prompt:previous.content}:null);}
 }
 function localReply(query,rows){
- if(!window.UniversalBrainCore) return "Lõi nhận thức chưa tải được. Hãy tải lại trang sau khi kiểm tra tệp core/cognitive-core.js.";
- const result=window.UniversalBrainCore.process(query,rows,{limit:6});
- const ranked=result.retrieved, associated=result.associated, reflection=result.reflection;
- if(!ranked.length) return "Tôi chưa tìm thấy ký ức đủ liên quan.\n\nPhản tư: "+reflection.conclusion+"\n\nCâu hỏi cần khám phá:\n"+result.curiosity.map(q=>"• "+q).join("\n")+"\n\nChế độ hiện tại: nhận thức biểu tượng cục bộ; chưa có mô hình ngôn ngữ lớn.";
- const learning=window.UniversalBrainLearning?window.UniversalBrainLearning.analyze(rows):null;
+ if(!window.UniversalBrainCore)return "Lõi nhận thức chưa tải được. Hãy kiểm tra core/cognitive-core.js.";
+ const cycle=window.UniversalBrainCycle?window.UniversalBrainCycle.run(query,rows,{limit:6}):null;
+ const result=cycle?cycle.cognition:window.UniversalBrainCore.process(query,rows,{limit:6});
+ const ranked=result.retrieved,associated=result.associated,reflection=result.reflection;
+ if(!ranked.length)return "Chưa tìm thấy ký ức đủ liên quan trong bộ nhớ hiện tại.\n\n"+reflection.conclusion+"\n\nViệc nên làm tiếp:\n"+(cycle?cycle.nextActions:["Bổ sung dữ liệu và nguồn liên quan."]).map(x=>"• "+x).join("\n")+"\n\nĐây là chế độ xử lý biểu tượng cục bộ, không phải mô hình ngôn ngữ lớn.";
+ const learning=cycle?cycle.learning:(window.UniversalBrainLearning?window.UniversalBrainLearning.analyze(rows):null);
  const primary=ranked.map((r,i)=>(i+1)+". "+(r.title||"Không có tiêu đề")+" — "+(labels[r.type]||r.type)+" | liên quan "+Math.round(r.relevance*100)+"% | "+(confidence[r.confidence]||confidence.unverified)+"\n"+String(r.content||"").slice(0,460)).join("\n\n");
  const linked=associated.length?"\n\nKý ức liên kết:\n"+associated.map(r=>"• "+(r.title||r.content)+" ("+(r.association.relation||"related")+")").join("\n"):"";
  const gaps=reflection.gaps.length?"\n\nĐiểm còn thiếu:\n"+reflection.gaps.map(x=>"• "+x).join("\n"):"";
  const patterns=learning&&learning.patterns.length?"\n\nMẪU LẶP LẠI TRONG KÝ ỨC (chưa phải sự thật đã xác minh):\n"+learning.patterns.slice(0,4).map(p=>"• "+p.term+" — xuất hiện trong "+p.count+" bản ghi").join("\n"):"";
  const proposals=learning&&learning.consolidation.length?"\n\nĐề xuất rà soát trùng lặp: "+learning.consolidation.length+" cặp (chưa tự gộp).":"";
- const world=window.UniversalBrainWorld?window.UniversalBrainWorld.analyze(query,rows):null;
- const plan=window.UniversalBrainPlanning?window.UniversalBrainPlanning.plan(query,rows):null;
- const worldSummary=world?"\\n\\nMÔ HÌNH THẾ GIỚI (ảnh chụp từ bộ nhớ): "+world.world.summary.nodeCount+" nút, "+world.world.summary.edgeCount+" liên kết. Đây không phải mô hình đầy đủ của thực tế.":"";
- const hypothesisText=world&&world.hypotheses.length?"\\n\\nGIẢ THUYẾT CHỜ KIỂM TRA:\\n"+world.hypotheses.slice(0,3).map(h=>"• "+h.statement+"\\n  "+h.assessment.explanation+"\\n  Kiểm tra: "+h.testPlan.slice(0,2).join(" / ")).join("\\n"):"";
+ const world=cycle?cycle.world:(window.UniversalBrainWorld?window.UniversalBrainWorld.analyze(query,rows):null);
+ const plan=cycle?cycle.plan:(window.UniversalBrainPlanning?window.UniversalBrainPlanning.plan(query,rows):null);
+ const worldSummary=world?"\n\nMÔ HÌNH THẾ GIỚI (ảnh chụp từ bộ nhớ): "+world.world.summary.nodeCount+" nút, "+world.world.summary.edgeCount+" liên kết. Đây không phải mô hình đầy đủ của thực tế.":"";
+ const hypotheses=world&&world.hypotheses.length?"\n\nGIẢ THUYẾT CHỜ KIỂM TRA:\n"+world.hypotheses.slice(0,3).map(h=>"• "+h.statement+"\n  "+h.assessment.explanation+"\n  Kiểm tra: "+h.testPlan.slice(0,2).join(" / ")).join("\n"):"";
+ const evidence=cycle&&cycle.evidence?cycle.evidence:null;
+ const evidenceText=evidence?"\n\nRÀ SOÁT BẰNG CHỨNG: "+evidence.summary.withEvidence+"/"+evidence.summary.retrieved+" bản ghi liên quan có trường nguồn; "+evidence.summary.explicitConflictFlags+" liên kết mâu thuẫn được khai báo.\n"+evidence.warning:"";
+ const cycleText=cycle?"\n\nVÒNG NHẬN THỨC: "+cycle.status+"\nCác bước: "+cycle.stages.map(s=>s.name+"="+s.status).join(", ")+"\nViệc nên làm tiếp:\n"+cycle.nextActions.slice(0,4).map(x=>"• "+x).join("\n"):"";
  const curiosity=result.curiosity.length?"\n\nCâu hỏi hệ thống đề xuất:\n"+result.curiosity.map(x=>"• "+x).join("\n"):"";
- return "KẾT QUẢ NHẬN THỨC CỤC BỘ\n\n"+primary+linked+"\n\nPHẢN TƯ\n"+reflection.conclusion+"\nMức tin cậy: "+reflection.confidence+" · Bao phủ bằng chứng: "+Math.round(reflection.evidenceCoverage*100)+"%"+gaps+patterns+proposals+worldSummary+hypothesisText+(plan?"\\n\\nBẢN NHÁP KẾ HOẠCH (CHƯA THỰC THI):\\n"+plan.steps.map((s,i)=>(i+1)+". "+s.title+" — "+s.purpose).join("\\n")+"\\nPhê duyệt: "+plan.requiresApproval+"\\n"+plan.warning:"")+curiosity+"\n\nGiới hạn: đây là truy xuất có xếp hạng, mở rộng liên kết và phản tư theo quy tắc. Chưa phải suy luận ngôn ngữ tổng quát hoặc xác minh sự thật độc lập.";
+ const planText=plan?"\n\nBẢN NHÁP KẾ HOẠCH (CHƯA THỰC THI):\n"+plan.steps.map((s,i)=>(i+1)+". "+s.title+" — "+s.purpose).join("\n")+"\nPhê duyệt bắt buộc: "+plan.requiresApproval+"\n"+plan.warning:"";
+ return "KẾT QUẢ VÒNG NHẬN THỨC CỤC BỘ\n\n"+primary+linked+"\n\nPHẢN TƯ\n"+reflection.conclusion+"\nMức tin cậy tham chiếu: "+reflection.confidence+" · Bao phủ bằng chứng đã ghi: "+Math.round(reflection.evidenceCoverage*100)+"%"+gaps+patterns+proposals+worldSummary+hypotheses+evidenceText+cycleText+planText+curiosity+"\n\nGiới hạn: truy xuất, liên kết và phân tích được thực hiện bằng quy tắc cục bộ; không có xác minh sự thật độc lập, hiểu ngữ nghĩa tổng quát hoặc thực thi hành động.";
 }
 async function sendChat(){
  const input=$("chatInput"),query=input.value.trim();if(!query)return;
