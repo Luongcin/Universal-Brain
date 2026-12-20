@@ -17,9 +17,20 @@ function review(query,ranked,records){
  const conflicts=items.filter(x=>x.status==="conflict-flagged").length,withEvidence=items.filter(x=>x.hasEvidence).length;
  return {query:text(query),items,summary:{retrieved:items.length,withEvidence,withoutEvidence:items.length-withEvidence,explicitConflictFlags:conflicts,coverage:items.length?Number((withEvidence/items.length).toFixed(2)):0},warning:"Có nguồn không đồng nghĩa nguồn đáng tin; thiếu liên kết mâu thuẫn không chứng minh không có mâu thuẫn."};
 }
+function sourceDomain(r){const raw=text(r&& (r.sourceUrl||r.url||r.uri||r.domain));if(!raw)return "";try{const u=new URL(/^https?:\\/\\//i.test(raw)?raw:"https://"+raw);return u.hostname.toLowerCase().replace(/^www\\./,"");}catch(_){return "";}}
+function assessSources(record,records,options){
+ const min=Math.max(2,Math.min(10,Number(options&&options.minIndependentSources)||2));
+ const rows=Array.isArray(records)?records:[],ids=new Set([String(record&&record.id||"")]);
+ for(const link of (record&&Array.isArray(record.links)?record.links:[]))if(link&&link.relation==="supports"&&link.id)ids.add(String(link.id));
+ const candidates=[record,...rows.filter(r=>r&&ids.has(String(r.id))&&String(r.id)!==String(record&&record.id))].filter(Boolean);
+ const byDomain=new Map();
+ for(const item of candidates){const domain=sourceDomain(item);if(!domain)continue;if(!byDomain.has(domain))byDomain.set(domain,[]);byDomain.get(domain).push(String(item.id||""));}
+ const domains=[...byDomain.keys()];
+ return {recordId:record&&record.id||null,independentSourceCandidates:domains.length,required:min,domains,sourceRecordIds:[...byDomain.values()].flat(),status:domains.length>=min?"multiple-domain-corroboration-candidate":"insufficient-independent-source-metadata",confidenceUnchanged:true,warning:"Khác miền nguồn chỉ là chỉ báo đa dạng nguồn; không chứng minh độc lập biên tập, độ tin cậy hoặc tính đúng."};
+}
 function selfTest(){
  const rows=[{id:"a",type:"knowledge",title:"A",evidence:"Tài liệu X",confidence:"unverified",links:[{id:"b",relation:"possible_conflict"}]},{id:"b",type:"knowledge",title:"B",evidence:"Tài liệu X",confidence:"verified"},{id:"c",type:"memory",title:"C",confidence:"unverified"}],a=audit(rows),r=review("A",[Object.assign({},rows[0],{relevance:.8}),rows[2]],rows);
  return [{name:"Đếm nguồn có và thiếu",ok:a.withEvidence===2&&a.withoutEvidence===1},{name:"Phát hiện mâu thuẫn được khai báo",ok:a.explicitConflicts===1&&r.summary.explicitConflictFlags===1},{name:"Gắn nhãn nguồn lặp, không coi là độc lập",ok:a.repeatedSources.length===1&&a.repeatedSources[0].count===2},{name:"Không tự đổi trạng thái xác thực",ok:rows[0].confidence==="unverified"&&rows[1].confidence==="verified"},{name:"Cảnh báo giới hạn",ok:a.warning.length>0&&r.warning.length>0}];
 }
-root.UniversalBrainEvidence=Object.freeze({VERSION:"1.0.0",audit,review,selfTest});
+root.UniversalBrainEvidence=Object.freeze({VERSION:"1.1.0",audit,review,assessSources,selfTest});
 })(typeof window!=="undefined"?window:globalThis);
