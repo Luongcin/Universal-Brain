@@ -54,7 +54,7 @@ Mở GitHub Pages của repository. Trình duyệt cần hỗ trợ IndexedDB. i
 
 ## Kết nối mô hình AI qua backend Vercel
 - Frontend GitHub Pages không chứa khóa API. Backend Node.js nằm trong `api/chat.js`.
-- Trên Vercel, import repository này và đặt các biến môi trường `OPENAI_API_KEY`, `OPENAI_MODEL`, `UB_ACCESS_TOKEN`; có thể đặt `OPENAI_BASE_URL` nếu dùng endpoint tương thích OpenAI. `UB_ACCESS_TOKEN` là mã truy cập tự tạo, dùng cùng mã trong phần cài đặt của ứng dụng.
+- Trên Vercel, import repository này và đặt các biến môi trường `OPENAI_API_KEY`, `OPENAI_MODEL`, `UB_ACCESS_TOKEN`, `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`; có thể đặt `OPENAI_BASE_URL` nếu dùng endpoint tương thích OpenAI. Upstash Redis REST là kho dùng chung để áp dụng rate limit giữa các instance serverless; gateway từ chối gọi model nếu kho này thiếu hoặc không khả dụng. `UB_ACCESS_TOKEN` là mã truy cập tự tạo, dùng cùng mã trong phần cài đặt của ứng dụng.
 - Sau khi deploy backend, nhập URL đầy đủ `https://TEN-DU-AN.vercel.app/api/chat` trong mục **Kết nối mô hình AI** của ứng dụng.
 - Không bao giờ đưa khóa API vào GitHub, app.js, localStorage hoặc trình duyệt.
 - Nếu chưa cấu hình backend, ứng dụng tiếp tục dùng chế độ truy xuất bộ nhớ cục bộ. Nếu backend lỗi, ứng dụng hiển thị lỗi thay vì giả vờ đã suy luận bằng AI.
@@ -150,7 +150,7 @@ Cả hai engine mới dùng chung IndexedDB `universal-brain-v03`, store `record
 - PWA dùng service worker cache app shell và gói giáo trình tĩnh để mở giao diện khi ngoại tuyến. Dữ liệu người dùng vẫn nằm trong IndexedDB của từng trình duyệt; cache ngoại tuyến không đồng bộ dữ liệu giữa các thiết bị.
 - Khi nhập JSON, ứng dụng chỉ thêm ID chưa tồn tại, bỏ qua ID trùng và dùng giao dịch `add` để không ghi đè dữ liệu hiện có. Giới hạn nhập: 20 MB / 10.000 mục.
 - Mã truy cập backend AI được giữ trong `sessionStorage` của tab hiện tại; khóa nhà cung cấp AI chỉ được đọc từ biến môi trường backend. Không đưa token vào file sao lưu.
-- Backend cho phép preflight `Authorization`, giới hạn payload, và dừng yêu cầu quá 45 giây. Backend vẫn cần được triển khai và cấu hình biến môi trường riêng mới hoạt động.
+- Backend cho phép preflight `Authorization`, kiểm tra Origin, so sánh token constant-time, giới hạn payload, gắn request ID, timeout 5 giây cho rate-limit store và 45 giây cho nhà cung cấp. Rate limit mặc định là 30 yêu cầu / 60 giây / IP (có thể đặt `UB_RATE_LIMIT_MAX`, `UB_RATE_LIMIT_WINDOW_SECONDS`); bộ đếm nằm trong Upstash Redis, không dùng RAM của function. Backend vẫn cần được triển khai và cấu hình biến môi trường riêng mới hoạt động.
 - Chạy kiểm thử tự động bằng `npm test`; GitHub Actions chạy cùng bộ kiểm thử khi push lên `main` hoặc tạo pull request. CI được chạy tự động trên mỗi commit; số bài kiểm thử hiện thay đổi theo các mô-đun tích hợp.
 
 ## Trạng thái và giới hạn hiện tại
@@ -219,3 +219,8 @@ Gateway `api/chat.js` đã được củng cố:
 `core/backup-engine.js` tạo backup JSON v2 có SHA-256 trên mảng `records`. Khi nhập, ứng dụng xác minh checksum, số lượng bản ghi, định dạng, loại bản ghi, ID duy nhất và nội dung trước khi ghi bất kỳ dữ liệu nào. Giao dịch nhập chỉ thêm ID chưa có bằng IndexedDB `add()`; dữ liệu hiện hữu không bị ghi đè. Các bản sao lưu cũ không có checksum vẫn có thể nhập và được gắn trạng thái `legacy-unverified`. SHA-256 chỉ phát hiện hỏng/thay đổi ngoài ý muốn; không phải chữ ký số và không chứng minh người tạo backup là đáng tin.
 
 Giao diện cũng hiển thị trạng thái persistent storage (nếu trình duyệt hỗ trợ) và ước tính quota. Yêu cầu persistent storage có thể bị trình duyệt từ chối; vì vậy vẫn cần lưu bản sao lưu bên ngoài thiết bị. Việc này không tạo thêm database và không thay đổi tên DB `universal-brain-v03`.
+
+
+### Cấu hình rate limit cho AI gateway
+
+Tạo một database Redis tương thích Upstash REST và đặt hai secret `UPSTASH_REDIS_REST_URL` và `UPSTASH_REDIS_REST_TOKEN` trong project Vercel. Có thể tùy chỉnh giới hạn bằng `UB_RATE_LIMIT_MAX` và `UB_RATE_LIMIT_WINDOW_SECONDS`. Gateway dùng HMAC để tạo khóa giới hạn từ địa chỉ IP; không ghi địa chỉ IP nguyên bản vào Redis. Nếu Redis chưa cấu hình, bị lỗi hoặc timeout, gateway trả HTTP 503 và không gọi nhà cung cấp AI (fail-closed). Đây là giới hạn theo IP, không thay thế hệ thống tài khoản/người dùng riêng.
