@@ -329,3 +329,20 @@ test("feedback links only lessons included in the actual prompt context",()=>{
  assert.match(app,/included_in_context/);
  assert.doesNotMatch(app,/relation:"used_lesson"/);
 });
+
+
+test("evidence source diversity counts distinct domains only and never upgrades truth labels",()=>{
+ const engine=context.UniversalBrainEvidence;
+ const a={id:"source-a",type:"knowledge",title:"Claim",confidence:"unverified",sourceUrl:"https://www.alpha.example/article"};
+ const b={id:"source-b",type:"knowledge",title:"Claim copy",confidence:"unverified",sourceUrl:"https://www.alpha.example/another"};
+ const c={id:"source-c",type:"knowledge",title:"Claim mirror",confidence:"unverified",sourceUrl:"https://beta.example/report"};
+ const same=engine.assessSources(a,[a,b]);
+ assert.equal(same.independentSourceCandidates,1,"same domain must not count twice");
+ assert.equal(same.status,"insufficient-independent-source-metadata");
+ const diverse=engine.assessSources(a,[a,b,c]);
+ assert.equal(diverse.independentSourceCandidates,2);
+ assert.equal(diverse.status,"multiple-domain-corroboration-candidate");
+ assert.equal(diverse.confidenceUnchanged,true);
+ assert.equal(a.confidence,"unverified");
+ assert.match(diverse.warning,/không chứng minh độc lập/);
+});
