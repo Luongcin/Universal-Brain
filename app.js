@@ -1,86 +1,26 @@
-const DB_NAME = "universal-brain-local";
-const STORE = "records";
+const DB_NAME="universal-brain-v02", STORE="records";
 let db;
-
-function openDB(){
-  return new Promise((resolve,reject)=>{
-    const req=indexedDB.open(DB_NAME,1);
-    req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:"id"});
-    req.onsuccess=()=>resolve(req.result);
-    req.onerror=()=>reject(req.error);
-  });
-}
-function allRecords(){
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction(STORE,"readonly"), req=tx.objectStore(STORE).getAll();
-    req.onsuccess=()=>resolve(req.result.sort((a,b)=>b.created-a.created));
-    req.onerror=()=>reject(req.error);
-  });
-}
-function put(record){
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction(STORE,"readwrite");
-    tx.objectStore(STORE).put(record);
-    tx.oncomplete=resolve; tx.onerror=()=>reject(tx.error);
-  });
-}
-function remove(id){
-  return new Promise((resolve,reject)=>{
-    const tx=db.transaction(STORE,"readwrite");
-    tx.objectStore(STORE).delete(id);
-    tx.oncomplete=resolve; tx.onerror=()=>reject(tx.error);
-  });
-}
 const $=id=>document.getElementById(id);
-const types={semantic:"Kiến thức",episodic:"Trải nghiệm",procedural:"Kỹ năng / Quy trình",question:"Câu hỏi"};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function stamp(t){return new Date(t).toLocaleString("vi-VN",{dateStyle:"short",timeStyle:"short"});}
-function id(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();}
-async function render(){
-  const records=await allRecords();
-  const memories=records.filter(r=>r.kind==="memory");
-  const questions=records.filter(r=>r.kind==="question");
-  const reflections=records.filter(r=>r.kind==="reflection");
-  $("memoryCount").textContent=`${memories.length} ký ức`;
-  $("statMemories").textContent=memories.length;
-  $("statQuestions").textContent=questions.length;
-  $("statReflections").textContent=reflections.length;
-  const q=$("searchMemory").value.trim().toLocaleLowerCase("vi");
-  const shown=memories.filter(r=>!q||r.text.toLocaleLowerCase("vi").includes(q));
-  list("memoryList",shown,r=>`<span class="meta">${types[r.type]||"Ký ức"} · ${stamp(r.created)}</span><p>${esc(r.text)}</p>`,true);
-  list("questionList",questions,r=>`<span class="meta">Câu hỏi nghiên cứu · ${stamp(r.created)}</span><p>${esc(r.text)}</p>`,true);
-  list("reflectionList",reflections,r=>`<span class="meta">Bài học · ${stamp(r.created)}</span><p>${esc(r.text)}</p>`,true);
-}
-function list(target,records,body,canDelete){
-  const el=$(target);
-  if(!records.length){el.className="items empty";el.textContent="Chưa có dữ liệu phù hợp.";return;}
-  el.className="items";
-  el.innerHTML=records.map(r=>`<article class="item">${body(r)}${canDelete?`<div class="item-actions"><button data-delete="${esc(r.id)}">Xóa</button></div>`:""}</article>`).join("");
-  el.querySelectorAll("[data-delete]").forEach(b=>b.addEventListener("click",async()=>{await remove(b.dataset.delete);render();}));
-}
-$("saveMemory").addEventListener("click",async()=>{
-  const text=$("memoryText").value.trim();if(!text)return alert("Hãy nhập nội dung trước.");
-  await put({id:id(),kind:"memory",type:$("memoryType").value,text,created:Date.now()});
-  $("memoryText").value="";render();
-});
-$("addQuestion").addEventListener("click",async()=>{
-  const text=$("questionText").value.trim();if(!text)return alert("Hãy nhập câu hỏi.");
-  await put({id:id(),kind:"question",text,created:Date.now(),status:"open"});
-  $("questionText").value="";render();
-});
-$("saveReflection").addEventListener("click",async()=>{
-  const text=$("reflectionText").value.trim();if(!text)return alert("Hãy nhập bài học.");
-  await put({id:id(),kind:"reflection",text,created:Date.now()});
-  $("reflectionText").value="";render();
-});
-$("searchMemory").addEventListener("input",render);
-$("exportData").addEventListener("click",async()=>{
-  const data={app:"Universal Brain",version:"0.1",exportedAt:new Date().toISOString(),records:await allRecords()};
-  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-  const url=URL.createObjectURL(blob),a=document.createElement("a");
-  a.href=url;a.download="universal-brain-memory.json";a.click();URL.revokeObjectURL(url);
-});
-(async()=>{
-  try{db=await openDB();await render();if("serviceWorker"in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});}
-  catch(e){$("status").textContent="Không mở được bộ nhớ trên trình duyệt này: "+e.message;}
-})();
+const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();
+const now=()=>Date.now();
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>req.result.createObjectStore(STORE,{keyPath:"id"});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function all(){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readonly"),r=tx.objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function put(item){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(item);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function del(id){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function kindLabel(x){return ({memory:"Ký ức",question:"Câu hỏi",reflection:"Bài học"})[x.kind]||x.kind}
+function renderList(id,items,remove=true){$(id).innerHTML=items.length?items.map(x=>`<article class="record"><small>${esc(kindLabel(x))} · ${new Date(x.created||Date.now()).toLocaleString("vi-VN")} ${x.confidence? "· "+esc(x.confidence):""}</small>${esc(x.text)}${remove?`<button data-delete="${esc(x.id)}">Xóa</button>`:""}</article>`).join(""):'<div class="muted">Chưa có dữ liệu phù hợp.</div>'}
+async function refresh(){const a=await all(),mem=a.filter(x=>x.kind==="memory"),qs=a.filter(x=>x.kind==="question"),rs=a.filter(x=>x.kind==="reflection");$("memCount").textContent=mem.length;$("qCount").textContent=qs.length;$("rCount").textContent=rs.length;const q=$("memorySearch").value.toLowerCase();renderList("memoryList",mem.filter(x=>x.text.toLowerCase().includes(q)));renderList("questionList",qs);renderList("reflectionList",rs);return a}
+async function add(kind,text,extra={}){if(!text.trim())return alert("Hãy nhập nội dung trước.");await put({id:uid(),kind,text:text.trim(),created:now(),...extra});await refresh()}
+$("saveMemory").onclick=()=>add("memory",$("memoryText").value,{type:$("memoryType").value}).then(()=>$("memoryText").value="");
+$("saveQuestion").onclick=()=>add("question",$("questionText").value,{status:"open"}).then(()=>$("questionText").value="");
+$("saveReflection").onclick=()=>add("reflection",$("reflectionText").value,{confidence:$("confidence").value}).then(()=>$("reflectionText").value="");
+$("memorySearch").oninput=refresh;
+document.addEventListener("click",async e=>{const id=e.target.dataset.delete;if(id){await del(id);await refresh()}});
+function tokens(s){return [...new Set((s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").match(/[a-z0-9]{3,}/g)||[]).filter(w=>!["nhung","trong","duoc","mot","cho","cua","va","la","theo","toi","khi","can","voi","tu"].includes(w)))]}
+$("associate").onclick=async()=>{const m=(await all()).filter(x=>x.kind==="memory");let pairs=[];for(let i=0;i<m.length;i++)for(let j=i+1;j<m.length;j++){let A=tokens(m[i].text),B=tokens(m[j].text),common=A.filter(w=>B.includes(w));if(common.length)pairs.push({a:m[i],b:m[j],common})}$("associations").innerHTML=pairs.length?pairs.map(p=>`<div class="record"><small>Gợi ý liên kết · từ khóa chung: ${esc(p.common.join(", "))}</small>${esc(p.a.text)}<hr>${esc(p.b.text)}</div>`).join(""):"Chưa tìm thấy cặp ký ức có từ khóa chung. Hãy lưu thêm ký ức.";};
+$("reason").onclick=async()=>{const problem=$("problem").value.trim();if(!problem)return alert("Hãy mô tả vấn đề mới.");const m=(await all()).filter(x=>x.kind==="memory");const pt=tokens(problem);const ranked=m.map(x=>({x,common:tokens(x.text).filter(w=>pt.includes(w))})).filter(x=>x.common.length).sort((a,b)=>b.common.length-a.common.length);$("reasoning").innerHTML=ranked.length?`<b>Gợi ý dựa trên ký ức liên quan:</b><br><br>${ranked.map(r=>`<div class="record"><small>Từ khóa trùng: ${esc(r.common.join(", "))}</small>${esc(r.x.text)}</div>`).join("")}<p class="muted">Giới hạn: đây là truy xuất theo từ khóa, chưa phải suy luận ngôn ngữ hay chứng minh đáp án. Hãy tự kiểm tra tính phù hợp.</p>`:"Không tìm thấy ký ức liên quan theo từ khóa. Chưa đủ dữ liệu để đưa ra gợi ý.";
+};
+$("export").onclick=async()=>{const data={app:"Universal Brain",version:"0.2",exportedAt:new Date().toISOString(),records:await all()};const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="universal-brain-memory-v02.json";a.click();URL.revokeObjectURL(url)};
+$("importFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.records))throw Error("Tệp không có danh sách records hợp lệ.");let n=0;for(const r of data.records){if(!r||!r.kind||!r.text)continue;await put({...r,id:r.id||uid(),created:r.created||now()});n++}await refresh();$("importStatus").textContent=`Đã nhập ${n} mục. Dữ liệu cũ được giữ; mục trùng ID sẽ được cập nhật.`}catch(err){$("importStatus").textContent="Không thể nhập: "+err.message}};
+(async()=>{try{db=await openDB();await refresh()}catch(e){$("status").textContent="Không thể mở bộ nhớ trên trình duyệt: "+e.message}})();

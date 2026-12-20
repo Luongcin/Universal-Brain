@@ -1,9 +1,1 @@
-{
-  "name": "Universal Brain",
-  "short_name": "Universal Brain",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#101827",
-  "lang": "vi"
-}
+{"name":"Universal Brain","short_name":"UniversalBrain","start_url":"./","display":"standalone","background_color":"#081321","theme_color":"#0b1729","lang":"vi"}
