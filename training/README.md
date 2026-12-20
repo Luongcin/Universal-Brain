@@ -62,3 +62,8 @@ The current seed curriculum has 1,000 candidate units: 847 source-free teacher-g
 
 
 The seed curriculum is version 11 and contains 1,000 micro-units across 29 domains. New `relatedConcepts` links are stored separately from `prerequisites`; the graph labels them as related, never as causal or prerequisite edges. The 847 teacher-generated units remain unverified candidate material and are not approved for LoRA training.
+
+
+## Quality gate for generated foundation knowledge
+
+Teacher-generated seed entries remain `unverified` and are not eligible for training. Entries marked `qualityStatus: needs-substantive-review` are topic placeholders requiring concept-specific definitions, mechanisms, concrete examples, and counterexamples before human source review. A source URL alone never satisfies the training gate.
