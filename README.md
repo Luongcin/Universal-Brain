@@ -69,3 +69,15 @@ Tệp `core/experience-loop.js` tạo cấu trúc episode cho phản hồi do ng
 - Không tự sửa ký ức, không tự thay đổi trọng số mô hình và không coi đánh giá chủ quan là sự thật độc lập.
 
 Các bản ghi trải nghiệm dùng chung IndexedDB `universal-brain-v03`, store `records`, không tạo database mới. Phản hồi chỉ được lưu khi người dùng nhấn nút **Hữu ích** hoặc **Chưa đúng** dưới câu trả lời.
+
+
+## Planning Engine — lập kế hoạch an toàn (v1.0.0)
+
+Tệp `core/planning-engine.js` tạo bản nháp kế hoạch có mục tiêu, bước, điều kiện tiên quyết, rủi ro, khả năng hoàn tác, ký ức liên quan và trạng thái phê duyệt.
+- Truy xuất ký ức liên quan theo độ trùng từ khóa; điểm này không phải xác suất đúng.
+- Có bước rà soát và xin phép trước mọi hành động có tác động bên ngoài.
+- Không thực thi hành động, không gửi dữ liệu ra ngoài và không tự ghi đè ký ức.
+- Hàm đánh giá dự đoán/kết quả chỉ tính độ trùng từ khóa tham khảo và luôn yêu cầu người dùng rà soát; không tự chấm độ đúng.
+- Tích hợp vào truy xuất nâng cao và phản hồi cục bộ; bổ sung tự kiểm tra trong chẩn đoán.
+
+Đây là bộ lập kế hoạch theo mẫu có giới hạn, chưa phải tác nhân tự trị hay bộ lập kế hoạch dựa trên mô hình thế giới đầy đủ.
