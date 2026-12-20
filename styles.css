@@ -66,3 +66,5 @@ button{width:100%}.secondary{background:#2b2c34;color:#e4e2ed}.secondary:hover{b
 .message{gap:10px}.message-avatar{width:28px;height:28px;flex-basis:28px;border-radius:9px}.advanced{padding:0 13px}.stats{grid-template-columns:repeat(2,1fr)}.actions,.filters{flex-direction:column}
 }
 @media(min-width:701px){#menuBtn{display:none}}
+
+#runtimeStatus{min-height:15px}.experience-feedback{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.experience-feedback button{width:auto;padding:6px 10px;margin:0;font-size:11px}.panel button:disabled{opacity:.55;cursor:wait}.panel .hint{line-height:1.6}
