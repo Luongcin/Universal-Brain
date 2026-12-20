@@ -114,6 +114,10 @@ async function runDiagnostics(){
    const cognitive=window.UniversalBrainCore.selfTest();
    for(const item of cognitive)check("Nhận thức · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");
   } else check("Lõi nhận thức",false,"Không tải được core/cognitive-core.js");
+  if(window.UniversalBrainLearning){
+   const learning=window.UniversalBrainLearning.selfTest();
+   for(const item of learning)check("Học tập · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");
+  } else check("Learning Engine",false,"Không tải được core/learning-engine.js");
   const testId="ub-diagnostic-"+uid(),now=Date.now();
   try{await put({id:testId,type:"memory",title:"Diagnostic temporary record",content:"Temporary read write test",confidence:"unverified",createdAt:now,updatedAt:now,schemaVersion:DB_VERSION,source:"diagnostic"});const got=await transact("readonly",s=>s.get(testId));check("Ghi và đọc thử",!!got&&got.id===testId,got?"Ghi/đọc thành công":"Không đọc lại được bản ghi thử");}
   finally{await remove(testId);}
@@ -191,9 +195,12 @@ function localReply(query,rows){
  const result=window.UniversalBrainCore.process(query,rows,{limit:6});
  const ranked=result.retrieved, associated=result.associated, reflection=result.reflection;
  if(!ranked.length) return "Tôi chưa tìm thấy ký ức đủ liên quan.\\n\\nPhản tư: "+reflection.conclusion+"\\n\\nCâu hỏi cần khám phá:\\n"+result.curiosity.map(q=>"• "+q).join("\\n")+"\\n\\nChế độ hiện tại: nhận thức biểu tượng cục bộ; chưa có mô hình ngôn ngữ lớn.";
+ const learning=window.UniversalBrainLearning?window.UniversalBrainLearning.analyze(rows):null;
  const primary=ranked.map((r,i)=>(i+1)+". "+(r.title||"Không có tiêu đề")+" — "+(labels[r.type]||r.type)+" | liên quan "+Math.round(r.relevance*100)+"% | "+(confidence[r.confidence]||confidence.unverified)+"\\n"+String(r.content||"").slice(0,460)).join("\\n\\n");
  const linked=associated.length?"\\n\\nKý ức liên kết:\\n"+associated.map(r=>"• "+(r.title||r.content)+" ("+(r.association.relation||"related")+")").join("\\n"):"";
  const gaps=reflection.gaps.length?"\\n\\nĐiểm còn thiếu:\\n"+reflection.gaps.map(x=>"• "+x).join("\\n"):"";
+ const patterns=learning&&learning.patterns.length?"\\n\\nMẪU LẶP LẠI TRONG KÝ ỨC (chưa phải sự thật đã xác minh):\\n"+learning.patterns.slice(0,4).map(p=>"• "+p.term+" — xuất hiện trong "+p.count+" bản ghi").join("\\n"):"";
+ const proposals=learning&&learning.consolidation.length?"\\n\\nĐề xuất rà soát trùng lặp: "+learning.consolidation.length+" cặp (chưa tự gộp).":"";
  const curiosity=result.curiosity.length?"\\n\\nCâu hỏi hệ thống đề xuất:\\n"+result.curiosity.map(x=>"• "+x).join("\\n"):"";
  return "KẾT QUẢ NHẬN THỨC CỤC BỘ\\n\\n"+primary+linked+"\\n\\nPHẢN TƯ\\n"+reflection.conclusion+"\\nMức tin cậy: "+reflection.confidence+" · Bao phủ bằng chứng: "+Math.round(reflection.evidenceCoverage*100)+"%"+gaps+curiosity+"\\n\\nGiới hạn: đây là truy xuất có xếp hạng, mở rộng liên kết và phản tư theo quy tắc. Chưa phải suy luận ngôn ngữ tổng quát hoặc xác minh sự thật độc lập.";
 }
