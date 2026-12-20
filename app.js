@@ -326,10 +326,11 @@ $("submitPracticeBtn").onclick=async()=>{
 $("buildKnowledgeGraphBtn").onclick=async()=>{
  const btn=$("buildKnowledgeGraphBtn"),host=$("knowledgeGraphResult");btn.disabled=true;host.replaceChildren();
  try{
-  const rows=await all(),g=window.UniversalBrainGraph.build(rows),s=g.summary;
-  host.append(safeText("p","Nút kiến thức: "+s.knowledge+" · Câu hỏi: "+s.questions+" · Lĩnh vực: "+s.domains+" · Liên kết tường minh: "+s.explicitEdges+" · Gợi ý liên lĩnh vực: "+s.crossDomainCandidates));
+  const rows=await all(),limits=window.UniversalBrainPlatform?window.UniversalBrainPlatform.profile(window).limits:{maxGraphNodes:80,maxCandidatePairs:3500},g=window.UniversalBrainGraph.build(rows,{maxKnowledgeNodes:limits.maxGraphNodes,maxQuestionNodes:limits.maxGraphNodes*3,maxCandidatePairs:limits.maxCandidatePairs}),s=g.summary;
+  host.append(safeText("p","Nút kiến thức: "+s.knowledge+"/"+s.totalKnowledge+" · Câu hỏi: "+s.questions+"/"+s.totalQuestions+" · Lĩnh vực: "+s.domains+" · Liên kết tường minh: "+s.explicitEdges+" · Gợi ý liên lĩnh vực: "+s.crossDomainCandidates));
   const audit=g.auditSummary;
   host.append(safeText("strong","Kiểm toán độ bao phủ kiến thức"));
+  if(g.truncated)host.append(safeText("p","Đồ thị đã giới hạn theo ngân sách thiết bị; dữ liệu gốc không bị cắt hoặc xóa. Có thể tăng ngân sách khi chạy trên phần cứng mạnh hơn.","muted"));
   host.append(safeText("p","Vấn đề cần rà soát: "+audit.issues+" · Thiếu tiền đề: "+audit.unresolvedPrerequisites+" · Thiếu nguồn: "+audit.missingProvenance+" · Thiếu câu hỏi: "+audit.missingAssessment+" · Kiến thức cô lập: "+audit.isolatedKnowledge));
   for(const issue of g.audits.slice(0,30))host.append(safeText("p","["+issue.kind+"] "+issue.title+" — "+issue.detail,"muted"));
   if(g.audits.length>30)host.append(safeText("p","Còn "+(g.audits.length-30)+" vấn đề chưa hiển thị; dữ liệu gốc không bị thay đổi.","muted"));
