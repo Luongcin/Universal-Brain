@@ -30,7 +30,7 @@ function assessSources(record,records,options){
 }
 function claimText(r){return text([r&&r.title,r&&r.content].filter(Boolean).join(" "));}
 function claimTokens(v){const stop=new Set(["la","cua","va","trong","voi","cac","mot","nhung","duoc","cho","khi","thi","theo","tu","den","nay","do","co","the","se","da","rat","ve","tai","giua","hon","nhu"]);return [...new Set(norm(v).split(/\s+/).filter(x=>x.length>1&&!stop.has(x)))];}
-function polarity(v){const words=new Set(norm(v).split(/\\s+/));const negatives=["khong","chua","chang","never","not","no","without","cannot","cant"];return negatives.some(x=>words.has(x))?"negative":"affirmative";}
+function polarity(v){const words=new Set(norm(v).split(/\s+/));const negatives=["khong","chua","chang","never","not","no","without","cannot","cant"];return negatives.some(x=>words.has(x))?"negative":"affirmative";}
 function detectPotentialContradictions(records,options){
  const rows=(Array.isArray(records)?records:[]).filter(r=>r&&["knowledge","memory","skill","reflection"].includes(r.type)&&claimText(r));
  const max=Math.max(10,Math.min(500,Number(options&&options.maxPairs)||180)),threshold=Math.max(.45,Math.min(.9,Number(options&&options.overlapThreshold)||.62)),candidates=[];let checked=0,truncated=false;
