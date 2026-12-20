@@ -123,8 +123,13 @@ module.exports = async function handler(req, res) {
       if (!payload || typeof payload !== "object" || payload.encrypted !== true ||
           !payload.encryption || payload.encryption.algorithm !== "AES-256-GCM" ||
           payload.encryption.kdf !== "PBKDF2-SHA-256" ||
+          !Number.isInteger(Number(payload.encryption.iterations)) ||
+          Number(payload.encryption.iterations) < 100000 || Number(payload.encryption.iterations) > 600000 ||
+          !/^[0-9a-f]{32}$/i.test(String(payload.encryption.salt || "")) ||
+          !/^[0-9a-f]{24}$/i.test(String(payload.encryption.iv || "")) ||
           typeof payload.ciphertext !== "string" ||
-          payload.ciphertext.length < 32 || payload.ciphertext.length > MAX_CIPHERTEXT_CHARS) {
+          payload.ciphertext.length < 32 || payload.ciphertext.length > MAX_CIPHERTEXT_CHARS ||
+          payload.ciphertext.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(payload.ciphertext)) {
         return res.status(400).json({ error: "Máy chủ chỉ nhận snapshot AES-256-GCM hợp lệ.", requestId });
       }
       const snapshot = JSON.stringify({ version: expectedVersion + 1, updatedAt: Date.now(), payload });
