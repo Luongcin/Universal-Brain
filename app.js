@@ -193,7 +193,9 @@ function render(rows){
   if(Array.isArray(r.sourceRefs)&&r.sourceRefs.length){
    const sourceBox=document.createElement("div");sourceBox.append(safeText("strong","Nguồn tham khảo"));
    for(const source of r.sourceRefs){
-    const link=safeText("a",source.title||source.url,"muted");link.href=source.url;link.target="_blank";link.rel="noopener noreferrer";sourceBox.append(link);
+    if(typeof source.url==="string"&&/^https:\/\//i.test(source.url)){
+     const link=safeText("a",source.title||source.url,"muted");link.href=source.url;link.target="_blank";link.rel="noopener noreferrer";sourceBox.append(link);
+    }else sourceBox.append(safeText("span","Nguồn có URL không an toàn đã bị chặn.","muted"));
     sourceBox.append(safeText("small",source.reviewStatus==="content-verified"?" · Đã được người dùng ghi nhận đã đối chiếu":" · Chỉ là liên kết tham khảo, chưa đối chiếu","muted"));
    }
    card.append(sourceBox);
