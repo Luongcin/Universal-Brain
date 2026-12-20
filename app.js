@@ -248,6 +248,11 @@ $("buildKnowledgeGraphBtn").onclick=async()=>{
  try{
   const rows=await all(),g=window.UniversalBrainGraph.build(rows),s=g.summary;
   host.append(safeText("p","Nút kiến thức: "+s.knowledge+" · Câu hỏi: "+s.questions+" · Lĩnh vực: "+s.domains+" · Liên kết tường minh: "+s.explicitEdges+" · Gợi ý liên lĩnh vực: "+s.crossDomainCandidates));
+  const audit=g.auditSummary;
+  host.append(safeText("strong","Kiểm toán độ bao phủ kiến thức"));
+  host.append(safeText("p","Vấn đề cần rà soát: "+audit.issues+" · Thiếu tiền đề: "+audit.unresolvedPrerequisites+" · Thiếu nguồn: "+audit.missingProvenance+" · Thiếu câu hỏi: "+audit.missingAssessment+" · Kiến thức cô lập: "+audit.isolatedKnowledge));
+  for(const issue of g.audits.slice(0,30))host.append(safeText("p","["+issue.kind+"] "+issue.title+" — "+issue.detail,"muted"));
+  if(g.audits.length>30)host.append(safeText("p","Còn "+(g.audits.length-30)+" vấn đề chưa hiển thị; dữ liệu gốc không bị thay đổi.","muted"));
   const domains=new Map();for(const n of g.nodes.filter(x=>x.kind==="knowledge"))domains.set(n.domain,(domains.get(n.domain)||0)+1);
   host.append(safeText("strong","Phân bố theo lĩnh vực"));for(const [domain,count] of domains)host.append(safeText("p",domain+": "+count+" mục"));
   host.append(safeText("strong","Các liên kết tiền đề đã khai báo"));const pre=g.edges.filter(e=>e.relation==="prerequisite");
