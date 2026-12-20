@@ -1,20 +1,40 @@
 #!/usr/bin/env python3
-"""Optional LoRA fine-tuning scaffold for an existing, licensed causal LM.
+"""Guarded LoRA fine-tuning for an approved Universal Brain instruction corpus.
 
-This does not train a foundation model from scratch. It saves an adapter that
-must be used with the same base model and its license / model card.
+The adapter is not a standalone model. Training is response-only: system/user
+prompt tokens are masked from the loss. Validation split is grouped by source
+record so paraphrases of one knowledge item cannot leak across splits.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
+from typing import Any
+
+
+def split_record_ids(rows: list[dict[str, Any]]) -> tuple[list[int], list[int]]:
+    ids = sorted({str(row.get("metadata", {}).get("record_id", "")) for row in rows})
+    if len(ids) < 5:
+        return list(range(len(rows))), []
+    validation_ids = {
+        record_id for record_id in ids
+        if int(hashlib.sha256(record_id.encode("utf-8")).hexdigest()[:8], 16) % 10 == 0
+    }
+    if not validation_ids:
+        validation_ids = {ids[-1]}
+    if len(validation_ids) == len(ids):
+        validation_ids = {ids[-1]}
+    train = [i for i, row in enumerate(rows) if str(row.get("metadata", {}).get("record_id", "")) not in validation_ids]
+    valid = [i for i, row in enumerate(rows) if str(row.get("metadata", {}).get("record_id", "")) in validation_ids]
+    return train, valid
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-model", required=True, help="Local path or approved model ID")
-    parser.add_argument("--dataset", required=True, type=Path, help="Prepared JSONL from prepare_dataset.py")
+    parser.add_argument("--dataset", required=True, type=Path, help="Prepared JSONL from distill_dataset.py")
     parser.add_argument("--output", required=True, type=Path, help="Adapter output directory")
     parser.add_argument("--epochs", type=float, default=1.0)
     parser.add_argument("--batch-size", type=int, default=1)
@@ -24,10 +44,8 @@ def main() -> int:
     parser.add_argument("--local-files-only", action="store_true")
     args = parser.parse_args()
 
-    if not args.dataset.is_file():
-        parser.error("Dataset file does not exist.")
-    if args.dataset.stat().st_size == 0:
-        parser.error("Dataset is empty. No model training is possible without approved examples.")
+    if not args.dataset.is_file() or args.dataset.stat().st_size == 0:
+        parser.error("Dataset is missing or empty; no model training is possible.")
     if args.epochs <= 0 or args.batch_size <= 0 or args.gradient_accumulation <= 0:
         parser.error("Training counts must be positive.")
     if args.max_length < 128:
@@ -35,12 +53,11 @@ def main() -> int:
 
     try:
         import torch
-        from datasets import load_dataset
+        from datasets import Dataset
         from peft import LoraConfig, TaskType, get_peft_model
         from transformers import (
             AutoModelForCausalLM,
             AutoTokenizer,
-            DataCollatorForLanguageModeling,
             Trainer,
             TrainingArguments,
         )
@@ -49,9 +66,23 @@ def main() -> int:
             "Missing optional training dependencies. Install training/requirements.txt first."
         ) from exc
 
-    dataset = load_dataset("json", data_files=str(args.dataset), split="train")
-    if len(dataset) == 0:
-        raise SystemExit("Prepared dataset has zero eligible examples; stop without training.")
+    rows = []
+    with args.dataset.open(encoding="utf-8") as stream:
+        for line_number, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            messages = row.get("messages")
+            metadata = row.get("metadata")
+            if (not isinstance(messages, list) or len(messages) < 3
+                    or not isinstance(metadata, dict)
+                    or not metadata.get("record_id")
+                    or messages[-1].get("role") != "assistant"
+                    or not str(messages[-1].get("content", "")).strip()):
+                raise SystemExit(f"Invalid training example at line {line_number}.")
+            rows.append(row)
+    if not rows:
+        raise SystemExit("Dataset contains no usable examples.")
 
     tokenizer = AutoTokenizer.from_pretrained(
         args.base_model, use_fast=True, local_files_only=args.local_files_only
@@ -59,24 +90,61 @@ def main() -> int:
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
-    def format_record(row):
-        messages = row.get("messages", [])
-        if hasattr(tokenizer, "apply_chat_template") and tokenizer.chat_template:
-            text = tokenizer.apply_chat_template(
+    def encode(row):
+        messages = row["messages"]
+        assistant = messages[-1]
+        prompt_messages = messages[:-1]
+        if tokenizer.chat_template:
+            prompt = tokenizer.apply_chat_template(
+                prompt_messages, tokenize=False, add_generation_prompt=True
+            )
+            full = tokenizer.apply_chat_template(
                 messages, tokenize=False, add_generation_prompt=False
             )
         else:
-            text = "\n".join(
-                str(message.get("role", "user")).upper() + ": " + str(message.get("content", ""))
-                for message in messages
-            )
-        encoded = tokenizer(
-            text, truncation=True, max_length=args.max_length, padding=False
-        )
-        encoded["labels"] = list(encoded["input_ids"])
-        return encoded
+            prompt = "\n".join(
+                str(m.get("role", "user")).upper() + ": " + str(m.get("content", ""))
+                for m in prompt_messages
+            ) + "\nASSISTANT: "
+            full = prompt + str(assistant["content"]) + (tokenizer.eos_token or "")
+        prompt_ids = tokenizer(prompt, add_special_tokens=False)["input_ids"]
+        full_ids = tokenizer(
+            full, add_special_tokens=False, truncation=True, max_length=args.max_length
+        )["input_ids"]
+        prefix_len = min(len(prompt_ids), len(full_ids))
+        labels = list(full_ids)
+        labels[:prefix_len] = [-100] * prefix_len
+        if all(token == -100 for token in labels):
+            raise ValueError("Assistant response was truncated; increase --max-length.")
+        return {
+            "input_ids": full_ids,
+            "attention_mask": [1] * len(full_ids),
+            "labels": labels,
+        }
 
-    tokenized = dataset.map(format_record, remove_columns=dataset.column_names)
+    encoded = [encode(row) for row in rows]
+    train_idx, eval_idx = split_record_ids(rows)
+    train_data = Dataset.from_list([encoded[i] for i in train_idx])
+    eval_data = Dataset.from_list([encoded[i] for i in eval_idx]) if eval_idx else None
+
+    def collate(features):
+        max_len = max(len(item["input_ids"]) for item in features)
+        pad_id = tokenizer.pad_token_id
+        return {
+            "input_ids": torch.tensor(
+                [item["input_ids"] + [pad_id] * (max_len - len(item["input_ids"])) for item in features],
+                dtype=torch.long,
+            ),
+            "attention_mask": torch.tensor(
+                [item["attention_mask"] + [0] * (max_len - len(item["attention_mask"])) for item in features],
+                dtype=torch.long,
+            ),
+            "labels": torch.tensor(
+                [item["labels"] + [-100] * (max_len - len(item["labels"])) for item in features],
+                dtype=torch.long,
+            ),
+        }
+
     model = AutoModelForCausalLM.from_pretrained(
         args.base_model,
         torch_dtype="auto",
@@ -100,14 +168,18 @@ def main() -> int:
         learning_rate=args.learning_rate,
         logging_steps=10,
         save_strategy="epoch",
+        evaluation_strategy="epoch" if eval_data is not None else "no",
         report_to=[],
         remove_unused_columns=False,
+        fp16=torch.cuda.is_available() and torch.cuda.is_bf16_supported() is False,
+        bf16=torch.cuda.is_available() and torch.cuda.is_bf16_supported(),
     )
     trainer = Trainer(
         model=model,
         args=training_args,
-        train_dataset=tokenized,
-        data_collator=DataCollatorForLanguageModeling(tokenizer, mlm=False),
+        train_dataset=train_data,
+        eval_dataset=eval_data,
+        data_collator=collate,
     )
     trainer.train()
     args.output.mkdir(parents=True, exist_ok=True)
@@ -118,10 +190,14 @@ def main() -> int:
             "base_model": args.base_model,
             "adapter_type": "LoRA",
             "trained_from_scratch": False,
-            "examples": len(dataset),
+            "examples_total": len(rows),
+            "training_examples": len(train_idx),
+            "validation_examples": len(eval_idx),
+            "validation_grouped_by_record_id": True,
+            "assistant_response_only_loss": True,
             "epochs": args.epochs,
             "note": "Adapter weights only; base model and its license are still required.",
-        }, indent=2) + "\n",
+        }, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     print("LoRA adapter saved. This is not an independently trained foundation model.")
