@@ -257,14 +257,14 @@ The API code and tests do not prove production credentials are present. Live rea
 
 ## Kho tri thức nền tảng — mở rộng đợt 2
 
-Gói `knowledge/seed-foundations-v1.json` hiện có **340 đơn vị tri thức thuộc 23 lĩnh vực**, tăng từ 187 lên 340 trong đợt mở rộng này. 153 đơn vị mới bao phủ toán học, vật lý-hóa học, sinh học, khoa học máy tính, AI, kinh tế, tâm lý, triết học, phương pháp nghiên cứu, tư duy hệ thống, học tập, kiến trúc nhận thức, ra quyết định, giao tiếp và quản trị.
+Gói `knowledge/seed-foundations-v1.json` từng có 340 đơn vị trong giai đoạn trước; con số hiện tại là **1.000 đơn vị thuộc 29 lĩnh vực**. Các thống kê cũ bên dưới chỉ mô tả lịch sử mở rộng, không phản ánh trạng thái hiện tại.
 
 Các mục do mô hình tổng hợp được gắn `provenance.kind=teacher-generated`, `verificationState=unverified` và không có nguồn tham khảo giả tạo. Đây là tri thức ứng viên để học và thẩm định, **không phải sự thật đã xác minh hoặc dữ liệu được phép đưa thẳng vào huấn luyện trọng số**. Việc tăng số lượng không thay thế kiểm tra nội dung, tìm phản ví dụ, kiểm tra trùng lặp và đánh giá bởi người có chuyên môn.
 
 
 ## Chưng cất tri thức cơ bản — đợt mở rộng tiếp theo
 
-Gói seed hiện có **1.000 đơn vị tri thức trong 29 lĩnh vực**, gồm **847 mục do mô hình giáo viên tổng hợp** và **153 mục có liên kết tham khảo**. Lô mới nhất bổ sung 227 khái niệm nền tảng, bao gồm các nhánh về khoa học Trái Đất, thiên văn học, kỹ thuật, nông nghiệp, nghệ thuật và hiểu biết pháp lý bên cạnh các lĩnh vực cốt lõi.
+Gói seed hiện có **1.000 đơn vị tri thức trong 29 lĩnh vực**, gồm **847 mục do mô hình giáo viên tổng hợp** và **153 mục có liên kết tham khảo**. Các lần mở rộng gần đây đã bổ sung khoa học Trái Đất, thiên văn học, kỹ thuật, nông nghiệp, nghệ thuật, luật và 433 đơn vị vi mô có liên kết khái niệm lân cận.
 
 Các mục tổng hợp được chia nhỏ theo khái niệm và giữ provenance `teacher-generated`, `externalReferences=false`, `verificationState=unverified`. Những mục có URL cũng chỉ được coi là có liên kết tham khảo, không phải đã xác minh nội dung. Engine chuyển chúng thành bản ghi kiến thức và câu hỏi tự kiểm tra; đây chưa phải mô hình tự học trọng số và chưa tạo ra tập dữ liệu huấn luyện được phê duyệt.
 
