@@ -17,7 +17,7 @@ function review(query,ranked,records){
  const conflicts=items.filter(x=>x.status==="conflict-flagged").length,withEvidence=items.filter(x=>x.hasEvidence).length;
  return {query:text(query),items,summary:{retrieved:items.length,withEvidence,withoutEvidence:items.length-withEvidence,explicitConflictFlags:conflicts,coverage:items.length?Number((withEvidence/items.length).toFixed(2)):0},warning:"Có nguồn không đồng nghĩa nguồn đáng tin; thiếu liên kết mâu thuẫn không chứng minh không có mâu thuẫn."};
 }
-function sourceDomain(r){const raw=text(r&& (r.sourceUrl||r.url||r.uri||r.domain));if(!raw)return "";try{const u=new URL(/^https?:\\/\\//i.test(raw)?raw:"https://"+raw);return u.hostname.toLowerCase().replace(/^www\\./,"");}catch(_){return "";}}
+function sourceDomain(r){const raw=text(r&&(r.sourceUrl||r.url||r.uri||r.domain));if(!raw)return "";const match=raw.match(/^(?:https?:\\/\\/)?([^\\/?#]+)/i);return match?match[1].toLowerCase().replace(/^www\\./,"").split(":")[0]:"";}
 function assessSources(record,records,options){
  const min=Math.max(2,Math.min(10,Number(options&&options.minIndependentSources)||2));
  const rows=Array.isArray(records)?records:[],ids=new Set([String(record&&record.id||"")]);
