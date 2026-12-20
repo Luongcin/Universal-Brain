@@ -46,6 +46,17 @@ class PrepareDatasetTests(unittest.TestCase):
         self.assertIn("confidence-not-verified", manifest["rejected"][0]["reasons"])
         self.assertIn("no-content-verified-https-source", manifest["rejected"][0]["reasons"])
 
+    def test_all_references_must_be_reviewed(self):
+        record = self.valid_record()
+        record["sourceRefs"].append({
+            "title": "Unreviewed reference",
+            "url": "https://example.org/other",
+            "reviewStatus": "reference-only-not-content-verified",
+        })
+        accepted, manifest = build_dataset([record])
+        self.assertEqual(accepted, [])
+        self.assertIn("no-content-verified-https-source", manifest["rejected"][0]["reasons"])
+
     def test_other_record_types_never_enter_training(self):
         record = self.valid_record()
         record["type"] = "conversation"
