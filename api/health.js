@@ -73,7 +73,11 @@ module.exports = async function handler(req, res) {
         temperature: 0,
         max_tokens: 4
       }, 12000);
-      checks.modelReachable = response.ok;
+      const result = await response.json().catch(() => null);
+      checks.modelReachable = Boolean(response.ok && result && Array.isArray(result.choices) &&
+        result.choices[0] && result.choices[0].message &&
+        typeof result.choices[0].message.content === "string" &&
+        result.choices[0].message.content.trim());
     } catch (_) { checks.modelReachable = false; }
   }
 
