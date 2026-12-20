@@ -9,13 +9,13 @@ function audit(records){
  for(const r of rows)for(const l of (Array.isArray(r.links)?r.links:[])){if(!l||!l.id||!["possible_conflict","contradicts"].includes(l.relation))continue;const k=[String(r.id),String(l.id)].sort().join("::");if(!seen.has(k)){seen.add(k);conflicts.push({from:r.id,to:l.id,relation:l.relation,sourceExists:byId.has(l.id)});}}
  const groups=new Map();for(const r of rows){const k=norm(r.evidence);if(k){if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r.id);}}
  const repeatedSources=[...groups.entries()].filter(([,ids])=>ids.length>1).map(([source,ids])=>({source,recordIds:ids,count:ids.length}));
- return {records:rows.length,withEvidence:rows.length-empty.length,withoutEvidence:empty.length,unverified:unverified.length,partial:partial.length,verifiedLabel:verifiedLabel.length,explicitConflicts:conflicts.length,conflicts,repeatedSources,sourceAssessments:rows.map(r=>assessSources(r,rows)),warning:"Nhãn xác thực và trường nguồn do dữ liệu/người dùng cung cấp; engine không kiểm tra độc lập nguồn, tính đúng hoặc tính độc lập của bằng chứng."};
+ return {records:rows.length,withEvidence:rows.length-empty.length,withoutEvidence:empty.length,unverified:unverified.length,partial:partial.length,verifiedLabel:verifiedLabel.length,explicitConflicts:conflicts.length,conflicts,repeatedSources,sourceAssessments:rows.map(r=>assessSources(r,rows)),potentialContradictions:detectPotentialContradictions(rows),warning:"Nhãn xác thực và trường nguồn do dữ liệu/người dùng cung cấp; engine không kiểm tra độc lập nguồn, tính đúng hoặc tính độc lập của bằng chứng."};
 }
 function review(query,ranked,records){
  const byId=new Map((Array.isArray(records)?records:[]).map(r=>[r.id,r]));
  const items=(Array.isArray(ranked)?ranked:[]).slice(0,12).map(r=>{const evidence=text(r.evidence),links=(Array.isArray(r.links)?r.links:[]).filter(l=>l&&["possible_conflict","contradicts","supports"].includes(l.relation));return {id:r.id,title:r.title||r.id,type:r.type,confidence:r.confidence||"unverified",hasEvidence:!!evidence,evidence,sourceLabel:text(r.source)||"unspecified",sourceAssessment:assessSources(r,records),relevance:Number(r.relevance)||0,explicitLinks:links.map(l=>({relation:l.relation,id:l.id,title:(byId.get(l.id)||{}).title||l.id})),status:links.some(l=>["possible_conflict","contradicts"].includes(l.relation))?"conflict-flagged":!evidence?"missing-evidence":(["verified","partial"].includes(r.confidence)?"human-labelled-review":"unverified")};});
- const conflicts=items.filter(x=>x.status==="conflict-flagged").length,withEvidence=items.filter(x=>x.hasEvidence).length;
- return {query:text(query),items,summary:{retrieved:items.length,withEvidence,withoutEvidence:items.length-withEvidence,explicitConflictFlags:conflicts,coverage:items.length?Number((withEvidence/items.length).toFixed(2)):0},warning:"Có nguồn không đồng nghĩa nguồn đáng tin; thiếu liên kết mâu thuẫn không chứng minh không có mâu thuẫn."};
+ const conflicts=items.filter(x=>x.status==="conflict-flagged").length,withEvidence=items.filter(x=>x.hasEvidence).length,potentialContradictions=detectPotentialContradictions(records).candidates.filter(c=>c.recordIds.some(id=>items.some(item=>item.id===id)));
+ return {query:text(query),items,summary:{retrieved:items.length,withEvidence,withoutEvidence:items.length-withEvidence,explicitConflictFlags:conflicts,potentialContradictions:potentialContradictions.length,coverage:items.length?Number((withEvidence/items.length).toFixed(2)):0},warning:"Có nguồn không đồng nghĩa nguồn đáng tin; thiếu liên kết mâu thuẫn không chứng minh không có mâu thuẫn."};
 }
 function sourceDomain(r){let raw=text(r&&(r.sourceUrl||r.url||r.uri||r.domain));if(!raw)return "";raw=raw.replace("https://","").replace("http://","").split("/")[0].split("?")[0].split("#")[0].split(":")[0].toLowerCase();if(raw.startsWith("www."))raw=raw.slice(4);return raw;}
 function assessSources(record,records,options){
@@ -28,9 +28,24 @@ function assessSources(record,records,options){
  const domains=[...byDomain.keys()];
  return {recordId:record&&record.id||null,independentSourceCandidates:domains.length,required:min,domains,sourceRecordIds:[...byDomain.values()].flat(),status:domains.length>=min?"multiple-domain-corroboration-candidate":"insufficient-independent-source-metadata",confidenceUnchanged:true,warning:"Khác miền nguồn chỉ là chỉ báo đa dạng nguồn; không chứng minh độc lập biên tập, độ tin cậy hoặc tính đúng."};
 }
+function claimText(r){return text([r&&r.title,r&&r.content].filter(Boolean).join(" "));}
+function claimTokens(v){const stop=new Set(["la","cua","va","trong","voi","cac","mot","nhung","duoc","cho","khi","thi","theo","tu","den","nay","do","co","the","se","da","rat","ve","tai","giua","hon","nhu"]);return [...new Set(norm(v).split(/\\s+/).filter(x=>x.length>1&&!stop.has(x)))];}
+function polarity(v){const words=new Set(norm(v).split(/\\s+/));const negatives=["khong","chua","chang","never","not","no","without","cannot","cant"];return negatives.some(x=>words.has(x))?"negative":"affirmative";}
+function detectPotentialContradictions(records,options){
+ const rows=(Array.isArray(records)?records:[]).filter(r=>r&&["knowledge","memory","skill","reflection"].includes(r.type)&&claimText(r));
+ const max=Math.max(10,Math.min(500,Number(options&&options.maxPairs)||180)),threshold=Math.max(.45,Math.min(.9,Number(options&&options.overlapThreshold)||.62)),candidates=[];let checked=0,truncated=false;
+ for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length;j++){
+  if(checked>=max){truncated=true;break;}checked++;
+  const a=rows[i],b=rows[j],ta=claimTokens(claimText(a)),tb=claimTokens(claimText(b));if(ta.length<3||tb.length<3)continue;
+  const set=new Set(tb),common=ta.filter(x=>set.has(x)),score=common.length/(new Set([...ta,...tb]).size||1);
+  if(score<threshold||polarity(claimText(a))===polarity(claimText(b)))continue;
+  candidates.push({recordIds:[a.id,b.id],titles:[a.title||a.id,b.title||b.id],overlap:Number(score.toFixed(3)),signals:{sharedTerms:common,polarity:[polarity(claimText(a)),polarity(claimText(b))]},status:"possible-contradiction-needs-human-review",method:"lexical-overlap-plus-negation",verdict:"undetermined",warning:"Phát hiện dựa trên từ khóa và dấu hiệu phủ định; có thể khác phạm vi, điều kiện hoặc thời điểm. Phải đọc nội dung gốc."});
+ }
+ return {candidates,checkedPairs:checked,truncated,threshold,warning:"Đây là bộ phát hiện ứng viên mâu thuẫn, không phải bộ hiểu ngữ nghĩa; không tự gắn nhãn đúng/sai và không sửa bản ghi."};
+}
 function selfTest(){
  const rows=[{id:"a",type:"knowledge",title:"A",evidence:"Tài liệu X",confidence:"unverified",links:[{id:"b",relation:"possible_conflict"}]},{id:"b",type:"knowledge",title:"B",evidence:"Tài liệu X",confidence:"verified"},{id:"c",type:"memory",title:"C",confidence:"unverified"}],a=audit(rows),r=review("A",[Object.assign({},rows[0],{relevance:.8}),rows[2]],rows);
  return [{name:"Đếm nguồn có và thiếu",ok:a.withEvidence===2&&a.withoutEvidence===1},{name:"Phát hiện mâu thuẫn được khai báo",ok:a.explicitConflicts===1&&r.summary.explicitConflictFlags===1},{name:"Gắn nhãn nguồn lặp, không coi là độc lập",ok:a.repeatedSources.length===1&&a.repeatedSources[0].count===2},{name:"Không tự đổi trạng thái xác thực",ok:rows[0].confidence==="unverified"&&rows[1].confidence==="verified"},{name:"Cảnh báo giới hạn",ok:a.warning.length>0&&r.warning.length>0}];
 }
-root.UniversalBrainEvidence=Object.freeze({VERSION:"1.1.0",audit,review,assessSources,selfTest});
+root.UniversalBrainEvidence=Object.freeze({VERSION:"1.2.0",audit,review,assessSources,detectPotentialContradictions,selfTest});
 })(typeof window!=="undefined"?window:globalThis);
