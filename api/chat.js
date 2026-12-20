@@ -52,7 +52,7 @@ async function enforceRateLimit(req, res, requestId) {
       signal: controller.signal
     });
     const data = await response.json().catch(() => null);
-    if (!response.ok || !Array.isArray(data) || data[0]?.error) throw Error("rate limit store unavailable");
+    if (!response.ok || !Array.isArray(data) || data.length !== 2 || data.some(item => !item || item.error)) throw Error("rate limit store unavailable");
     const count = Number(data[0]?.result);
     if (!Number.isFinite(count)) throw Error("invalid rate limit counter");
     if (count > max) {
