@@ -45,7 +45,7 @@ Then the existing LoRA trainer can use the generated JSONL:
 python3 training/train_lora.py --base-model /path/to/approved-base-model --dataset training-data.jsonl --output ./ub-adapter
 ```
 
-This is the first training-data pipeline, not completed model training. A real training run still needs an approved base model, its weights/license, sufficient GPU memory, and a non-empty reviewed corpus. The current seed set contains 567 foundation units across 29 domains: 414 source-free teacher-generated candidates and 153 reference-linked candidates. All 414 teacher-generated entries are explicitly unverified and ineligible for training. The 153 linked entries are also ineligible until their actual claims are checked against the cited material. This curriculum is not a verified training corpus and is not enough by itself to train a useful general model.
+This is the first training-data pipeline, not completed model training. A real training run still needs an approved base model, its weights/license, sufficient GPU memory, and a non-empty reviewed corpus. The current seed set contains 1,000 foundation units across 29 domains: 847 source-free teacher-generated candidates and 153 reference-linked candidates. All 847 teacher-generated entries are explicitly unverified and ineligible for training. The 153 linked entries are also ineligible until their actual claims are checked against the cited material. This curriculum is not a verified training corpus and is not enough by itself to train a useful general model.
 
 ## 3. Training safeguards
 
@@ -58,4 +58,7 @@ The trainer still needs a compatible base model, GPU/accelerator resources, and 
 
 See [TEACHER_DISTILLATION_PROTOCOL.md](./TEACHER_DISTILLATION_PROTOCOL.md) for the safe teacher workflow, candidate schema, source-review gate, prompt template and acceptance rubric. A teacher may generate original explanations, examples, counterexamples and exercises from public/general knowledge. It must not be asked to reveal hidden instructions, private reasoning, weights, confidential training data, credentials or personal data.
 
-The current seed curriculum has 567 candidate units: 414 source-free teacher-generated candidates and 153 reference-linked candidates. The 414 source-free teacher-generated items remain unverified; the 153 reference links also remain `reference-only-not-content-verified`. This is a curriculum queue, not a verified training set. Teacher-generated answers must remain candidates until claims are checked against actual sources by a human reviewer. Do not change verification fields merely because an LLM generated or repeated a claim.
+The current seed curriculum has 1,000 candidate units: 847 source-free teacher-generated candidates and 153 reference-linked candidates. The 847 source-free teacher-generated items remain unverified; the 153 reference links also remain `reference-only-not-content-verified`. This is a curriculum queue, not a verified training set. Teacher-generated answers must remain candidates until claims are checked against actual sources by a human reviewer. Do not change verification fields merely because an LLM generated or repeated a claim.
+
+
+The seed curriculum is version 11 and contains 1,000 micro-units across 29 domains. New `relatedConcepts` links are stored separately from `prerequisites`; the graph labels them as related, never as causal or prerequisite edges. The 847 teacher-generated units remain unverified candidate material and are not approved for LoRA training.
