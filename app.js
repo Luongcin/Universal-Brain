@@ -97,6 +97,10 @@ async function runDiagnostics(){
   check("Nội dung",missingContent===0,missingContent?missingContent+" bản ghi thiếu nội dung":"Các bản ghi đều có nội dung");
   check("Loại và độ tin cậy",unknownTypes===0&&invalidConfidence===0,(unknownTypes+invalidConfidence)+" trường cần rà soát");
   check("Liên kết bộ nhớ",brokenLinks===0,brokenLinks?brokenLinks+" liên kết không tìm thấy đích":"Không phát hiện liên kết hỏng");
+  if(window.UniversalBrainCore){
+   const cognitive=window.UniversalBrainCore.selfTest();
+   for(const item of cognitive)check("Nhận thức · "+item.name,item.ok,item.ok?"Đạt":"Không đạt");
+  } else check("Lõi nhận thức",false,"Không tải được core/cognitive-core.js");
   const testId="ub-diagnostic-"+uid(),now=Date.now();
   try{await put({id:testId,type:"memory",title:"Diagnostic temporary record",content:"Temporary read write test",confidence:"unverified",createdAt:now,updatedAt:now,schemaVersion:DB_VERSION,source:"diagnostic"});const got=await transact("readonly",s=>s.get(testId));check("Ghi và đọc thử",!!got&&got.id===testId,got?"Ghi/đọc thành công":"Không đọc lại được bản ghi thử");}
   finally{await remove(testId);}
@@ -170,9 +174,15 @@ async function loadThread(){
  for(const r of rows)addChatBubble(r.role||"assistant",r.content,r.createdAt);
 }
 function localReply(query,rows){
- const ranked=rows.filter(r=>r.type!=="conversation").map(r=>({...r,match:similarity(query,[r.title,r.content,r.evidence].join(" "))})).filter(r=>r.match>=0.16).sort((a,b)=>b.match-a.match).slice(0,5);
- if(!ranked.length)return "Tôi chưa tìm thấy thông tin đủ liên quan trong bộ nhớ hiện tại. Tôi có thể ghi nhận câu hỏi này để phát triển kiến thức, nhưng hiện chưa có mô hình ngôn ngữ lớn kết nối nên không thể tự suy luận rộng như ChatGPT.\n\nBạn có thể mở “Công cụ & cài đặt” để lưu câu hỏi hoặc xem bộ nhớ.";
- return "Tôi tìm thấy "+ranked.length+" bản ghi có liên quan trong bộ nhớ:\n\n"+ranked.map((r,i)=>(i+1)+". "+(r.title||"Không có tiêu đề")+" — "+(labels[r.type]||r.type)+" (khớp từ khóa "+Math.round(r.match*100)+"%)\n"+String(r.content||"").slice(0,420)).join("\n\n")+"\n\nLưu ý: Đây là kết quả truy xuất theo từ khóa, không phải xác minh sự thật hay suy luận của mô hình AI.";
+ if(!window.UniversalBrainCore) return "Lõi nhận thức chưa tải được. Hãy tải lại trang sau khi kiểm tra tệp core/cognitive-core.js.";
+ const result=window.UniversalBrainCore.process(query,rows,{limit:6});
+ const ranked=result.retrieved, associated=result.associated, reflection=result.reflection;
+ if(!ranked.length) return "Tôi chưa tìm thấy ký ức đủ liên quan.\\n\\nPhản tư: "+reflection.conclusion+"\\n\\nCâu hỏi cần khám phá:\\n"+result.curiosity.map(q=>"• "+q).join("\\n")+"\\n\\nChế độ hiện tại: nhận thức biểu tượng cục bộ; chưa có mô hình ngôn ngữ lớn.";
+ const primary=ranked.map((r,i)=>(i+1)+". "+(r.title||"Không có tiêu đề")+" — "+(labels[r.type]||r.type)+" | liên quan "+Math.round(r.relevance*100)+"% | "+(confidence[r.confidence]||confidence.unverified)+"\\n"+String(r.content||"").slice(0,460)).join("\\n\\n");
+ const linked=associated.length?"\\n\\nKý ức liên kết:\\n"+associated.map(r=>"• "+(r.title||r.content)+" ("+(r.association.relation||"related")+")").join("\\n"):"";
+ const gaps=reflection.gaps.length?"\\n\\nĐiểm còn thiếu:\\n"+reflection.gaps.map(x=>"• "+x).join("\\n"):"";
+ const curiosity=result.curiosity.length?"\\n\\nCâu hỏi hệ thống đề xuất:\\n"+result.curiosity.map(x=>"• "+x).join("\\n"):"";
+ return "KẾT QUẢ NHẬN THỨC CỤC BỘ\\n\\n"+primary+linked+"\\n\\nPHẢN TƯ\\n"+reflection.conclusion+"\\nMức tin cậy: "+reflection.confidence+" · Bao phủ bằng chứng: "+Math.round(reflection.evidenceCoverage*100)+"%"+gaps+curiosity+"\\n\\nGiới hạn: đây là truy xuất có xếp hạng, mở rộng liên kết và phản tư theo quy tắc. Chưa phải suy luận ngôn ngữ tổng quát hoặc xác minh sự thật độc lập.";
 }
 async function sendChat(){
  const input=$("chatInput"),query=input.value.trim();if(!query)return;
