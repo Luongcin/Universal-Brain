@@ -29,7 +29,7 @@ function assessSources(record,records,options){
  return {recordId:record&&record.id||null,independentSourceCandidates:domains.length,required:min,domains,sourceRecordIds:[...byDomain.values()].flat(),status:domains.length>=min?"multiple-domain-corroboration-candidate":"insufficient-independent-source-metadata",confidenceUnchanged:true,warning:"Khác miền nguồn chỉ là chỉ báo đa dạng nguồn; không chứng minh độc lập biên tập, độ tin cậy hoặc tính đúng."};
 }
 function claimText(r){return text([r&&r.title,r&&r.content].filter(Boolean).join(" "));}
-function claimTokens(v){const stop=new Set(["la","cua","va","trong","voi","cac","mot","nhung","duoc","cho","khi","thi","theo","tu","den","nay","do","co","the","se","da","rat","ve","tai","giua","hon","nhu"]);return [...new Set(norm(v).split(/\\s+/).filter(x=>x.length>1&&!stop.has(x)))];}
+function claimTokens(v){const stop=new Set(["la","cua","va","trong","voi","cac","mot","nhung","duoc","cho","khi","thi","theo","tu","den","nay","do","co","the","se","da","rat","ve","tai","giua","hon","nhu"]);return [...new Set(norm(v).split(/\s+/).filter(x=>x.length>1&&!stop.has(x)))];}
 function polarity(v){const words=new Set(norm(v).split(/\\s+/));const negatives=["khong","chua","chang","never","not","no","without","cannot","cant"];return negatives.some(x=>words.has(x))?"negative":"affirmative";}
 function detectPotentialContradictions(records,options){
  const rows=(Array.isArray(records)?records:[]).filter(r=>r&&["knowledge","memory","skill","reflection"].includes(r.type)&&claimText(r));
