@@ -108,19 +108,38 @@ Tệp `core/memory-consolidation.js` rà soát kho bản ghi hiện có và tạ
 Đây là công cụ rà soát có kiểm soát, không phải tự học ngữ nghĩa hay tự xác minh sự thật. Việc duyệt chỉ xác nhận người dùng cho phép tạo bản tổng hợp, không làm nội dung trở thành sự thật đã kiểm chứng.
 
 
-## Knowledge Distillation Engine — nạp và chưng cất kiến thức (v1.0.0)
+## Knowledge Distillation Engine — nạp và chưng cất kiến thức (v1.1.0)
 
 Tệp `core/knowledge-distillation.js` kiểm tra schema và chuyển các learning unit có cấu trúc thành bản ghi kiến thức trong cùng IndexedDB `universal-brain-v03`, store `records`:
 - Kiểm tra ID, lĩnh vực, chủ đề, khái niệm, giải thích, phạm vi và giới hạn; từ chối gói thiếu trường bắt buộc.
 - Lưu ví dụ, kiến thức tiền đề, câu hỏi/đáp án tự kiểm tra, nguồn tham khảo, provenance và phiên bản engine.
 - ID ổn định giúp nạp lặp không tạo bản sao; bản ghi có sẵn không bị ghi đè.
 - Mọi mục mới bắt đầu ở trạng thái `unverified`; phải đối chiếu nguồn độc lập trước khi đánh dấu đã kiểm chứng.
-- Gói đầu tiên `knowledge/seed-foundations-v1.json` có 24 đơn vị thuộc 12 lĩnh vực: toán/logic, vật lý/hóa học, sinh học/thần kinh, ngôn ngữ, lập trình, AI, kinh tế/tài chính, lịch sử/địa lý, tâm lý, triết học/tư duy phản biện, phương pháp khoa học và giải quyết vấn đề/sáng tạo.
+- Gói `knowledge/seed-foundations-v1.json` hiện có 48 đơn vị thuộc 12 lĩnh vực: toán/logic, vật lý/hóa học, sinh học/thần kinh, ngôn ngữ, lập trình, AI, kinh tế/tài chính, lịch sử/địa lý, tâm lý, triết học/tư duy phản biện, phương pháp khoa học và giải quyết vấn đề/sáng tạo.
 - Nút **Nạp bộ kiến thức nền tảng** tải gói tĩnh từ repository và hợp nhất vào kho hiện tại; không tạo database hoặc ứng dụng mới.
 
-Đây là chưng cất nội dung thành tri thức có cấu trúc để truy xuất và tự kiểm tra, **không phải huấn luyện trọng số mô hình**. Nguồn trong gói đầu tiên là chỉ dẫn/tài liệu giáo trình theo lĩnh vực, chưa phải trích dẫn ấn bản cụ thể; vì vậy mọi mục đều chưa kiểm chứng. Engine chưa hiểu ngữ nghĩa sâu và câu hỏi tự kiểm tra hiện được lưu làm curriculum, chưa có bộ chấm tự động.
+Đây là chưng cất nội dung thành tri thức có cấu trúc để truy xuất và tự kiểm tra, **không phải huấn luyện trọng số mô hình**. Nguồn trong gói đầu tiên là chỉ dẫn/tài liệu giáo trình theo lĩnh vực, chưa phải trích dẫn ấn bản cụ thể; vì vậy mọi mục đều chưa kiểm chứng. Engine chưa hiểu ngữ nghĩa sâu; câu hỏi được lưu làm curriculum và được đưa vào mô-đun luyện tập bên dưới. Việc nạp không huấn luyện trọng số mô hình.
 
 
 ### Mở rộng giáo trình và câu hỏi tự kiểm tra (Knowledge Distillation Engine v1.1.0)
 
 Gói nền tảng được mở rộng thành 48 learning units trong 12 lĩnh vực. Mỗi learning unit có thêm một bản ghi `question` cho từng câu hỏi/đáp án kỳ vọng. Bản ghi câu hỏi liên kết về kiến thức gốc bằng quan hệ `tests`. Nạp lặp là idempotent theo ID ổn định; không ghi đè bản ghi đã tồn tại. Câu hỏi là tài liệu luyện tập, chưa phải hệ thống chấm tự động và chưa chứng minh mô hình đã học/hiểu.
+
+
+## Assessment Engine — luyện tập và tự đánh giá (v1.0.0)
+
+Tệp `core/assessment-engine.js` chọn câu hỏi từ các bản ghi `question` và lưu mỗi lượt làm bài thành bản ghi `assessment` trong cùng store:
+- Ưu tiên câu hỏi có ít lượt làm hơn; không xóa câu hỏi hoặc lịch sử làm bài.
+- Lưu câu trả lời, đáp án tham chiếu, mức tự đánh giá của người dùng và liên kết về câu hỏi/kiến thức gốc.
+- Tín hiệu bao phủ từ khóa chỉ để tham khảo, không phải chấm đúng/sai ngữ nghĩa. Người dùng tự đánh giá mức độ hiểu.
+- Có self-test cho tách câu hỏi/đáp án, tính tín hiệu, tạo bản ghi và thống kê.
+
+## Knowledge Graph Engine — mạng liên kết kiến thức (v1.0.0)
+
+Tệp `core/knowledge-graph.js` tạo đồ thị từ bản ghi hiện có:
+- Dùng các tiền đề được khai báo để tìm liên kết prerequisite khi tên khớp với tiêu đề/chủ đề/khái niệm đã có.
+- Đọc liên kết `tests` từ câu hỏi tới kiến thức.
+- Đề xuất một số liên kết liên lĩnh vực dựa trên độ giao nhau từ khóa; tất cả đều gắn nhãn candidate, không được coi là quan hệ khoa học đã xác nhận.
+- Giao diện hiển thị phân bố lĩnh vực, cạnh tiền đề và các ứng viên cần rà soát; không sửa nội dung bản ghi.
+
+Cả hai engine mới dùng chung IndexedDB `universal-brain-v03`, store `records`; không tạo database mới. Tự kiểm tra được tích hợp vào mục chẩn đoán.
