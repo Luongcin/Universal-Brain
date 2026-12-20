@@ -34,8 +34,8 @@
           "title": "forall x: Calgary — Open Logic Project",
           "url": "https://forallx.openlogicproject.org/",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -69,15 +69,15 @@
           "title": "Introduction to Probability and Inductive Logic — Cambridge University Press",
           "url": "https://www.cambridge.org/highereducation/books/an-introduction-to-probability-and-inductive-logic/EA38518337057366AD690C789DD546B8",
           "sourceType": "academic-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         },
         {
           "title": "Introductory Statistics — OpenStax",
           "url": "https://openstax.org/books/introductory-statistics/pages/1-introduction",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -112,8 +112,8 @@
           "title": "5.1 Forces — University Physics Volume 1, OpenStax",
           "url": "https://openstax.org/books/university-physics-volume-1/pages/5-1-forces",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -147,8 +147,8 @@
           "title": "4.3 Reaction Stoichiometry — Chemistry 2e, OpenStax",
           "url": "https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -182,8 +182,8 @@
           "title": "4.1 Studying Cells — Biology 2e, OpenStax",
           "url": "https://openstax.org/books/biology-2e/pages/4-1-studying-cells",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -217,8 +217,8 @@
           "title": "8.1 How Memory Functions — Psychology 2e, OpenStax (related context)",
           "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -252,8 +252,8 @@
           "title": "Pragmatics — Stanford Encyclopedia of Philosophy",
           "url": "https://plato.stanford.edu/entries/pragmatics/",
           "sourceType": "academic-reference",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -287,8 +287,8 @@
           "title": "Pragmatics — Stanford Encyclopedia of Philosophy",
           "url": "https://plato.stanford.edu/entries/pragmatics/",
           "sourceType": "academic-reference",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -322,8 +322,8 @@
           "title": "The Python Tutorial — Python Documentation",
           "url": "https://docs.python.org/3/tutorial/",
           "sourceType": "official-documentation",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -358,8 +358,8 @@
           "title": "The Practical Test Pyramid — Martin Fowler",
           "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
           "sourceType": "technical-reference",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -393,15 +393,15 @@
           "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
           "url": "https://arxiv.org/abs/2005.11401",
           "sourceType": "research-paper",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         },
         {
           "title": "Machine Learning Crash Course — Google for Developers",
           "url": "https://developers.google.com/machine-learning/crash-course",
           "sourceType": "official-training",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -435,8 +435,8 @@
           "title": "Overfitting — Machine Learning Crash Course, Google",
           "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
           "sourceType": "official-training",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -470,8 +470,8 @@
           "title": "2.1 How Individuals Make Choices Based on Their Budget Constraint — OpenStax",
           "url": "https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -505,8 +505,8 @@
           "title": "Introductory Statistics — OpenStax",
           "url": "https://openstax.org/books/introductory-statistics/pages/1-introduction",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -540,8 +540,8 @@
           "title": "History in the Raw — U.S. National Archives",
           "url": "https://www.archives.gov/education/history-in-the-raw.html",
           "sourceType": "government-education",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -575,8 +575,8 @@
           "title": "Topographic Mapping — U.S. Geological Survey",
           "url": "https://www.usgs.gov/educational-resources/topographic-mapping",
           "sourceType": "government-education",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -610,8 +610,8 @@
           "title": "Chapter 7 Key Terms — Psychology 2e, OpenStax",
           "url": "https://openstax.org/books/psychology-2e/pages/7-key-terms",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -645,8 +645,8 @@
           "title": "8.4 Ways to Enhance Memory — Psychology 2e, OpenStax",
           "url": "https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -680,8 +680,8 @@
           "title": "forall x: Calgary — Open Logic Project",
           "url": "https://forallx.openlogicproject.org/",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -715,8 +715,8 @@
           "title": "Karl Popper — Stanford Encyclopedia of Philosophy",
           "url": "https://plato.stanford.edu/entries/popper/",
           "sourceType": "academic-reference",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -750,8 +750,8 @@
           "title": "Reproducibility and Replicability in Science — National Academies",
           "url": "https://nap.nationalacademies.org/catalog/25303/reproducibility-and-replicability-in-science",
           "sourceType": "research-report",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -785,8 +785,8 @@
           "title": "Causal Inference: What If — Hernán & Robins",
           "url": "https://miguelhernan.org/whatifbook",
           "sourceType": "academic-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -820,8 +820,8 @@
           "title": "NASA Systems Engineering Handbook: Appendix",
           "url": "https://www.nasa.gov/reference/system-engineering-handbook-appendix/",
           "sourceType": "government-handbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -855,8 +855,8 @@
           "title": "Design Thinking Bootleg — Stanford d.school",
           "url": "https://dschool.stanford.edu/tools/design-thinking-bootleg",
           "sourceType": "academic-toolkit",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -889,8 +889,8 @@
           "title": "The Python Tutorial — Python Documentation",
           "url": "https://docs.python.org/3/tutorial/",
           "sourceType": "official-documentation",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -923,8 +923,8 @@
           "title": "Tutorial — NetworkX Documentation",
           "url": "https://networkx.org/documentation/stable/tutorial.html",
           "sourceType": "official-documentation",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -957,8 +957,8 @@
           "title": "Introductory Statistics — OpenStax",
           "url": "https://openstax.org/books/introductory-statistics/pages/1-introduction",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -991,8 +991,8 @@
           "title": "Preface / coverage — University Physics Volume 1, OpenStax",
           "url": "https://openstax.org/books/university-physics-volume-1/pages/preface",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1025,8 +1025,8 @@
           "title": "13.2 Equilibrium Constants — Chemistry 2e, OpenStax",
           "url": "https://openstax.org/books/chemistry-2e/pages/13-2-equilibrium-constants",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1059,15 +1059,15 @@
           "title": "15.1 The Genetic Code — Biology 2e, OpenStax",
           "url": "https://openstax.org/books/biology-2e/pages/15-1-the-genetic-code",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         },
         {
           "title": "16.1 Regulation of Gene Expression — Biology 2e",
           "url": "https://openstax.org/books/biology-2e/pages/16-1-regulation-of-gene-expression",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1100,8 +1100,8 @@
           "title": "8.1 How Memory Functions — Psychology 2e, OpenStax",
           "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1134,8 +1134,8 @@
           "title": "Pragmatics — Stanford Encyclopedia of Philosophy",
           "url": "https://plato.stanford.edu/entries/pragmatics/",
           "sourceType": "academic-reference",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1168,8 +1168,8 @@
           "title": "Transactions — PostgreSQL Documentation",
           "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html",
           "sourceType": "official-documentation",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1202,8 +1202,8 @@
           "title": "Authorization Cheat Sheet — OWASP",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
           "sourceType": "security-standard",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1236,8 +1236,8 @@
           "title": "Machine Learning Crash Course — Google for Developers",
           "url": "https://developers.google.com/machine-learning/crash-course",
           "sourceType": "official-training",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1270,8 +1270,8 @@
           "title": "Overfitting — Machine Learning Crash Course, Google",
           "url": "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting",
           "sourceType": "official-training",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1304,8 +1304,8 @@
           "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
           "url": "https://arxiv.org/abs/2005.11401",
           "sourceType": "research-paper",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1338,8 +1338,8 @@
           "title": "2.1 Individual Choices and Opportunity Costs — OpenStax",
           "url": "https://openstax.org/books/principles-economics-3e/pages/2-1-how-individuals-make-choices-based-on-their-budget-constraint",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1372,8 +1372,8 @@
           "title": "Compound Interest Calculator — Investor.gov",
           "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
           "sourceType": "government-tool",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1406,8 +1406,8 @@
           "title": "History in the Raw — U.S. National Archives",
           "url": "https://www.archives.gov/education/history-in-the-raw.html",
           "sourceType": "government-education",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1440,8 +1440,8 @@
           "title": "Climate Education — NOAA",
           "url": "https://www.noaa.gov/climate-education",
           "sourceType": "government-education",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1474,8 +1474,8 @@
           "title": "8.1 How Memory Functions — Psychology 2e, OpenStax",
           "url": "https://openstax.org/books/psychology-2e/pages/8-1-how-memory-functions",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1508,8 +1508,8 @@
           "title": "8.4 Ways to Enhance Memory — Psychology 2e, OpenStax",
           "url": "https://openstax.org/books/psychology-2e/pages/8-4-ways-to-enhance-memory",
           "sourceType": "open-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1542,8 +1542,8 @@
           "title": "Virtue Ethics — Stanford Encyclopedia of Philosophy",
           "url": "https://plato.stanford.edu/entries/ethics-virtue/",
           "sourceType": "academic-reference",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1576,8 +1576,8 @@
           "title": "Reproducibility and Replicability in Science — National Academies",
           "url": "https://nap.nationalacademies.org/catalog/25303/reproducibility-and-replicability-in-science",
           "sourceType": "research-report",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1610,8 +1610,8 @@
           "title": "Causal Inference: What If — Hernán & Robins",
           "url": "https://miguelhernan.org/whatifbook",
           "sourceType": "academic-textbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1644,8 +1644,8 @@
           "title": "Systems Engineering Handbook: Appendix — NASA",
           "url": "https://www.nasa.gov/reference/system-engineering-handbook-appendix/",
           "sourceType": "government-handbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     },
@@ -1678,8 +1678,8 @@
           "title": "Systems Engineering Handbook: Appendix — NASA",
           "url": "https://www.nasa.gov/reference/system-engineering-handbook-appendix/",
           "sourceType": "government-handbook",
-          "checkedAt": "2026-12-21",
-          "reviewStatus": "reference-only-not-content-verified"
+          "reviewStatus": "reference-only-not-content-verified",
+          "linkedAt": "2026-12-21"
         }
       ]
     }
