@@ -45,16 +45,60 @@ function refreshPredictionPanel(rows){
  select.replaceChildren();select.append(new Option("Chọn dự đoán cần đánh giá",""));for(const p of pending)select.append(new Option((p.goal||p.title||p.id).slice(0,100),p.id));
  const box=$("predictionSummary");if(box){box.replaceChildren();box.append(safeText("p","Tổng dự đoán: "+summary.totalPredictions+" · Đã đánh giá: "+summary.totalEvaluations+" · Đang chờ: "+summary.pending));box.append(safeText("p","Đạt: "+summary.counts.matched+" · Một phần: "+summary.counts.partial+" · Không đạt: "+summary.counts.missed+" · Chưa rõ: "+summary.counts.unknown));box.append(safeText("p",summary.score===null?"Chưa đủ kết quả để tính điểm.":"Điểm đánh giá do người dùng ghi nhận: "+Math.round(summary.score*100)+"% ("+summary.scoredCount+" lượt có chấm điểm)."));box.append(safeText("p",summary.warning,"muted"));}
 }
+function renderBenchmarkRecord(record,host){
+ if(!record||!Array.isArray(record.results)){host.textContent="Không tìm thấy kết quả benchmark hợp lệ.";return;}
+ host.replaceChildren();
+ const summary=window.UniversalBrainBenchmark.summarize(record.results);
+ host.append(safeText("strong","Lượt benchmark · "+(summary.evaluated||0)+"/"+summary.total+" bài · bao phủ từ khóa "+(summary.meanCoverage===null?"—":Math.round(summary.meanCoverage*100)+"%")));
+ host.append(safeText("p","Con người đã rà soát: "+summary.humanReviewed+"/"+summary.total+" · Đạt: "+summary.counts.correct+" · Một phần: "+summary.counts.partial+" · Chưa đạt: "+summary.counts.incorrect+" · Chờ: "+summary.pendingHuman,"muted"));
+ for(const category of window.UniversalBrainBenchmark.suite.categories){
+  const group=record.results.filter(x=>x.category===category.id);
+  if(!group.length)continue;
+  host.append(safeText("strong",category.label));
+  for(const item of group){
+   const card=document.createElement("article");
+   card.append(safeText("strong",item.prompt));
+   card.append(safeText("p","Phản hồi của hệ thống: "+String(item.response||"").slice(0,1400),"muted"));
+   card.append(safeText("p","Đáp án tham chiếu: "+String(item.referenceAnswer||"")));
+   card.append(safeText("p","Rubric rà soát: "+(item.reviewRubric||[]).join(" · "),"muted"));
+   card.append(safeText("small","Bao phủ từ khóa: "+(item.score===null?"—":Math.round(item.score*100)+"%")+" · Đã ghép: "+(item.matched||[]).join(", ")+" · Thiếu: "+(item.missing||[]).join(", "),"muted"));
+   const current=item.humanReview;
+   card.append(safeText("p",current?"Đánh giá con người: "+({correct:"Đạt",partial:"Một phần",incorrect:"Chưa đạt"}[current.rating]||current.rating)+" · "+(current.note||"Không có ghi chú"):"Chưa được con người đánh giá.","muted"));
+   const actions=document.createElement("div");actions.className="actions";
+   for(const choice of [{rating:"correct",label:"Đạt"},{rating:"partial",label:"Một phần"},{rating:"incorrect",label:"Chưa đạt"}]){
+    const button=safeText("button",choice.label,"secondary");button.type="button";
+    button.onclick=async()=>{
+     let note="";if(choice.rating==="incorrect"||current)note=prompt("Ghi chú rà soát (bắt buộc với 'Chưa đạt'):")||"";
+     if(choice.rating==="incorrect"&&!note.trim())return;
+     button.disabled=true;
+     try{
+      const rows=await all(),saved=rows.find(r=>r.id===record.id&&r.type==="benchmark_run");
+      if(!saved)throw Error("Không tìm thấy lượt benchmark đã lưu.");
+      const target=saved.results.find(r=>r.id===item.id);if(!target)throw Error("Không tìm thấy bài kiểm tra.");
+      target.humanReview={rating:choice.rating,note:note.trim(),reviewedAt:Date.now(),method:"human-review"};
+      saved.summary=window.UniversalBrainBenchmark.summarize(saved.results);saved.updatedAt=Date.now();
+      await put(saved);await refresh();const latest=(await all()).find(r=>r.id===saved.id);renderBenchmarkRecord(latest,$("benchmarkResults"));
+      say("benchmarkStatus","Đã lưu đánh giá con người. Điểm bao phủ từ khóa không bị thay đổi.");
+     }catch(error){button.disabled=false;say("benchmarkStatus","Không lưu được đánh giá: "+error.message);}
+    };
+    actions.append(button);
+   }
+   card.append(actions);host.append(card);
+  }
+ }
+ host.append(safeText("p",summary.warning,"muted"));
+}
 function refreshBenchmarkPanel(rows){
  const host=$("benchmarkOverview");if(!host)return;
  const runs=rows.filter(r=>r.type==="benchmark_run").sort((x,y)=>(y.createdAt||0)-(x.createdAt||0));
  host.replaceChildren();
- if(!runs.length){host.append(safeText("p","Chưa có lượt đánh giá. Bộ benchmark độc lập gồm 12 bài ở 6 lĩnh vực.","hint"));return;}
- const latest=runs[0],summary=latest.summary||{};
+ if(!runs.length){host.append(safeText("p","Chưa có lượt đánh giá. Bộ benchmark gồm 12 bài ở 6 lĩnh vực, có đáp án tham chiếu và rubric rà soát thủ công.","hint"));return;}
+ const latest=runs[0],summary=window.UniversalBrainBenchmark.summarize(latest.results||[]);
  host.append(safeText("strong","Lần chạy gần nhất · "+new Date(latest.createdAt).toLocaleString("vi-VN")));
- host.append(safeText("p","Đã đánh giá: "+(summary.evaluated||0)+"/"+(summary.total||0)+" · Bao phủ từ khóa trung bình: "+(summary.meanCoverage===null||summary.meanCoverage===undefined?"Chưa có":Math.round(summary.meanCoverage*100)+"%")));
+ host.append(safeText("p","Độ bao phủ từ khóa: "+(summary.meanCoverage===null?"Chưa có":Math.round(summary.meanCoverage*100)+"%")+" · Con người đã rà soát: "+summary.humanReviewed+"/"+summary.total+" · Đạt "+summary.counts.correct+" / Một phần "+summary.counts.partial+" / Chưa đạt "+summary.counts.incorrect));
  host.append(safeText("p","Các lượt đã lưu: "+runs.length+" · Chế độ: "+(latest.mode||"local-heuristic")));
- host.append(safeText("p","Điểm benchmark không phải điểm trí tuệ hoặc độ đúng ngữ nghĩa; cần đánh giá thủ công.","muted"));
+ const open=safeText("button","Mở và rà soát kết quả gần nhất","secondary");open.onclick=()=>renderBenchmarkRecord(latest,$("benchmarkResults"));host.append(open);
+ host.append(safeText("p",summary.warning,"muted"));
 }
 function refreshConsolidationPanel(rows){
  const host=$("consolidationResults");if(!host||!window.UniversalBrainConsolidation)return;
@@ -364,22 +408,13 @@ async function runCapabilityBenchmark(){
   const allRows=await all(),rows=allRows.filter(r=>!["conversation","benchmark_run","assessment","outcome"].includes(r.type));
   const suite=window.UniversalBrainBenchmark.suite,results=[];
   for(const category of suite.categories)for(const item of category.items){
-   let response="";
-   try{response=localReply(item.prompt,rows);}catch(e){response="Không tạo được phản hồi cục bộ: "+e.message;}
+   let response="";try{response=localReply(item.prompt,rows);}catch(e){response="Không tạo được phản hồi cục bộ: "+e.message;}
    const evaluated=window.UniversalBrainBenchmark.evaluateResponse(item,response);
-   results.push({id:item.id,category:category.id,categoryLabel:category.label,prompt:item.prompt,score:evaluated.score,status:evaluated.status,matched:evaluated.matched||[],missing:evaluated.missing||[],signal:evaluated.signal||"not-evaluated",warning:evaluated.warning});
+   results.push({id:item.id,category:category.id,categoryLabel:category.label,prompt:item.prompt,response,referenceAnswer:item.referenceAnswer,reviewRubric:item.reviewRubric,score:evaluated.score,status:evaluated.status,matched:evaluated.matched||[],missing:evaluated.missing||[],signal:evaluated.signal||"not-evaluated",warning:evaluated.warning,humanReview:null});
   }
   const summary=window.UniversalBrainBenchmark.summarize(results),now=Date.now();
-  const record={id:"ub-benchmark-"+now+"-"+uid(),type:"benchmark_run",title:"Benchmark năng lực cục bộ "+new Date(now).toLocaleString("vi-VN"),content:"Đánh giá "+summary.evaluated+"/"+summary.total+" bài; bao phủ từ khóa trung bình "+(summary.meanCoverage===null?"chưa có":Math.round(summary.meanCoverage*100)+"%")+".",summary,results,mode:"local-heuristic",suiteId:suite.id,suiteVersion:suite.version,confidence:"unverified",source:"benchmark-engine-v1.0.0",createdAt:now,updatedAt:now,schemaVersion:DB_VERSION,links:[]};
-  await put(record);
-  host.append(safeText("strong","Kết quả: "+summary.evaluated+"/"+summary.total+" bài · Bao phủ từ khóa trung bình "+(summary.meanCoverage===null?"—":Math.round(summary.meanCoverage*100)+"%")));
-  for(const category of suite.categories){
-   const group=results.filter(x=>x.category===category.id),score=group.length?group.reduce((sum,x)=>sum+(x.score||0),0)/group.length:0;
-   host.append(safeText("strong",category.label+" · "+Math.round(score*100)+"% bao phủ"));
-   for(const r of group)host.append(safeText("p",(r.score===null?"—":Math.round(r.score*100)+"%")+" · "+r.prompt+" · Thiếu: "+(r.missing.join(", ")||"không có theo bộ từ khóa"),"muted"));
-  }
-  host.append(safeText("p",summary.warning,"muted"));
-  say("benchmarkStatus","Đã lưu một lượt benchmark vào bộ nhớ thống nhất. Không đưa câu hỏi/đáp án benchmark vào giáo trình.");
+  const record={id:"ub-benchmark-"+now+"-"+uid(),type:"benchmark_run",title:"Benchmark cục bộ "+new Date(now).toLocaleString("vi-VN"),content:"Đánh giá "+summary.evaluated+"/"+summary.total+" bài; bao phủ từ khóa trung bình "+(summary.meanCoverage===null?"chưa có":Math.round(summary.meanCoverage*100)+"%")+".",summary,results,mode:"local-heuristic",suiteId:suite.id,suiteVersion:suite.version,confidence:"unverified",source:"benchmark-engine-v1.1.0",createdAt:now,updatedAt:now,schemaVersion:DB_VERSION,links:[]};
+  await put(record);renderBenchmarkRecord(record,host);say("benchmarkStatus","Đã lưu lượt benchmark cùng đáp án tham chiếu và rubric. Hãy tự rà soát từng bài; không có máy chấm ngữ nghĩa tự động.");
   await refresh();
  }catch(e){say("benchmarkStatus","Benchmark thất bại: "+e.message);}
  finally{btn.disabled=false;}
