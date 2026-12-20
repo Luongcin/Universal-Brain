@@ -143,3 +143,16 @@ Tệp `core/knowledge-graph.js` tạo đồ thị từ bản ghi hiện có:
 - Giao diện hiển thị phân bố lĩnh vực, cạnh tiền đề và các ứng viên cần rà soát; không sửa nội dung bản ghi.
 
 Cả hai engine mới dùng chung IndexedDB `universal-brain-v03`, store `records`; không tạo database mới. Tự kiểm tra được tích hợp vào mục chẩn đoán.
+
+
+## Vận hành, sao lưu và kiểm thử
+
+- PWA dùng service worker cache app shell và gói giáo trình tĩnh để mở giao diện khi ngoại tuyến. Dữ liệu người dùng vẫn nằm trong IndexedDB của từng trình duyệt; cache ngoại tuyến không đồng bộ dữ liệu giữa các thiết bị.
+- Khi nhập JSON, ứng dụng chỉ thêm ID chưa tồn tại, bỏ qua ID trùng và dùng giao dịch `add` để không ghi đè dữ liệu hiện có. Giới hạn nhập: 20 MB / 10.000 mục.
+- Mã truy cập backend AI được giữ trong `sessionStorage` của tab hiện tại; khóa nhà cung cấp AI chỉ được đọc từ biến môi trường backend. Không đưa token vào file sao lưu.
+- Backend cho phép preflight `Authorization`, giới hạn payload, và dừng yêu cầu quá 45 giây. Backend vẫn cần được triển khai và cấu hình biến môi trường riêng mới hoạt động.
+- Chạy kiểm thử tự động bằng `npm test`; GitHub Actions chạy cùng bộ kiểm thử khi push lên `main` hoặc tạo pull request.
+
+## Trạng thái và giới hạn hiện tại
+
+Universal Brain hiện là nguyên mẫu nhận thức cục bộ có bộ nhớ, truy xuất từ khóa, lập kế hoạch nháp, mô hình đồ thị từ bộ nhớ, phản hồi trải nghiệm, dự đoán do người dùng đánh giá, củng cố có kiểm duyệt, luyện tập và đồ thị kiến thức. Nó chưa phải mô hình nền tảng độc lập, chưa tự huấn luyện trọng số, chưa có suy luận tổng quát đáng tin cậy, chưa xác minh sự thật độc lập và chưa đồng bộ bộ nhớ giữa thiết bị. Cấu hình backend AI chỉ cung cấp một mô hình ngôn ngữ bên ngoài như công cụ; không biến mô hình đó thành lõi tự học của Universal Brain.
