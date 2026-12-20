@@ -78,13 +78,30 @@ function refreshExperiencePanel(rows){
  const stats=$("experienceSummary"),host=$("experienceProposals");if(!stats||!host||!summary)return;
  stats.replaceChildren();stats.append(safeText("p","Phản hồi đã lưu: "+summary.total+" · Hữu ích: "+summary.helpful+" · Chưa đúng: "+summary.incorrect));
  stats.append(safeText("p",summary.warning,"muted"));host.replaceChildren();
- if(!summary.lessonProposals.length){host.append(safeText("p","Chưa đủ phản hồi tương tự để đề xuất bài học. Cần ít nhất hai lượt và tín hiệu chưa đúng nhiều hơn hữu ích.","hint"));return;}
+ const saved=rows.filter(r=>r.type==="skill"&&r.source==="experience-pattern-proposal").sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));
+ for(const lesson of saved){
+  const card=document.createElement("article"),audit=window.UniversalBrainExperience.evaluateLessonProposal(lesson,rows);
+  card.append(safeText("strong",lesson.title||"Bài học từ trải nghiệm"),safeText("span",lesson.lesson&&lesson.lesson.status||"proposal-needs-review","tag"),safeText("p",lesson.content||""));
+  card.append(safeText("p","Bằng chứng hợp lệ: "+audit.counts.valid+"/"+audit.counts.linked+" · Chưa đúng: "+audit.counts.incorrect+" · Hữu ích: "+audit.counts.helpful,"muted"));
+  if(audit.issues.length)card.append(safeText("p","Cần chú ý: "+audit.issues.map(x=>x.code).join(", "),"muted"));
+  else card.append(safeText("p","Đủ điều kiện chuyển tới người duyệt; chưa xác minh sự thật.","muted"));
+  if(!lesson.lesson||!lesson.lesson.review){
+   for(const choice of [{decision:"approve",label:"Duyệt hướng dẫn"},{decision:"reject",label:"Từ chối"},{decision:"request-more-evidence",label:"Yêu cầu thêm bằng chứng"}]){
+    const b=safeText("button",choice.label,"secondary");
+    b.disabled=choice.decision==="approve"&&!audit.eligibleForHumanReview;
+    b.onclick=async()=>{const note=prompt("Ghi chú bắt buộc cho quyết định này:");if(!note||!note.trim())return;b.disabled=true;try{const current=await all(),target=current.find(x=>x.id===lesson.id);if(!target)throw Error("Không tìm thấy bài học.");const checked=window.UniversalBrainExperience.evaluateLessonProposal(target,current);if(choice.decision==="approve"&&!checked.eligibleForHumanReview)throw Error("Bằng chứng chưa đạt điều kiện duyệt.");const reviewed=window.UniversalBrainExperience.reviewLessonProposal(target,choice.decision,note);await put(reviewed);await refresh();say("status","Đã lưu quyết định duyệt. Nhãn sự thật vẫn là chưa kiểm chứng.");}catch(e){b.disabled=false;say("status","Không thể lưu quyết định: "+e.message);}};
+    card.append(b);
+   }
+  }else card.append(safeText("p","Đã có quyết định: "+lesson.lesson.review.decision+" · "+lesson.lesson.review.reviewerNote,"muted"));
+  host.append(card);
+ }
  for(const proposal of summary.lessonProposals){
-  const card=document.createElement("article");card.append(safeText("strong","Đề xuất cải tiến · "+proposal.feedbackCount+" phản hồi"),safeText("p",proposal.prompt),safeText("p",proposal.incorrect+" chưa đúng · "+proposal.helpful+" hữu ích","muted"));
+  const card=document.createElement("article");card.append(safeText("strong","Đề xuất mới · "+proposal.feedbackCount+" phản hồi"),safeText("p",proposal.prompt),safeText("p",proposal.incorrect+" chưa đúng · "+proposal.helpful+" hữu ích","muted"));
   const exists=rows.some(r=>r.id===proposal.id),button=safeText("button",exists?"Đã lưu bản nháp":"Lưu bài học để rà soát","secondary");button.disabled=exists;
   button.onclick=async()=>{button.disabled=true;try{const current=await all();if(!current.some(r=>r.id===proposal.id))await put(window.UniversalBrainExperience.createLessonProposal(proposal));await refresh();say("status","Đã lưu bài học đề xuất ở trạng thái chưa kiểm chứng. Ký ức và phản hồi gốc được giữ nguyên.");}catch(e){button.disabled=false;say("status","Không lưu được bài học: "+e.message);}};
   card.append(button);host.append(card);
  }
+ if(!saved.length&&!summary.lessonProposals.length)host.append(safeText("p","Chưa đủ phản hồi tương tự để đề xuất bài học. Cần ít nhất hai lượt và tín hiệu chưa đúng nhiều hơn hữu ích.","hint"));
 }
 function render(rows){const q=$("searchInput").value.trim(),type=$("filterType").value,host=$("records");const visible=rows.filter(r=>(type==="all"||r.type===type)&&(!q||similarity(q,[r.title,r.content,r.evidence,r.source].join(" "))>0));host.replaceChildren();if(!visible.length)host.append(safeText("p","Chưa có bản ghi phù hợp.","hint"));else for(const r of visible){const card=document.createElement("article"),head=document.createElement("div");head.className="recordHead";head.append(safeText("strong",r.title||"(Không có tiêu đề)"),safeText("span",labels[r.type]||r.type,"tag"));card.append(head,safeText("p",r.content||""));if(r.evidence)card.append(safeText("p","Bằng chứng/nguồn: "+r.evidence,"muted"));card.append(safeText("small",(confidence[r.confidence]||confidence.unverified)+" · "+new Date(r.createdAt||Date.now()).toLocaleString("vi-VN"),"muted"));const del=safeText("button","Xóa bản ghi","delete");del.onclick=async()=>{if(confirm("Xóa bản ghi này?")){try{await remove(r.id);await refresh();}catch(e){say("status","Không thể xóa: "+e.message);}}};card.append(del);host.append(card);}refreshPredictionPanel(rows);refreshConsolidationPanel(rows);refreshPracticePanel(rows);refreshBenchmarkPanel(rows);refreshExperiencePanel(rows);}
 
