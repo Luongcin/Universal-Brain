@@ -1,4 +1,4 @@
-/* Universal Brain — Unified Cognitive Cycle v1.1.0 */
+/* Universal Brain — Unified Cognitive Cycle v1.3.0 */
 (function(root){
  "use strict";
  const text=v=>String(v==null?"":v).trim();
@@ -8,7 +8,7 @@
   const budget=platform.limits||{},limit=Math.max(1,Math.min(Number(opts.limit)||budget.retrievalLimit||8,budget.retrievalLimit||8)),core=root.UniversalBrainCore;if(!core)throw Error("Lõi nhận thức chưa tải.");
   const cognition=core.process(q,rows,{limit,now:opts.now,maxCandidates:budget.maxCandidates});
   const world=root.UniversalBrainWorld?root.UniversalBrainWorld.analyze(q,rows,{limit,maxCandidates:budget.maxCandidates,maxNodes:budget.maxGraphNodes,maxReasoningNodes:budget.maxReasoningNodes}):null;
-  const graph=root.UniversalBrainGraph?root.UniversalBrainGraph.build(rows):null;
+  const graph=root.UniversalBrainGraph?root.UniversalBrainGraph.build(rows,{maxKnowledgeNodes:budget.maxGraphNodes||80,maxQuestionNodes:(budget.maxGraphNodes||80)*3,maxCandidatePairs:budget.maxCandidatePairs||3500}):null;
   const evidence=root.UniversalBrainEvidence?root.UniversalBrainEvidence.review(q,cognition.retrieved,rows):null;
   const evidenceAudit=root.UniversalBrainEvidence?root.UniversalBrainEvidence.audit(rows):null;
   const storedEvidenceComparison=evidenceAudit&&evidenceAudit.storedEvidenceComparison?evidenceAudit.storedEvidenceComparison:null;
@@ -45,7 +45,7 @@
   if(metacognition)for(const item of metacognition.strategies.slice(0,3))if(!nextActions.some(s=>s===item.action))nextActions.push(item.action);
   if(!nextActions.length)nextActions.push("Đối chiếu nội dung với nguồn độc lập và kiểm tra phạm vi áp dụng.");
   const status=!cognition.retrieved.length?"insufficient-memory":(evidence&&(evidence.summary.withoutEvidence||evidence.summary.explicitConflictFlags)||cognition.reflection.confidence!=="moderate")?"review-required":"ready-for-human-review";
-  return {version:"1.2.0",input:q,createdAt:Number(opts.now)||Date.now(),status,stages,cognition,world,graph,evidence,evidenceAudit,storedEvidenceComparison,potentialContradictions,lessonImpacts,learning,experience,metacognition,plan,assessment,platform,nextActions,warning:"Vòng nhận thức điều phối thuật toán cục bộ có giới hạn; không có xác minh web, hiểu ngữ nghĩa tổng quát, suy luận nhân quả hoặc hành động tự động."};
+  return {version:"1.3.0",input:q,createdAt:Number(opts.now)||Date.now(),status,stages,cognition,world,graph,evidence,evidenceAudit,storedEvidenceComparison,potentialContradictions,lessonImpacts,learning,experience,metacognition,plan,assessment,platform,nextActions,warning:"Vòng nhận thức điều phối thuật toán cục bộ có giới hạn; không có xác minh web, hiểu ngữ nghĩa tổng quát, suy luận nhân quả hoặc hành động tự động."};
  }
  function selfTest(){
   const rows=[{id:"k1",type:"knowledge",title:"Bộ nhớ thống nhất",content:"Lưu ký ức và tri thức",evidence:"Tài liệu thiết kế",confidence:"verified",createdAt:1,links:[]}],r=run("bộ nhớ thống nhất",rows,{now:100,environment:{navigator:{deviceMemory:2,hardwareConcurrency:2,maxTouchPoints:1}}});
@@ -60,5 +60,5 @@
    {name:"Không tuyên bố tự xác minh hoặc tự thực thi",ok:r.warning.includes("không có xác minh web")&&r.plan&&r.plan.requiresApproval===true}
   ];
  }
- root.UniversalBrainCycle=Object.freeze({VERSION:"1.2.0",run,selfTest});
+ root.UniversalBrainCycle=Object.freeze({VERSION:"1.3.0",run,selfTest});
 })(typeof window!=="undefined"?window:globalThis);
