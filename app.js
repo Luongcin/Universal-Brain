@@ -55,6 +55,19 @@ $("thinkBtn").onclick=async()=>{
   out.append(safeText("strong","Phản tư"));out.append(safeText("p",result.reflection.conclusion));
   for(const gap of result.reflection.gaps)out.append(safeText("p","• "+gap,"muted"));
   if(result.curiosity.length){out.append(safeText("strong","Câu hỏi tò mò được đề xuất"));for(const question of result.curiosity)out.append(safeText("p","? "+question));}
+  if(window.UniversalBrainWorld){
+   const model=window.UniversalBrainWorld.analyze(q,rows);
+   out.append(safeText("strong","Mô hình thế giới từ bộ nhớ"));
+   out.append(safeText("p",model.world.summary.nodeCount+" nút · "+model.world.summary.edgeCount+" liên kết · "+model.world.summary.isolatedNodes+" nút cô lập. Đây là cấu trúc bộ nhớ, không phải mô hình đầy đủ của thế giới."));
+   if(model.hypotheses.length){
+    out.append(safeText("strong","Giả thuyết cần kiểm tra"));
+    for(const h of model.hypotheses.slice(0,4)){
+     out.append(safeText("p",h.statement));
+     out.append(safeText("p",h.assessment.explanation+" Trạng thái: chưa xác định.","muted"));
+     out.append(safeText("p","Kế hoạch: "+h.testPlan.join(" → "),"muted"));
+    }
+   }else out.append(safeText("p","Chưa đủ ký ức liên quan để hình thành giả thuyết có nguồn gốc."));
+  }
  }catch(e){say("thinkResult","Không thể truy xuất bộ nhớ: "+e.message);}
 };
 $("searchInput").oninput=async()=>{try{render(await all());}catch(e){say("status","Lỗi đọc bộ nhớ: "+e.message);}};$("filterType").onchange=async()=>{try{render(await all());}catch(e){say("status","Lỗi đọc bộ nhớ: "+e.message);}};
