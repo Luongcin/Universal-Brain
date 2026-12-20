@@ -361,3 +361,26 @@ test("evidence engine flags possible lexical contradictions without deciding tru
  assert.equal(rows[1].confidence,"unverified");
  assert.match(result.warning,/không phải bộ hiểu ngữ nghĩa/);
 });
+
+test("lesson impact compares pre-context baseline with post-context feedback without causal claims",()=>{
+ const e=context.UniversalBrainExperience;
+ const before=[
+  e.createFeedback({id:"impact-b1",rating:"incorrect",prompt:"p",answer:"a"}),
+  e.createFeedback({id:"impact-b2",rating:"incorrect",prompt:"p",answer:"b"}),
+  e.createFeedback({id:"impact-b3",rating:"helpful",prompt:"p",answer:"c"})
+ ];
+ const lesson={id:"impact-lesson",evidenceIds:before.map(x=>x.id),lesson:{review:{reviewedAt:100}}};
+ const after=[
+  e.createFeedback({id:"impact-a1",rating:"helpful",prompt:"p",answer:"d",contextLessonIds:[lesson.id]}),
+  e.createFeedback({id:"impact-a2",rating:"helpful",prompt:"p",answer:"e",contextLessonIds:[lesson.id]}),
+  e.createFeedback({id:"impact-a3",rating:"helpful",prompt:"p",answer:"f",contextLessonIds:[lesson.id]})
+ ];
+ after.forEach((x,i)=>x.createdAt=110+i);
+ const result=e.evaluateLessonImpact(lesson,[...before,...after],{minSample:3});
+ assert.equal(result.sampleSufficient,true);
+ assert.equal(result.baseline.incorrectRate,0.667);
+ assert.equal(result.afterContext.helpfulRate,1);
+ assert.equal(result.signal,"positive-association");
+ assert.equal(result.causalConclusion,"not-established");
+ assert.match(result.warning,/không chứng minh bài học gây ra thay đổi/);
+});
