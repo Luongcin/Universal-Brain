@@ -59,14 +59,14 @@ test("curriculum package validates and is idempotent",()=>{
  assert.equal(second.added.length,0);
  assert.equal(second.skipped,first.records.length);
 });
-test("knowledge graph reports 13 knowledge domains, not the question node type",()=>{
+test("knowledge graph reports 23 knowledge domains, not the question node type",()=>{
  const pkg=JSON.parse(read("knowledge/seed-foundations-v1.json"));
  const questionCount=pkg.items.reduce((n,item)=>n+(Array.isArray(item.questions)?item.questions.length:0),0);
  const records=context.UniversalBrainDistillation.distill(pkg,[],123).records;
  const graph=context.UniversalBrainGraph.build(records);
  assert.equal(graph.summary.knowledge,pkg.items.length);
  assert.equal(graph.summary.questions,questionCount);
- assert.equal(graph.summary.domains,13);
+ assert.equal(graph.summary.domains,23);
  assert.ok(graph.nodes.some(n=>n.kind==="question"));
 });
 test("browser app and backend scripts parse",()=>{
