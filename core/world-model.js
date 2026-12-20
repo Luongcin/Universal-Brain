@@ -71,7 +71,6 @@
   }
   const supporting=[],contradicting=[],other=[];
   for(const item of classified){if(supportRelations.has(item.relation))supporting.push(item);else if(contradictRelations.has(item.relation))contradicting.push(item);else other.push(item);}
-  const seedIds=new Set(seeds.map(x=>x.id));
   const missingSource=seeds.filter(r=>!text(r.evidence)).map(r=>r.id);
   const result={
    query:text(query),seeds:seeds.map(r=>({id:r.id,title:r.title||r.id,relevance:r.relevance,confidence:r.confidence||"unverified",hasEvidence:!!text(r.evidence)})),
