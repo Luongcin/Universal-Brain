@@ -1,6 +1,6 @@
 import unittest
 
-from train_lora import split_record_ids
+from train_lora import common_prefix_length, split_record_ids
 
 
 class TrainLoraSplitTests(unittest.TestCase):
@@ -27,6 +27,13 @@ class TrainLoraSplitTests(unittest.TestCase):
     def test_split_is_deterministic(self):
         rows = [{"metadata": {"record_id": str(i)}} for i in range(20)]
         self.assertEqual(split_record_ids(rows), split_record_ids(rows))
+
+    def test_prompt_masking_uses_only_shared_token_prefix(self):
+        self.assertEqual(common_prefix_length([10, 20, 30], [10, 20, 31, 40]), 2)
+
+    def test_prompt_masking_handles_empty_or_exact_prefix(self):
+        self.assertEqual(common_prefix_length([], [1, 2]), 0)
+        self.assertEqual(common_prefix_length([1, 2], [1, 2, 3]), 2)
 
 
 if __name__ == "__main__":
