@@ -111,31 +111,47 @@ $("diagnoseBtn").onclick=runDiagnostics;
 (async()=>{try{await ready();const added=await seedStarterKnowledge();await refresh();await runDiagnostics();say("status",added?"Đã tự nạp "+added+" kiến thức nền tảng ban đầu vào bộ nhớ. Bạn không cần nhập từng mục. DB: "+DB_NAME+" · schema v2.":"Bộ nhớ cũ được giữ nguyên; không tự ghi đè dữ liệu. DB: "+DB_NAME+" · schema v2.");}catch(e){say("status","LỖI MỞ BỘ NHỚ: "+e.message);say("saveStatus","Chưa kết nối được cơ sở dữ liệu: "+e.message);}})();
 
 /* Secure remote model gateway. API secrets remain on the backend. */
-const AI_ENDPOINT_KEY="ub-ai-endpoint";\nconst AI_TOKEN_KEY="ub-ai-access-token";
-function getAiEndpoint(){return (localStorage.getItem(AI_ENDPOINT_KEY)||"").trim();}
+const AI_ENDPOINT_KEY = "ub-ai-endpoint";
+const AI_TOKEN_KEY = "ub-ai-access-token";
+function getAiEndpoint(){ return (localStorage.getItem(AI_ENDPOINT_KEY) || "").trim(); }
 function initAiSettings(){
- const field=$("aiEndpoint"),saved=getAiEndpoint();
- if(field)field.value=saved;
- if(saved)say("aiConnectionStatus","Đã lưu địa chỉ backend. Chưa xác nhận máy chủ cho đến khi gửi thử tin nhắn.");
- $("saveAiEndpoint").onclick=()=>{
-  let value=field.value.trim();
-  while(value.endsWith("/"))value=value.slice(0,-1);
-  let valid=false;try{const parsed=new URL(value);valid=parsed.protocol==="https:"&&parsed.pathname==="/api/chat"&&!parsed.search&&!parsed.hash;}catch{}
-  if(value&&!valid){say("aiConnectionStatus","Địa chỉ phải có dạng https://ten-du-an.vercel.app/api/chat");return;}
-  if(value)localStorage.setItem(AI_ENDPOINT_KEY,value);else localStorage.removeItem(AI_ENDPOINT_KEY);
-  say("aiConnectionStatus",value?"Đã lưu địa chỉ backend trên thiết bị.":"Đã xóa địa chỉ backend.");
- };
+  const field=$("aiEndpoint"), saved=getAiEndpoint();
+  if(field) field.value=saved;
+  $("aiAccessToken").value=localStorage.getItem(AI_TOKEN_KEY)||"";
+  if(saved) say("aiConnectionStatus","Đã lưu backend. Gửi tin nhắn để kiểm tra kết nối.");
+  $("saveAiEndpoint").onclick=()=>{
+    let value=field.value.trim();
+    while(value.endsWith("/")) value=value.slice(0,-1);
+    let valid=false;
+    try { const parsed=new URL(value); valid=parsed.protocol==="https:" && parsed.pathname==="/api/chat" && !parsed.search && !parsed.hash; } catch {}
+    if(value&&!valid){ say("aiConnectionStatus","Địa chỉ phải có dạng https://ten-du-an.vercel.app/api/chat"); return; }
+    const token=$("aiAccessToken").value.trim();
+    if(value&&!token){ say("aiConnectionStatus","Hãy nhập mã truy cập trùng với UB_ACCESS_TOKEN trên Vercel."); return; }
+    if(value){ localStorage.setItem(AI_ENDPOINT_KEY,value); localStorage.setItem(AI_TOKEN_KEY,token); }
+    else { localStorage.removeItem(AI_ENDPOINT_KEY); localStorage.removeItem(AI_TOKEN_KEY); }
+    say("aiConnectionStatus",value?"Đã lưu cấu hình backend trên thiết bị.":"Đã xóa cấu hình backend.");
+  };
 }
 async function callRemoteModel(query,rows){
- const endpoint=getAiEndpoint();
- if(!endpoint)return null;
- const memory=rows.filter(r=>r.type!=="conversation").map(r=>({type:r.type,title:r.title,content:r.content,evidence:r.evidence,confidence:r.confidence})).slice(0,80);
- const history=(await all()).filter(r=>r.type==="conversation"&&r.threadId===currentThread).sort((a,b)=>a.createdAt-b.createdAt).slice(-16).map(r=>({role:r.role,content:r.content}));
- const response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:query,history,memory})});
- let data={};try{data=await response.json();}catch{}
- if(!response.ok)throw Error(data.error||("Backend trả về HTTP "+response.status));
- if(typeof data.reply!=="string"||!data.reply.trim())throw Error("Backend không trả về nội dung phản hồi hợp lệ.");
- return data.reply;
+  const endpoint=getAiEndpoint();
+  if(!endpoint) return null;
+  const memory=rows.filter(r=>r.type!=="conversation")
+    .map(r=>({...r,match:similarity(query,[r.title,r.content,r.evidence].join(" "))}))
+    .filter(r=>r.match>=0.12).sort((a,b)=>b.match-a.match).slice(0,12)
+    .map(r=>({type:r.type,title:r.title,content:r.content,evidence:r.evidence,confidence:r.confidence}));
+  const history=(await all()).filter(r=>r.type==="conversation"&&r.threadId===currentThread)
+    .sort((a,b)=>a.createdAt-b.createdAt).slice(-17,-1)
+    .map(r=>({role:r.role,content:r.content}));
+  const token=localStorage.getItem(AI_TOKEN_KEY)||"";
+  const response=await fetch(endpoint,{
+    method:"POST",
+    headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+    body:JSON.stringify({message:query,history,memory})
+  });
+  let data={}; try{data=await response.json();}catch{}
+  if(!response.ok) throw Error(data.error||("Backend trả về HTTP "+response.status));
+  if(typeof data.reply!=="string"||!data.reply.trim()) throw Error("Backend không trả về nội dung phản hồi hợp lệ.");
+  return data.reply;
 }
 initAiSettings();
 
@@ -164,8 +180,8 @@ async function sendChat(){
  const now=Date.now();addChatBubble("user",query,now);
  try{
   await put({id:uid(),type:"conversation",role:"user",threadId:currentThread,title:"Tin nhắn người dùng",content:query,confidence:"unverified",source:"chat-ui",createdAt:now,updatedAt:now,schemaVersion:2,links:[]});
-  const rows=await all();let reply;try{reply=await callRemoteModel(query,rows);}catch(remoteError){reply="Không kết nối được mô hình AI thật: "+remoteError.message+"\\n\\nTin nhắn chưa được gửi tới mô hình. Hãy kiểm tra địa chỉ backend và cấu hình máy chủ.";}if(reply===null)reply=localReply(query,rows);const when=Date.now();
-  await put({id:uid(),type:"conversation",role:"assistant",threadId:currentThread,title:"Phản hồi Universal Brain",content:reply,confidence:"unverified",source:"local-retrieval",createdAt:when,updatedAt:when,schemaVersion:2,links:[]});
+  const rows=await all();let reply,source="remote-ai";try{reply=await callRemoteModel(query,rows);if(reply===null){reply=localReply(query,rows);source="local-retrieval";}}catch(remoteError){reply="Không kết nối được mô hình AI thật: "+remoteError.message+"\\n\\nTin nhắn chưa được gửi tới mô hình. Hãy kiểm tra địa chỉ backend và cấu hình máy chủ.";source="connection-error";}const when=Date.now();
+  await put({id:uid(),type:"conversation",role:"assistant",threadId:currentThread,title:"Phản hồi Universal Brain",content:reply,confidence:"unverified",source,createdAt:when,updatedAt:when,schemaVersion:2,links:[]});
   addChatBubble("assistant",reply,when);
  }catch(e){addChatBubble("assistant","Không thể truy cập bộ nhớ: "+e.message,Date.now());}
  finally{btn.disabled=false;input.focus();}
