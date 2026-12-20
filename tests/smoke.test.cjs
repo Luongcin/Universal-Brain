@@ -384,3 +384,18 @@ test("lesson impact compares pre-context baseline with post-context feedback wit
  assert.equal(result.causalConclusion,"not-established");
  assert.match(result.warning,/không chứng minh bài học gây ra thay đổi/i);
 });
+
+test("stored source excerpts are compared with claims without asserting truth",()=>{
+ const e=context.UniversalBrainEvidence;
+ const rows=[
+  {id:"stored-claim",type:"knowledge",title:"Nước sôi ở 100 độ C trong điều kiện áp suất chuẩn",content:"Nước sôi ở 100 độ C trong điều kiện áp suất chuẩn",sourceExcerpt:"Nước không sôi ở 100 độ C trong điều kiện áp suất chuẩn",sourceUrl:"https://source.example/page",confidence:"unverified"},
+  {id:"no-excerpt",type:"knowledge",title:"Một tuyên bố khác",content:"Nội dung khác",confidence:"unverified"}
+ ];
+ const result=e.compareStoredEvidence(rows);
+ assert.equal(result.checked.length,1);
+ assert.equal(result.checked[0].status,"possible-source-claim-mismatch");
+ assert.equal(result.checked[0].verdict,"undetermined");
+ assert.deepEqual(result.missingExcerptRecordIds,["no-excerpt"]);
+ assert.equal(rows[0].confidence,"unverified");
+ assert.match(result.warning,/không tải hoặc xác minh trang nguồn trực tiếp/);
+});
