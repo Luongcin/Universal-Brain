@@ -466,3 +466,18 @@ test("knowledge distillation preserves quality review flags and unverified statu
  assert.equal(record.verificationState,"unverified");
  assert.equal(record.provenance.qualityStatus,"needs-substantive-review");
 });
+
+
+test("distillation retains substantive knowledge sections for counterexamples misconceptions and applications",()=>{
+ const engine=context.UniversalBrainDistillation;
+ const item={id:"deep-unit",domain:"reasoning",topic:"reasoning",title:"Deep unit",concept:"A precise definition.",explanation:"A mechanism-specific explanation.",examples:["A concrete example."],counterexamples:["A boundary case."],misconceptions:["A common misconception."],applications:["A practical use."],prerequisites:["Prerequisite concept"],scope:"Scope",limitations:"Limit",questions:[]};
+ const result=engine.distill({packageId:"deep-test",items:[item]},[],123);
+ const record=result.added.find(x=>x.type==="knowledge");
+ assert.match(record.content,/PHẢN VÍ DỤ \/ TRƯỜNG HỢP BIÊN/);
+ assert.match(record.content,/NGỘ NHẬN CẦN TRÁNH/);
+ assert.match(record.content,/ỨNG DỤNG/);
+ assert.match(record.content,/A boundary case/);
+ assert.match(record.content,/A common misconception/);
+ assert.match(record.content,/A practical use/);
+ assert.equal(record.confidence,"unverified");
+});
