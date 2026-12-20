@@ -162,6 +162,37 @@ test("unified cognitive cycle combines local stages and bounded next actions",()
  assert.ok(result.nextActions.length);
  assert.match(result.warning,/không có xác minh web/);
 });
+test("experience-to-learning loop stores feedback, proposes a lesson, and retrieves it later",()=>{
+ const experience=context.UniversalBrainExperience,retrieval=context.UniversalBrainRetrieval,audit=context.UniversalBrainCycleAudit,cycle=context.UniversalBrainCycle;
+ const prompt="Kiểm tra logic bằng nguồn đáng tin cậy";
+ const rows=[
+  {id:"conversation-1",type:"conversation",role:"assistant",content:"Trả lời lần một"},
+  {id:"conversation-2",type:"conversation",role:"assistant",content:"Trả lời lần hai"},
+  {id:"conversation-3",type:"conversation",role:"assistant",content:"Trả lời lần ba"}
+ ];
+ const first=experience.createFeedback({id:"experience-1",rating:"incorrect",prompt,answer:"Trả lời lần một",conversationId:"conversation-1"});
+ rows.push(first);
+ assert.equal(experience.summarize(rows).lessonProposals.length,0,"Một phản hồi chưa đủ để tạo bài học");
+ const second=experience.createFeedback({id:"experience-2",rating:"incorrect",prompt,answer:"Trả lời lần hai",conversationId:"conversation-2"});
+ const third=experience.createFeedback({id:"experience-3",rating:"helpful",prompt,answer:"Trả lời lần ba",conversationId:"conversation-3"});
+ rows.push(second,third);
+ const summary=experience.summarize(rows);
+ assert.equal(summary.total,3);
+ assert.equal(summary.lessonProposals.length,1);
+ const lesson=experience.createLessonProposal(summary.lessonProposals[0],100);
+ rows.push(lesson);
+ assert.equal(lesson.confidence,"unverified");
+ assert.equal(lesson.lesson.approved,false);
+ assert.equal(lesson.links.length,3);
+ const found=retrieval.retrieve(prompt,rows,{limit:10});
+ assert.ok(found.some(record=>record.id===lesson.id),"Bài học đề xuất phải có thể được truy xuất trong lần xử lý sau");
+ assert.ok(found.every(record=>record.type!=="conversation"),"Hội thoại thô không được đưa vào kho tri thức truy xuất");
+ const result=cycle.run(prompt,rows,{now:100,environment:{navigator:{deviceMemory:2,hardwareConcurrency:2,maxTouchPoints:1}}});
+ const report=audit.audit(rows,result);
+ assert.equal(report.ok,true,JSON.stringify(report.checks));
+ assert.equal(rows.find(record=>record.id===lesson.id).lesson.approved,false,"Vòng học không được tự phê duyệt bài học");
+ assert.equal(rows.find(record=>record.id===lesson.id).confidence,"unverified","Vòng học không được tự xác minh bài học");
+});
 test("integrated cognitive cycle passes data-flow audit with all local engines loaded",()=>{
  const audit=context.UniversalBrainCycleAudit,cycle=context.UniversalBrainCycle;
  const rows=[{id:"k1",type:"knowledge",title:"Bộ nhớ thống nhất",content:"Lưu trữ ký ức",evidence:"Tài liệu thiết kế",confidence:"unverified",createdAt:1,links:[]}];
