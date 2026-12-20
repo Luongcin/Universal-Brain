@@ -359,7 +359,7 @@ async function sendChat(){
  const now=Date.now();addChatBubble("user",query,now);
  try{
   await put({id:uid(),type:"conversation",role:"user",threadId:currentThread,title:"Tin nhắn người dùng",content:query,confidence:"unverified",source:"chat-ui",createdAt:now,updatedAt:now,schemaVersion:2,links:[]});
-  const rows=await all();let reply,source="remote-ai";try{reply=await callRemoteModel(query,rows);if(reply===null){reply=localReply(query,rows);source="local-retrieval";}}catch(remoteError){reply="Không kết nối được mô hình AI thật: "+remoteError.message+"\\n\\nTin nhắn chưa được gửi tới mô hình. Hãy kiểm tra địa chỉ backend và cấu hình máy chủ.";source="connection-error";}const when=Date.now();
+  const rows=await all();let reply,source="remote-ai";try{reply=await callRemoteModel(query,rows);if(reply===null){reply=localReply(query,rows);source="local-retrieval";}}catch(remoteError){reply=localReply(query,rows)+"\n\nBackend AI hiện không khả dụng: "+remoteError.message+". Đây là phản hồi cục bộ từ bộ nhớ và quy tắc, không phải câu trả lời từ mô hình ngôn ngữ lớn.";source="local-fallback";}const when=Date.now();
   const assistantId=uid();await put({id:assistantId,type:"conversation",role:"assistant",threadId:currentThread,title:"Phản hồi Universal Brain",content:reply,confidence:"unverified",source,createdAt:when,updatedAt:when,schemaVersion:2,links:[]});
   addChatBubble("assistant",reply,when,assistantId,{prompt:query});
  }catch(e){addChatBubble("assistant","Không thể truy cập bộ nhớ: "+e.message,Date.now());}
