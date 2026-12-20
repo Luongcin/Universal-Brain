@@ -58,6 +58,7 @@ test("knowledge graph reports 12 knowledge domains, not the question node type",
 test("browser app and backend scripts parse",()=>{
  new vm.Script(read("app.js"),{filename:"app.js"});
  new vm.Script(read("api/chat.js"),{filename:"api/chat.js"});
+ new vm.Script(read("sw.js"),{filename:"sw.js"});
 });
 test("every local script referenced by the page exists",()=>{
  const html=read("index.html");
@@ -76,4 +77,11 @@ test("backup import is additive and uses non-overwriting add()",()=>{
  assert.match(app,/async function putMany\(records\)/);
  assert.match(app,/store\.add\(record\)/);
  assert.match(app,/if\(known\.has\(id\)\|\|seen\.has\(id\)\)continue/);
+});
+
+test("PWA manifest and offline assets are valid JSON and present",()=>{
+ const manifest=JSON.parse(read("manifest.webmanifest"));
+ assert.equal(manifest.start_url,"./");
+ assert.ok(manifest.icons.some(x=>fs.existsSync(path.join(root,x.src))));
+ assert.ok(read("index.html").includes('rel="manifest"'));
 });
