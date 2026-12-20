@@ -274,3 +274,12 @@ Các mục tổng hợp được chia nhỏ theo khái niệm và giữ provenan
 Gói seed phiên bản 11 hiện có **1.000 đơn vị thuộc 29 lĩnh vực**, gồm **847 mục do mô hình giáo viên tổng hợp** và **153 mục có liên kết tham khảo**. 433 mục mới được chia nhỏ thành khái niệm nhập môn, mỗi mục có định nghĩa ngắn, giải thích cách học/áp dụng, ví dụ, giới hạn, câu hỏi tự kiểm tra và liên kết khái niệm lân cận.
 
 Engine lưu các liên kết lân cận vào bản ghi. Knowledge Graph tạo cạnh `related` riêng với cạnh `prerequisite`; quan hệ liên quan không bị diễn giải thành quan hệ nhân quả hoặc kiến thức tiên quyết. Mọi mục tổng hợp vẫn chưa kiểm chứng độc lập và chưa được duyệt để huấn luyện trọng số.
+
+
+### Chất lượng và trạng thái kiểm chứng của giáo trình
+
+- 847 mục do mô hình tổng hợp đều vẫn ở trạng thái `unverified`; trong đó 433 mục vi mô được thêm ở đợt mở rộng này.
+- Các mục vi mô dùng khuôn mẫu giải thích chung đã được gắn `qualityStatus: needs-substantive-review` và có danh sách vấn đề cụ thể. Đây là các mốc/chủ đề để biên soạn tiếp, không phải định nghĩa chuyên ngành hoàn chỉnh.
+- 153 mục có liên kết tham khảo cũng chưa được đối chiếu từng tuyên bố với nội dung nguồn.
+- Không mục nào trong gói seed được coi là đã xác minh hoặc đủ điều kiện huấn luyện chỉ nhờ có URL. Huấn luyện tiếp tục yêu cầu nguồn được đối chiếu và phê duyệt thực sự bởi người rà soát.
+- Báo cáo: `knowledge/micro-433-quality-audit-v1.json` (phạm vi bao gồm toàn bộ 847 mục tổng hợp).
