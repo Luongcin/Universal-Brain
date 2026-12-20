@@ -53,15 +53,25 @@
   }
   function expandAssociations(ranked, records, maxExtra) {
     const byId = new Map((Array.isArray(records) ? records : []).map(r => [r.id,r]));
-    const seen = new Set(ranked.map(r => r.id)), extra = [];
-    for (const source of ranked.slice(0, 5)) {
-      for (const link of (Array.isArray(source.links) ? source.links : [])) {
+    const seen = new Set(ranked.map(r => r.id)), extra = [], queue = [];
+    for (const seed of ranked.slice(0, 5)) queue.push({record:seed, depth:0});
+    const limit = Math.max(1, Math.min(12, Number(maxExtra) || 4));
+    while (queue.length && extra.length < limit) {
+      const current = queue.shift();
+      if (current.depth >= 2) continue;
+      for (const link of (Array.isArray(current.record.links) ? current.record.links : [])) {
         if (!link || !link.id || seen.has(link.id)) continue;
         const target = byId.get(link.id);
         if (!target || target.type === "conversation") continue;
         seen.add(link.id);
-        extra.push(Object.assign({}, target, { relevance: Math.min(0.45, Number(source.relevance || 0) * 0.45), association: { from: source.id, relation: link.relation || "related" } }));
-        if (extra.length >= (maxExtra || 4)) return extra;
+        const depth = current.depth + 1;
+        const item = Object.assign({}, target, {
+          relevance: Number((Number(current.record.relevance || 0) * Math.pow(0.45, depth)).toFixed(4)),
+          association: { from: current.record.id, relation: link.relation || "related", depth }
+        });
+        extra.push(item);
+        queue.push({record:item, depth});
+        if (extra.length >= limit) break;
       }
     }
     return extra;
