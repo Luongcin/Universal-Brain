@@ -111,7 +111,7 @@ $("diagnoseBtn").onclick=runDiagnostics;
 (async()=>{try{await ready();const added=await seedStarterKnowledge();await refresh();await runDiagnostics();say("status",added?"Đã tự nạp "+added+" kiến thức nền tảng ban đầu vào bộ nhớ. Bạn không cần nhập từng mục. DB: "+DB_NAME+" · schema v2.":"Bộ nhớ cũ được giữ nguyên; không tự ghi đè dữ liệu. DB: "+DB_NAME+" · schema v2.");}catch(e){say("status","LỖI MỞ BỘ NHỚ: "+e.message);say("saveStatus","Chưa kết nối được cơ sở dữ liệu: "+e.message);}})();
 
 /* Secure remote model gateway. API secrets remain on the backend. */
-const AI_ENDPOINT_KEY="ub-ai-endpoint";
+const AI_ENDPOINT_KEY="ub-ai-endpoint";\nconst AI_TOKEN_KEY="ub-ai-access-token";
 function getAiEndpoint(){return (localStorage.getItem(AI_ENDPOINT_KEY)||"").trim();}
 function initAiSettings(){
  const field=$("aiEndpoint"),saved=getAiEndpoint();
