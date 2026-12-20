@@ -248,7 +248,7 @@ $("buildKnowledgeGraphBtn").onclick=async()=>{
  try{
   const rows=await all(),g=window.UniversalBrainGraph.build(rows),s=g.summary;
   host.append(safeText("p","Nút kiến thức: "+s.knowledge+" · Câu hỏi: "+s.questions+" · Lĩnh vực: "+s.domains+" · Liên kết tường minh: "+s.explicitEdges+" · Gợi ý liên lĩnh vực: "+s.crossDomainCandidates));
-  const domains=new Map();for(const n of g.nodes)domains.set(n.domain,(domains.get(n.domain)||0)+1);
+  const domains=new Map();for(const n of g.nodes.filter(x=>x.kind==="knowledge"))domains.set(n.domain,(domains.get(n.domain)||0)+1);
   host.append(safeText("strong","Phân bố theo lĩnh vực"));for(const [domain,count] of domains)host.append(safeText("p",domain+": "+count+" mục"));
   host.append(safeText("strong","Các liên kết tiền đề đã khai báo"));const pre=g.edges.filter(e=>e.relation==="prerequisite");
   if(!pre.length)host.append(safeText("p","Chưa tìm thấy tiền đề khớp tên với kiến thức hiện có.","muted"));
