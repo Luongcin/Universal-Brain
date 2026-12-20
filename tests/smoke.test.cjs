@@ -395,7 +395,7 @@ test("stored source excerpts are compared with claims without asserting truth",(
  assert.equal(result.checked.length,1);
  assert.equal(result.checked[0].status,"possible-source-claim-mismatch");
  assert.equal(result.checked[0].verdict,"undetermined");
- assert.deepEqual(result.missingExcerptRecordIds,["no-excerpt"]);
+ assert.equal(result.missingExcerptRecordIds.join(","),"no-excerpt");
  assert.equal(rows[0].confidence,"unverified");
  assert.match(result.warning,/không tải hoặc xác minh trang nguồn trực tiếp/);
 });
