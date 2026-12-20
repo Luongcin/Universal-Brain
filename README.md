@@ -151,7 +151,7 @@ Cả hai engine mới dùng chung IndexedDB `universal-brain-v03`, store `record
 - Khi nhập JSON, ứng dụng chỉ thêm ID chưa tồn tại, bỏ qua ID trùng và dùng giao dịch `add` để không ghi đè dữ liệu hiện có. Giới hạn nhập: 20 MB / 10.000 mục.
 - Mã truy cập backend AI được giữ trong `sessionStorage` của tab hiện tại; khóa nhà cung cấp AI chỉ được đọc từ biến môi trường backend. Không đưa token vào file sao lưu.
 - Backend cho phép preflight `Authorization`, giới hạn payload, và dừng yêu cầu quá 45 giây. Backend vẫn cần được triển khai và cấu hình biến môi trường riêng mới hoạt động.
-- Chạy kiểm thử tự động bằng `npm test`; GitHub Actions chạy cùng bộ kiểm thử khi push lên `main` hoặc tạo pull request. CI đã chạy thành công cho commit `038d924` với 7 bài kiểm thử.
+- Chạy kiểm thử tự động bằng `npm test`; GitHub Actions chạy cùng bộ kiểm thử khi push lên `main` hoặc tạo pull request. CI được chạy tự động trên mỗi commit; số bài kiểm thử hiện thay đổi theo các mô-đun tích hợp.
 
 ## Trạng thái và giới hạn hiện tại
 
