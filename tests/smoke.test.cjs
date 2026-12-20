@@ -46,7 +46,8 @@ test("curriculum package validates and is idempotent",()=>{
  const pkg=JSON.parse(read("knowledge/seed-foundations-v1.json"));
  const engine=context.UniversalBrainDistillation;
  assert.equal(engine.validate(pkg).ok,true);
- const questionCount=pkg.items.reduce((n,item)=>n+(Array.isArray(item.questions)?item.questions.length:0),0);\n assert.ok(pkg.items.length>=48);
+ const questionCount=pkg.items.reduce((n,item)=>n+(Array.isArray(item.questions)?item.questions.length:0),0);
+ assert.ok(pkg.items.length>=48);
  assert.ok(pkg.items.every(item=>Array.isArray(item.sourceRefs)&&item.sourceRefs.length>0&&item.sourceRefs.every(source=>source.url.startsWith("https://")&&source.reviewStatus==="reference-only-not-content-verified")));
  const first=engine.distill(pkg,[],123);
  assert.equal(first.knowledgeCount,pkg.items.length);
@@ -60,6 +61,7 @@ test("curriculum package validates and is idempotent",()=>{
 });
 test("knowledge graph reports 12 knowledge domains, not the question node type",()=>{
  const pkg=JSON.parse(read("knowledge/seed-foundations-v1.json"));
+ const questionCount=pkg.items.reduce((n,item)=>n+(Array.isArray(item.questions)?item.questions.length:0),0);
  const records=context.UniversalBrainDistillation.distill(pkg,[],123).records;
  const graph=context.UniversalBrainGraph.build(records);
  assert.equal(graph.summary.knowledge,pkg.items.length);
