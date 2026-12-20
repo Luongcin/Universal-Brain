@@ -410,7 +410,7 @@ async function importKnowledgePackage(){
  }
  await refresh();
  const message="Nạp mới "+result.added.filter(r=>r.type==="knowledge").length+" kiến thức; cập nhật nguồn tham khảo cho "+sourceMetadataPatched+" bản ghi cũ; "+result.added.filter(r=>r.type==="question").length+" câu hỏi mới; bỏ qua "+result.skipped+" bản ghi đã có.";
- say("distillationStatus",message+" 48/48 mục đã có liên kết tham khảo, nhưng nội dung vẫn CHƯA KIỂM CHỨNG.");
+ say("distillationStatus",message+" "+result.sourceAudit.itemsWithReferences+"/"+result.knowledgeCount+" mục có liên kết tham khảo; nội dung vẫn CHƯA KIỂM CHỨNG.");
  const box=$("distillationOverview");if(box)box.textContent="Gói: "+pkg.title+" · "+result.knowledgeCount+" kiến thức · "+result.assessmentCount+" câu hỏi · "+result.sourceAudit.itemsWithReferences+" mục có nguồn tham khảo · 0 mục tự xác minh · Bản ghi mới: "+result.added.length;
  return {...result,sourceMetadataPatched};
 }
