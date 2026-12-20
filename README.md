@@ -10,7 +10,7 @@ Universal Brain Core là nguyên mẫu local-first để lưu trải nghiệm, c
 - Các bản ghi cũ trong store `records` được giữ nguyên. Trường mới được bổ sung khi nhập JSON.
 - Không tự xóa database cũ hoặc dữ liệu người dùng.
 - Trước mọi nâng cấp lớn, dùng **Xuất bản sao lưu** và lưu JSON ngoài trình duyệt.
-- Có thể nhập JSON 0.1/0.2/0.3; nhập hợp nhất theo ID, giữ ID cũ khi có. Nếu trùng ID, bản ghi trong file nhập sẽ cập nhật bản ghi cùng ID.
+- Có thể nhập JSON 0.1/0.2/0.3 theo kiểu hợp nhất cộng thêm: giữ ID gốc, chỉ thêm ID chưa tồn tại và bỏ qua ID trùng. Nhập sao lưu không ghi đè bản ghi đang có.
 - Dữ liệu cục bộ trên trình duyệt/thiết bị; GitHub Pages chỉ phân phối file tĩnh, không cung cấp backend hay đồng bộ đám mây.
 
 ## Lõi nhận thức cục bộ (v1.0.0)
