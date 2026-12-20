@@ -430,6 +430,17 @@ test("knowledge graph applies bounded work budgets and evidence audit indexes su
  assert.equal(b.confidence,"unverified");
 });
 
+test("knowledge graph retains explicit related-concept links without treating them as prerequisites",()=>{
+ const graph=context.UniversalBrainGraph;
+ const rows=[
+  {id:"related-a",type:"knowledge",title:"Khái niệm A",domain:"A",relatedConcepts:["Khái niệm B"],confidence:"unverified"},
+  {id:"related-b",type:"knowledge",title:"Khái niệm B",domain:"B",confidence:"unverified"}
+ ];
+ const result=graph.build(rows);
+ assert.ok(result.edges.some(edge=>edge.from==="related-a"&&edge.to==="related-b"&&edge.relation==="related"));
+ assert.ok(!result.edges.some(edge=>edge.from==="related-b"&&edge.to==="related-a"&&edge.relation==="prerequisite"));
+});
+
 test("new sync, backend health, benchmark human-review UI is wired",()=>{
  const html=read("index.html"),app=read("app.js"),benchmark=read("core/benchmark-engine.js");
  for(const id of ["syncPassphrase","syncNowBtn","syncStatus","checkAiBackend"])assert.ok(html.includes('id="'+id+'"'),id+" missing");
