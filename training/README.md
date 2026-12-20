@@ -37,7 +37,7 @@ Use the deterministic builder to turn only approved knowledge records into sever
 python3 training/distill_dataset.py --input universal-brain-backup.json --output training-data.jsonl
 ```
 
-The manifest reports accepted/rejected records and duplicate removal. Each example keeps its source references and human-review provenance. The builder intentionally rejects the 48 foundation seed entries until their claims and references have genuinely been reviewed. Reformatting approved text is not independent fact verification.
+The manifest reports accepted/rejected records and duplicate removal. Each example keeps its source references and human-review provenance. The builder intentionally rejects the foundation seed entries until their claims and references have genuinely been reviewed. Reformatting approved text is not independent fact verification.
 
 Then the existing LoRA trainer can use the generated JSONL:
 
