@@ -154,3 +154,22 @@ test("practice UI passes assessment history into adaptive scheduler",()=>{
  assert.match(app,/record\.nextReviewAt/);
  assert.match(app,/UniversalBrainCycle\.run/);
 });
+
+test("benchmark suite stays separate from the learning corpus and evaluates transparently",()=>{
+ const engine=context.UniversalBrainBenchmark;assert.ok(engine);
+ const suite=engine.suite;assert.equal(suite.categories.length,6);
+ assert.equal(suite.categories.reduce((n,c)=>n+c.items.length,0),12);
+ const allIds=suite.categories.flatMap(c=>c.items.map(x=>x.id));assert.equal(new Set(allIds).size,allIds.length);
+ const good=engine.evaluateResponse(suite.categories[0].items[0],"Suy luận hợp lệ: tiền đề đúng, kết luận đúng theo quy tắc suy luận.");
+ assert.ok(good.score>0);assert.equal(good.status,"needs-human-review");
+ assert.match(good.warning,/không phải chấm đúng ngữ nghĩa/);
+ assert.equal(engine.summarize([{category:"logic",score:1}]).meanCoverage,1);
+ assert.ok(engine.selfTest().every(x=>x.ok));
+});
+test("benchmark questions are not imported by knowledge distillation",()=>{
+ const pkg=JSON.parse(read("knowledge/seed-foundations-v1.json"));
+ const benchmark=context.UniversalBrainBenchmark.suite;
+ const ids=new Set(pkg.items.map(x=>x.id));
+ for(const category of benchmark.categories)for(const item of category.items)assert.equal(ids.has(item.id),false);
+ const source=read("app.js");assert.match(source,/type===\"benchmark_run\"/);
+});
