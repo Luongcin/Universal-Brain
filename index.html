@@ -5,20 +5,51 @@
 <meta name="theme-color" content="#101827"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
 <title>Universal Brain</title>
 </head>
-<body>
-<header><div class="eyebrow">ONE BRAIN · MANY BODIES · ONE LIFECYCLE</div><h1>Universal Brain <span>Core</span></h1><p>Bộ nhớ thống nhất · Học từ trải nghiệm · Tự đánh giá có kiểm soát</p></header>
-<main>
-<section class="stats"><div><b id="memoryCount">0</b><small>Ký ức</small></div><div><b id="questionCount">0</b><small>Tò mò</small></div><div><b id="reflectionCount">0</b><small>Phản tư</small></div><div><b id="knowledgeCount">0</b><small>Kiến thức</small></div></section>
-<section class="panel"><h2>Vòng nhận thức</h2><p class="hint">Nhập một trải nghiệm. Hệ thống lưu lại, liên kết với dữ liệu cũ, truy xuất và hỗ trợ phản tư. Kết quả hiện tại là xử lý cục bộ theo từ khóa, chưa phải suy luận tổng quát.</p>
-<label for="recordType">Loại bản ghi</label><select id="recordType"><option value="memory">Ký ức / trải nghiệm</option><option value="question">Câu hỏi / tò mò</option><option value="reflection">Phản tư / tự đánh giá</option><option value="knowledge">Kiến thức / giả thuyết</option><option value="skill">Kỹ năng / quy trình</option></select>
-<label for="recordTitle">Tiêu đề</label><input id="recordTitle" placeholder="Tên ngắn cho trải nghiệm hoặc ý tưởng">
-<label for="recordContent">Nội dung</label><textarea id="recordContent" rows="4" placeholder="Ghi lại điều đã xảy ra, quan sát, câu hỏi hoặc bài học..."></textarea>
-<label for="recordEvidence">Bằng chứng / nguồn / cách kiểm tra (nếu có)</label><textarea id="recordEvidence" rows="2" placeholder="Ghi rõ nguồn và cách có thể kiểm tra."></textarea>
-<label for="recordConfidence">Mức độ xác thực</label><select id="recordConfidence"><option value="unverified">Chưa kiểm chứng</option><option value="partial">Kiểm tra một phần</option><option value="verified">Đã kiểm chứng trong phạm vi ghi rõ</option></select>
-<button id="analyzeBtn" class="secondary">Phân tích và liên kết với ký ức cũ</button><div id="learningResult" class="result empty">Kết quả phân tích bản ghi sẽ hiển thị tại đây.</div><button id="saveBtn">Lưu vào bộ nhớ thống nhất</button><p id="saveStatus" class="status" aria-live="polite"></p></section>
-<section class="panel"><h2>Truy xuất và suy xét</h2><label for="query">Vấn đề hoặc tình huống mới</label><textarea id="query" rows="3" placeholder="Bạn muốn bộ não tìm lại điều gì?"></textarea><button id="thinkBtn">Truy xuất ký ức liên quan</button><div id="thinkResult" class="result empty">Kết quả sẽ hiển thị tại đây.</div></section>
-<section class="panel"><h2>Kho bộ nhớ</h2><div class="filters"><input id="searchInput" placeholder="Lọc bản ghi..."><select id="filterType"><option value="all">Tất cả loại</option><option value="memory">Ký ức</option><option value="question">Tò mò</option><option value="reflection">Phản tư</option><option value="knowledge">Kiến thức</option><option value="skill">Kỹ năng</option></select></div><div id="records" class="items"><p class="hint">Đang tải...</p></div></section>
-<section class="panel"><h2>Tự chẩn đoán hệ thống</h2><p class="hint">Kiểm tra khả năng đọc/ghi cơ sở dữ liệu, cấu trúc bản ghi, liên kết và trạng thái các mô-đun. Bài kiểm tra ghi/xóa chỉ dùng một bản ghi tạm và không thay đổi dữ liệu của bạn.</p><button id="diagnoseBtn" class="secondary">Chạy kiểm tra toàn hệ thống</button><div id="diagnosticResult" class="result empty">Chưa chạy kiểm tra.</div></section>
-<section class="panel"><h2>Sao lưu và phục hồi</h2><p class="hint">Xuất JSON thường xuyên. Nhập sẽ hợp nhất theo ID, không xóa bản ghi đang có. Dữ liệu cũ được giữ nguyên; không tự xóa cơ sở dữ liệu legacy.</p><div class="actions"><button id="exportBtn" class="secondary">Xuất bản sao lưu</button><label class="fileButton secondary">Nhập JSON<input id="importFile" type="file" accept=".json,application/json"></label></div><p id="status" class="status" aria-live="polite"></p></section>
-<footer>Universal Brain Core · Local-first · Schema v2 · Không tự gửi dữ liệu ra ngoài</footer>
-</main><script src="app.js?v=20261221brain6" defer></script></body></html>
+<body class="chat-app">
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brand-mark">U</div><div><strong>Universal Brain</strong><small>One brain · Many bodies</small></div></div>
+ <button id="newChatBtn" class="new-chat"><span>＋</span> Cuộc trò chuyện mới</button>
+ <div class="side-label">KHÔNG GIAN LÀM VIỆC</div>
+ <button class="side-link active" id="chatNav"><span>◉</span> Trò chuyện</button>
+ <button class="side-link" id="memoryNav"><span>▤</span> Bộ nhớ thống nhất</button>
+ <div class="side-spacer"></div>
+ <div class="side-note"><span class="online-dot"></span> Bộ nhớ trên thiết bị <small>Local-first · Dữ liệu riêng tư</small></div>
+ <button class="side-link" id="settingsNav"><span>⚙</span> Công cụ & cài đặt</button>
+</aside>
+<div class="main-area">
+ <header class="chat-topbar"><button id="menuBtn" class="icon-button" aria-label="Mở menu">☰</button><div><strong id="topTitle">Trò chuyện</strong><small id="topSubtitle">Universal Brain · Bản thử nghiệm cục bộ</small></div><button id="topNewChat" class="icon-button" aria-label="Cuộc trò chuyện mới">＋</button></header>
+ <main class="chat-main">
+  <section id="welcome" class="welcome">
+   <div class="welcome-orb">U</div><div class="welcome-kicker">ONE BRAIN · MANY BODIES · ONE LIFECYCLE</div>
+   <h1>Chúng ta bắt đầu<br><span>từ đâu hôm nay?</span></h1>
+   <p>Trò chuyện, khám phá ý tưởng và xây dựng bộ nhớ cho Universal Brain.</p>
+   <div class="suggestions">
+    <button class="suggestion" data-prompt="Hãy giải thích Universal Brain hiện đã làm được những gì và còn thiếu gì."><span>✦</span><b>Đánh giá bộ não</b><small>Kiểm tra năng lực hiện tại</small></button>
+    <button class="suggestion" data-prompt="Hãy tìm những kiến thức liên quan trong bộ nhớ và giải thích chúng."><span>⌕</span><b>Khám phá bộ nhớ</b><small>Truy xuất kiến thức đã lưu</small></button>
+    <button class="suggestion" data-prompt="Hãy đề xuất bước phát triển tiếp theo cho Universal Brain, ưu tiên tính thực tế và an toàn."><span>↗</span><b>Phát triển hệ thống</b><small>Lập kế hoạch cải tiến</small></button>
+   </div>
+  </section>
+  <section id="chatMessages" class="chat-messages" aria-live="polite"></section>
+ </main>
+ <footer class="composer-wrap">
+  <div class="composer">
+   <textarea id="chatInput" rows="1" placeholder="Nhắn tin cho Universal Brain..." aria-label="Tin nhắn"></textarea>
+   <button id="sendChatBtn" class="send-button" aria-label="Gửi tin nhắn">↑</button>
+  </div>
+  <div class="composer-foot">Universal Brain đang ở chế độ cục bộ. Câu trả lời hiện dựa trên bộ nhớ và quy tắc có sẵn, chưa phải mô hình ngôn ngữ lớn.</div>
+ </footer>
+</div>
+</div>
+<details class="advanced" id="advancedTools">
+ <summary>Công cụ quản trị, bộ nhớ và chẩn đoán</summary>
+ <div class="advanced-inner">
+  <section class="stats"><div><b id="memoryCount">0</b><small>Ký ức</small></div><div><b id="questionCount">0</b><small>Tò mò</small></div><div><b id="reflectionCount">0</b><small>Phản tư</small></div><div><b id="knowledgeCount">0</b><small>Kiến thức</small></div></section>
+  <section class="panel"><h2>Thêm vào bộ nhớ</h2><label for="recordType">Loại bản ghi</label><select id="recordType"><option value="memory">Ký ức / trải nghiệm</option><option value="question">Câu hỏi / tò mò</option><option value="reflection">Phản tư / tự đánh giá</option><option value="knowledge">Kiến thức / giả thuyết</option><option value="skill">Kỹ năng / quy trình</option></select><label for="recordTitle">Tiêu đề</label><input id="recordTitle" placeholder="Tên ngắn"><label for="recordContent">Nội dung</label><textarea id="recordContent" rows="4" placeholder="Nội dung cần lưu"></textarea><label for="recordEvidence">Bằng chứng / nguồn</label><textarea id="recordEvidence" rows="2"></textarea><label for="recordConfidence">Mức độ xác thực</label><select id="recordConfidence"><option value="unverified">Chưa kiểm chứng</option><option value="partial">Kiểm tra một phần</option><option value="verified">Đã kiểm chứng trong phạm vi ghi rõ</option></select><button id="analyzeBtn" class="secondary">Phân tích liên kết</button><div id="learningResult" class="result empty">Kết quả phân tích hiển thị tại đây.</div><button id="saveBtn">Lưu vào bộ nhớ thống nhất</button><p id="saveStatus" class="status"></p></section>
+  <section class="panel"><h2>Kho bộ nhớ</h2><div class="filters"><input id="searchInput" placeholder="Lọc bản ghi"><select id="filterType"><option value="all">Tất cả loại</option><option value="memory">Ký ức</option><option value="question">Tò mò</option><option value="reflection">Phản tư</option><option value="knowledge">Kiến thức</option><option value="skill">Kỹ năng</option><option value="conversation">Hội thoại</option></select></div><div id="records" class="items"><p class="hint">Đang tải...</p></div></section>
+  <section class="panel"><h2>Tự chẩn đoán</h2><button id="diagnoseBtn" class="secondary">Chạy kiểm tra hệ thống</button><div id="diagnosticResult" class="result empty">Chưa chạy kiểm tra.</div></section>
+  <section class="panel"><h2>Sao lưu và phục hồi</h2><p class="hint">Xuất JSON và lưu ngoài trình duyệt để bảo vệ dữ liệu.</p><div class="actions"><button id="exportBtn" class="secondary">Xuất bản sao lưu</button><label class="fileButton secondary">Nhập JSON<input id="importFile" type="file" accept=".json,application/json"></label></div><p id="status" class="status"></p></section>
+ </div>
+</details>
+<script src="app.js?v=20261221chat1" defer></script>
+</body></html>
