@@ -1,8 +1,8 @@
 {
-  "packageId": "universal-foundations-2026-01",
-  "title": "Giáo trình nền tảng liên ngành — bản khởi đầu",
-  "description": "24 đơn vị kiến thức nhập môn thuộc 12 lĩnh vực. Nội dung là bản tóm lược giáo dục, cần đối chiếu nguồn chuyên ngành trước khi đánh dấu đã kiểm chứng.",
-  "version": 1,
+  "packageId": "universal-foundations-2026-02",
+  "title": "Giáo trình nền tảng liên ngành — mở rộng",
+  "description": "48 đơn vị kiến thức thuộc 12 lĩnh vực. Gói gồm 24 đơn vị nhập môn và 24 đơn vị mở rộng; nội dung do AI biên soạn, cần đối chiếu nguồn chuyên ngành trước khi xác thực.",
+  "version": 2,
   "items": [
     {
       "id": "logic-propositions",
@@ -628,6 +628,606 @@
       ],
       "sources": [
         "Tài liệu thiết kế và tư duy sáng tạo."
+      ]
+    },
+    {
+      "id": "math-algorithms",
+      "domain": "Toán học và logic",
+      "topic": "Thuật toán",
+      "title": "Độ phức tạp thuật toán",
+      "concept": "Độ phức tạp mô tả cách tài nguyên tính toán tăng theo kích thước đầu vào.",
+      "explanation": "Big-O biểu diễn giới hạn tăng trưởng tiệm cận, thường dùng để so sánh thuật toán khi n lớn. O(1), O(log n), O(n), O(n log n), O(n²) là các lớp thường gặp. Cần phân biệt thời gian, bộ nhớ, trường hợp tốt/xấu/trung bình và hằng số ẩn.",
+      "examples": [
+        "Tìm kiếm nhị phân trên mảng đã sắp xếp có thời gian O(log n). Hai vòng lặp lồng nhau có thể tạo O(n²)."
+      ],
+      "prerequisites": [
+        "Phép toán, hàm và logarithm"
+      ],
+      "scope": "Phân tích và lựa chọn thuật toán.",
+      "limitations": "Big-O bỏ qua hằng số và không phản ánh đầy đủ hiệu năng thực tế ở kích thước nhỏ.",
+      "questions": [
+        {
+          "question": "Vì sao O(n log n) thường mở rộng tốt hơn O(n²)?",
+          "expectedAnswer": "Vì tốc độ tăng của n log n chậm hơn n² khi n đủ lớn."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "math-graph",
+      "domain": "Toán học và logic",
+      "topic": "Lý thuyết đồ thị",
+      "title": "Đồ thị và quan hệ",
+      "concept": "Đồ thị gồm tập đỉnh và tập cạnh biểu diễn quan hệ giữa các đối tượng.",
+      "explanation": "Đồ thị có thể có hướng hoặc vô hướng, có trọng số hoặc không. Đường đi nối các đỉnh qua cạnh; chu trình quay lại đỉnh đã đi qua. BFS phù hợp tìm đường ít cạnh nhất trong đồ thị không trọng số; Dijkstra dùng cho trọng số không âm.",
+      "examples": [
+        "Mạng xã hội có thể biểu diễn người dùng là đỉnh và quan hệ là cạnh. Bản đồ đường đi có thể gán độ dài cho cạnh."
+      ],
+      "prerequisites": [
+        "Tập hợp và quan hệ"
+      ],
+      "scope": "Mạng lưới, đường đi, phụ thuộc và tri thức liên kết.",
+      "limitations": "Đồ thị chỉ phản ánh quan hệ được mô hình hóa; cạnh không tự chứng minh nhân quả hoặc ý nghĩa.",
+      "questions": [
+        {
+          "question": "Khi nào BFS tìm được đường đi ít cạnh nhất?",
+          "expectedAnswer": "Trong đồ thị không trọng số, BFS tìm đường có số cạnh nhỏ nhất."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "stats-sampling",
+      "domain": "Toán học và logic",
+      "topic": "Thống kê",
+      "title": "Mẫu và sai lệch chọn mẫu",
+      "concept": "Mẫu là tập quan sát dùng để suy luận về một tổng thể; chất lượng mẫu ảnh hưởng độ tin cậy của kết luận.",
+      "explanation": "Mẫu ngẫu nhiên có cơ hội được chọn theo thiết kế xác định. Sai lệch chọn mẫu xảy ra khi cơ chế thu thập làm một số nhóm bị đại diện quá mức hoặc thiếu. Tăng kích thước mẫu không tự loại bỏ sai lệch hệ thống.",
+      "examples": [
+        "Khảo sát chỉ người theo dõi một trang không đại diện tự động cho toàn dân số."
+      ],
+      "prerequisites": [
+        "Xác suất cơ bản"
+      ],
+      "scope": "Khảo sát, thí nghiệm và phân tích dữ liệu.",
+      "limitations": "Thiết kế mẫu phải phù hợp tổng thể, mục tiêu, tỷ lệ phản hồi và trọng số.",
+      "questions": [
+        {
+          "question": "Vì sao mẫu lớn vẫn có thể cho kết luận sai?",
+          "expectedAnswer": "Vì sai lệch chọn mẫu hoặc đo lường có thể tồn tại dù kích thước mẫu lớn."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "physics-energy",
+      "domain": "Vật lý và hóa học",
+      "topic": "Nhiệt động lực học",
+      "title": "Năng lượng và định luật bảo toàn",
+      "concept": "Năng lượng có thể chuyển dạng và truyền giữa hệ với môi trường; tổng năng lượng của hệ cô lập được bảo toàn.",
+      "explanation": "Định luật thứ nhất nhiệt động lực học là cách diễn đạt bảo toàn năng lượng cho hệ nhiệt động. Quy ước dấu công/nhiệt phải được nêu rõ. Năng lượng nội tại khác với nhiệt, vì nhiệt là năng lượng truyền do chênh lệch nhiệt độ.",
+      "examples": [
+        "Ma sát chuyển một phần cơ năng có trật tự thành nội năng của các vật."
+      ],
+      "prerequisites": [
+        "Công, nhiệt độ và hệ vật lý"
+      ],
+      "scope": "Phân tích biến đổi năng lượng.",
+      "limitations": "Không thể suy ra hiệu suất 100% của động cơ nhiệt chỉ từ bảo toàn năng lượng; cần xét định luật thứ hai.",
+      "questions": [
+        {
+          "question": "Nhiệt khác nội năng ở điểm nào?",
+          "expectedAnswer": "Nhiệt là năng lượng đang truyền do chênh lệch nhiệt độ; nội năng là đại lượng trạng thái của hệ."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "physics-chem-equilibrium",
+      "domain": "Vật lý và hóa học",
+      "topic": "Hóa học",
+      "title": "Cân bằng hóa học",
+      "concept": "Cân bằng hóa học động là trạng thái tốc độ phản ứng thuận bằng tốc độ phản ứng nghịch trong điều kiện xác định.",
+      "explanation": "Ở cân bằng, nồng độ vĩ mô không đổi theo thời gian nhưng phản ứng vi mô vẫn diễn ra. Thay đổi nồng độ, nhiệt độ hoặc áp suất có thể làm vị trí cân bằng thay đổi theo nguyên lý Le Chatelier; ảnh hưởng cụ thể phụ thuộc phản ứng.",
+      "examples": [
+        "Trong phản ứng thuận nghịch, thêm chất phản ứng có thể làm hệ chuyển dịch theo chiều tiêu thụ chất đó."
+      ],
+      "prerequisites": [
+        "Phương trình phản ứng và nồng độ"
+      ],
+      "scope": "Giải thích phản ứng thuận nghịch.",
+      "limitations": "Không phải mọi thay đổi đều làm tăng lượng sản phẩm; cần xét nhiệt phản ứng và biểu thức cân bằng.",
+      "questions": [
+        {
+          "question": "Cân bằng hóa học có nghĩa phản ứng dừng lại không?",
+          "expectedAnswer": "Không; phản ứng thuận và nghịch vẫn diễn ra với tốc độ bằng nhau."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "biology-genetics",
+      "domain": "Sinh học và thần kinh học",
+      "topic": "Di truyền học",
+      "title": "DNA, gene và biểu hiện gene",
+      "concept": "DNA lưu trữ thông tin di truyền; gene là vùng vật chất di truyền có chức năng tạo sản phẩm RNA hoặc tham gia điều hòa.",
+      "explanation": "Thông tin di truyền thường được truyền từ DNA qua phiên mã tạo RNA và dịch mã tạo protein, nhưng có ngoại lệ và cơ chế điều hòa phức tạp. Kiểu hình chịu ảnh hưởng của gene, môi trường và tương tác giữa chúng.",
+      "examples": [
+        "Hai cá thể có gene tương tự vẫn có thể khác kiểu hình do môi trường và điều hòa gene."
+      ],
+      "prerequisites": [
+        "Sinh học tế bào và phân tử"
+      ],
+      "scope": "Di truyền, sinh học phân tử và y học cơ bản.",
+      "limitations": "Không thể dự đoán toàn bộ đặc điểm của một cá thể chỉ từ một gene trong hầu hết tính trạng phức tạp.",
+      "questions": [
+        {
+          "question": "Gene có phải lúc nào cũng mã hóa protein không?",
+          "expectedAnswer": "Không; một số gene tạo RNA chức năng và có gene tham gia điều hòa."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "neuro-memory",
+      "domain": "Sinh học và thần kinh học",
+      "topic": "Khoa học thần kinh",
+      "title": "Các hệ thống trí nhớ",
+      "concept": "Trí nhớ là tập hợp quá trình mã hóa, lưu giữ và truy xuất thông tin, không phải một kho đơn nhất.",
+      "explanation": "Có thể phân biệt trí nhớ làm việc, trí nhớ khai báo và trí nhớ thủ tục. Củng cố trí nhớ liên quan biến đổi theo thời gian; truy xuất có thể tái cấu trúc và chịu ảnh hưởng ngữ cảnh. Các hệ thống tương tác nhưng không đồng nhất.",
+      "examples": [
+        "Nhớ một sự kiện cá nhân khác với học cách đi xe đạp."
+      ],
+      "prerequisites": [
+        "Neuron, synapse và nhận thức"
+      ],
+      "scope": "Nghiên cứu học tập và xây hệ thống bộ nhớ nhân tạo.",
+      "limitations": "Phân loại trí nhớ là mô hình khoa học hữu ích, không phải các ngăn độc lập tuyệt đối.",
+      "questions": [
+        {
+          "question": "Trí nhớ làm việc khác trí nhớ dài hạn thế nào?",
+          "expectedAnswer": "Trí nhớ làm việc giữ và thao tác thông tin tạm thời; trí nhớ dài hạn lưu thông tin lâu hơn."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "language-pragmatics",
+      "domain": "Ngôn ngữ học",
+      "topic": "Ngữ dụng học",
+      "title": "Hàm ý và nguyên tắc hợp tác",
+      "concept": "Người nghe thường suy ra nhiều ý hơn nghĩa đen dựa trên ngữ cảnh và giả định giao tiếp.",
+      "explanation": "Hàm ý hội thoại phát sinh khi người nghe giả định người nói đang giao tiếp có mục đích. Câu trả lời gián tiếp có thể truyền tải yêu cầu hoặc đánh giá. Hàm ý có thể bị hủy bỏ khi ngữ cảnh thay đổi.",
+      "examples": [
+        "'Bạn có thể mở cửa không?' thường là lời nhờ, không chỉ câu hỏi về năng lực."
+      ],
+      "prerequisites": [
+        "Ngữ nghĩa và ngữ cảnh hội thoại"
+      ],
+      "scope": "Hiểu ý định, trợ lý hội thoại và phân tích giao tiếp.",
+      "limitations": "Suy luận ngữ dụng có thể sai nếu giả định chung không đúng; hệ thống nên nêu bất định.",
+      "questions": [
+        {
+          "question": "Vì sao nghĩa đen chưa đủ để hiểu một lời nhờ?",
+          "expectedAnswer": "Vì ý định được suy ra từ ngữ cảnh và quy ước giao tiếp."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "cs-database",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "Cơ sở dữ liệu",
+      "title": "Giao dịch và tính ACID",
+      "concept": "Giao dịch gom nhiều thao tác dữ liệu thành một đơn vị logic cần bảo đảm tính nhất quán.",
+      "explanation": "ACID gồm atomicity, consistency, isolation và durability. Mức cô lập quyết định cách giao dịch đồng thời nhìn thấy dữ liệu. Thiết kế cần xử lý lỗi, retry và idempotence để tránh ghi trùng hoặc trạng thái nửa chừng.",
+      "examples": [
+        "Chuyển tiền cần trừ tài khoản A và cộng tài khoản B như một giao dịch nguyên tử."
+      ],
+      "prerequisites": [
+        "Bảng, khóa và thao tác CRUD"
+      ],
+      "scope": "Ứng dụng có lưu trữ bền vững và nhiều thao tác liên quan.",
+      "limitations": "Cách triển khai ACID khác nhau giữa hệ quản trị; không phải mọi hệ thống phân tán đều có cùng bảo đảm.",
+      "questions": [
+        {
+          "question": "Atomicity nghĩa là gì?",
+          "expectedAnswer": "Giao dịch hoặc hoàn tất toàn bộ hoặc không áp dụng phần nào."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "cs-security",
+      "domain": "Lập trình và khoa học máy tính",
+      "topic": "An toàn phần mềm",
+      "title": "Nguyên tắc đặc quyền tối thiểu",
+      "concept": "Mỗi thành phần chỉ nên được cấp quyền tối thiểu cần thiết để hoàn thành nhiệm vụ.",
+      "explanation": "Giảm quyền hạn làm giảm thiệt hại khi thành phần bị lỗi hoặc xâm nhập. Kết hợp phân tách môi trường, xác thực, kiểm tra đầu vào, ghi log và quản lý bí mật. Không đưa khóa bí mật vào mã frontend hoặc repository công khai.",
+      "examples": [
+        "Một giao diện chỉ đọc dữ liệu không nên có quyền xóa toàn bộ cơ sở dữ liệu."
+      ],
+      "prerequisites": [
+        "Mô hình đe dọa và xác thực"
+      ],
+      "scope": "Thiết kế hệ thống an toàn.",
+      "limitations": "Quyền tối thiểu không thay thế vá lỗi, giám sát hoặc kiểm soát chuỗi cung ứng.",
+      "questions": [
+        {
+          "question": "Vì sao không được nhúng API key bí mật vào JavaScript frontend?",
+          "expectedAnswer": "Vì người dùng có thể xem mã và trích xuất khóa, dẫn đến lạm dụng."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "ai-supervised",
+      "domain": "Trí tuệ nhân tạo",
+      "topic": "Học máy",
+      "title": "Học có giám sát",
+      "concept": "Học có giám sát dùng dữ liệu gồm đầu vào và nhãn mục tiêu để học hàm dự đoán.",
+      "explanation": "Bài toán phân loại dự đoán nhãn rời rạc; hồi quy dự đoán giá trị liên tục. Cần chia dữ liệu train, validation và test; tránh rò rỉ nhãn và chọn chỉ số phù hợp. Mô hình học mẫu thống kê, không tự động hiểu nhân quả.",
+      "examples": [
+        "Dự đoán loại email spam là phân loại; dự đoán giá nhà là hồi quy."
+      ],
+      "prerequisites": [
+        "Đại số tuyến tính và thống kê cơ bản"
+      ],
+      "scope": "Xây dựng mô hình dự đoán từ dữ liệu gắn nhãn.",
+      "limitations": "Hiệu quả phụ thuộc chất lượng nhãn, đại diện dữ liệu và thay đổi phân phối.",
+      "questions": [
+        {
+          "question": "Validation set dùng làm gì?",
+          "expectedAnswer": "Dùng để chọn mô hình và điều chỉnh siêu tham số mà không dùng test cuối cùng."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "ai-overfit",
+      "domain": "Trí tuệ nhân tạo",
+      "topic": "Tổng quát hóa",
+      "title": "Quá khớp và thiếu khớp",
+      "concept": "Quá khớp xảy ra khi mô hình học quá sát dữ liệu huấn luyện và hoạt động kém trên dữ liệu mới.",
+      "explanation": "Thiếu khớp xảy ra khi mô hình chưa nắm được cấu trúc cần thiết. Điều chuẩn hóa, dữ liệu đa dạng, dừng sớm và đánh giá độc lập có thể giảm quá khớp. Khoảng cách train-test là dấu hiệu cần xem xét, không phải chẩn đoán duy nhất.",
+      "examples": [
+        "Mô hình ghi nhớ ví dụ train nhưng thất bại với câu hỏi mới có thể bị quá khớp."
+      ],
+      "prerequisites": [
+        "Học có giám sát và chia tập dữ liệu"
+      ],
+      "scope": "Đánh giá khả năng tổng quát hóa.",
+      "limitations": "Không có một biện pháp chống quá khớp luôn hiệu quả; cần chẩn đoán theo dữ liệu và mô hình.",
+      "questions": [
+        {
+          "question": "Dấu hiệu phổ biến của quá khớp là gì?",
+          "expectedAnswer": "Kết quả trên train tốt nhưng kết quả trên dữ liệu chưa thấy kém rõ rệt."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "ai-rag",
+      "domain": "Trí tuệ nhân tạo",
+      "topic": "Hệ thống truy xuất",
+      "title": "Retrieval-Augmented Generation",
+      "concept": "RAG kết hợp truy xuất tài liệu liên quan với mô hình sinh để tạo câu trả lời dựa trên ngữ cảnh được lấy ra.",
+      "explanation": "Pipeline thường gồm phân đoạn tài liệu, embedding hoặc chỉ mục, truy xuất, xếp hạng, ghép ngữ cảnh và sinh câu trả lời. Chất lượng phụ thuộc độ bao phủ, độ mới, xếp hạng và khả năng trích dẫn. RAG không bảo đảm tài liệu đúng.",
+      "examples": [
+        "Trợ lý tìm đoạn hướng dẫn nội bộ rồi tóm tắt, kèm trích dẫn vị trí."
+      ],
+      "prerequisites": [
+        "Tìm kiếm thông tin và mô hình ngôn ngữ"
+      ],
+      "scope": "Hệ thống hỏi đáp trên kho tài liệu.",
+      "limitations": "Nguồn độc hại, lỗi truy xuất và nội dung lỗi thời vẫn có thể dẫn đến câu trả lời sai.",
+      "questions": [
+        {
+          "question": "RAG khác fine-tuning thế nào?",
+          "expectedAnswer": "RAG bổ sung ngữ cảnh lúc suy luận; fine-tuning điều chỉnh tham số mô hình."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "econ-incentives",
+      "domain": "Kinh tế và tài chính",
+      "topic": "Kinh tế học",
+      "title": "Động cơ và hệ quả ngoài dự kiến",
+      "concept": "Động cơ là phần thưởng hoặc chi phí ảnh hưởng lựa chọn của tác nhân.",
+      "explanation": "Khi quy tắc thưởng thay đổi, hành vi có thể thay đổi theo cách không dự kiến. Chỉ số được dùng làm mục tiêu có thể bị thao túng nếu không phản ánh giá trị thực. Cần thiết kế nhiều chỉ số và kiểm tra tác dụng phụ.",
+      "examples": [
+        "Thưởng số lượng bài viết có thể làm tăng bài kém chất lượng nếu không đo chất lượng."
+      ],
+      "prerequisites": [
+        "Chi phí cơ hội và hành vi lựa chọn"
+      ],
+      "scope": "Thiết kế chính sách, tổ chức và hệ thống thưởng.",
+      "limitations": "Không thể suy ra động cơ chỉ từ hành vi quan sát; cần xét ràng buộc và thông tin.",
+      "questions": [
+        {
+          "question": "Vì sao tối ưu một chỉ số có thể gây hại?",
+          "expectedAnswer": "Vì chỉ số có thể không đại diện đầy đủ mục tiêu và bị tối ưu theo cách tạo tác dụng phụ."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "finance-compound",
+      "domain": "Kinh tế và tài chính",
+      "topic": "Tài chính cơ bản",
+      "title": "Lãi kép và giá trị theo thời gian",
+      "concept": "Lãi kép là việc lãi phát sinh được cộng vào vốn để tiếp tục sinh lãi trong các kỳ sau.",
+      "explanation": "Với lãi suất cố định r mỗi kỳ và n kỳ, giá trị tương lai cơ bản là PV(1+r)^n. Cần phân biệt lãi suất danh nghĩa, hiệu dụng, lạm phát, phí và rủi ro. Công thức không bảo đảm lợi suất đầu tư thực tế.",
+      "examples": [
+        "Tiền gửi lãi kép tăng nhanh hơn lãi đơn khi lãi được tái đầu tư qua nhiều kỳ."
+      ],
+      "prerequisites": [
+        "Phần trăm và số mũ"
+      ],
+      "scope": "Tính toán giá trị tiền theo thời gian.",
+      "limitations": "Lãi suất và rủi ro thực tế có thể biến đổi; đây là kiến thức khái niệm, không phải lời khuyên đầu tư.",
+      "questions": [
+        {
+          "question": "Lãi kép khác lãi đơn thế nào?",
+          "expectedAnswer": "Lãi kép tính lãi trên cả vốn gốc và lãi tích lũy; lãi đơn chỉ tính trên vốn gốc."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "history-periodization",
+      "domain": "Lịch sử và địa lý",
+      "topic": "Phương pháp sử học",
+      "title": "Phân kỳ lịch sử là công cụ phân tích",
+      "concept": "Phân kỳ chia quá khứ thành giai đoạn để tổ chức nghiên cứu, không phải ranh giới tự nhiên tuyệt đối.",
+      "explanation": "Các mốc phân kỳ phụ thuộc câu hỏi, khu vực và tiêu chí như chính trị, kinh tế, công nghệ hoặc văn hóa. Cùng thời điểm có thể là chuyển biến ở nơi này nhưng liên tục ở nơi khác.",
+      "examples": [
+        "Một mốc lịch sử quốc gia không nhất thiết là mốc chuyển đổi đồng thời của mọi khu vực."
+      ],
+      "prerequisites": [
+        "Nguồn tư liệu và bối cảnh lịch sử"
+      ],
+      "scope": "Tổ chức và so sánh diễn biến lịch sử.",
+      "limitations": "Phân kỳ có thể áp đặt quan điểm của người nghiên cứu; cần giải thích tiêu chí.",
+      "questions": [
+        {
+          "question": "Vì sao phân kỳ không hoàn toàn khách quan?",
+          "expectedAnswer": "Vì lựa chọn mốc và tiêu chí phụ thuộc câu hỏi và góc nhìn nghiên cứu."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "geography-climate",
+      "domain": "Lịch sử và địa lý",
+      "topic": "Địa lý tự nhiên",
+      "title": "Thời tiết và khí hậu",
+      "concept": "Thời tiết mô tả trạng thái khí quyển ngắn hạn; khí hậu mô tả phân bố và biến thiên thống kê trong thời gian dài.",
+      "explanation": "Khí hậu thường được đánh giá bằng trung bình, biến thiên và cực trị trong nhiều thập kỷ. Một ngày lạnh không tự bác bỏ xu thế ấm lên dài hạn; cần phân biệt thời tiết địa phương và xu thế khí hậu quy mô lớn.",
+      "examples": [
+        "Một đợt rét ngắn hạn có thể xảy ra trong bối cảnh nhiệt độ trung bình toàn cầu tăng."
+      ],
+      "prerequisites": [
+        "Thống kê và hệ thống Trái Đất"
+      ],
+      "scope": "Đọc dữ liệu môi trường và khí hậu.",
+      "limitations": "Định nghĩa kỳ chuẩn và phương pháp đo có thể khác nhau; không suy luận xu thế dài hạn từ một quan sát đơn lẻ.",
+      "questions": [
+        {
+          "question": "Khác biệt cốt lõi giữa thời tiết và khí hậu?",
+          "expectedAnswer": "Thời tiết là ngắn hạn; khí hậu là thống kê dài hạn của điều kiện khí quyển."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "psychology-working-memory",
+      "domain": "Tâm lý học và hành vi",
+      "topic": "Tâm lý học nhận thức",
+      "title": "Giới hạn trí nhớ làm việc",
+      "concept": "Trí nhớ làm việc giữ và thao tác một lượng thông tin hạn chế trong thời gian ngắn để hỗ trợ nhiệm vụ nhận thức.",
+      "explanation": "Dung lượng không phải một con số cố định cho mọi nhiệm vụ; nó phụ thuộc chunking, độ quen thuộc, sự chú ý và tải nhận thức. Chia thông tin thành nhóm có nghĩa có thể giảm gánh nặng.",
+      "examples": [
+        "Nhớ một số điện thoại theo nhóm chữ số dễ hơn nhớ chuỗi rời rạc."
+      ],
+      "prerequisites": [
+        "Chú ý và trí nhớ"
+      ],
+      "scope": "Thiết kế giao diện, học tập và quy trình làm việc.",
+      "limitations": "Không nên dùng một giới hạn dung lượng đơn giản cho mọi người và mọi nhiệm vụ.",
+      "questions": [
+        {
+          "question": "Chunking giúp gì cho trí nhớ làm việc?",
+          "expectedAnswer": "Gom thông tin thành đơn vị có nghĩa để giảm số phần phải xử lý."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "psychology-metacognition",
+      "domain": "Tâm lý học và hành vi",
+      "topic": "Siêu nhận thức",
+      "title": "Hiệu chỉnh độ tự tin",
+      "concept": "Siêu nhận thức là khả năng theo dõi và điều chỉnh quá trình nhận thức của chính mình.",
+      "explanation": "Hiệu chỉnh tốt nghĩa là mức tự tin tương ứng với tỷ lệ đúng trong nhiều dự đoán. Cần ghi lại dự đoán trước khi biết kết quả, đánh giá sai số và tìm điều kiện gây lỗi. Cảm giác chắc chắn không phải bằng chứng.",
+      "examples": [
+        "Nếu dự đoán 80% đúng, trong nhiều trường hợp tương tự kết quả nên gần 80% đúng."
+      ],
+      "prerequisites": [
+        "Xác suất và phản tư"
+      ],
+      "scope": "Hệ thống học từ dự đoán và kết quả.",
+      "limitations": "Tự đánh giá có thể thiên lệch; cần đối chiếu kết quả độc lập và đủ số mẫu.",
+      "questions": [
+        {
+          "question": "Làm sao biết độ tự tin có được hiệu chỉnh?",
+          "expectedAnswer": "So sánh mức xác suất dự báo với tần suất kết quả thực tế qua nhiều trường hợp."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "philosophy-ethics",
+      "domain": "Triết học và tư duy phản biện",
+      "topic": "Đạo đức học",
+      "title": "Hệ quả, nghĩa vụ và đức hạnh",
+      "concept": "Ba hướng tiếp cận đạo đức thường xét hệ quả hành động, nghĩa vụ/nguyên tắc và phẩm chất/đức hạnh của tác nhân.",
+      "explanation": "Chủ nghĩa hệ quả đánh giá kết quả; đạo đức nghĩa vụ xét quy tắc và quyền; đạo đức đức hạnh xét phẩm chất và thực hành tốt. Trong tình huống thực tế, các khung có thể đưa ra xung đột và cần nêu giả định.",
+      "examples": [
+        "Một quyết định có lợi tổng thể vẫn có thể vi phạm quyền của cá nhân; một nguyên tắc cứng nhắc cũng có thể tạo hệ quả nghiêm trọng."
+      ],
+      "prerequisites": [
+        "Lập luận và giá trị"
+      ],
+      "scope": "Phân tích quyết định có tác động tới con người.",
+      "limitations": "Không có một công thức đơn giản giải quyết mọi tranh chấp đạo đức; bối cảnh và quyền liên quan quan trọng.",
+      "questions": [
+        {
+          "question": "Ba khung đạo đức khác nhau ở câu hỏi trung tâm nào?",
+          "expectedAnswer": "Hệ quả: kết quả ra sao; nghĩa vụ: nguyên tắc/quyền nào; đức hạnh: tác nhân nên là người thế nào."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "research-reproducibility",
+      "domain": "Phương pháp khoa học và nghiên cứu",
+      "topic": "Tính tái lập",
+      "title": "Tái lập và lặp lại nghiên cứu",
+      "concept": "Tính tái lập thường liên quan khả năng thu được kết quả nhất quán khi phân tích lại dữ liệu hoặc lặp nghiên cứu theo quy trình được mô tả.",
+      "explanation": "Cách dùng thuật ngữ có thể khác giữa ngành. Cần lưu dữ liệu, mã, giao thức, phiên bản công cụ, điều kiện thí nghiệm và sai lệch. Kết quả không lặp lại có thể phản ánh nhiễu, khác biệt bối cảnh hoặc vấn đề phương pháp.",
+      "examples": [
+        "Một phân tích dữ liệu có mã và phiên bản rõ ràng dễ được kiểm tra lại hơn một báo cáo không có quy trình."
+      ],
+      "prerequisites": [
+        "Thiết kế nghiên cứu và quản lý dữ liệu"
+      ],
+      "scope": "Nghiên cứu đáng tin cậy và kiểm toán hệ thống.",
+      "limitations": "Tái lập không đồng nghĩa kết luận chắc chắn đúng; nhiều nghiên cứu có thể cùng chia sẻ sai lệch.",
+      "questions": [
+        {
+          "question": "Vì sao cần lưu mã và phiên bản dữ liệu?",
+          "expectedAnswer": "Để người khác kiểm tra và tái thực hiện quy trình phân tích."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "causal-counterfactual",
+      "domain": "Phương pháp khoa học và nghiên cứu",
+      "topic": "Suy luận nhân quả",
+      "title": "Phản thực và tác động nhân quả",
+      "concept": "Phản thực mô tả kết quả có thể xảy ra với cùng đối tượng dưới một can thiệp khác với điều đã thực tế xảy ra.",
+      "explanation": "Tác động nhân quả thường được định nghĩa bằng chênh lệch giữa kết quả dưới can thiệp và kết quả không can thiệp. Nhưng với cùng đơn vị, hai trạng thái phản thực không thể quan sát đồng thời; thiết kế nghiên cứu tìm cách ước lượng bằng so sánh hợp lý.",
+      "examples": [
+        "Để ước lượng tác động khóa học, cần so sánh kết quả với một kịch bản không tham gia tương đương."
+      ],
+      "prerequisites": [
+        "Tương quan, thống kê và thiết kế nghiên cứu"
+      ],
+      "scope": "Đánh giá chính sách và can thiệp.",
+      "limitations": "Phản thực không quan sát trực tiếp; ước lượng phụ thuộc giả định và thiết kế.",
+      "questions": [
+        {
+          "question": "Vì sao không thể quan sát cả hai kết quả phản thực của cùng một cá nhân cùng lúc?",
+          "expectedAnswer": "Vì tại cùng thời điểm cá nhân chỉ trải qua một trạng thái can thiệp thực tế."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "systems-feedback",
+      "domain": "Giải quyết vấn đề và sáng tạo",
+      "topic": "Tư duy hệ thống",
+      "title": "Vòng phản hồi và độ trễ",
+      "concept": "Vòng phản hồi là chuỗi tác động trong đó kết quả của hệ thống quay lại ảnh hưởng đầu vào hoặc hành vi tiếp theo.",
+      "explanation": "Phản hồi tăng cường khuếch đại thay đổi; phản hồi cân bằng chống lại thay đổi. Độ trễ có thể làm hệ thống phản ứng quá mức hoặc dao động. Cần mô hình hóa biến, dấu tác động và thời gian.",
+      "examples": [
+        "Tăng nhiệt độ làm máy lạnh hoạt động nhiều hơn; nhiệt độ giảm khiến máy giảm hoạt động."
+      ],
+      "prerequisites": [
+        "Quan hệ nhân quả và mô hình động"
+      ],
+      "scope": "Phân tích hệ thống phức tạp.",
+      "limitations": "Sơ đồ nhân quả định tính chưa đủ dự đoán định lượng nếu thiếu tham số và dữ liệu.",
+      "questions": [
+        {
+          "question": "Vòng phản hồi cân bằng có tác dụng gì?",
+          "expectedAnswer": "Nó chống lại thay đổi và giúp hệ thống hướng về một trạng thái mục tiêu."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
+      ]
+    },
+    {
+      "id": "problem-tradeoffs",
+      "domain": "Giải quyết vấn đề và sáng tạo",
+      "topic": "Ra quyết định",
+      "title": "Đánh đổi đa mục tiêu",
+      "concept": "Một quyết định đa mục tiêu cần cân bằng nhiều tiêu chí có thể xung đột như chất lượng, chi phí, thời gian và rủi ro.",
+      "explanation": "Không có phương án tốt nhất độc lập với trọng số và ràng buộc. Có thể loại phương án bị trội, công khai tiêu chí, phân tích độ nhạy và giữ khả năng đảo ngược khi bất định cao.",
+      "examples": [
+        "Phương án nhanh nhất có thể không an toàn nhất; phương án rẻ nhất có thể tốn bảo trì hơn."
+      ],
+      "prerequisites": [
+        "Phân rã vấn đề và chi phí cơ hội"
+      ],
+      "scope": "Chọn phương án kỹ thuật hoặc chiến lược.",
+      "limitations": "Trọng số tiêu chí có thể chủ quan; cần ghi rõ ai chịu tác động và ai đặt trọng số.",
+      "questions": [
+        {
+          "question": "Vì sao cần phân tích độ nhạy?",
+          "expectedAnswer": "Để xem kết luận có thay đổi khi trọng số hoặc giả định thay đổi hay không."
+        }
+      ],
+      "sources": [
+        "Tổng hợp kiến thức nền tảng do AI biên soạn; cần đối chiếu nguồn chuyên ngành."
       ]
     }
   ]
