@@ -156,3 +156,15 @@ Cả hai engine mới dùng chung IndexedDB `universal-brain-v03`, store `record
 ## Trạng thái và giới hạn hiện tại
 
 Universal Brain hiện là nguyên mẫu nhận thức cục bộ có bộ nhớ, truy xuất từ khóa, lập kế hoạch nháp, mô hình đồ thị từ bộ nhớ, phản hồi trải nghiệm, dự đoán do người dùng đánh giá, củng cố có kiểm duyệt, luyện tập và đồ thị kiến thức. Nó chưa phải mô hình nền tảng độc lập, chưa tự huấn luyện trọng số, chưa có suy luận tổng quát đáng tin cậy, chưa xác minh sự thật độc lập và chưa đồng bộ bộ nhớ giữa thiết bị. Cấu hình backend AI chỉ cung cấp một mô hình ngôn ngữ bên ngoài như công cụ; không biến mô hình đó thành lõi tự học của Universal Brain.
+
+
+## Knowledge Coverage Audit — kiểm toán độ bao phủ (v1.1.0)
+
+Knowledge Graph Engine bổ sung kiểm toán có thể tái lập từ dữ liệu hiện có:
+- Phát hiện tiền đề được khai báo nhưng chưa tìm thấy bản ghi tương ứng.
+- Phát hiện kiến thức thiếu trường nguồn/xuất xứ.
+- Phát hiện kiến thức chưa có câu hỏi liên kết để luyện tập.
+- Liệt kê kiến thức cô lập chưa có cạnh tiền đề tường minh.
+- Hiển thị số lượng và tối đa 30 vấn đề đầu tiên trong giao diện; không tự sửa, xóa hoặc nâng trạng thái xác minh của bản ghi.
+
+Đây là kiểm toán cấu trúc/độ bao phủ, không kết luận nội dung sai hoặc đúng. Một kiến thức cô lập có thể hoàn toàn hợp lệ; thiếu trường nguồn chỉ có nghĩa là thiếu provenance trong bản ghi, không chứng minh không tồn tại nguồn bên ngoài.
