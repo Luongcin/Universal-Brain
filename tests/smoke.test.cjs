@@ -59,7 +59,7 @@ test("curriculum package validates and is idempotent",()=>{
  assert.equal(second.added.length,0);
  assert.equal(second.skipped,first.records.length);
 });
-test("knowledge graph reports 12 knowledge domains, not the question node type",()=>{
+test("knowledge graph reports 13 knowledge domains, not the question node type",()=>{
  const pkg=JSON.parse(read("knowledge/seed-foundations-v1.json"));
  const questionCount=pkg.items.reduce((n,item)=>n+(Array.isArray(item.questions)?item.questions.length:0),0);
  const records=context.UniversalBrainDistillation.distill(pkg,[],123).records;
@@ -216,7 +216,7 @@ test("new cognitive modules are loaded and cached for offline use",()=>{
  for(const f of ["core/retrieval-engine.js","core/platform-adapter.js","core/metacognition-engine.js","core/evidence-engine.js","core/cognitive-cycle.js","core/cycle-audit.js","core/benchmark-engine.js"])assert.ok(html.includes(f),f+" missing from HTML");
  for(const f of ["./core/retrieval-engine.js","./core/platform-adapter.js","./core/metacognition-engine.js","./core/evidence-engine.js","./core/cognitive-cycle.js","./core/cycle-audit.js","./core/benchmark-engine.js"])assert.ok(sw.includes(f),f+" missing from offline cache");
  assert.match(html,/assessment-engine\.js\?v=20261221assessment2/);
- assert.match(sw,/ub-shell-v17/);
+ assert.match(sw,/ub-shell-v19/);
  assert.ok(sw.includes("./core/backup-engine.js"));
 });
 test("practice UI passes assessment history into adaptive scheduler",()=>{
