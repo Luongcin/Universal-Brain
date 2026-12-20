@@ -196,7 +196,7 @@ initAiSettings();
 /* Chat-first interface: remote AI when configured, local memory fallback otherwise. */
 let currentThread=localStorage.getItem("ub-current-thread")||uid();
 localStorage.setItem("ub-current-thread",currentThread);
-function addChatBubble(role,content,stamp){
+function addChatBubble(role,content,stamp,messageId,feedbackContext){
  const host=$("chatMessages"),wrap=document.createElement("article");wrap.className="message "+(role==="user"?"user-message":"assistant-message");
  const avatar=document.createElement("div");avatar.className="message-avatar";avatar.textContent=role==="user"?"B":"U";
  const body=document.createElement("div");body.className="message-body";const who=document.createElement("div");who.className="message-who";who.textContent=role==="user"?"Bạn":"Universal Brain";
@@ -231,8 +231,8 @@ async function sendChat(){
  try{
   await put({id:uid(),type:"conversation",role:"user",threadId:currentThread,title:"Tin nhắn người dùng",content:query,confidence:"unverified",source:"chat-ui",createdAt:now,updatedAt:now,schemaVersion:2,links:[]});
   const rows=await all();let reply,source="remote-ai";try{reply=await callRemoteModel(query,rows);if(reply===null){reply=localReply(query,rows);source="local-retrieval";}}catch(remoteError){reply="Không kết nối được mô hình AI thật: "+remoteError.message+"\\n\\nTin nhắn chưa được gửi tới mô hình. Hãy kiểm tra địa chỉ backend và cấu hình máy chủ.";source="connection-error";}const when=Date.now();
-  await put({id:uid(),type:"conversation",role:"assistant",threadId:currentThread,title:"Phản hồi Universal Brain",content:reply,confidence:"unverified",source,createdAt:when,updatedAt:when,schemaVersion:2,links:[]});
-  addChatBubble("assistant",reply,when);
+  const assistantId=uid();await put({id:assistantId,type:"conversation",role:"assistant",threadId:currentThread,title:"Phản hồi Universal Brain",content:reply,confidence:"unverified",source,createdAt:when,updatedAt:when,schemaVersion:2,links:[]});
+  addChatBubble("assistant",reply,when,assistantId,{prompt:query});
  }catch(e){addChatBubble("assistant","Không thể truy cập bộ nhớ: "+e.message,Date.now());}
  finally{btn.disabled=false;input.focus();}
 }
