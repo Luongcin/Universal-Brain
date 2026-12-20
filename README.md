@@ -237,3 +237,19 @@ Tạo một database Redis tương thích Upstash REST và đặt hai secret `UP
 ### Ranh giới quan trọng
 
 Các lớp trên làm vòng nhận thức thống nhất hơn và giới hạn khối lượng cho thiết bị yếu. Chúng **không** biến heuristic thành mô hình ngôn ngữ tổng quát, không tự xác minh nguồn, không đảm bảo trình duyệt không bị hệ điều hành dọn dữ liệu và không tạo đồng bộ đám mây. Backup mã hóa bảo vệ file khi lưu/chia sẻ; mất mật khẩu thì không thể giải mã. Hãy giữ bản sao lưu ở nơi an toàn ngoài điện thoại.
+
+
+## Backend deployment and multi-device sync
+
+Deploy this repository to Vercel to expose `/api/chat`, `/api/health`, and `/api/sync`. Configure these Vercel Environment Variables:
+
+- `UB_ACCESS_TOKEN`: a long random bearer token shared only with authorized clients.
+- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`: Upstash Redis REST credentials used for shared rate limits and encrypted snapshots.
+- `OPENAI_API_KEY` and `OPENAI_MODEL`: required for live model inference.
+- Optional: `OPENAI_BASE_URL`, `UB_RATE_LIMIT_MAX`, `UB_RATE_LIMIT_WINDOW_SECONDS`, `UB_SYNC_RATE_LIMIT_MAX`.
+
+The app cannot read Vercel secrets. After deployment, enter the Vercel `/api/chat` URL and bearer token in the app, then press **Kiểm tra backend thật**. This endpoint checks booleans and live connectivity; it never returns secret values.
+
+For cross-device sync, use the same backend URL, bearer token, and a dedicated sync passphrase of at least 20 characters on each device. The browser encrypts the full backup with AES-256-GCM/PBKDF2 before it reaches the server. Upstash stores only ciphertext. Lost sync passphrases cannot be recovered. Conflicting edits are retained as explicit review records; the app does not silently discard either variant.
+
+The API code and tests do not prove production credentials are present. Live readiness is confirmed only when the in-app health check succeeds after deployment.
