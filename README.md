@@ -20,6 +20,11 @@ Universal Brain Core là nguyên mẫu local-first để lưu trải nghiệm, c
 4. Người dùng đối chiếu bối cảnh, bằng chứng và quyết định có áp dụng hay không.
 5. Xuất/nhập JSON để sao lưu và chuyển dữ liệu giữa thiết bị.
 
+## Tự chẩn đoán hệ thống
+- Khi khởi động, ứng dụng tự kiểm tra kết nối/đọc/ghi IndexedDB, ID, nội dung, loại, độ tin cậy và liên kết.
+- Bài kiểm tra ghi/đọc/xóa sử dụng một bản ghi tạm có tiền tố diagnostic và dọn ngay sau kiểm tra; không dùng dữ liệu người dùng làm dữ liệu thử.
+- Kết quả kiểm tra hiển thị trong giao diện; đây là kiểm tra cấu trúc và thao tác cục bộ, không chứng minh chất lượng suy luận.
+
 ## Giới hạn trung thực
 Đây **chưa phải AGI hay mô hình AI độc lập**. Phiên bản này không có LLM tích hợp, không huấn luyện trọng số, không tự xác minh web, không có suy luận nhân quả, không tự chạy hành động và không tự đồng bộ nhiều thiết bị. Truy xuất hiện tại dựa trên từ khóa; điểm khớp không phải xác suất đúng. Nhãn “đã kiểm chứng” do người dùng chọn và phải giới hạn theo bằng chứng đã ghi.
 
