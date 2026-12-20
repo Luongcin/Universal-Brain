@@ -115,7 +115,7 @@ Tệp `core/knowledge-distillation.js` (engine v1.2.0) kiểm tra schema và chu
 - Lưu ví dụ, kiến thức tiền đề, câu hỏi/đáp án tự kiểm tra, nguồn tham khảo, provenance và phiên bản engine.
 - ID ổn định giúp nạp lặp không tạo bản sao; bản ghi có sẵn không bị ghi đè.
 - Mọi mục mới bắt đầu ở trạng thái `unverified`; phải đối chiếu nguồn độc lập trước khi đánh dấu đã kiểm chứng.
-- Gói `knowledge/seed-foundations-v1.json` hiện có 567 đơn vị thuộc 29 lĩnh vực: 153 mục có liên kết tham khảo nhưng chưa đối chiếu nội dung và 414 mục do mô hình giáo viên tổng hợp không gắn nguồn ngoài; toàn bộ đều chưa được thẩm định độc lập.
+- Gói `knowledge/seed-foundations-v1.json` hiện có 1.000 đơn vị thuộc 29 lĩnh vực: 153 mục có liên kết tham khảo nhưng chưa đối chiếu nội dung và 847 mục do mô hình giáo viên tổng hợp không gắn nguồn ngoài; toàn bộ đều chưa được thẩm định độc lập.
 - Nút **Nạp bộ kiến thức nền tảng** tải gói tĩnh từ repository và hợp nhất vào kho hiện tại; không tạo database hoặc ứng dụng mới.
 
 Đây là chưng cất nội dung thành tri thức có cấu trúc để truy xuất và tự kiểm tra, **không phải huấn luyện trọng số mô hình**. Nguồn trong gói đầu tiên là chỉ dẫn/tài liệu giáo trình theo lĩnh vực, chưa phải trích dẫn ấn bản cụ thể; vì vậy mọi mục đều chưa kiểm chứng. Engine chưa hiểu ngữ nghĩa sâu; câu hỏi được lưu làm curriculum và được đưa vào mô-đun luyện tập bên dưới. Việc nạp không huấn luyện trọng số mô hình.
@@ -123,7 +123,7 @@ Tệp `core/knowledge-distillation.js` (engine v1.2.0) kiểm tra schema và chu
 
 ### Mở rộng giáo trình và câu hỏi tự kiểm tra (Knowledge Distillation Engine v1.1.0)
 
-Gói nền tảng hiện có 567 learning units trong 29 lĩnh vực. Mỗi learning unit có thêm một bản ghi `question` cho từng câu hỏi/đáp án kỳ vọng. Bản ghi câu hỏi liên kết về kiến thức gốc bằng quan hệ `tests`. Nạp lặp là idempotent theo ID ổn định; không ghi đè bản ghi đã tồn tại. Câu hỏi là tài liệu luyện tập, chưa phải hệ thống chấm tự động và chưa chứng minh mô hình đã học/hiểu.
+Gói nền tảng hiện có 1.000 learning units trong 29 lĩnh vực. Mỗi learning unit có thêm một bản ghi `question` cho từng câu hỏi/đáp án kỳ vọng. Bản ghi câu hỏi liên kết về kiến thức gốc bằng quan hệ `tests`. Nạp lặp là idempotent theo ID ổn định; không ghi đè bản ghi đã tồn tại. Câu hỏi là tài liệu luyện tập, chưa phải hệ thống chấm tự động và chưa chứng minh mô hình đã học/hiểu.
 
 
 ## Assessment Engine — luyện tập và tự đánh giá (v1.0.0)
@@ -264,6 +264,13 @@ Các mục do mô hình tổng hợp được gắn `provenance.kind=teacher-gen
 
 ## Chưng cất tri thức cơ bản — đợt mở rộng tiếp theo
 
-Gói seed hiện có **567 đơn vị tri thức trong 29 lĩnh vực**, gồm **414 mục do mô hình giáo viên tổng hợp** và **153 mục có liên kết tham khảo**. Lô mới nhất bổ sung 227 khái niệm nền tảng, bao gồm các nhánh về khoa học Trái Đất, thiên văn học, kỹ thuật, nông nghiệp, nghệ thuật và hiểu biết pháp lý bên cạnh các lĩnh vực cốt lõi.
+Gói seed hiện có **1.000 đơn vị tri thức trong 29 lĩnh vực**, gồm **847 mục do mô hình giáo viên tổng hợp** và **153 mục có liên kết tham khảo**. Lô mới nhất bổ sung 227 khái niệm nền tảng, bao gồm các nhánh về khoa học Trái Đất, thiên văn học, kỹ thuật, nông nghiệp, nghệ thuật và hiểu biết pháp lý bên cạnh các lĩnh vực cốt lõi.
 
 Các mục tổng hợp được chia nhỏ theo khái niệm và giữ provenance `teacher-generated`, `externalReferences=false`, `verificationState=unverified`. Những mục có URL cũng chỉ được coi là có liên kết tham khảo, không phải đã xác minh nội dung. Engine chuyển chúng thành bản ghi kiến thức và câu hỏi tự kiểm tra; đây chưa phải mô hình tự học trọng số và chưa tạo ra tập dữ liệu huấn luyện được phê duyệt.
+
+
+## Mở rộng vi mô lên 1.000 đơn vị tri thức
+
+Gói seed phiên bản 11 hiện có **1.000 đơn vị thuộc 29 lĩnh vực**, gồm **847 mục do mô hình giáo viên tổng hợp** và **153 mục có liên kết tham khảo**. 433 mục mới được chia nhỏ thành khái niệm nhập môn, mỗi mục có định nghĩa ngắn, giải thích cách học/áp dụng, ví dụ, giới hạn, câu hỏi tự kiểm tra và liên kết khái niệm lân cận.
+
+Engine lưu các liên kết lân cận vào bản ghi. Knowledge Graph tạo cạnh `related` riêng với cạnh `prerequisite`; quan hệ liên quan không bị diễn giải thành quan hệ nhân quả hoặc kiến thức tiên quyết. Mọi mục tổng hợp vẫn chưa kiểm chứng độc lập và chưa được duyệt để huấn luyện trọng số.
