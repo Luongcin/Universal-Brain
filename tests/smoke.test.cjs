@@ -88,7 +88,7 @@ test("backup engine validates SHA-256, accepts legacy files and imports additive
  assert.equal(legacy.integrity,"legacy-unverified");
  const plan=backup.planImport(records,[{id:"a",type:"knowledge",content:"keep"}],2);
  assert.equal(plan.added.length,1);assert.equal(plan.skippedExisting,1);assert.equal(plan.added[0].id,"b");
- assert.throws(()=>backup.planImport([{id:"dup",type:"memory",content:"1"},{id:"dup",type:"memory",content:"2"}],[],2),/trùng ID/i);
+ assert.throws(()=>backup.planImport([{id:"dup",type:"memory",content:"1"},{id:"dup",type:"memory",content:"2"}],[],2),/ID trùng/i);
 });
 test("backup import is additive and uses non-overwriting add()",()=>{
  const app=read("app.js");
