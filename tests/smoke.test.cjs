@@ -287,3 +287,26 @@ test("consolidation search is bounded and adds due spaced-review proposals",()=>
  assert.ok(report.proposals.some(p=>p.proposalKind==="spaced-review-due"));
  assert.equal(report.stats.recordsConsidered,70);assert.equal(report.stats.truncated,true);
 });
+
+test("experience lesson quality gate checks provenance, thresholds, recency and human review",()=>{
+ const e=context.UniversalBrainExperience;
+ const a=e.createFeedback({id:"quality-a",rating:"incorrect",prompt:"Kiểm tra nguồn và lập luận",answer:"A"});
+ const b=e.createFeedback({id:"quality-b",rating:"incorrect",prompt:"Kiểm tra nguồn và lập luận",answer:"B"});
+ const c=e.createFeedback({id:"quality-c",rating:"helpful",prompt:"Kiểm tra nguồn và lập luận",answer:"C"});
+ a.createdAt=900;b.createdAt=950;c.createdAt=980;
+ const proposal=e.createLessonProposal({key:"quality",prompt:"Kiểm tra nguồn và lập luận",evidenceIds:[a.id,b.id,c.id],feedbackCount:3,incorrect:2,helpful:1},1000);
+ const good=e.evaluateLessonProposal(proposal,[a,b,c],{now:1000,minFeedback:3});
+ assert.equal(good.eligibleForHumanReview,true);
+ assert.equal(good.counts.incorrect,2);
+ const missing=e.evaluateLessonProposal(proposal,[a,b],{now:1000,minFeedback:3});
+ assert.equal(missing.eligibleForHumanReview,false);
+ assert.ok(missing.issues.some(x=>x.code==="missing-source-records"));
+ const stale=e.evaluateLessonProposal(proposal,[Object.assign({},a,{createdAt:1}),Object.assign({},b,{createdAt:1}),Object.assign({},c,{createdAt:1})],{now:200*86400000,minFeedback:3,maxAgeDays:180});
+ assert.equal(stale.eligibleForHumanReview,false);
+ const approved=e.reviewLessonProposal(proposal,"approve","Đã kiểm tra và chấp nhận hướng dẫn quy trình",1100);
+ assert.equal(approved.lesson.approved,true);
+ assert.equal(approved.lesson.status,"human-approved-process-guidance");
+ assert.equal(approved.confidence,"unverified","Duyệt quy trình không đồng nghĩa xác minh sự thật");
+ assert.equal(proposal.lesson.approved,false,"Bản đề xuất gốc phải bất biến");
+ assert.throws(()=>e.reviewLessonProposal(proposal,"approve",""),/ghi chú/);
+});
