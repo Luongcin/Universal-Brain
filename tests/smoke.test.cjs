@@ -66,7 +66,7 @@ test("knowledge graph reports 13 knowledge domains, not the question node type",
  const graph=context.UniversalBrainGraph.build(records);
  assert.equal(graph.summary.knowledge,pkg.items.length);
  assert.equal(graph.summary.questions,questionCount);
- assert.equal(graph.summary.domains,12);
+ assert.equal(graph.summary.domains,13);
  assert.ok(graph.nodes.some(n=>n.kind==="question"));
 });
 test("browser app and backend scripts parse",()=>{
