@@ -4,7 +4,7 @@
  */
 (function(root){
 "use strict";
-const VERSION="1.1.0";
+const VERSION="1.2.0";
 const slug=s=>String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const text=v=>typeof v==="string"?v.trim():"";
 function validate(pkg){
@@ -17,6 +17,13 @@ function validate(pkg){
   for(const k of ["id","domain","topic","title","concept","explanation","scope","limitations"])if(!text(x&&x[k]))errors.push("Mục "+(i+1)+": thiếu "+k+".");
   if(x&&x.id){if(seen.has(x.id))errors.push("ID trùng trong gói: "+x.id);seen.add(x.id);}
   if(x&&x.questions!==undefined&&!Array.isArray(x.questions))errors.push("Mục "+(i+1)+": questions phải là mảng.");
+  if(x&&x.sourceRefs!==undefined){
+   if(!Array.isArray(x.sourceRefs)||!x.sourceRefs.length)errors.push("Mục "+(i+1)+": sourceRefs phải là mảng không rỗng khi được khai báo.");
+   else for(const source of x.sourceRefs){
+    let valid=false;try{const url=new URL(source.url);valid=url.protocol==="https:";}catch(_){}
+    if(!text(source.title)||!valid)errors.push("Mục "+(i+1)+": sourceRef cần tiêu đề và URL HTTPS hợp lệ.");
+   }
+  }
   for(const q of (x&&Array.isArray(x.questions)?x.questions:[]))if(!text(q.question)||!text(q.expectedAnswer))errors.push("Mục "+(i+1)+": câu hỏi phải có câu hỏi và đáp án kỳ vọng.");
  }
  return {ok:errors.length===0,errors};
@@ -31,12 +38,20 @@ function recordsFrom(item,pkg,now){
 function distill(pkg,existing,now){
  const check=validate(pkg);if(!check.ok)throw Error(check.errors.join(" "));
  const rows=Array.isArray(existing)?existing:[],ids=new Set(rows.map(r=>r.id)),records=pkg.items.flatMap(item=>recordsFrom(item,pkg,now||Date.now())),added=records.filter(r=>!ids.has(r.id));
- return {valid:true,total:records.length,knowledgeCount:pkg.items.length,assessmentCount:records.length-pkg.items.length,added,skipped:records.length-added.length,records};
+ const referenced=pkg.items.filter(item=>Array.isArray(item.sourceRefs)&&item.sourceRefs.length).length;
+ return {valid:true,total:records.length,knowledgeCount:pkg.items.length,assessmentCount:records.length-pkg.items.length,added,skipped:records.length-added.length,records,sourceAudit:{itemsWithReferences:referenced,itemsWithoutReferences:pkg.items.length-referenced,contentVerified:0,warning:"Các liên kết tham khảo chưa được đối chiếu với từng tuyên bố; không nâng trạng thái xác thực."}};
 }
 function selfTest(){
  const pkg={packageId:"test",items:[{id:"one",domain:"logic",topic:"test",title:"Test",concept:"Concept",explanation:"Explanation",scope:"Scope",limitations:"Limits",questions:[{question:"Q?",expectedAnswer:"A."}]}]};
  const a=validate(pkg),b=distill(pkg,[],1),c=distill(pkg,b.records,2),bad=validate({packageId:"bad",items:[{id:"x"}]});
- return [{name:"Validate complete package",ok:a.ok},{name:"Create knowledge and quiz records",ok:b.added.length===2&&b.knowledgeCount===1&&b.assessmentCount===1},{name:"Stable IDs and idempotence",ok:c.added.length===0&&c.skipped===2},{name:"Reject incomplete package",ok:!bad.ok}];
+ return [
+  {name:"Validate complete package",ok:a.ok},
+  {name:"Create knowledge and quiz records",ok:b.added.length===2&&b.knowledgeCount===1&&b.assessmentCount===1},
+  {name:"Stable IDs and idempotence",ok:c.added.length===0&&c.skipped===2},
+  {name:"Reference links remain unverified",ok:b.added[0].sourceRefs.length===1&&b.added[0].provenance.status==="reference-linked-not-content-verified"&&b.added[0].confidence==="unverified"&&b.added[0].verificationState==="unverified"},
+  {name:"Reject invalid source URLs",ok:!validate({...pkg,items:[{...pkg.items[0],sourceRefs:[{title:"bad",url:"javascript:alert(1)"}]}]}).ok},
+  {name:"Reject incomplete package",ok:!bad.ok}
+ ];
 }
 root.UniversalBrainDistillation={VERSION,validate,distill,selfTest};
 })(typeof window!=="undefined"?window:globalThis);
