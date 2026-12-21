@@ -54,7 +54,9 @@ function compareStoredEvidence(records,options){
   const excerpt=storedEvidenceText(r);if(!excerpt){missing.push(r.id);continue;}
   const claim=claimText(r),a=claimTokens(claim),b=claimTokens(excerpt),set=new Set(b),shared=a.filter(x=>set.has(x)),score=shared.length/(new Set([...a,...b]).size||1);
   const opposite=polarity(claim)!==polarity(excerpt);
-  checked.push({recordId:r.id,source:sourceDomain(r)||text(r.source)||"unspecified",overlap:Number(score.toFixed(3)),sharedTerms:shared,polarity:{claim:polarity(claim),excerpt:polarity(excerpt)},status:score>=threshold&&opposite?"possible-source-claim-mismatch":"no-strong-mismatch-signal",verdict:"undetermined"});
+  const sourceContext=r.sourceContext&&typeof r.sourceContext==="object"?compareClaimContext(r,{...r,...r.sourceContext}):null;
+  const mismatch=score>=threshold&&opposite,contextual=!!(mismatch&&sourceContext&&sourceContext.differences.length);
+  checked.push({recordId:r.id,source:sourceDomain(r)||text(r.source)||"unspecified",overlap:Number(score.toFixed(3)),sharedTerms:shared,polarity:{claim:polarity(claim),excerpt:polarity(excerpt)},context:sourceContext,status:contextual?"source-mismatch-may-be-contextual":mismatch?"possible-source-claim-mismatch":"no-strong-mismatch-signal",verdict:"undetermined"});
  }
  return {checked,missingExcerptRecordIds:missing,threshold,warning:"Chỉ đối chiếu đoạn trích đã lưu trong bản ghi; không tải hoặc xác minh trang nguồn trực tiếp. Không tìm thấy dấu hiệu mâu thuẫn không đồng nghĩa nguồn đã xác nhận tuyên bố."};
 }
