@@ -59,9 +59,9 @@
   const warnings=[];
   if(domains.length>1)warnings.push("Các bản ghi thuộc nhiều lĩnh vực; có thể chỉ giống từ khóa, không phải cùng khái niệm.");
   if(confidence.length>1)warnings.push("Mức confidence giữa các nguồn không đồng nhất; không được kế thừa mức cao hơn.");
-  if(sources.some(r=>!String(r.evidence||r.sourceUrl||r.source||"").trim()))warnings.push("Ít nhất một nguồn thiếu xuất xứ/bằng chứng có thể truy nguyên.");
-  if(sources.some(r=>r.verificationState==="verified"||r.confidence==="verified"))warnings.push("Có nhãn xác thực khác nhau; bản tổng hợp vẫn phải giữ trạng thái unverified.");
-  return {sourceIds:sources.map(r=>r.id),sourceSnapshots:sources.map(r=>({id:r.id,title:r.title||"",domain:r.domain||"",confidence:r.confidence||"unverified",verificationState:r.verificationState||"unverified",hasEvidence:!!String(r.evidence||r.sourceUrl||r.source||"").trim()})),warnings,similarity:proposal.similarity||0,requiresHumanReview:true,automaticMerge:false};
+  if(sources.some(r=>!String(r.evidence||r.sourceUrl||(Array.isArray(r.sourceRefs)&&r.sourceRefs.length)||"").trim()))warnings.push("Ít nhất một nguồn thiếu xuất xứ/bằng chứng có thể truy nguyên.");
+  if(sources.some(r=>r.verificationState==="verified"||r.confidence==="verified"))warnings.push("Có ít nhất một nguồn mang nhãn verified; bản tổng hợp vẫn phải giữ trạng thái unverified.");
+  return {sourceIds:sources.map(r=>r.id),sourceSnapshots:sources.map(r=>({id:r.id,title:r.title||"",domain:r.domain||"",confidence:r.confidence||"unverified",verificationState:r.verificationState||"unverified",hasEvidence:!!String(r.evidence||r.sourceUrl||(Array.isArray(r.sourceRefs)&&r.sourceRefs.length)||"").trim()})),warnings,similarity:proposal.similarity||0,requiresHumanReview:true,automaticMerge:false};
  }
  function draftLesson(proposal,records){
   const audit=assessMerge(proposal,records),byId=new Map((Array.isArray(records)?records:[]).map(r=>[String(r.id),r])),sources=audit.sourceIds.map(id=>byId.get(String(id)));
