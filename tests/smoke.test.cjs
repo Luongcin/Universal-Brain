@@ -872,3 +872,35 @@ test("evidence audit and cognitive cycle expose human claim-review coverage",()=
  assert.equal(result.claimEvidenceReviews.completeReviews,1);
  assert.equal(row.confidence,"unverified");
 });
+
+test("source lineage traces transitive roots and flags missing parents and cycles",()=>{
+ const e=context.UniversalBrainEvidence;
+ const rows=[
+  {id:"root-a",type:"knowledge",sourceUrl:"https://origin.example/source"},
+  {id:"derived-b",type:"knowledge",derivedFrom:["root-a"]},
+  {id:"derived-c",type:"knowledge",sourceLineage:[{recordId:"derived-b"}]},
+  {id:"derived-d",type:"knowledge",derivedFrom:["root-a"]},
+  {id:"orphan",type:"knowledge",derivedFrom:["not-present"]},
+  {id:"cycle-x",type:"knowledge",derivedFrom:["cycle-y"]},
+  {id:"cycle-y",type:"knowledge",derivedFrom:["cycle-x"]}
+ ];
+ const report=e.auditSourceLineage(rows);
+ const c=report.ancestry.find(x=>x.recordId==="derived-c");
+ assert.deepEqual(c.rootRecordIds,["root-a"]);
+ assert.equal(c.status,"derived-from-declared-root");
+ assert.ok(report.sharedRoots.some(x=>x.rootRecordId==="root-a"&&x.count>=3));
+ assert.equal(report.missingParents.length,1);
+ assert.equal(report.cycles.length,1);
+ assert.ok(report.ancestry.find(x=>x.recordId==="cycle-x").hasLineageCycle);
+ assert.equal(rows[0].confidence,undefined);
+});
+test("evidence audit reports shared declared ancestry without claiming independent corroboration",()=>{
+ const e=context.UniversalBrainEvidence;
+ const report=e.audit([
+  {id:"primary",type:"knowledge"},
+  {id:"copy-a",type:"knowledge",derivedFrom:["primary"]},
+  {id:"copy-b",type:"knowledge",derivedFrom:["primary"]}
+ ]);
+ assert.equal(report.sourceLineage.sharedRoots.length,1);
+ assert.match(report.sourceLineage.warning,/không chứng minh/);
+});
