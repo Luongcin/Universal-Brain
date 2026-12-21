@@ -60,7 +60,7 @@
  function experienceLifecycle(records,options){
   const rows=Array.isArray(records)?records:[],opts=options||{},engine=root.UniversalBrainExperience;
   if(!engine)return {available:false,warning:"Experience Loop chưa tải."};
-  const summary=engine.summarize(rows,opts),saved=rows.filter(r=>r&&r.type==="skill"&&r.source==="experience-pattern-proposal"&&r.lesson);
+  const summary=engine.summarize(rows,opts),saved=rows.filter(r=>r&&r.type==="skill"&&r.source==="experience-pattern-proposal"&&r.lesson).sort((a,b)=>(Number(b.updatedAt||b.createdAt)||0)-(Number(a.updatedAt||a.createdAt)||0)).slice(0,100);
   const lessons=saved.map(lesson=>({id:lesson.id,title:lesson.title||"",review:engine.evaluateLessonProposal(lesson,rows,opts),monitoring:engine.evaluateLessonMonitoring(lesson,rows,opts),impact:engine.evaluateLessonImpact(lesson,rows,opts),approved:lesson.lesson.approved===true}));
   const proposals=summary.lessonProposals.map(cluster=>{
    const draft=engine.createLessonProposal(cluster,Number(opts.now)||Date.now());
