@@ -58,11 +58,11 @@
   const domains=[...new Set(sources.map(r=>String(r.domain||"").trim()).filter(Boolean))];
   const confidence=[...new Set(sources.map(r=>String(r.confidence||"unverified")))];
   const warnings=[];
-  const normalized=s=>String(s||"").toLocaleLowerCase("vi").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/đ/g,"d");
+  const normalized=s=>String(s||"").toLocaleLowerCase("vi").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
   const bodies=sources.map(r=>normalized([r.title,r.content].join(" ")));
-  const numberSets=bodies.map(s=>[...new Set((s.match(/\\b\\d+(?:[.,]\\d+)?\\b/g)||[]).map(x=>x.replace(",", ".")))].sort());
+  const numberSets=bodies.map(s=>[...new Set((s.match(/\b\d+(?:[.,]\d+)?\b/g)||[]).map(x=>x.replace(",", ".")))].sort());
   const numericConflict=numberSets.length>1&&numberSets.some((set,i)=>numberSets.some((other,j)=>i!==j&&set.length&&other.length&&set.join(",")!==other.join(",")));
-  const negations=bodies.map(s=>/\\b(khong|chua|never|not|no|without)\\b/.test(s));
+  const negations=bodies.map(s=>/\b(khong|chua|never|not|no|without)\b/.test(s));
   const polarityConflict=negations.some(Boolean)&&negations.some(x=>!x);
   const conflictSignals=[];
   if(numericConflict)conflictSignals.push("Các bản ghi chứa tập giá trị số khác nhau; cần xác định điều kiện đo/đơn vị trước khi tổng hợp.");
