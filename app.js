@@ -818,19 +818,21 @@ function addChatBubble(role,content,stamp,messageId,feedbackContext){
 async function refreshConversationList(){
  const host=$("conversationList");if(!host)return;
  const query=($("historySearch")?.value||"").trim().toLocaleLowerCase("vi");
- const rows=(await all()).filter(r=>r.type==="conversation"&&r.threadId&&r.role==="user");
+ const rows=(await all()).filter(r=>r.type==="conversation"&&r.threadId);
  const threads=new Map();
  for(const row of rows){
-  const old=threads.get(row.threadId);
-  if(!old||row.createdAt>old.updatedAt)threads.set(row.threadId,{id:row.threadId,title:row.content||"Cuộc trò chuyện mới",updatedAt:row.createdAt||0,count:(old?.count||0)+1});
-  else old.count++;
+  let thread=threads.get(row.threadId);
+  if(!thread){thread={id:row.threadId,title:"Cuộc trò chuyện mới",updatedAt:0,count:0,firstAt:Infinity};threads.set(row.threadId,thread);}
+  thread.count++;
+  if(row.role==="user"&&row.createdAt<thread.firstAt){thread.title=row.content||thread.title;thread.firstAt=row.createdAt||0;}
+  thread.updatedAt=Math.max(thread.updatedAt,row.createdAt||0);
  }
  const list=[...threads.values()].sort((a,b)=>b.updatedAt-a.updatedAt).filter(t=>t.title.toLocaleLowerCase("vi").includes(query));
  host.replaceChildren();
  if(!list.length){host.append(safeText("p",query?"Không tìm thấy cuộc trò chuyện phù hợp.":"Chưa có cuộc trò chuyện.","history-empty"));return;}
  for(const thread of list.slice(0,60)){
   const button=document.createElement("button");button.type="button";button.className="history-item"+(thread.id===currentThread?" active":"");
-  button.setAttribute("aria-current",thread.id===currentThread?"page":"false");
+  if(thread.id===currentThread)button.setAttribute("aria-current","page");
   const title=safeText("span",thread.title.replace(/\s+/g," ").trim().slice(0,68)||"Cuộc trò chuyện mới","history-title");
   const meta=safeText("small",new Date(thread.updatedAt).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"})+" · "+thread.count+" tin nhắn","history-meta");
   button.append(title,meta);button.onclick=async()=>{currentThread=thread.id;localStorage.setItem("ub-current-thread",currentThread);setAppView("chat");await loadThread();await refreshConversationList();};
