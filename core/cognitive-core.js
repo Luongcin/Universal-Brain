@@ -73,7 +73,7 @@
         if (!target || target.type === "conversation") continue;
         seen.add(link.id);
         const depth = current.depth + 1;
-        const item = Object.assign({}, target, {
+        const item = Object.assign({}, target, epistemic(target, records), {
           relevance: Number((Number(current.record.relevance || 0) * Math.pow(0.45, depth)).toFixed(4)),
           association: { from: current.record.id, relation: link.relation || "related", depth }
         });
