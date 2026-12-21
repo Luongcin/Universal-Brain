@@ -9,7 +9,7 @@ function audit(records){
  for(const r of rows)for(const l of (Array.isArray(r.links)?r.links:[])){if(!l||!l.id||!["possible_conflict","contradicts"].includes(l.relation))continue;const k=[String(r.id),String(l.id)].sort().join("::");if(!seen.has(k)){seen.add(k);conflicts.push({from:r.id,to:l.id,relation:l.relation,sourceExists:byId.has(l.id)});}}
  const groups=new Map();for(const r of rows){const k=norm(r.evidence);if(k){if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r.id);}}
  const repeatedSources=[...groups.entries()].filter(([,ids])=>ids.length>1).map(([source,ids])=>({source,recordIds:ids,count:ids.length}));
- return {records:rows.length,withEvidence:rows.length-empty.length,withoutEvidence:empty.length,unverified:unverified.length,partial:partial.length,verifiedLabel:verifiedLabel.length,explicitConflicts:conflicts.length,conflicts,repeatedSources,sourceAssessments:rows.map(r=>assessSources(r,rows,{byId})),potentialContradictions:detectPotentialContradictions(rows),storedEvidenceComparison:compareStoredEvidence(rows),freshness:assessFreshness(rows),warning:"Nhãn xác thực và trường nguồn do dữ liệu/người dùng cung cấp; engine không kiểm tra độc lập nguồn, tính đúng hoặc tính độc lập của bằng chứng."};
+ return {records:rows.length,withEvidence:rows.length-empty.length,withoutEvidence:empty.length,unverified:unverified.length,partial:partial.length,verifiedLabel:verifiedLabel.length,explicitConflicts:conflicts.length,conflicts,repeatedSources,sourceAssessments:rows.map(r=>assessSources(r,rows,{byId})),potentialContradictions:detectPotentialContradictions(rows),storedEvidenceComparison:compareStoredEvidence(rows),freshness:assessFreshness(rows),sourceLineage:auditSourceLineage(rows),claimEvidence:auditClaimEvidenceAcrossRecords(rows),warning:"Nhãn xác thực và trường nguồn do dữ liệu/người dùng cung cấp; engine không kiểm tra độc lập nguồn, tính đúng hoặc tính độc lập của bằng chứng."};
 }
 function review(query,ranked,records){
  const byId=new Map((Array.isArray(records)?records:[]).map(r=>[r.id,r]));
@@ -102,9 +102,48 @@ function assessFreshness(records,options){
  return {checkedAt:now,flagged:items.length,items,policy:"Only explicit validUntil/reviewAfter or record-declared freshnessPolicy.maxAgeMs is used; no universal age threshold.",warning:"Cũ hoặc đến hạn rà soát không đồng nghĩa sai; bản ghi không có chính sách thời hạn không bị tự gắn là cũ."};
 }
 
-function selfTest(){
- const rows=[{id:"a",type:"knowledge",title:"A",evidence:"Tài liệu X",confidence:"unverified",links:[{id:"b",relation:"possible_conflict"}]},{id:"b",type:"knowledge",title:"B",evidence:"Tài liệu X",confidence:"verified"},{id:"c",type:"memory",title:"C",confidence:"unverified"}],a=audit(rows),r=review("A",[Object.assign({},rows[0],{relevance:.8}),rows[2]],rows);
- return [{name:"Đếm nguồn có và thiếu",ok:a.withEvidence===2&&a.withoutEvidence===1},{name:"Phát hiện mâu thuẫn được khai báo",ok:a.explicitConflicts===1&&r.summary.explicitConflictFlags===1},{name:"Gắn nhãn nguồn lặp, không coi là độc lập",ok:a.repeatedSources.length===1&&a.repeatedSources[0].count===2},{name:"Không tự đổi trạng thái xác thực",ok:rows[0].confidence==="unverified"&&rows[1].confidence==="verified"},{name:"Cảnh báo giới hạn",ok:a.warning.length>0&&r.warning.length>0},{name:"Không tự nhận định tính độc lập nguồn",ok:compareEvidencePair({id:"p1",type:"knowledge",title:"Claim alpha beta",sourceUrl:"https://a.example/x"},{id:"p2",type:"knowledge",title:"Claim alpha beta",sourceUrl:"https://a.example/y"}).sourceIndependence==="not-established"},{name:"Khác phạm vi được phân loại là ứng viên ngữ cảnh",ok:compareEvidencePair({id:"p3",type:"knowledge",title:"Claim alpha beta",scope:"in vitro"},{id:"p4",type:"knowledge",title:"Claim alpha beta",scope:"in vivo"}).disposition==="contextual-difference-candidate"}];
+
+function canonicalSourceUrl(value){
+ const raw=text(value);if(!raw)return "";
+ try{
+  const u=new URL(raw);if(!["http:","https:"].includes(u.protocol))return "";
+  u.hash="";for(const key of [...u.searchParams.keys()])if(/^(utm_.+|fbclid|gclid|mc_cid|mc_eid|ref_src|source)$/i.test(key))u.searchParams.delete(key);
+  u.hostname=u.hostname.toLowerCase();u.pathname=u.pathname.replace(/\\/+$/,"")||"/";
+  const pairs=[...u.searchParams.entries()].sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));u.search="";for(const [k,v] of pairs)u.searchParams.append(k,v);
+  return u.toString();
+ }catch(_){return "";}
 }
-root.UniversalBrainEvidence=Object.freeze({VERSION:"1.4.0",audit,review,assessSources,detectPotentialContradictions,compareStoredEvidence,compareClaimContext,compareEvidencePair,assessFreshness,selfTest});
+function sourceEntries(r){
+ const out=[],refs=Array.isArray(r&&r.sourceRefs)?r.sourceRefs:[];
+ if(r&&r.sourceUrl)out.push({id:r.id||null,url:r.sourceUrl,kind:"primary"});
+ for(const ref of refs)if(ref&&ref.url)out.push({id:ref.id||ref.sourceId||null,url:ref.url,kind:"reference"});
+ return out.map(x=>({...x,canonicalUrl:canonicalSourceUrl(x.url)})).filter(x=>x.canonicalUrl);
+}
+function auditSourceLineage(records){
+ const rows=(Array.isArray(records)?records:[]).filter(Boolean),byUrl=new Map(),byId=new Map(rows.map(r=>[String(r.id),r]));
+ for(const r of rows)for(const src of sourceEntries(r)){if(!byUrl.has(src.canonicalUrl))byUrl.set(src.canonicalUrl,[]);byUrl.get(src.canonicalUrl).push({recordId:r.id,sourceId:src.id,kind:src.kind});}
+ const sharedCanonicalUrls=[...byUrl.entries()].filter(([,items])=>new Set(items.map(x=>String(x.recordId))).size>1).map(([url,items])=>({canonicalUrl:url,records:[...new Set(items.map(x=>x.recordId))],occurrences:items.length,status:"shared-canonical-url",interpretation:"Nhiều bản ghi trỏ cùng URL chuẩn; không chứng minh chúng sao chép nội dung hoặc xác nhận lẫn nhau."}));
+ const declaredDerivations=[];
+ for(const r of rows){const refs=[...(Array.isArray(r.derivedFrom)?r.derivedFrom:[]),...(Array.isArray(r.sourceLineage)?r.sourceLineage:[])];for(const ref of refs){const id=typeof ref==="string"?ref:ref&&String(ref.recordId||ref.id||"");if(!id)continue;declaredDerivations.push({recordId:r.id,derivedFrom:id,parentExists:byId.has(id),status:byId.has(id)?"declared-derivation":"missing-parent-record"});}}
+ return {sharedCanonicalUrls,declaredDerivations,recordsWithSources:rows.filter(r=>sourceEntries(r).length).length,warning:"URL trùng và lineage do dữ liệu khai báo chỉ là tín hiệu truy vết; không tự kết luận sao chép, độ tin cậy hay tính độc lập biên tập."};
+}
+function auditClaimEvidence(record){
+ const claims=Array.isArray(record&&record.claims)?record.claims:[],refs=Array.isArray(record&&record.sourceRefs)?record.sourceRefs:[],refIds=new Set(refs.map(x=>x&&String(x.id||x.sourceId||"")).filter(Boolean));
+ const seen=new Set(),items=claims.map((claim,index)=>{
+  const id=String(claim&&claim.id||"claim-"+(index+1)),duplicateId=seen.has(id);seen.add(id);
+  const links=Array.isArray(claim&&claim.evidenceRefs)?claim.evidenceRefs:Array.isArray(claim&&claim.sourceRefIds)?claim.sourceRefIds:[];
+  const ids=links.map(x=>String(x&&typeof x==="object"?(x.sourceId||x.id||""):x)).filter(Boolean),missing=ids.filter(x=>!refIds.has(x));
+  return {claimId:id,text:text(claim&&claim.text),hasText:!!text(claim&&claim.text),evidenceRefIds:ids,linkedEvidenceCount:ids.length,missingEvidenceRefIds:missing,duplicateClaimId:duplicateId,status:duplicateId?"duplicate-claim-id":!text(claim&&claim.text)?"missing-claim-text":!ids.length?"unlinked-claim":missing.length?"broken-evidence-reference":"linked-to-recorded-source",verification:"not-assessed"};
+ });
+ return {recordId:record&&record.id||null,claims:items,total:items.length,linked:items.filter(x=>x.status==="linked-to-recorded-source").length,unlinked:items.filter(x=>x.status==="unlinked-claim").length,brokenReferences:items.filter(x=>x.status==="broken-evidence-reference").length,duplicateIds:items.filter(x=>x.duplicateClaimId).length,warning:"Liên kết claim với sourceRef chỉ chứng minh cấu trúc tham chiếu tồn tại; không chứng minh nguồn thực sự hỗ trợ claim."};
+}
+function auditClaimEvidenceAcrossRecords(records){
+ const items=(Array.isArray(records)?records:[]).filter(r=>r&&Array.isArray(r.claims)&&r.claims.length).map(auditClaimEvidence);
+ return {records:items.length,totalClaims:items.reduce((n,x)=>n+x.total,0),linkedClaims:items.reduce((n,x)=>n+x.linked,0),unlinkedClaims:items.reduce((n,x)=>n+x.unlinked,0),brokenReferences:items.reduce((n,x)=>n+x.brokenReferences,0),items,warning:"Coverage là độ đầy đủ liên kết dữ liệu, không phải đánh giá ngữ nghĩa về mức độ bằng chứng hỗ trợ tuyên bố."};
+}
+\nfunction selfTest(){
+ const rows=[{id:"a",type:"knowledge",title:"A",evidence:"Tài liệu X",confidence:"unverified",links:[{id:"b",relation:"possible_conflict"}]},{id:"b",type:"knowledge",title:"B",evidence:"Tài liệu X",confidence:"verified"},{id:"c",type:"memory",title:"C",confidence:"unverified"}],a=audit(rows),r=review("A",[Object.assign({},rows[0],{relevance:.8}),rows[2]],rows);
+ return [{name:"Đếm nguồn có và thiếu",ok:a.withEvidence===2&&a.withoutEvidence===1},{name:"Phát hiện mâu thuẫn được khai báo",ok:a.explicitConflicts===1&&r.summary.explicitConflictFlags===1},{name:"Gắn nhãn nguồn lặp, không coi là độc lập",ok:a.repeatedSources.length===1&&a.repeatedSources[0].count===2},{name:"Không tự đổi trạng thái xác thực",ok:rows[0].confidence==="unverified"&&rows[1].confidence==="verified"},{name:"Cảnh báo giới hạn",ok:a.warning.length>0&&r.warning.length>0},{name:"Không tự nhận định tính độc lập nguồn",ok:compareEvidencePair({id:"p1",type:"knowledge",title:"Claim alpha beta",sourceUrl:"https://a.example/x"},{id:"p2",type:"knowledge",title:"Claim alpha beta",sourceUrl:"https://a.example/y"}).sourceIndependence==="not-established"},{name:"Khác phạm vi được phân loại là ứng viên ngữ cảnh",ok:compareEvidencePair({id:"p3",type:"knowledge",title:"Claim alpha beta",scope:"in vitro"},{id:"p4",type:"knowledge",title:"Claim alpha beta",scope:"in vivo"}).disposition==="contextual-difference-candidate"},{name:"Chuẩn hóa URL loại bỏ tham số theo dõi",ok:canonicalSourceUrl("https://example.com/article?utm_source=x#top")===canonicalSourceUrl("https://example.com/article")},{name:"Claim không có nguồn được gắn cờ chưa liên kết",ok:auditClaimEvidence({id:"c1",claims:[{id:"claim-1",text:"A"}],sourceRefs:[]}).unlinked===1}];
+}
+root.UniversalBrainEvidence=Object.freeze({VERSION:"1.4.0",audit,review,assessSources,detectPotentialContradictions,compareStoredEvidence,compareClaimContext,compareEvidencePair,canonicalSourceUrl,auditSourceLineage,auditClaimEvidence,auditClaimEvidenceAcrossRecords,assessFreshness,selfTest});
 })(typeof window!=="undefined"?window:globalThis);
