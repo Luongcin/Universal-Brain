@@ -73,8 +73,10 @@ function analyze(records){
  for(const k of knowledge){
   if(!text(k.evidence)||k.confidence==="unverified")add("missing-evidence",k,"Thiếu bằng chứng đã được rà soát. Tìm nguồn sơ cấp phù hợp, ghi rõ phạm vi và để người rà soát đối chiếu từng tuyên bố.",1);
   const prereqs=Array.isArray(k.prerequisites)?k.prerequisites:[];
-  const missing=prereqs.filter(p=>!knowledge.some(x=>norm(x.title)===norm(p)||norm(x.topic)===norm(p)||norm(x.concept)===norm(p)));
+  const matches=label=>knowledge.filter(x=>[x.title,x.topic,x.concept].some(value=>norm(value)===norm(label)));
+  const missing=prereqs.filter(p=>matches(p).length===0),ambiguous=prereqs.filter(p=>matches(p).length>1);
   if(missing.length)add("unresolved-prerequisite",k,"Chưa tìm thấy bản ghi cho tiền đề: "+missing.join("; ")+". Xác định ID hoặc tạo đề xuất học riêng; không tự giả định tiền đề đã tồn tại.",2);
+  if(ambiguous.length)add("ambiguous-prerequisite",k,"Tên tiền đề khớp nhiều bản ghi: "+ambiguous.join("; ")+". Cần người rà soát chọn ID đích chính xác; không tự nối cạnh.",2);
   if(!(questionsByKnowledge.get(k.id)||[]).length)add("missing-assessment",k,"Chưa có câu hỏi liên kết trực tiếp với khái niệm này. Soạn câu hỏi nhớ lại, giải thích và vận dụng; cần rà soát đáp án trước khi dùng.",3);
  }
  for(const attempt of attempts.filter(r=>r.type==="capability_assessment")){
@@ -86,13 +88,13 @@ function analyze(records){
  }
  const unique=new Map();for(const p of proposals)if(!unique.has(p.id))unique.set(p.id,p);
  const result=[...unique.values()].sort((a,b)=>a.priority-b.priority||a.title.localeCompare(b.title)).slice(0,120);
- const rank={"pending-capability-review":0,"capability-needs-practice":0,"unresolved-prerequisite":1,"missing-evidence":2,"missing-assessment":3};
+ const rank={"pending-capability-review":0,"capability-needs-practice":0,"unresolved-prerequisite":1,"ambiguous-prerequisite":1,"missing-evidence":2,"missing-assessment":3};
  const roadmap=result.map(p=>({...p,stage:rank[p.proposalKind]===0?"review-and-practice":rank[p.proposalKind]===1?"prerequisites":rank[p.proposalKind]===2?"evidence":"assessment",blockedBy:[]})).sort((a,b)=>rank[a.proposalKind]-rank[b.proposalKind]||a.title.localeCompare(b.title)).map((p,index)=>({...p,step:index+1}));
  const persisted=new Map(rows.filter(r=>r.type==="knowledge_gap").map(r=>[r.id,r]));
  const roadmapState=roadmap.map(task=>{const saved=persisted.get(task.id);return {...task,status:saved&&["accepted","in-progress","completed","dismissed"].includes(saved.status)?saved.status:"proposed",saved:!!saved,updatedAt:saved&&saved.updatedAt||null};});
  const nextTask=roadmapState.find(task=>task.status==="proposed"||task.status==="in-progress")||null;
  const path=learningPath(knowledge,questions,attempts);
- return {knowledgeCount:knowledge.length,questionCount:questions.length,linkedConcepts:questionsByKnowledge.size,proposals:result,roadmap:roadmapState,nextTask,learningPath:path.items,learningPathCounts:path.counts,learningPathWarning:path.warning,counts:{missingEvidence:result.filter(p=>p.proposalKind==="missing-evidence").length,unresolvedPrerequisites:result.filter(p=>p.proposalKind==="unresolved-prerequisite").length,missingAssessments:result.filter(p=>p.proposalKind==="missing-assessment").length,capabilityReviews:result.filter(p=>p.proposalKind==="pending-capability-review"||p.proposalKind==="capability-needs-practice").length},warning:"Đây là phát hiện cấu trúc và đề xuất học, không phải kiểm chứng sự thật. Nội dung, nguồn và đáp án phải được rà soát trước khi chấp nhận."};
+ return {knowledgeCount:knowledge.length,questionCount:questions.length,linkedConcepts:questionsByKnowledge.size,proposals:result,roadmap:roadmapState,nextTask,learningPath:path.items,learningPathCounts:path.counts,learningPathWarning:path.warning,counts:{missingEvidence:result.filter(p=>p.proposalKind==="missing-evidence").length,unresolvedPrerequisites:result.filter(p=>p.proposalKind==="unresolved-prerequisite").length,ambiguousPrerequisites:result.filter(p=>p.proposalKind==="ambiguous-prerequisite").length,missingAssessments:result.filter(p=>p.proposalKind==="missing-assessment").length,capabilityReviews:result.filter(p=>p.proposalKind==="pending-capability-review"||p.proposalKind==="capability-needs-practice").length},warning:"Đây là phát hiện cấu trúc và đề xuất học, không phải kiểm chứng sự thật. Nội dung, nguồn và đáp án phải được rà soát trước khi chấp nhận."};
 }
 function updateTaskStatus(task,decision,now){
  if(!task||task.type!=="knowledge_gap"||!["accepted","in-progress","completed","dismissed"].includes(decision))throw Error("Trạng thái đề xuất không hợp lệ.");
