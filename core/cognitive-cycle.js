@@ -40,6 +40,8 @@
   if(lessonImpacts.some(x=>x.signal==="negative-association"))nextActions.push("Rà soát bài học có tín hiệu phản hồi sau áp dụng kém hơn trước; chưa thể kết luận quan hệ nhân quả.");
   if(reasoning&&reasoning.contradicting.length)nextActions.push("So sánh từng bản ghi ủng hộ và phản bác theo điều kiện, thời điểm và phạm vi.");
   if(graph&&graph.auditSummary&&graph.auditSummary.unresolvedPrerequisites)nextActions.push("Rà soát tiền đề chưa khớp bản ghi kiến thức.");
+  if(graph&&graph.auditSummary&&graph.auditSummary.ambiguousPrerequisites)nextActions.push("Chọn ID đích cho các tiền đề có tên trùng; đồ thị đã chủ động không tạo cạnh mơ hồ.");
+  if(graph&&graph.auditSummary&&graph.auditSummary.ambiguousRelatedConcepts)nextActions.push("Rà soát các tên khái niệm liên quan bị trùng trước khi tạo cạnh liên kết.");
   if(graph&&graph.auditSummary&&graph.auditSummary.missingAssessment)nextActions.push("Tạo câu hỏi kiểm tra cho kiến thức chưa có bài luyện tập.");
   if(assessment&&assessment.needsReview)nextActions.push("Ưu tiên ôn lại câu hỏi có tự đánh giá cần ôn hoặc tín hiệu bao phủ thấp.");
   if(metacognition)for(const item of metacognition.strategies.slice(0,3))if(!nextActions.some(s=>s===item.action))nextActions.push(item.action);
