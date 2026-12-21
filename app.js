@@ -443,6 +443,17 @@ $("submitPracticeBtn").onclick=async()=>{
   await refresh();say("practiceStatus","Đã lưu. Lịch ôn gợi ý tiếp theo: "+new Date(record.nextReviewAt).toLocaleString("vi-VN")+". Tín hiệu từ khóa và tự đánh giá không chứng minh đã hiểu.");
  }catch(e){say("practiceStatus","Chưa lưu được: "+e.message);}finally{btn.disabled=false;}
 };
+$("saveCapabilityBtn").onclick=async()=>{
+ const btn=$("saveCapabilityBtn");if(!currentPracticeQuestion){say("capabilityStatus","Chưa có câu hỏi. Hãy nạp kiến thức nền tảng và chọn câu hỏi trước.");return;}
+ btn.disabled=true;
+ try{
+  const answer=$("practiceAnswer").value.trim();if(!answer)throw Error("Hãy nhập câu trả lời trước khi lưu đánh giá năng lực.");
+  const record=window.UniversalBrainAssessment.createCapabilityAttempt({id:uid(),question:currentPracticeQuestion,level:$("capabilityLevel").value,scenario:$("capabilityScenario").value,answer,expectedAnswer:currentPracticeQuestion.expectedAnswer});
+  await put(record);
+  const host=$("practiceQuestion");host.append(safeText("p","Đã lưu đánh giá cấp độ "+record.level+" · "+record.rubric.length+" tiêu chí chờ người đánh giá.","muted"));
+  await refresh();say("capabilityStatus","Đã lưu riêng đánh giá "+record.title+". Không tự chấm đúng/sai; rubric và câu trả lời được giữ để rà soát.");
+ }catch(e){say("capabilityStatus","Chưa lưu được: "+e.message);}finally{btn.disabled=false;}
+};
 $("buildKnowledgeGraphBtn").onclick=async()=>{
  const btn=$("buildKnowledgeGraphBtn"),host=$("knowledgeGraphResult");btn.disabled=true;host.replaceChildren();
  try{
