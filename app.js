@@ -831,7 +831,7 @@ async function refreshConversationList(){
  for(const thread of list.slice(0,60)){
   const button=document.createElement("button");button.type="button";button.className="history-item"+(thread.id===currentThread?" active":"");
   button.setAttribute("aria-current",thread.id===currentThread?"page":"false");
-  const title=safeText("span",thread.title.replace(/\\s+/g," ").trim().slice(0,68)||"Cuộc trò chuyện mới","history-title");
+  const title=safeText("span",thread.title.replace(/\s+/g," ").trim().slice(0,68)||"Cuộc trò chuyện mới","history-title");
   const meta=safeText("small",new Date(thread.updatedAt).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"})+" · "+thread.count+" tin nhắn","history-meta");
   button.append(title,meta);button.onclick=async()=>{currentThread=thread.id;localStorage.setItem("ub-current-thread",currentThread);setAppView("chat");await loadThread();await refreshConversationList();};
   host.append(button);
