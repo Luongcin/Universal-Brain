@@ -1076,3 +1076,31 @@ test("runtime status reports one local store and explicit module availability",(
  assert.equal(status.knowledgeGovernance.automaticTruthPromotion,false);
  assert.equal(status.missingModules.length,0);
 });
+
+
+test("runtime experience lifecycle traces feedback to reviewable lessons and monitoring",()=>{
+ const runtime=context.UniversalBrainRuntime,experience=context.UniversalBrainExperience;
+ const feedback=[
+  experience.createFeedback({id:"life-a",rating:"incorrect",prompt:"Explain source verification in the same way",answer:"A",errorCategory:"source-quality"}),
+  experience.createFeedback({id:"life-b",rating:"incorrect",prompt:"Please explain source verification in the same way",answer:"B",errorCategory:"source-quality"})
+ ];
+ const lifecycle=runtime.experienceLifecycle(feedback,{minFeedback:2});
+ assert.equal(lifecycle.available,true);
+ assert.equal(lifecycle.feedback.incorrect,2);
+ assert.equal(lifecycle.proposals.length,1);
+ assert.equal(lifecycle.proposals[0].proposal.lesson.approved,false);
+ assert.equal(lifecycle.governance.automaticLessonApproval,false);
+ assert.equal(lifecycle.governance.automaticWeightUpdate,false);
+ assert.equal(feedback[0].confidence,"unverified");
+});
+test("runtime human review wrapper preserves unverified truth status",()=>{
+ const runtime=context.UniversalBrainRuntime,experience=context.UniversalBrainExperience;
+ const a=experience.createFeedback({id:"review-life-a",rating:"incorrect",prompt:"A repeated issue",answer:"A"});
+ const b=experience.createFeedback({id:"review-life-b",rating:"incorrect",prompt:"A repeated issue",answer:"B"});
+ const cluster=experience.summarize([a,b]).lessonProposals[0];
+ const proposal=experience.createLessonProposal(cluster,100);
+ const reviewed=runtime.reviewExperienceLesson(proposal,"request-more-evidence","Need a concrete example.",200);
+ assert.equal(reviewed.lesson.approved,false);
+ assert.equal(reviewed.confidence,"unverified");
+ assert.equal(reviewed.lesson.review.decision,"request-more-evidence");
+});
