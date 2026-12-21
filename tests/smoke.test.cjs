@@ -550,7 +550,7 @@ test("freshness review uses only explicit validity and declared age policies",()
   {id:"expired",type:"knowledge",validUntil:now-1000,confidence:"unverified"},
   {id:"review-due",type:"knowledge",reviewAfter:now-1000,confidence:"unverified"},
   {id:"declared-age",type:"knowledge",updatedAt:now-10000,freshnessPolicy:{maxAgeMs:5000},confidence:"unverified"},
-  {id:"no-policy",type:"knowledge",updatedAt:now-999999999,confidence:"unverified}
+  {id:"no-policy",type:"knowledge",updatedAt:now-999999999,confidence:"unverified"}
  ];
  const result=e.assessFreshness(rows,{now});
  assert.equal(result.flagged,3);
