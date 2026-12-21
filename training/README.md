@@ -2,6 +2,12 @@
 
 This directory prepares a future training path. It does **not** create an independent foundation model automatically.
 
+## iPhone 12 as the first runtime body
+
+The iPhone 12 is treated as a **mobile runtime, memory and data-curation device**, not as a GPU training server. The browser adapter uses conservative processing budgets for mobile devices with six or fewer reported logical CPU cores, because Safari may hide RAM and other hardware details. The device panel reports the detected profile and storage estimate without collecting a device identifier.
+
+On iPhone, open the app in Safari and use **Share → Add to Home Screen** for the standalone PWA experience. Keep a current JSON backup outside browser storage: IndexedDB and persistent-storage permission reduce eviction risk but are not a substitute for backup. The app can curate and distill approved records locally; actual LoRA weight training still requires compatible model weights and a supported training accelerator. A mobile device profile does not imply that model training is available.
+
 ## 1. Export and curate
 
 Export a JSON backup from the app. A record is eligible only when all of these are explicit:
