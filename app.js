@@ -9,7 +9,14 @@ function openDB(){return new Promise((resolve,reject)=>{if(!("indexedDB" in wind
 function ready(){if(db)return Promise.resolve(db);if(!dbReady)dbReady=openDB().catch(e=>{dbReady=null;throw e;});return dbReady;}
 function transact(mode,action){return ready().then(database=>new Promise((resolve,reject)=>{let tx;try{tx=database.transaction(STORE,mode);const req=action(tx.objectStore(STORE));let result;req.onsuccess=()=>{result=req.result;};req.onerror=()=>reject(req.error||Error("Thao tác cơ sở dữ liệu thất bại."));tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error||Error("Không thể hoàn tất giao dịch lưu dữ liệu."));tx.onabort=()=>reject(tx.error||Error("Giao dịch đã bị hủy."));}catch(e){reject(e);}}));}
 async function all(){return transact("readonly",s=>s.getAll());}
-async function put(record){return transact("readwrite",s=>s.put(record));}
+async function put(record){
+ let next=record;
+ if(record&&record.type==="knowledge"&&window.UniversalBrainQualityGate){
+  const rows=await all(),admitted=window.UniversalBrainQualityGate.admit(record,rows);
+  next=admitted.record;
+ }
+ return transact("readwrite",s=>s.put(next));
+}
 async function putMany(records){
  const batch=Array.isArray(records)?records:[];
  if(!batch.length)return 0;
@@ -345,7 +352,7 @@ function showDraftAnalysis(result){
 }
 $("analyzeBtn").onclick=async()=>{try{if(!draftText()){say("learningResult","Nhập nội dung trước khi phân tích.");return;}showDraftAnalysis(analyzeDraft(await all()));}catch(e){say("learningResult","Không thể phân tích: "+e.message);}};
 
-$("saveBtn").onclick=async()=>{const button=$("saveBtn");const title=$("recordTitle").value.trim(),content=$("recordContent").value.trim();if(!content){say("saveStatus","Hãy nhập nội dung trước khi lưu.");return;}button.disabled=true;say("saveStatus","Đang lưu vào bộ nhớ…");try{const now=Date.now();const existing=await all();const draft=analyzeDraft(existing);const links=draft.ranked.filter(r=>r.match>=0.34).slice(0,5).map(r=>({id:r.id,relation:"related",score:Number(r.match.toFixed(3)),createdAt:now}));if(draft.conflicts.length)for(const r of draft.conflicts){const link=links.find(x=>x.id===r.id);if(link)link.relation="possible_conflict";else links.push({id:r.id,relation:"possible_conflict",score:Number(r.match.toFixed(3)),createdAt:now});}await put({id:uid(),type:$("recordType").value,title,content,evidence:$("recordEvidence").value.trim(),confidence:$("recordConfidence").value,source:"user",createdAt:now,updatedAt:now,schemaVersion:2,tags:[],links});await refresh();$("recordTitle").value=$("recordContent").value=$("recordEvidence").value="";say("saveStatus","Đã lưu thành công; đã liên kết "+links.length+" bản ghi liên quan (nếu có). Mọi liên kết mâu thuẫn chỉ là cảnh báo cần kiểm tra.");say("learningResult","Bản ghi đã được lưu. Phân tích lần nữa sau khi nhập trải nghiệm tiếp theo.");}catch(e){say("saveStatus","LƯU THẤT BẠI: "+(e&&e.message?e.message:String(e))+". Dữ liệu nhập vẫn được giữ; hãy sao chép nội dung trước khi tải lại.");}finally{button.disabled=false;}};
+$("saveBtn").onclick=async()=>{const button=$("saveBtn");const title=$("recordTitle").value.trim(),content=$("recordContent").value.trim();if(!content){say("saveStatus","Hãy nhập nội dung trước khi lưu.");return;}button.disabled=true;say("saveStatus","Đang lưu vào bộ nhớ…");try{const now=Date.now();const existing=await all();const draft=analyzeDraft(existing);const links=draft.ranked.filter(r=>r.match>=0.34).slice(0,5).map(r=>({id:r.id,relation:"related",score:Number(r.match.toFixed(3)),createdAt:now}));if(draft.conflicts.length)for(const r of draft.conflicts){const link=links.find(x=>x.id===r.id);if(link)link.relation="possible_conflict";else links.push({id:r.id,relation:"possible_conflict",score:Number(r.match.toFixed(3)),createdAt:now});}const type=$("recordType").value;const record={id:uid(),type,title,content,evidence:$("recordEvidence").value.trim(),confidence:type==="knowledge"?"unverified":$("recordConfidence").value,verificationState:"unverified",provenance:type==="knowledge"?{status:"user-submitted-not-content-verified",basis:"user-entry",reviewStatus:"unverified"}:undefined,qualityStatus:type==="knowledge"?"needs-review":undefined,source:"user",createdAt:now,updatedAt:now,schemaVersion:2,tags:[],links};await put(record);await refresh();$("recordTitle").value=$("recordContent").value=$("recordEvidence").value="";say("saveStatus","Đã lưu thành công; đã liên kết "+links.length+" bản ghi liên quan (nếu có). Mọi liên kết mâu thuẫn chỉ là cảnh báo cần kiểm tra.");say("learningResult","Bản ghi đã được lưu. Phân tích lần nữa sau khi nhập trải nghiệm tiếp theo.");}catch(e){say("saveStatus","LƯU THẤT BẠI: "+(e&&e.message?e.message:String(e))+". Dữ liệu nhập vẫn được giữ; hãy sao chép nội dung trước khi tải lại.");}finally{button.disabled=false;}};
 $("thinkBtn").onclick=async()=>{
  const q=$("query").value.trim();if(!q){say("thinkResult","Nhập một vấn đề hoặc tình huống trước.");return;}
  try{
@@ -511,11 +518,12 @@ async function importKnowledgePackage(){
  const pkg=await response.json(),before=await all(),result=window.UniversalBrainDistillation.distill(pkg,before,Date.now());
  for(const record of result.added)await put(record);
  const existingById=new Map(before.map(r=>[r.id,r]));let sourceMetadataPatched=0;
+ // Never overwrite an existing record with seed provenance. Add a separate, reviewable candidate.
  for(const fresh of result.records.filter(r=>r.type==="knowledge"&&r.sourceRefs&&r.sourceRefs.length)){
   const old=existingById.get(fresh.id);
   if(old&&(!Array.isArray(old.sourceRefs)||!old.sourceRefs.length)){
-   await put({...old,sourceRefs:fresh.sourceRefs,sourceUrl:fresh.sourceUrl,provenance:fresh.provenance,evidence:(old.evidence?old.evidence+"\\n":"")+fresh.evidence,updatedAt:Date.now()});
-   sourceMetadataPatched++;
+   const candidate={...fresh,id:fresh.id+"-source-candidate",title:"Bổ sung nguồn cần rà soát: "+fresh.title,derivedFromId:old.id,qualityStatus:"needs-review",confidence:"unverified",verificationState:"unverified",createdAt:Date.now(),updatedAt:Date.now(),tags:[...(fresh.tags||[]),"source-metadata-candidate"]};
+   if(!existingById.has(candidate.id)){await put(candidate);sourceMetadataPatched++;}
   }
  }
  await refresh();
