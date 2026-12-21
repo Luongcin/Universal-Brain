@@ -765,3 +765,33 @@ test("retrieval and reflection distinguish stored confidence from verified knowl
  assert.equal(result.reflection.verifiedCoverage,0);assert.ok(result.reflection.gaps.some(x=>x.includes("cổng kiểm định")));
  assert.equal(result.epistemicSummary.unverifiedKnowledge,1);
 });
+
+
+test("evidence pair comparison preserves uncertainty and detects contextual differences",()=>{
+ const e=context.UniversalBrainEvidence;
+ const a={id:"pair-a",type:"knowledge",title:"Alpha beta gamma",sourceUrl:"https://one.example/a",scope:"in vitro",confidence:"unverified"};
+ const b={id:"pair-b",type:"knowledge",title:"Alpha beta gamma",sourceUrl:"https://two.example/b",scope:"in vivo",confidence:"unverified"};
+ const result=e.compareEvidencePair(a,b);
+ assert.equal(result.disposition,"contextual-difference-candidate");
+ assert.deepEqual(Array.from(result.contextDimensionsDiffer),["scope"]);
+ assert.equal(result.sourceIndependence,"not-established");
+ assert.equal(result.verdict,"undetermined");
+ assert.equal(a.confidence,"unverified");
+ assert.equal(b.confidence,"unverified");
+});
+test("same-domain sources are not counted as independent corroboration",()=>{
+ const e=context.UniversalBrainEvidence;
+ const rows=[{id:"same-a",type:"knowledge",sourceUrl:"https://publisher.example/a",links:[{id:"same-b",relation:"supports"}]},{id:"same-b",type:"knowledge",sourceUrl:"https://publisher.example/b"}];
+ const result=e.assessSources(rows[0],rows);
+ assert.equal(result.independentSourceCandidates,1);
+ assert.equal(result.status,"insufficient-independent-source-metadata");
+});
+test("freshness policy flags explicit expiry but never changes truth labels",()=>{
+ const e=context.UniversalBrainEvidence,now=2000000000000;
+ const rows=[{id:"expired",type:"knowledge",validUntil:now-1000,confidence:"verified"},{id:"no-policy",type:"knowledge",updatedAt:1,confidence:"unverified"}];
+ const result=e.assessFreshness(rows,{now});
+ assert.equal(result.flagged,1);
+ assert.equal(result.items[0].recordId,"expired");
+ assert.equal(rows[0].confidence,"verified");
+ assert.equal(rows[1].confidence,"unverified");
+});
