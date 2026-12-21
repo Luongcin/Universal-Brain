@@ -1043,6 +1043,11 @@ test("malformed knowledge is rejected before writes across all persistence entry
  assert.match(app,/async function upsertMany\(records\)[\s\S]*admitKnowledge\(record,context\)/);
 });
 
+test("knowledge graph source contains no escaped statement separators",()=>{
+ const source=read("core/knowledge-graph.js");
+ assert.doesNotMatch(source,/\\\\n  const ambiguous/);
+ assert.doesNotMatch(source,/\\\\n  const ambiguousRelated/);
+});
 test("one runtime orchestrates the cognitive modules without mutating memory",()=>{
  const runtime=context.UniversalBrainRuntime;
  assert.ok(runtime);
