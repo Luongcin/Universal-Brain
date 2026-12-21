@@ -845,3 +845,30 @@ test("cognitive cycle surfaces claim evidence and source lineage audits",()=>{
  assert.ok(result.sourceLineage);
  assert.ok(result.nextActions.some(x=>x.includes("thiếu liên kết bằng chứng")));
 });
+
+test("claim evidence review labels validate human metadata without semantic verification",()=>{
+ const e=context.UniversalBrainEvidence;
+ const record={id:"review-label-record",type:"knowledge",confidence:"unverified",sourceRefs:[{id:"src-a",url:"https://example.org/a"},{id:"src-b",url:"https://example.org/b"}],claims:[
+  {id:"claim-direct",text:"A claim",evidenceRefs:["src-a"],evidenceReviews:[{sourceRefId:"src-a",relation:"direct-support",reviewer:"Reviewer A",note:"Compared exact wording and scope.",reviewedAt:"2026-12-21T10:00:00Z"}]},
+  {id:"claim-topic",text:"Another claim",evidenceReviews:[{sourceRefId:"src-b",relation:"topical-mention"}]},
+  {id:"claim-derived",text:"Derived claim",evidenceReviews:[{sourceRefId:"missing",relation:"derived-citation",reviewer:"Reviewer B",note:"Citation chain requires review.",reviewedAt:123}]}
+ ]};
+ const report=e.auditClaimEvidenceReviews(record);
+ assert.equal(report.totalReviews,3);
+ assert.equal(report.completeReviews,1);
+ assert.equal(report.incompleteReviews,2);
+ assert.equal(report.relationCounts["direct-support"],1);
+ assert.ok(report.claims[1].reviews[0].issues.includes("missing-reviewer"));
+ assert.ok(report.claims[2].reviews[0].issues.includes("unknown-source-ref-id"));
+ assert.equal(record.confidence,"unverified");
+ assert.match(report.warning,/không tự phân loại ngữ nghĩa/);
+});
+test("evidence audit and cognitive cycle expose human claim-review coverage",()=>{
+ const e=context.UniversalBrainEvidence,cycle=context.UniversalBrainCycle;
+ const row={id:"review-cycle",type:"knowledge",title:"Claim alpha beta",content:"Claim alpha beta",sourceRefs:[{id:"s1",url:"https://example.org"}],claims:[{id:"c1",text:"Claim alpha beta",evidenceReviews:[{sourceRefId:"s1",relation:"insufficient",reviewer:"R",note:"Not enough evidence.",reviewedAt:100}]}],confidence:"unverified"};
+ const audit=e.audit([row]);
+ assert.equal(audit.claimEvidenceReviews.completeReviews,1);
+ const result=cycle.run("Claim alpha beta",[row],{now:100});
+ assert.equal(result.claimEvidenceReviews.completeReviews,1);
+ assert.equal(row.confidence,"unverified");
+});
