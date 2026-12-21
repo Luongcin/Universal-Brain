@@ -32,6 +32,8 @@ function build(rows,options){
  for(const k of knowledge){
   const missing=(Array.isArray(k.prerequisites)?k.prerequisites:[]).filter(pre=>!byTitle.has(norm(pre)));\n  const ambiguous=(Array.isArray(k.prerequisites)?k.prerequisites:[]).filter(pre=>(byTitle.get(norm(pre))?.size||0)>1);\n  const ambiguousRelated=(Array.isArray(k.relatedConcepts)?k.relatedConcepts:[]).filter(name=>(byTitle.get(norm(name))?.size||0)>1);
   if(missing.length)audits.push({kind:"unresolved-prerequisite",recordId:k.id,title:k.title,detail:"Chưa tìm thấy tiền đề: "+missing.join(", ")});
+  if(ambiguous.length)audits.push({kind:"ambiguous-prerequisite",recordId:k.id,title:k.title,detail:"Tên tiền đề khớp nhiều bản ghi: "+ambiguous.join(", ")+". Cần chọn ID đích."});
+  if(ambiguousRelated.length)audits.push({kind:"ambiguous-related-concept",recordId:k.id,title:k.title,detail:"Tên khái niệm liên quan khớp nhiều bản ghi: "+ambiguousRelated.join(", ")+". Không tự tạo cạnh."});
   const self=(Array.isArray(k.prerequisites)?k.prerequisites:[]).some(pre=>uniqueTarget(pre)?.id===k.id);
   if(self)audits.push({kind:"self-prerequisite",recordId:k.id,title:k.title,detail:"Khái niệm đang tự khai báo là tiền đề của chính nó; cần rà soát dữ liệu."});
   if(!String(k.evidence||k.source||"").trim())audits.push({kind:"missing-provenance",recordId:k.id,title:k.title,detail:"Thiếu nguồn hoặc xuất xứ có thể truy nguyên."});
