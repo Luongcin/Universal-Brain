@@ -700,7 +700,8 @@ async function refreshStorageHealth(){
  const host=$("storageHealth"),device=$("deviceProfile"),platform=window.UniversalBrainPlatform;
  if(!platform){if(host)host.textContent="Không tải được bộ điều hợp thiết bị; hãy sao lưu JSON định kỳ.";return;}
  const profile=platform.profile(window),health=await platform.storageHealth(window);
- if(device)device.textContent="Chế độ xử lý: "+profile.tier+" · CPU trình duyệt báo cáo: "+profile.logicalCores+" lõi · Ngân sách truy xuất: "+profile.limits.maxCandidates+" bản ghi · Đồ thị: "+profile.limits.maxGraphNodes+" nút · Củng cố: "+profile.limits.maxConsolidationDocuments+" mục · Đồng bộ nhiều thiết bị: mở mục Kết nối AI để xem trạng thái backend và chạy đồng bộ. "+profile.warning;
+ const runtime=window.UniversalBrainRuntime?window.UniversalBrainRuntime.status(await all()):null;
+ if(device)device.textContent="Bộ điều phối: "+(runtime?(runtime.modules.length-runtime.missingModules.length)+"/"+runtime.modules.length+" mô-đun đã nạp":"chưa khả dụng")+" · Chế độ xử lý: "+profile.tier+" · CPU trình duyệt báo cáo: "+profile.logicalCores+" lõi · Ngân sách truy xuất: "+profile.limits.maxCandidates+" bản ghi · Đồ thị: "+profile.limits.maxGraphNodes+" nút · Củng cố: "+profile.limits.maxConsolidationDocuments+" mục · Đồng bộ nhiều thiết bị: mở mục Kết nối AI để xem trạng thái backend và chạy đồng bộ. "+profile.warning;
  if(!host)return;
  if(!health.supported){host.textContent=health.warning;return;}
  const mb=n=>Number.isFinite(n)?(n/1024/1024).toFixed(1)+" MB":"không rõ";
