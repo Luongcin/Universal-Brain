@@ -904,3 +904,45 @@ test("evidence audit reports shared declared ancestry without claiming independe
  assert.equal(report.sourceLineage.sharedRoots.length,1);
  assert.match(report.sourceLineage.warning,/không chứng minh/);
 });
+
+test("source quality profile separates documented metadata from credibility and claim truth",()=>{
+ const e=context.UniversalBrainEvidence;
+ const source={id:"quality-src",url:"https://journal.example/paper",qualityAssessment:{
+  documentType:"peer-reviewed research article",
+  authorIdentity:"Named authors listed",
+  authorExpertise:"Affiliations recorded",
+  methodology:"Methods section available",
+  publicationDate:"2025-05-01",
+  reproducibility:"Dataset and protocol linked",
+  conflictsOfInterest:"No conflict statement located",
+  editorialProcess:"Journal peer review",
+  reviewer:"Reviewer Q",reviewedAt:"2026-12-21T11:00:00Z",reviewNote:"Metadata checked against article page.",
+  conflictsOfInterestStatus:"concern"
+ }};
+ const report=e.assessSourceQuality(source);
+ assert.equal(report.documented,8);
+ assert.equal(report.concerns,1);
+ assert.equal(report.unknown,0);
+ assert.equal(report.profileStatus,"contains-documented-concerns");
+ assert.equal(report.review.complete,true);
+ assert.equal(report.credibilityVerdict,"not-assessed");
+ assert.equal(report.claimTruthVerdict,"not-assessed");
+});
+test("source quality audit keeps missing metadata distinct from source weakness",()=>{
+ const e=context.UniversalBrainEvidence;
+ const rows=[{id:"r1",type:"knowledge",sourceRefs:[{id:"known",url:"https://a.example",qualityAssessment:{documentType:"report"}},{id:"unknown",url:"https://b.example"}]}];
+ const report=e.audit(rows).sourceQuality;
+ assert.equal(report.total,2);
+ assert.equal(report.incomplete,2);
+ assert.equal(report.withConcerns,0);
+ assert.equal(report.items[1].unknown,8);
+ assert.match(report.warning,/Thiếu thông tin không đồng nghĩa nguồn kém/);
+});
+test("cognitive cycle exposes source quality metadata coverage without changing confidence",()=>{
+ const e=context.UniversalBrainEvidence,cycle=context.UniversalBrainCycle;
+ const row={id:"quality-cycle",type:"knowledge",title:"Source quality test",content:"A claim",confidence:"unverified",sourceRefs:[{id:"s1",url:"https://source.example",qualityAssessment:{documentType:"technical report"}}]};
+ const result=cycle.run("Source quality test",[row],{now:100});
+ assert.ok(result.sourceQuality);
+ assert.equal(result.sourceQuality.total,1);
+ assert.equal(row.confidence,"unverified");
+});
