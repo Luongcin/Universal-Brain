@@ -255,23 +255,23 @@ function refreshExperiencePanel(rows){
  }
  if(!saved.length&&!summary.lessonProposals.length)host.append(safeText("p","Chưa đủ phản hồi tương tự để đề xuất bài học. Cần ít nhất hai lượt và tín hiệu chưa đúng nhiều hơn hữu ích.","hint"));
 }
-async function verifyKnowledgeSources(record){
- if(!record||record.type!=="knowledge"||!Array.isArray(record.sourceRefs)||!record.sourceRefs.length)throw Error("Bản ghi này chưa có liên kết tham khảo.");
- const allHttps=record.sourceRefs.every(source=>typeof source.url==="string"&&/^https:\/\//i.test(source.url));
- if(!allHttps)throw Error("Có nguồn không dùng HTTPS; chưa thể xác nhận.");
+async function reviewKnowledgeRecord(record,decision,rows){
+ if(!record||record.type!=="knowledge")throw Error("Chỉ rà soát bản ghi kiến thức.");
  const reviewer=prompt("Người rà soát (tên hoặc mã định danh):","Chủ dự án");
  if(!reviewer||!reviewer.trim())return;
- const scope=prompt("Phạm vi đã đối chiếu (ghi rõ nội dung nào được nguồn hỗ trợ):","");
- if(!scope||!scope.trim())return;
- const note=prompt("Ghi chú bằng chứng: đã mở và kiểm tra từng nguồn nào, giới hạn còn lại?","");
+ const note=prompt("Ghi chú: đã đối chiếu điều gì, nguồn nào hỗ trợ nội dung và giới hạn còn lại?","");
  if(!note||!note.trim())return;
- if(!confirm("Chỉ xác nhận sau khi bạn đã tự mở và đối chiếu TẤT CẢ liên kết với nội dung của mục này. Ghi nhận thẩm định?"))return;
- const reviewedAt=new Date().toISOString(),sourceRefs=record.sourceRefs.map(source=>({...source,reviewStatus:"content-verified",verifiedAt:reviewedAt,reviewer:reviewer.trim()}));
- const updated={...record,sourceRefs,confidence:"verified",verificationState:"verified",verifiedAt:reviewedAt,updatedAt:Date.now(),
-  humanVerification:{decision:"approve",reviewer:reviewer.trim(),reviewedAt,scope:scope.trim(),note:note.trim(),sourceUrls:sourceRefs.map(source=>source.url)}};
+ const labels={approve:"Đánh dấu đã rà soát (chưa đủ điều kiện huấn luyện)",verify:"Xác minh nội dung (chỉ chọn sau khi đã đối chiếu nguồn)", "needs-evidence":"Yêu cầu bổ sung bằng chứng",reject:"Từ chối bản ghi"};
+ if(!confirm(labels[decision]+"? Hệ thống chỉ lưu khai báo của người rà soát, không tự xác minh sự thật."))return;
+ const gate=window.UniversalBrainQualityGate;
+ if(!gate)throw Error("Cổng kiểm định chưa tải.");
+ const updated=gate.recordReview(record,decision,reviewer.trim(),note.trim(),Date.now());
+ const audit=gate.assess(updated,rows);
+ if(decision==="verify"&&!audit.verified)throw Error("Chưa thể xác minh: "+audit.issues.map(x=>x.detail).join(" "));
  await put(updated);await refresh();
- say("status","Đã ghi nhận thẩm định do con người khai báo. Hệ thống không tự xác minh sự thật; hãy chỉ dùng nhãn này khi nguồn thực sự hỗ trợ đúng phạm vi ghi nhận.");
+ say("status",decision==="verify"?"Đã lưu xác nhận do con người khai báo. Đây không phải xác minh độc lập của hệ thống.": "Đã lưu quyết định rà soát; bản ghi gốc được giữ nguyên trong lịch sử.");
 }
+
 function render(rows){
  const q=$("searchInput").value.trim(),type=$("filterType").value,host=$("records");
  const visible=rows.filter(r=>(type==="all"||r.type===type)&&(!q||similarity(q,[r.title,r.content,r.evidence,r.source].join(" "))>0));
@@ -282,20 +282,38 @@ function render(rows){
   head.append(safeText("strong",r.title||"(Không có tiêu đề)"),safeText("span",labels[r.type]||r.type,"tag"));
   card.append(head,safeText("p",r.content||""));
   if(r.evidence)card.append(safeText("p","Bằng chứng/nguồn: "+r.evidence,"muted"));
-  if(Array.isArray(r.sourceRefs)&&r.sourceRefs.length){
-   const sourceBox=document.createElement("div");sourceBox.append(safeText("strong","Nguồn tham khảo"));
-   for(const source of r.sourceRefs){
-    if(typeof source.url==="string"&&/^https:\/\//i.test(source.url)){
-     const link=safeText("a",source.title||source.url,"muted");link.href=source.url;link.target="_blank";link.rel="noopener noreferrer";sourceBox.append(link);
-    }else sourceBox.append(safeText("span","Nguồn có URL không an toàn đã bị chặn.","muted"));
-    sourceBox.append(safeText("small",source.reviewStatus==="content-verified"?" · Đã được người dùng ghi nhận đã đối chiếu":" · Chỉ là liên kết tham khảo, chưa đối chiếu","muted"));
+  if(r.type==="knowledge"){
+   const gate=window.UniversalBrainQualityGate,assessment=gate?gate.assess(r,rows):null;
+   const reviewBox=document.createElement("section");reviewBox.className="quality-review";
+   reviewBox.append(safeText("strong","Kiểm định chất lượng: "+(assessment?assessment.proposedStatus:"chưa sẵn sàng")));
+   if(assessment){
+    const reasons=document.createElement("ul");
+    const items=assessment.issues.map(x=>x.detail);
+    assessment.checks.filter(x=>!x.passed).forEach(x=>items.push("Thiếu điều kiện: "+x.name));
+    if(assessment.conflict)items.push("Có tín hiệu mâu thuẫn — cần đối chiếu thủ công.");
+    if(!items.length)items.push("Đã đủ metadata cơ bản; chưa có xác minh sự thật tự động.");
+    for(const item of [...new Set(items)])reasons.append(safeText("li",item));
+    reviewBox.append(reasons,safeText("small",assessment.trainingEligible?"Đủ điều kiện huấn luyện theo khai báo rà soát của con người.":"Chưa đủ điều kiện huấn luyện. "+assessment.warning,"muted"));
    }
-   card.append(sourceBox);
-   if(r.confidence!=="verified"||r.verificationState!=="verified"){
-    const review=safeText("button","Rà soát và xác nhận nguồn","secondary");review.type="button";
-    review.onclick=async()=>{review.disabled=true;try{await verifyKnowledgeSources(r);}catch(e){say("status","Không ghi nhận được rà soát: "+e.message);}finally{review.disabled=false;}};
-    card.append(review);
-   }else card.append(safeText("p","Người rà soát: "+(r.humanVerification&&r.humanVerification.reviewer||"không rõ")+" · Phạm vi: "+(r.humanVerification&&r.humanVerification.scope||"không ghi rõ"),"muted"));
+   if(Array.isArray(r.sourceRefs)&&r.sourceRefs.length){
+    const sourceBox=document.createElement("div");sourceBox.append(safeText("strong","Nguồn tham khảo"));
+    for(const source of r.sourceRefs){
+     if(source&&typeof source.url==="string"&&/^https:\/\//i.test(source.url)){
+      const link=safeText("a",source.title||source.url,"muted");link.href=source.url;link.target="_blank";link.rel="noopener noreferrer";sourceBox.append(link);
+     }else sourceBox.append(safeText("span","Nguồn thiếu URL HTTPS hợp lệ — không được dùng làm căn cứ xác minh.","muted"));
+     sourceBox.append(safeText("small",source&&source.reviewStatus==="content-verified"?" · Người rà soát đã khai báo đối chiếu":" · Chưa đối chiếu","muted"));
+    }
+    reviewBox.append(sourceBox);
+   }
+   if(r.qualityReview)reviewBox.append(safeText("small","Lần rà soát gần nhất: "+r.qualityReview.decision+" · "+r.qualityReview.reviewer+" · "+new Date(r.qualityReview.reviewedAt||Date.now()).toLocaleString("vi-VN"),"muted"));
+   const actions=document.createElement("div");actions.className="actions";
+   for(const [decision,label] of [["approve","Đã rà soát"],["verify","Xác minh nội dung"],["needs-evidence","Cần thêm bằng chứng"],["reject","Từ chối"]]){
+    const button=safeText("button",label,"secondary");button.type="button";
+    if(decision==="verify"&&assessment&&(!assessment.checks.every(x=>x.passed)||assessment.conflict))button.disabled=true;
+    button.onclick=async()=>{button.disabled=true;try{await reviewKnowledgeRecord(r,decision,rows);}catch(e){say("status","Không lưu được rà soát: "+e.message);}finally{button.disabled=false;}};
+    actions.append(button);
+   }
+   reviewBox.append(actions);card.append(reviewBox);
   }
   card.append(safeText("small",(confidence[r.confidence]||confidence.unverified)+" · "+new Date(r.createdAt||Date.now()).toLocaleString("vi-VN"),"muted"));
   const del=safeText("button","Xóa bản ghi","delete");del.onclick=async()=>{if(confirm("Xóa bản ghi này?")){try{await remove(r.id);await refresh();}catch(e){say("status","Không thể xóa: "+e.message);}}};
