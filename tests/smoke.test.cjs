@@ -1125,3 +1125,10 @@ test("runtime refuses lesson approval below the feedback evidence threshold",()=
  const proposal=experience.createLessonProposal(experience.summarize([a,b]).lessonProposals[0],100);
  assert.throws(()=>runtime.reviewExperienceLesson(proposal,"approve","Reviewed", [a,b],{now:200}),/Chưa đủ bằng chứng phản hồi/);
 });
+
+
+test("evidence engine source has no escaped newline statement separator",()=>{
+ const source=read("core/evidence-engine.js");
+ assert.equal(source.includes("\\n\\nfunction auditClaimEvidenceConsensus"),false);
+ assert.match(source,/function auditClaimEvidenceConsensus\(/);
+});
