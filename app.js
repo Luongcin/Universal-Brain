@@ -815,6 +815,28 @@ function addChatBubble(role,content,stamp,messageId,feedbackContext){
  const body=document.createElement("div");body.className="message-body";const who=document.createElement("div");who.className="message-who";who.textContent=role==="user"?"Bạn":"Universal Brain";
  const txt=document.createElement("div");txt.className="message-text";txt.textContent=content;body.append(who,txt);if(stamp)body.append(safeText("small",new Date(stamp).toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"}),"message-time"));if(role==="assistant"&&messageId&&feedbackContext){const actions=document.createElement("div");actions.className="experience-feedback";for(const item of [{rating:"helpful",label:"Hữu ích"},{rating:"incorrect",label:"Chưa đúng"}]){const b=safeText("button",item.label,"secondary");b.type="button";b.onclick=async()=>{b.disabled=true;try{const rec=window.UniversalBrainExperience.createFeedback({id:uid(),rating:item.rating,prompt:feedbackContext.prompt,answer:content,conversationId:messageId,contextLessonIds:feedbackContext.contextLessonIds||feedbackContext.appliedLessonIds||[]});await put(rec);b.textContent="Đã ghi nhận";await refresh();say("status","Đã lưu phản hồi vào bộ nhớ trải nghiệm. Bài học chỉ được đề xuất khi có đủ tín hiệu.");}catch(e){b.disabled=false;say("status","Không lưu được phản hồi: "+e.message);}};actions.append(b);}body.append(actions);}wrap.append(avatar,body);host.append(wrap);host.scrollTop=host.scrollHeight;
 }
+async function refreshConversationList(){
+ const host=$("conversationList");if(!host)return;
+ const query=($("historySearch")?.value||"").trim().toLocaleLowerCase("vi");
+ const rows=(await all()).filter(r=>r.type==="conversation"&&r.threadId&&r.role==="user");
+ const threads=new Map();
+ for(const row of rows){
+  const old=threads.get(row.threadId);
+  if(!old||row.createdAt>old.updatedAt)threads.set(row.threadId,{id:row.threadId,title:row.content||"Cuộc trò chuyện mới",updatedAt:row.createdAt||0,count:(old?.count||0)+1});
+  else old.count++;
+ }
+ const list=[...threads.values()].sort((a,b)=>b.updatedAt-a.updatedAt).filter(t=>t.title.toLocaleLowerCase("vi").includes(query));
+ host.replaceChildren();
+ if(!list.length){host.append(safeText("p",query?"Không tìm thấy cuộc trò chuyện phù hợp.":"Chưa có cuộc trò chuyện.","history-empty"));return;}
+ for(const thread of list.slice(0,60)){
+  const button=document.createElement("button");button.type="button";button.className="history-item"+(thread.id===currentThread?" active":"");
+  button.setAttribute("aria-current",thread.id===currentThread?"page":"false");
+  const title=safeText("span",thread.title.replace(/\\s+/g," ").trim().slice(0,68)||"Cuộc trò chuyện mới","history-title");
+  const meta=safeText("small",new Date(thread.updatedAt).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"})+" · "+thread.count+" tin nhắn","history-meta");
+  button.append(title,meta);button.onclick=async()=>{currentThread=thread.id;localStorage.setItem("ub-current-thread",currentThread);setAppView("chat");await loadThread();await refreshConversationList();};
+  host.append(button);
+ }
+}
 async function loadThread(){
  const rows=(await all()).filter(r=>r.type==="conversation"&&r.threadId===currentThread).sort((a,b)=>a.createdAt-b.createdAt);
  $("chatMessages").replaceChildren();$("welcome").hidden=rows.length>0;
@@ -861,13 +883,15 @@ async function sendChat(){
   const contextRecords=integrated?integrated.cycle.cognition.retrieved:(window.UniversalBrainRetrieval?window.UniversalBrainRetrieval.retrieve(query,rows,{limit:12}):[]);
   const contextLessonIds=contextRecords.filter(r=>r.type==="skill"&&r.source==="experience-pattern-proposal"&&r.lesson&&r.lesson.approved===true).map(r=>r.id);
   const assistantId=uid();await put({id:assistantId,type:"conversation",role:"assistant",threadId:currentThread,title:"Phản hồi Universal Brain",content:reply,confidence:"unverified",source,contextLessonIds,appliedLessonIds:contextLessonIds,links:contextLessonIds.map(id=>({id,relation:"included_in_context",createdAt:when}))});
-  addChatBubble("assistant",reply,when,assistantId,{prompt:query,contextLessonIds});
+  addChatBubble("assistant",reply,when,assistantId,{prompt:query,contextLessonIds});await refreshConversationList();
  }catch(e){addChatBubble("assistant","Không thể truy cập bộ nhớ: "+e.message,Date.now());}
  finally{btn.disabled=false;input.focus();}
 }
 $("sendChatBtn").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat();}});
-$("newChatBtn").onclick=$("topNewChat").onclick=()=>{setAppView("chat");currentThread=uid();localStorage.setItem("ub-current-thread",currentThread);$("chatMessages").replaceChildren();$("welcome").hidden=false;$("chatInput").focus();};
+$("newChatBtn").onclick=$("topNewChat").onclick=()=>{setAppView("chat");currentThread=uid();localStorage.setItem("ub-current-thread",currentThread);$("chatMessages").replaceChildren();$("welcome").hidden=false;refreshConversationList();$("chatInput").focus();};
+$("historySearch").addEventListener("input",refreshConversationList);
+$("historyRefresh").onclick=refreshConversationList;
 document.querySelectorAll(".suggestion").forEach(b=>b.onclick=()=>{$("chatInput").value=b.dataset.prompt;sendChat();});
 function setAppView(view){
  const valid=["chat","memory","settings"];if(!valid.includes(view))view="chat";
@@ -894,4 +918,4 @@ $("chatNav").onclick=()=>setAppView("chat");
 document.addEventListener("keydown",event=>{if(event.key==="Escape"){$("sidebar").classList.remove("sidebar-open");$("menuBtn").setAttribute("aria-expanded","false");}});
 document.addEventListener("click",event=>{if(window.matchMedia("(max-width: 700px)").matches&&$("sidebar").classList.contains("sidebar-open")&&!$("sidebar").contains(event.target)&&!$("menuBtn").contains(event.target)){$("sidebar").classList.remove("sidebar-open");$("menuBtn").setAttribute("aria-expanded","false");}});
 setAppView("chat");
-(async()=>{try{await ready();await loadThread();}catch(e){addChatBubble("assistant","Chưa thể mở bộ nhớ: "+e.message,Date.now());}})();
+(async()=>{try{await ready();await loadThread();await refreshConversationList();}catch(e){addChatBubble("assistant","Chưa thể mở bộ nhớ: "+e.message,Date.now());}})();
