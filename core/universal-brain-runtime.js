@@ -1,4 +1,4 @@
-/* Universal Brain — Unified Runtime Orchestrator v1.0.0
+/* Universal Brain — Unified Runtime Orchestrator v1.1.0
  * One orchestration boundary for the existing local-first cognitive modules.
  * No module here independently stores data or silently promotes knowledge.
  */
@@ -69,9 +69,13 @@
   const approved=lessons.filter(x=>x.approved).length,flagged=lessons.filter(x=>x.monitoring.needsReview).length;
   return {available:true,summary,feedback:{total:summary.total,helpful:summary.helpful,incorrect:summary.incorrect},proposals,savedLessons:lessons,metrics:{savedLessons:lessons.length,approvedLessons:approved,lessonsFlaggedForReview:flagged,readyForHumanReview:proposals.filter(x=>x.review.eligibleForHumanReview).length},learning:opts.includeDiagnostics===true?learning(rows):null,consolidation:opts.includeDiagnostics===true?consolidation(rows,opts):null,governance:{feedbackIsNotTruth:true,automaticLessonApproval:false,automaticKnowledgePromotion:false,automaticWeightUpdate:false},nextActions:[...(proposals.length?["Rà soát các đề xuất bài học từ phản hồi lặp lại."]:[]),...(flagged?["Tạm ngưng và rà soát bài học có tín hiệu phản hồi xấu."]:[]),...(summary.total?[]:["Thu thập phản hồi có ngữ cảnh sau mỗi câu trả lời."])],warning:summary.warning};
  }
- function reviewExperienceLesson(proposal,decision,note,now){
+ function reviewExperienceLesson(proposal,decision,note,records,options){
   if(!root.UniversalBrainExperience)throw Error("Experience Loop chưa tải.");
-  return root.UniversalBrainExperience.reviewLessonProposal(proposal,decision,note,now);
+  if(decision==="approve"){
+   const audit=root.UniversalBrainExperience.evaluateLessonProposal(proposal,Array.isArray(records)?records:[],options||{});
+   if(!audit.eligibleForHumanReview)throw Error("Chưa đủ bằng chứng phản hồi để duyệt hướng dẫn: "+audit.issues.map(x=>x.code).join(", "));
+  }
+  return root.UniversalBrainExperience.reviewLessonProposal(proposal,decision,note,Number(options&&options.now)||Date.now());
  }
  function consolidation(records,options){return root.UniversalBrainConsolidation?root.UniversalBrainConsolidation.propose(Array.isArray(records)?records:[],options):null;}
  function distill(pkg,existing,now){
