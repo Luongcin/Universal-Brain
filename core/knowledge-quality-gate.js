@@ -40,6 +40,19 @@ function assess(record,records,options){
  if(status==="rejected")proposed="rejected";
  return {recordId:r.id||null,currentStatus:allowed.includes(status)?status:"draft",proposedStatus:proposed,issues,checks,conflict,reviewed,verified,trainingEligible,sourceReferenceCount:refs.length,validHttpsReferenceCount:validRefs.length,sourceExcerptPresent:hasExcerpt,warning:"Cổng chỉ kiểm tra cấu trúc, provenance và tín hiệu rủi ro. Không tải nguồn, không xác minh sự thật, không chứng minh nguồn độc lập; chỉ người rà soát mới được xác nhận nội dung."};
 }
+function admit(record,records){
+ if(!record||typeof record!=="object"||record.type!=="knowledge")return {record,assessment:null};
+ const copy=JSON.parse(JSON.stringify(record)),assessment=assess(copy,records);
+ copy.qualityStatus=assessment.proposedStatus;
+ copy.qualityIssues=assessment.issues.map(x=>({code:x.code,detail:x.detail}));
+ copy.qualityGate={version:VERSION,checkedAt:Date.now(),trainingEligible:assessment.trainingEligible,conflict:assessment.conflict};
+ if(!assessment.trainingEligible&&(copy.confidence==="verified"||copy.verificationState==="verified")){
+  copy.qualityAudit=Array.isArray(copy.qualityAudit)?copy.qualityAudit.slice():[];
+  copy.qualityAudit.push({decision:"blocked-unverified-claim",at:Date.now(),reason:"Quality gate did not authorize training eligibility."});
+  copy.confidence="unverified";copy.verificationState="unverified";delete copy.verifiedAt;
+ }
+ return {record:copy,assessment};
+}
 function recordReview(record,decision,reviewer,note,now){
  if(!record||typeof record!=="object"||!record.id)throw Error("Thiếu bản ghi có ID.");
  if(!["approve","verify","needs-evidence","reject"].includes(decision))throw Error("Quyết định rà soát không hợp lệ.");
@@ -70,5 +83,5 @@ function selfTest(){
   {name:"Review audit trail is retained",ok:reviewed.qualityAudit.length===1&&reviewed.qualityAudit[0].decision==="verify"}
  ];
 }
-root.UniversalBrainQualityGate=Object.freeze({VERSION,assess,recordReview,selfTest});
+root.UniversalBrainQualityGate=Object.freeze({VERSION,assess,admit,recordReview,selfTest});
 })(typeof window!=="undefined"?window:globalThis);
