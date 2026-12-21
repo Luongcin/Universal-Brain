@@ -176,6 +176,15 @@ test("unified cognitive cycle combines local stages and bounded next actions",()
  assert.ok(result.nextActions.length);
  assert.match(result.warning,/không có xác minh web/);
 });
+test("world-model reasoning enforces node and edge budgets on dense graphs",()=>{
+ const engine=context.UniversalBrainWorld;
+ const rows=Array.from({length:40},(_,i)=>({id:"dense-"+i,type:"knowledge",title:"Dense node "+i,content:"dense graph node "+i,confidence:"unverified",links:Array.from({length:40},(_,j)=>({id:"dense-"+j,relation:j%2?"related":"supports"}))}));
+ const result=engine.reason("dense graph",rows,{maxReasoningNodes:8,limit:8});
+ assert.ok(result.limits.visitedRelated<=8);
+ assert.ok(result.limits.classifiedNodes<=8);
+ assert.ok(result.limits.maxIndexedEdges<=64);
+ assert.equal(result.verdict,"undetermined");
+});
 test("experience-to-learning loop stores feedback, proposes a lesson, and retrieves it later",()=>{
  const experience=context.UniversalBrainExperience,retrieval=context.UniversalBrainRetrieval,audit=context.UniversalBrainCycleAudit,cycle=context.UniversalBrainCycle;
  const prompt="Kiểm tra logic bằng nguồn đáng tin cậy";
