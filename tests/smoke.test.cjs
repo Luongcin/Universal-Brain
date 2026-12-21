@@ -163,6 +163,21 @@ test("capability assessment separates recall explanation and transfer with human
  assert.match(record.assessment.warning,/không chứng minh hiểu biết/);
  assert.throws(()=>engine.capabilityTask(q,"memorize"),/không hợp lệ/);
 });
+test("human capability reviews feed a transparent learning-gap summary",()=>{
+ const engine=context.UniversalBrainAssessment;
+ const q={id:"gap-q",type:"question",title:"Logic",content:"CÂU HỎI: Logic là gì?\\nĐÁP ÁN KỲ VỌNG: Logic là phương pháp suy luận hợp lệ."};
+ const pending=engine.createCapabilityAttempt({id:"gap-pending",question:q,level:"explain",answer:"Logic là phương pháp suy luận."},100);
+ const reviewed=engine.reviewCapabilityAttempt(pending,{reviewer:"reviewer",note:"Cần thêm ví dụ",decisions:pending.rubric.map((r,i)=>({id:r.id,decision:i===0?"needs-practice":"demonstrated"}))},200);
+ assert.equal(reviewed.status,"human-reviewed");
+ assert.equal(reviewed.review.outcome,"needs-practice");
+ const summary=engine.summarizeCapability([pending,reviewed]);
+ assert.equal(summary.total,2);
+ assert.equal(summary.levels.explain.pending,1);
+ assert.equal(summary.levels.explain.needsPractice,1);
+ assert.equal(summary.nextFocus,"explain");
+ assert.match(summary.recommendation,/cơ chế/);
+ assert.throws(()=>engine.reviewCapabilityAttempt(pending,{decisions:[]},300),/Mỗi tiêu chí/);
+});
 test("adaptive assessment prioritizes weak answers and schedules review",()=>{
  const engine=context.UniversalBrainAssessment;
  const q={id:"qweak",type:"question",title:"Weak",createdAt:1,content:"CÂU HỎI: A?\nĐÁP ÁN KỲ VỌNG: Đây là câu trả lời tham chiếu đầy đủ."};
