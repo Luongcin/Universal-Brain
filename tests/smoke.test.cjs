@@ -691,3 +691,11 @@ test("quality gate is enforced on memory writes and seed records cannot bypass i
  const reviewed=gate.recordReview(reviewable,"verify","Reviewer","Compared claim and source, documented scope.",200);const admittedReview=gate.admit(reviewed,[reviewed]);assert.equal(admittedReview.assessment.trainingEligible,true);
  const app=read("app.js");assert.match(app,/UniversalBrainQualityGate\.admit\(record,rows\)/);assert.match(app,/source-candidate/);
 });
+
+
+test("all knowledge persistence paths pass through quality admission",()=>{
+ const app=read("app.js");
+ assert.match(app,/async function put\(record\)[\s\S]*?UniversalBrainQualityGate\.admit\(record,rows\)/);
+ assert.match(app,/async function upsertMany\(records\)[\s\S]*?UniversalBrainQualityGate\.admit\(record,context\)/);
+ assert.match(app,/const candidate=\{\.\.\.fresh,id:fresh\.id\+"-source-candidate"/);
+});
