@@ -532,6 +532,33 @@ test("stored source excerpts are compared with claims without asserting truth",(
  assert.match(result.warning,/không tải hoặc xác minh trang nguồn trực tiếp/);
 });
 
+test("evidence review distinguishes explicit context differences from unresolved contradictions",()=>{
+ const e=context.UniversalBrainEvidence;
+ const a={id:"scope-a",type:"knowledge",title:"Nước sôi ở 100 độ C",content:"Nước sôi ở 100 độ C trong điều kiện áp suất chuẩn",scope:"áp suất chuẩn",confidence:"unverified"};
+ const b={id:"scope-b",type:"knowledge",title:"Nước không sôi ở 100 độ C",content:"Nước không sôi ở 100 độ C trong điều kiện áp suất chuẩn",scope:"áp suất thấp trên núi",confidence:"unverified"};
+ const result=e.detectPotentialContradictions([a,b]);
+ assert.equal(result.candidates.length,1);
+ assert.equal(result.candidates[0].status,"contextual-difference-needs-review");
+ assert.equal(result.candidates[0].context.differences[0].dimension,"scope");
+ assert.equal(result.candidates[0].verdict,"undetermined");
+ assert.equal(a.confidence,"unverified");
+ assert.equal(b.confidence,"unverified");
+});
+test("freshness review uses only explicit validity and declared age policies",()=>{
+ const e=context.UniversalBrainEvidence,now=2000000000000;
+ const rows=[
+  {id:"expired",type:"knowledge",validUntil:now-1000,confidence:"unverified"},
+  {id:"review-due",type:"knowledge",reviewAfter:now-1000,confidence:"unverified"},
+  {id:"declared-age",type:"knowledge",updatedAt:now-10000,freshnessPolicy:{maxAgeMs:5000},confidence:"unverified"},
+  {id:"no-policy",type:"knowledge",updatedAt:now-999999999,confidence:"unverified}
+ ];
+ const result=e.assessFreshness(rows,{now});
+ assert.equal(result.flagged,3);
+ assert.deepEqual(result.items.map(x=>x.recordId),["expired","review-due","declared-age"]);
+ assert.equal(result.items.every(x=>x.truthStatusUnchanged),true);
+ assert.equal(rows.every(x=>x.confidence==="unverified"),true);
+ assert.match(result.warning,/không đồng nghĩa sai/);
+});
 test("knowledge graph applies bounded work budgets and evidence audit indexes support links",()=>{
  const graph=context.UniversalBrainGraph,evidence=context.UniversalBrainEvidence;
  const rows=Array.from({length:60},(_,i)=>({id:"bounded-"+i,type:"knowledge",title:"Concept "+i,content:"Shared concept content "+i,domain:i%2?"A":"B",sourceUrl:"https://domain"+(i%3)+".example/page",createdAt:i,links:[]}));
