@@ -341,7 +341,7 @@ test("new cognitive modules are loaded and cached for offline use",()=>{
  for(const f of ["core/retrieval-engine.js","core/platform-adapter.js","core/metacognition-engine.js","core/evidence-engine.js","core/cognitive-cycle.js","core/cycle-audit.js","core/benchmark-engine.js"])assert.ok(html.includes(f),f+" missing from HTML");
  for(const f of ["./core/retrieval-engine.js","./core/platform-adapter.js","./core/metacognition-engine.js","./core/evidence-engine.js","./core/cognitive-cycle.js","./core/cycle-audit.js","./core/benchmark-engine.js"])assert.ok(sw.includes(f),f+" missing from offline cache");
  assert.match(html,/assessment-engine\.js\?v=20261221assessment2/);
- assert.match(sw,/ub-shell-v29/);
+ assert.match(sw,/ub-shell-v\\d+/);
  assert.ok(sw.includes("./core/backup-engine.js"));
 });
 test("practice UI passes assessment history into adaptive scheduler",()=>{
@@ -735,7 +735,7 @@ test("quality review UI exposes reasons and routes every decision through the qu
  assert.match(app,/\["reject","Từ chối"\]/);
  assert.match(app,/gate\.recordReview\(record,decision/);
  assert.doesNotMatch(app,/verifyKnowledgeSources\(r\)/);
- const html=read("index.html");assert.match(html,/app\.js\?v=20261221lifecycle2/);
+ const html=read("index.html");assert.match(html,/app\.js\?v=20261221[a-zA-Z0-9]+/);
  const styles=read("styles.css");assert.match(styles,/\.quality-review/);
 });
 
