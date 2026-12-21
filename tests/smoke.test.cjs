@@ -344,6 +344,16 @@ test("new cognitive modules are loaded and cached for offline use",()=>{
  assert.match(sw,/ub-shell-v[0-9]+/);
  assert.ok(sw.includes("./core/backup-engine.js"));
 });
+test("browser startup tolerates unavailable Safari Web Storage",()=>{
+ const app=read("app.js");
+ assert.match(app,/function storageGet\(area,key\)/);
+ assert.match(app,/function storageSet\(area,key,value\)/);
+ assert.match(app,/function storageRemove\(area,key\)/);
+ assert.match(app,/volatileStorage=new Map\(\)/);
+ assert.doesNotMatch(app,/localStorage\.(getItem|setItem|removeItem)|sessionStorage\.(getItem|setItem|removeItem)/);
+ assert.match(app,/dataset\.ubAppReady="true"/);
+});
+
 test("practice UI passes assessment history into adaptive scheduler",()=>{
  const app=read("app.js");
  assert.match(app,/historyRows\.filter\(r=>r\.type==="assessment"\)/);
