@@ -606,3 +606,19 @@ test("duplicate consolidation flags numeric and polarity conflicts without mergi
  assert.deepEqual(draft.links.map(x=>x.id).sort(),["claim-a","claim-b"]);
  assert.ok(rows.every(x=>x.type==="knowledge"));
 });
+
+
+test("knowledge graph audits prerequisite cycles and ambiguous concept names without rewriting records",()=>{
+ const graph=context.UniversalBrainGraph;
+ const rows=[
+  {id:"cycle-a",type:"knowledge",title:"Nút A",prerequisites:["Nút B"],confidence:"unverified"},
+  {id:"cycle-b",type:"knowledge",title:"Nút B",prerequisites:["Nút A"],confidence:"unverified"},
+  {id:"same-a",type:"knowledge",title:"Khái niệm trùng",confidence:"unverified"},
+  {id:"same-b",type:"knowledge",title:"Khái niệm trùng",confidence:"unverified"}
+ ];
+ const report=graph.build(rows);
+ assert.ok(report.audits.some(item=>item.kind==="prerequisite-cycle"));
+ assert.ok(report.audits.some(item=>item.kind==="ambiguous-concept-name"));
+ assert.equal(report.edges.filter(edge=>edge.relation==="prerequisite").length,2);
+ assert.ok(rows.every(row=>row.confidence==="unverified"));
+});
