@@ -867,7 +867,7 @@ async function sendChat(){
 }
 $("sendChatBtn").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat();}});
-$("newChatBtn").onclick=$("topNewChat").onclick=()=>{currentThread=uid();localStorage.setItem("ub-current-thread",currentThread);$("chatMessages").replaceChildren();$("welcome").hidden=false;$("chatInput").focus();};
+$("newChatBtn").onclick=$("topNewChat").onclick=()=>{setAppView("chat");currentThread=uid();localStorage.setItem("ub-current-thread",currentThread);$("chatMessages").replaceChildren();$("welcome").hidden=false;$("chatInput").focus();};
 document.querySelectorAll(".suggestion").forEach(b=>b.onclick=()=>{$("chatInput").value=b.dataset.prompt;sendChat();});
 function setAppView(view){
  const valid=["chat","memory","settings"];if(!valid.includes(view))view="chat";
