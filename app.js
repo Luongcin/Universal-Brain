@@ -186,6 +186,7 @@ function refreshConsolidationPanel(rows){
   const sources=(p.sourceIds||[]).map(id=>rows.find(r=>r.id===id)).filter(Boolean);for(const source of sources)card.append(safeText("p","Nguồn: "+(source.title||source.id)+" · "+String(source.content||"").slice(0,240),"muted"));
   if(p.status==="pending"){
    if(p.proposalKind==="possible-duplicate"){
+    try{const audit=window.UniversalBrainConsolidation.assessMerge(p,rows);card.append(safeText("p",audit.warnings.length?"Cảnh báo: "+audit.warnings.join(" · "):"Chưa phát hiện cảnh báo cấu trúc; vẫn cần đối chiếu nội dung và nguồn.","muted"));}catch(error){card.append(safeText("p","Không đủ dữ liệu nguồn để đánh giá gộp: "+error.message,"muted"));}
     const approve=safeText("button","Duyệt và tạo bản tổng hợp","secondary");
     approve.onclick=async()=>{approve.disabled=true;try{const current=await all(),proposal=current.find(r=>r.id===p.id&&r.type==="consolidation");if(!proposal||proposal.status!=="pending")throw Error("Đề xuất không còn ở trạng thái chờ.");const lesson=window.UniversalBrainConsolidation.draftLesson(proposal,current);if(!current.some(r=>r.id===lesson.id))await put(lesson);proposal.status="approved";proposal.updatedAt=Date.now();proposal.approvedRecordId=lesson.id;await put(proposal);await refresh();say("consolidationStatus","Đã tạo bản tổng hợp mới. Ký ức nguồn giữ nguyên; bản tổng hợp vẫn chưa kiểm chứng.");}catch(e){approve.disabled=false;say("consolidationStatus","Không thể duyệt: "+e.message);}};
     card.append(approve);
