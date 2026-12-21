@@ -1,4 +1,4 @@
-/* Universal Brain — Knowledge Gap Engine v1.0.0
+/* Universal Brain — Knowledge Gap Engine v1.2.0
  * Detects missing links, evidence, prerequisites and assessments. Proposals only; never invents or verifies facts.
  */
 (function(root){
@@ -46,8 +46,8 @@ function selfTest(){
  const k={id:"k1",type:"knowledge",title:"Logic",content:"Khái niệm logic",confidence:"unverified",prerequisites:["Ký hiệu học"],links:[]},q={id:"q1",type:"question",title:"Logic?",links:[{id:"k1",relation:"tests"}]},cap={id:"a1",type:"capability_assessment",questionId:"q1",level:"explain",status:"pending-human-review"};
  const r=analyze([k,q,cap]),k2={...k,id:"k2",confidence:"human-reviewed",evidence:"Nguồn sơ cấp đã rà soát",prerequisites:[],links:[]},r2=analyze([k2]);
  return [{name:"Phát hiện thiếu bằng chứng và tiền đề",ok:r.counts.missingEvidence===1&&r.counts.unresolvedPrerequisites===1},{name:"Nhận diện câu hỏi liên kết và lượt năng lực chờ duyệt",ok:r.linkedConcepts===1&&r.counts.capabilityReviews===1&&r.proposals.some(p=>p.proposalKind==="pending-capability-review")},{name:"Phát hiện khái niệm chưa có câu hỏi đánh giá",ok:r2.counts.missingAssessments===1},{name:"Chỉ tạo đề xuất, không tự sửa bản ghi",ok:r.proposals.every(p=>p.autoApplied===false&&p.status==="proposed")},
- {name:"Tạo lộ trình có thứ tự và trạng thái lưu riêng",ok:r.roadmap.length===r.proposals.length&&r.roadmap.every((p,i)=>p.step===i+1&&p.status==="proposed")},
+ {name:"Tạo lộ trình có thứ tự và trạng thái lưu riêng",ok:r.roadmap.length>0&&r.roadmap.length===r.proposals.length&&r.roadmap.every((p,i)=>Number(p.step)===i+1&&p.status==="proposed"&&p.autoApplied===false)},
  {name:"Chỉ thay đổi trạng thái khi có quyết định tường minh",ok:updateTaskStatus(r.roadmap[0],"accepted",123).status==="accepted"},{name:"Giữ cảnh báo không xác minh sự thật",ok:r.warning.includes("không phải kiểm chứng")}];
 }
-root.UniversalBrainKnowledgeGaps=Object.freeze({VERSION:"1.1.0",analyze,updateTaskStatus,selfTest});
+root.UniversalBrainKnowledgeGaps=Object.freeze({VERSION:"1.2.0",analyze,updateTaskStatus,selfTest});
 })(typeof window!=="undefined"?window:globalThis);
