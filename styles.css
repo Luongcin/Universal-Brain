@@ -68,3 +68,6 @@ button{width:100%}.secondary{background:#2b2c34;color:#e4e2ed}.secondary:hover{b
 @media(min-width:701px){#menuBtn{display:none}}
 
 #runtimeStatus{min-height:15px}.experience-feedback{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.experience-feedback button{width:auto;padding:6px 10px;margin:0;font-size:11px}.panel button:disabled{opacity:.55;cursor:wait}.panel .hint{line-height:1.6}
+
+/* Knowledge quality review queue */
+.quality-review{margin-top:12px;padding:12px;border:1px solid #343540;border-radius:12px;background:#17181e;display:grid;gap:9px;min-width:0}.quality-review>strong{font-size:13px;color:#e6e3f1}.quality-review ul{margin:0;padding-left:19px;display:grid;gap:5px}.quality-review li{font-size:12px;line-height:1.5;color:#c4c4ce;overflow-wrap:anywhere}.quality-review small{font-size:11px;line-height:1.5;color:#9697a3;overflow-wrap:anywhere}.quality-review a{display:block;margin-top:6px;overflow-wrap:anywhere}.quality-review .actions{display:flex;gap:7px;flex-wrap:wrap}.quality-review .actions button{width:auto;flex:1 1 130px;margin:0;padding:9px 10px;font-size:12px}.quality-review button:disabled{opacity:.45}
