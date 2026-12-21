@@ -20,10 +20,12 @@ async function put(record){
 async function putMany(records){
  const batch=Array.isArray(records)?records:[];
  if(!batch.length)return 0;
+ const current=await all(),context=[...current,...batch];
+ const safeBatch=batch.map(record=>record&&record.type==="knowledge"&&window.UniversalBrainQualityGate?window.UniversalBrainQualityGate.admit(record,context).record:record);
  return ready().then(database=>new Promise((resolve,reject)=>{
   const tx=database.transaction(STORE,"readwrite"),store=tx.objectStore(STORE);
-  for(const record of batch)store.add(record);
-  tx.oncomplete=()=>resolve(batch.length);
+  for(const record of safeBatch)store.add(record);
+  tx.oncomplete=()=>resolve(safeBatch.length);
   tx.onerror=()=>reject(tx.error||Error("Không thể nhập lô dữ liệu."));
   tx.onabort=()=>reject(tx.error||Error("Giao dịch nhập dữ liệu đã bị hủy."));
  }));
