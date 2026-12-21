@@ -458,7 +458,8 @@ test("lesson monitoring requires a meaningful sample and supports safe human reo
 test("feedback links only lessons included in the actual prompt context",()=>{
  const app=read("app.js");
  assert.match(app,/contextLessonIds/);
- assert.match(app,/const contextRecords=integrated\?integrated\.cycle\.cognition\.retrieved/);\n assert.match(app,/contextLessonIds=contextRecords\.filter\(r=>r\.type==="skill"/);
+ assert.match(app,/const contextRecords=integrated\?integrated\.cycle\.cognition\.retrieved/);
+ assert.match(app,/contextLessonIds=contextRecords\.filter\(r=>r\.type==="skill"/);
  assert.match(app,/included_in_context/);
  assert.doesNotMatch(app,/relation:"used_lesson"/);
 });
