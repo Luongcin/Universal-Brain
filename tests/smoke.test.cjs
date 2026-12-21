@@ -1007,3 +1007,29 @@ test("claim context coverage flags unlinked and broken evidence references",()=>
  assert.equal(report.unlinked,1);
  assert.equal(report.profiles[1].status,"broken-source-reference");
 });
+
+test("knowledge admission gate blocks malformed records and quarantines incomplete evidence",()=>{
+ const gate=context.UniversalBrainQualityGate;
+ const malformed=gate.assess({id:"bad-record",type:"knowledge",title:"",content:""},[]);
+ assert.equal(malformed.hardBlocked,true);
+ assert.ok(malformed.issues.some(x=>x.code==="missing-title"));
+ assert.ok(malformed.issues.some(x=>x.code==="missing-content"));
+ const incomplete=gate.assess({id:"unverified-record",type:"knowledge",title:"A",content:"Claim"},[]);
+ assert.equal(incomplete.proposedStatus,"needs-review");
+ assert.equal(incomplete.trainingEligible,false);
+ assert.ok(incomplete.issues.some(x=>x.code==="missing-valid-https-source"));
+});
+test("knowledge admission gate flags exact duplicates without merging and audits broken claim links",()=>{
+ const gate=context.UniversalBrainQualityGate;
+ const base={id:"duplicate-base",type:"knowledge",title:"Same title",content:"Same content",evidence:"Recorded",sourceUrl:"https://example.org/source",provenance:{status:"reference-linked",basis:"source reference"},claims:[{id:"claim-a",text:"Claim text",evidenceRefs:["missing-ref"]}],sourceRefs:[]};
+ const result=gate.assess({...base,id:"duplicate-copy"},[base]);
+ assert.deepEqual(Array.from(result.duplicateCandidateIds),["duplicate-base"]);
+ assert.ok(result.issues.some(x=>x.code==="broken-claim-source-reference"));
+ assert.equal(result.proposedStatus,"needs-review");
+});
+test("all knowledge persistence paths apply the admission gate",()=>{
+ const app=read("app.js");
+ assert.match(app,/async function put\(record\)[\s\S]*UniversalBrainQualityGate\.admit/);
+ assert.match(app,/async function putMany\(records\)[\s\S]*UniversalBrainQualityGate\.admit/);
+ assert.match(app,/async function upsertMany\(records\)[\s\S]*UniversalBrainQualityGate\.admit/);
+});
