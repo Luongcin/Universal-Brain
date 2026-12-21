@@ -664,3 +664,19 @@ test("knowledge quality gate blocks unverified records and requires explicit hum
  assert.equal(conflict.proposedStatus,"needs-review");assert.equal(conflict.trainingEligible,false);
  assert.equal(verified.qualityAudit.length,1);
 });
+
+
+test("quality review UI exposes reasons and routes every decision through the quality gate",()=>{
+ const app=read("app.js");
+ assert.match(app,/reviewKnowledgeRecord\(record,decision,rows\)/);
+ assert.match(app,/assessment\.issues\.map/);
+ assert.match(app,/assessment\.trainingEligible/);
+ assert.match(app,/\["approve","Đã rà soát"\]/);
+ assert.match(app,/\["verify","Xác minh nội dung"\]/);
+ assert.match(app,/\["needs-evidence","Cần thêm bằng chứng"\]/);
+ assert.match(app,/\["reject","Từ chối"\]/);
+ assert.match(app,/gate\.recordReview\(record,decision/);
+ assert.doesNotMatch(app,/verifyKnowledgeSources\(r\)/);
+ const html=read("index.html");assert.match(html,/app\.js\?v=20261221quality-review1/);
+ const styles=read("styles.css");assert.match(styles,/\.quality-review/);
+});
