@@ -168,7 +168,7 @@ function auditSourceLineage(records){
   if(seen.has(id))return {roots:[],cycle:true};seen.add(id);
   const ps=(parents.get(id)||[]).filter(x=>byId.has(x));
   if(!ps.length)return {roots:[id],cycle:false};
-  const roots=[],cyclesSeen=false;
+  const roots=[];let cyclesSeen=false;
   for(const p of ps){const found=rootsOf(p,new Set(seen));roots.push(...found.roots);if(found.cycle)cyclesSeen=true;}
   return {roots:[...new Set(roots)],cycle:cyclesSeen};
  }
@@ -176,7 +176,7 @@ function auditSourceLineage(records){
  const rootGroups=new Map();
  for(const item of ancestry)for(const root of item.rootRecordIds){if(!rootGroups.has(root))rootGroups.set(root,new Set());rootGroups.get(root).add(String(item.recordId));}
  const sharedRoots=[...rootGroups.entries()].filter(([,ids])=>ids.size>1).map(([rootRecordId,ids])=>({rootRecordId,descendantRecordIds:[...ids],count:ids.size,status:"shared-declared-ancestry",warning:"Các bản ghi cùng gốc lineage khai báo không được tính là xác nhận độc lập."}));
- return {sharedCanonicalUrls,declaredDerivations,missingParents,cycles,ancestry,sharedRoots,recordsWithSources:rows.filter(r=>sourceEntries(r).length).length,warning:"Lineage chỉ dựa trên quan hệ derivedFrom/sourceLineage do dữ liệu khai báo. Chuỗi thiếu cha hoặc có chu trình cần rà soát; cùng gốc không chứng minh sao chép, cũng không xác định tính đúng hay độc lập biên tập."};
+ return {sharedCanonicalUrls,declaredDerivations,missingParents,cycles,ancestry,sharedRoots,recordsWithSources:rows.filter(r=>sourceEntries(r).length).length,warning:"Lineage chỉ dựa trên quan hệ derivedFrom/sourceLineage do dữ liệu khai báo. Chuỗi thiếu cha hoặc có chu trình cần rà soát; cùng gốc không tự kết luận sao chép, cũng không xác định tính đúng hay độc lập biên tập."};
 }
 const EVIDENCE_RELATIONS=new Set(["direct-support","topical-mention","contradicts","insufficient","derived-citation"]);
 function auditClaimEvidenceReviews(record){
