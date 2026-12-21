@@ -237,9 +237,12 @@ function refreshConsolidationPanel(rows){
  }
 }
 function refreshExperiencePanel(rows){
- const summary=window.UniversalBrainExperience?window.UniversalBrainExperience.summarize(rows):null;
+ const lifecycle=window.UniversalBrainRuntime&&window.UniversalBrainRuntime.experienceLifecycle?window.UniversalBrainRuntime.experienceLifecycle(rows):null;
+ const summary=lifecycle&&lifecycle.summary?lifecycle.summary:(window.UniversalBrainExperience?window.UniversalBrainExperience.summarize(rows):null);
  const stats=$("experienceSummary"),host=$("experienceProposals");if(!stats||!host||!summary)return;
  stats.replaceChildren();stats.append(safeText("p","Phản hồi đã lưu: "+summary.total+" · Hữu ích: "+summary.helpful+" · Chưa đúng: "+summary.incorrect));
+ if(lifecycle&&lifecycle.metrics)stats.append(safeText("p","Bài học đã lưu: "+lifecycle.metrics.savedLessons+" · Đã duyệt quy trình: "+lifecycle.metrics.approvedLessons+" · Cần rà soát lại: "+lifecycle.metrics.lessonsFlaggedForReview+" · Đủ tín hiệu để người duyệt xem: "+lifecycle.metrics.readyForHumanReview));
+ if(lifecycle&&lifecycle.nextActions.length)stats.append(safeText("p","Việc tiếp theo: "+lifecycle.nextActions.join(" · "),"muted"));
  stats.append(safeText("p",summary.warning,"muted"));host.replaceChildren();
  const saved=rows.filter(r=>r.type==="skill"&&r.source==="experience-pattern-proposal").sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));
  for(const lesson of saved){
