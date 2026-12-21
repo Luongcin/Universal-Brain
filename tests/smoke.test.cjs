@@ -65,10 +65,13 @@ test("learning path orders concepts by explicit prerequisites and human-reviewed
  const blocked=engine.analyze([base,advanced,q,pending]);
  assert.equal(blocked.learningPath.find(x=>x.knowledgeId==="path-base").status,"ready");
  assert.equal(blocked.learningPath.find(x=>x.knowledgeId==="path-advanced").status,"blocked");
- const human={...pending,id:"path-reviewed",status:"human-reviewed",review:{outcome:"demonstrated"},reviewedAt:200};
- const opened=engine.analyze([base,advanced,q,human]);
+ const human=["recall","explain","transfer"].map(level=>({...pending,id:"path-reviewed-"+level,level,status:"human-reviewed",review:{outcome:"demonstrated",reviewedAt:200}}));
+ const opened=engine.analyze([base,advanced,q,...human]);
  assert.equal(opened.learningPath.find(x=>x.knowledgeId==="path-base").status,"demonstrated");
  assert.equal(opened.learningPath.find(x=>x.knowledgeId==="path-advanced").status,"ready");
+ const partial=engine.analyze([base,advanced,q,human[0]]);
+ assert.equal(partial.learningPath.find(x=>x.knowledgeId==="path-base").status,"partially-demonstrated");
+ assert.equal(partial.learningPath.find(x=>x.knowledgeId==="path-advanced").status,"blocked");
  const selfRated={...pending,id:"self-rated",status:"pending-human-review",selfRating:"understood"};
  assert.notEqual(engine.analyze([base,advanced,q,selfRated]).learningPath.find(x=>x.knowledgeId==="path-base").status,"demonstrated");
  const cycle=engine.analyze([{id:"cycle-x",type:"knowledge",title:"X",prerequisites:["Y"]},{id:"cycle-y",type:"knowledge",title:"Y",prerequisites:["X"]}]);
