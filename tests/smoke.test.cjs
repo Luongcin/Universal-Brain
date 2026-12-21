@@ -14,7 +14,7 @@ const modules=[
  "core/backup-engine.js","core/retrieval-engine.js","core/platform-adapter.js","core/cognitive-core.js","core/learning-engine.js","core/world-model.js",
  "core/experience-loop.js","core/metacognition-engine.js","core/planning-engine.js","core/prediction-engine.js",
  "core/memory-consolidation.js","core/knowledge-distillation.js",
- "core/assessment-engine.js","core/knowledge-gap-engine.js","core/knowledge-graph.js","core/evidence-engine.js","core/cognitive-cycle.js","core/cycle-audit.js","core/benchmark-engine.js"
+ "core/assessment-engine.js","core/knowledge-quality-gate.js","core/knowledge-gap-engine.js","core/knowledge-graph.js","core/evidence-engine.js","core/cognitive-cycle.js","core/cycle-audit.js","core/benchmark-engine.js"
 ];
 for(const file of modules)vm.runInContext(read(file),context,{filename:file});
 const engines=[
@@ -644,4 +644,23 @@ test("knowledge graph audits prerequisite cycles and ambiguous concept names wit
  assert.ok(report.audits.some(item=>item.kind==="ambiguous-concept-name"));
  assert.equal(report.edges.filter(edge=>edge.relation==="prerequisite").length,2);
  assert.ok(rows.every(row=>row.confidence==="unverified"));
+});
+
+
+test("knowledge quality gate blocks unverified records and requires explicit human verification",()=>{
+ const gate=context.UniversalBrainQualityGate;
+ const source={id:"quality-gate-a",type:"knowledge",title:"Scoped claim",content:"A claim with stated scope",evidence:"Recorded source evidence",sourceUrl:"https://example.org/claim",sourceExcerpt:"Recorded source evidence",provenance:{status:"reference-linked-not-content-verified",basis:"reference",reviewStatus:"unverified"},confidence:"unverified",verificationState:"unverified",qualityStatus:"draft",links:[]};
+ const initial=gate.assess(source,[source]);
+ assert.equal(initial.proposedStatus,"candidate");assert.equal(initial.trainingEligible,false);
+ const missing=gate.assess({id:"missing",type:"knowledge",content:"Claim"},[]);
+ assert.ok(missing.issues.some(x=>x.code==="missing-provenance"));
+ assert.ok(missing.issues.some(x=>x.code==="missing-valid-https-source"));
+ const human=gate.recordReview(source,"approve","Reviewer A","Checked scope and source evidence.",10);
+ assert.equal(gate.assess(human,[human]).trainingEligible,false);
+ const verified=gate.recordReview(source,"verify","Reviewer A","Compared the exact claim with the cited source and documented scope.",11);
+ const final=gate.assess(verified,[verified]);assert.equal(final.verified,true);assert.equal(final.trainingEligible,true);
+ assert.equal(source.qualityStatus,"draft");assert.equal(source.confidence,"unverified");assert.equal(source.qualityReview,undefined);
+ const conflict=gate.assess({...source,links:[{id:"other",relation:"contradicts"}]},[source]);
+ assert.equal(conflict.proposedStatus,"needs-review");assert.equal(conflict.trainingEligible,false);
+ assert.equal(verified.qualityAudit.length,1);
 });
