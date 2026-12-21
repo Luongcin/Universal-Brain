@@ -185,6 +185,18 @@ test("world-model reasoning enforces node and edge budgets on dense graphs",()=>
  assert.ok(result.limits.maxIndexedEdges<=64);
  assert.equal(result.verdict,"undetermined");
 });
+test("experience feedback classifies error causes and creates targeted review guidance",()=>{
+ const engine=context.UniversalBrainExperience;
+ const a=engine.createFeedback({id:"cause-1",rating:"incorrect",prompt:"Tính toán chi phí",answer:"Kết quả sai",errorCategory:"calculation",correction:"Tính lại theo đơn vị đúng"});
+ const b=engine.createFeedback({id:"cause-2",rating:"incorrect",prompt:"Tính toán chi phí",answer:"Vẫn sai",errorCategory:"calculation"});
+ const summary=engine.summarize([a,b]);
+ assert.equal(summary.lessonProposals.length,1);
+ const proposal=engine.createLessonProposal(summary.lessonProposals[0],100);
+ assert.equal(proposal.lesson.dominantErrorCategory,"calculation");
+ assert.match(proposal.content,/Tính lại độc lập/);
+ assert.equal(proposal.confidence,"unverified");
+ assert.equal(engine.createFeedback({id:"cause-3",rating:"incorrect",prompt:"p",answer:"a",errorCategory:"unknown"}).episode.errorCategory,"other");
+});
 test("experience-to-learning loop stores feedback, proposes a lesson, and retrieves it later",()=>{
  const experience=context.UniversalBrainExperience,retrieval=context.UniversalBrainRetrieval,audit=context.UniversalBrainCycleAudit,cycle=context.UniversalBrainCycle;
  const prompt="Kiểm tra logic bằng nguồn đáng tin cậy";
