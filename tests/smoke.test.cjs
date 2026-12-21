@@ -587,3 +587,22 @@ test("distillation retains substantive knowledge sections for counterexamples mi
  assert.match(record.content,/A practical use/);
  assert.equal(record.confidence,"unverified");
 });
+
+
+test("duplicate consolidation flags numeric and polarity conflicts without merging sources",()=>{
+ const engine=context.UniversalBrainConsolidation;
+ const rows=[
+  {id:"claim-a",type:"knowledge",title:"Ngưỡng nhiệt độ",content:"Ngưỡng nhiệt độ là 100 độ, không vượt quá giới hạn.",domain:"physics",confidence:"unverified",evidence:"source A"},
+  {id:"claim-b",type:"knowledge",title:"Ngưỡng nhiệt độ",content:"Ngưỡng nhiệt độ là 120 độ, vượt quá giới hạn.",domain:"physics",confidence:"unverified",evidence:"source B"}
+ ];
+ const proposal={id:"possible",proposalKind:"possible-duplicate",sourceIds:["claim-a","claim-b"],similarity:0.8};
+ const audit=engine.assessMerge(proposal,rows);
+ assert.ok(audit.conflictSignals.some(x=>/giá trị số/.test(x)));
+ assert.ok(audit.conflictSignals.some(x=>/phủ định/.test(x)));
+ assert.equal(audit.automaticMerge,false);
+ const draft=engine.draftLesson(proposal,rows);
+ assert.equal(draft.confidence,"unverified");
+ assert.equal(draft.verificationState,"unverified");
+ assert.deepEqual(draft.links.map(x=>x.id).sort(),["claim-a","claim-b"]);
+ assert.ok(rows.every(x=>x.type==="knowledge"));
+});
