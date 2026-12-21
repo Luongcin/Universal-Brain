@@ -50,6 +50,8 @@ async function refreshCapabilityPanel(rows){
  }
  summaryHost.append(safeText("p","Ưu tiên tiếp theo: "+engine.CAPABILITY_LEVELS[summary.nextFocus].label+". "+summary.recommendation));
  summaryHost.append(safeText("p",summary.basis+" "+summary.warning,"muted"));
+ const conceptHost=$("capabilityKnowledgeMap");
+ if(conceptHost){conceptHost.replaceChildren();const mapped=engine.summarizeCapabilityByKnowledge(rows,rows);conceptHost.append(safeText("strong","Năng lực theo khái niệm · "+mapped.length));for(const item of mapped.slice(0,20)){const card=document.createElement("article");card.className="record";card.append(safeText("strong",item.title));for(const level of ["recall","explain","transfer"]){const s=item.levels[level];card.append(safeText("p",engine.CAPABILITY_LEVELS[level].label+": "+s.demonstrated+" đạt · "+s.needsPractice+" cần luyện · "+s.pending+" chờ rà soát"));}card.append(safeText("p","Trọng tâm tiếp theo: "+engine.CAPABILITY_LEVELS[item.nextFocus].label+". "+item.recommendation));conceptHost.append(card);}if(!mapped.length)conceptHost.append(safeText("p","Chưa có đánh giá nào liên kết với khái niệm tri thức. Các đánh giá mới sẽ tự liên kết nếu câu hỏi có knowledgeId."));}
  queue.replaceChildren();
  const pending=rows.filter(r=>r.type==="capability_assessment"&&r.status!=="human-reviewed").slice(0,12);
  if(!pending.length){queue.append(safeText("p","Không có lượt đánh giá năng lực nào đang chờ rà soát."));return;}
@@ -490,7 +492,7 @@ $("saveCapabilityBtn").onclick=async()=>{
  btn.disabled=true;
  try{
   const answer=$("practiceAnswer").value.trim();if(!answer)throw Error("Hãy nhập câu trả lời trước khi lưu đánh giá năng lực.");
-  const record=window.UniversalBrainAssessment.createCapabilityAttempt({id:uid(),question:currentPracticeQuestion,level:$("capabilityLevel").value,scenario:$("capabilityScenario").value,answer,expectedAnswer:currentPracticeQuestion.expectedAnswer});
+  const record=window.UniversalBrainAssessment.createCapabilityAttempt({id:uid(),question:currentPracticeQuestion,level:$("capabilityLevel").value,scenario:$("capabilityScenario").value,answer,expectedAnswer:currentPracticeQuestion.expectedAnswer,knowledgeId:currentPracticeQuestion.knowledgeId});
   await put(record);
   const host=$("practiceQuestion");host.append(safeText("p","Đã lưu đánh giá cấp độ "+record.level+" · "+record.rubric.length+" tiêu chí chờ người đánh giá.","muted"));
   await refresh();say("capabilityStatus","Đã lưu riêng đánh giá "+record.title+". Không tự chấm đúng/sai; rubric và câu trả lời được giữ để rà soát.");
