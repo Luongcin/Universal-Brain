@@ -7,7 +7,7 @@
  function profile(environment){
   const env=environment||{},nav=env.navigator||{},memory=number(nav.deviceMemory),cores=number(nav.hardwareConcurrency)||2,touch=Number(nav.maxTouchPoints)||0,saveData=!!(nav.connection&&nav.connection.saveData),mobile=touch>0||/iphone|ipad|ipod|android/i.test(String(nav.userAgent||""));
   let tier="balanced";
-  if((memory&&memory<=4)||cores<=4||(saveData&&mobile))tier="conservative";
+  if((memory&&memory<=4)||cores<=4||(mobile&&cores<=6)||(saveData&&mobile))tier="conservative";
   else if(memory>=8&&cores>=8)tier="high";
   const budgets={
    conservative:{retrievalLimit:5,maxCandidates:1200,maxGraphNodes:80,maxReasoningNodes:24,maxConsolidationDocuments:250,maxCandidatePairs:3500},
@@ -16,7 +16,7 @@
   };
   const limits=Object.assign({},budgets[tier]);
   if(saveData){limits.retrievalLimit=Math.min(4,limits.retrievalLimit);limits.maxCandidates=Math.min(800,limits.maxCandidates);limits.maxGraphNodes=Math.min(60,limits.maxGraphNodes);}
-  return {tier,mobile,memoryGiB:memory,logicalCores:cores,touchInput:touch>0,saveData,limits,deviceIdentity:"not-collected",storageMode:"local-first-indexeddb",crossDeviceSync:"not-configured",warning:"Năng lực phần cứng có thể bị trình duyệt ẩn hoặc báo không chính xác; ngân sách là giới hạn an toàn, không phải phép đo hiệu năng."};
+  return {tier,mobile,memoryGiB:memory,logicalCores:cores,touchInput:touch>0,saveData,limits,profileReason:tier==="conservative"&&mobile?"mobile-device-conservative-budget":tier==="conservative"?"limited-or-unknown-device-budget":"reported-hardware-budget",deviceIdentity:"not-collected",storageMode:"local-first-indexeddb",crossDeviceSync:"not-configured",warning:"Năng lực phần cứng có thể bị trình duyệt ẩn hoặc báo không chính xác; ngân sách là giới hạn an toàn, không phải phép đo hiệu năng."};
  }
  async function storageHealth(environment){
   const nav=(environment||{}).navigator||(typeof navigator!=="undefined"?navigator:{}),storage=nav.storage;
@@ -36,6 +36,7 @@
   return [
    {name:"Chọn ngân sách thận trọng cho thiết bị yếu",ok:low.tier==="conservative"&&low.limits.maxCandidates<high.limits.maxCandidates},
    {name:"Tăng ngân sách khi phần cứng tốt hơn",ok:high.tier==="high"&&high.limits.maxGraphNodes>low.limits.maxGraphNodes},
+   {name:"Áp dụng ngân sách thận trọng cho iPhone-class mobile",ok:profile({navigator:{hardwareConcurrency:6,maxTouchPoints:5,userAgent:"Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)"}}).tier==="conservative"},
    {name:"Không thu thập định danh thiết bị",ok:low.deviceIdentity==="not-collected"},
    {name:"Không giả vờ có đồng bộ nhiều thiết bị",ok:low.crossDeviceSync==="not-configured"&&low.storageMode==="local-first-indexeddb"},
    {name:"Bảo vệ chế độ tiết kiệm dữ liệu",ok:profile({navigator:{hardwareConcurrency:8,maxTouchPoints:2,connection:{saveData:true}}}).limits.retrievalLimit<=4}
