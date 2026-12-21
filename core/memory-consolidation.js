@@ -48,12 +48,26 @@
   }
   return {proposals:out.slice(0,100),stats:{recordsConsidered:docs.length,duplicateCandidatesChecked:found.checked,duplicateMatches:found.out.length,spacedReviewsDue:out.filter(p=>p.proposalKind==="spaced-review-due").length,truncated:found.truncated||eligible(rows).length>docs.length}};
  }
+ function assessMerge(proposal,records){
+  if(!proposal||proposal.proposalKind!=="possible-duplicate")throw Error("Chỉ đề xuất trùng lặp mới được đánh giá gộp.");
+  const byId=new Map((Array.isArray(records)?records:[]).map(r=>[String(r.id),r]));
+  const ids=Array.isArray(proposal.sourceIds)?proposal.sourceIds:[];
+  const sources=ids.map(id=>byId.get(String(id)));
+  if(ids.length<2||sources.some(r=>!r))throw Error("Thiếu bản ghi nguồn; không thể tạo bản tổng hợp.");
+  const domains=[...new Set(sources.map(r=>String(r.domain||"").trim()).filter(Boolean))];
+  const confidence=[...new Set(sources.map(r=>String(r.confidence||"unverified")))];
+  const warnings=[];
+  if(domains.length>1)warnings.push("Các bản ghi thuộc nhiều lĩnh vực; có thể chỉ giống từ khóa, không phải cùng khái niệm.");
+  if(confidence.length>1)warnings.push("Mức confidence giữa các nguồn không đồng nhất; không được kế thừa mức cao hơn.");
+  if(sources.some(r=>!String(r.evidence||r.sourceUrl||r.source||"").trim()))warnings.push("Ít nhất một nguồn thiếu xuất xứ/bằng chứng có thể truy nguyên.");
+  if(sources.some(r=>r.verificationState==="verified"||r.confidence==="verified"))warnings.push("Có nhãn xác thực khác nhau; bản tổng hợp vẫn phải giữ trạng thái unverified.");
+  return {sourceIds:sources.map(r=>r.id),sourceSnapshots:sources.map(r=>({id:r.id,title:r.title||"",domain:r.domain||"",confidence:r.confidence||"unverified",verificationState:r.verificationState||"unverified",hasEvidence:!!String(r.evidence||r.sourceUrl||r.source||"").trim()})),warnings,similarity:proposal.similarity||0,requiresHumanReview:true,automaticMerge:false};
+ }
  function draftLesson(proposal,records){
-  const byId=new Map((Array.isArray(records)?records:[]).map(r=>[r.id,r])),sources=(proposal.sourceIds||[]).map(id=>byId.get(id)).filter(Boolean);
-  if(!sources.length)throw Error("Không tìm thấy bản ghi nguồn còn tồn tại.");
-  if(proposal.proposalKind!=="possible-duplicate")throw Error("Chỉ đề xuất trùng lặp mới có thể tạo bản ghi tổng hợp.");
-  const snippets=sources.map((r,i)=>(i+1)+". "+(r.title||r.type)+": "+String(r.content||"").trim()).join("\n");
-  return {id:"ub-consolidated-lesson-"+proposal.id.replace(/^ub-consolidation-/,""),type:"knowledge",title:"Bản tổng hợp cần kiểm chứng: "+(sources[0].title||"các ký ức liên quan"),content:"Tóm tắt tham khảo từ các bản ghi nguồn, chưa được xác minh độc lập. Hãy biên tập nội dung trước khi sử dụng:\n"+snippets,evidence:"Tổng hợp từ ID: "+sources.map(r=>r.id).join(", "),source:"approved-memory-consolidation",confidence:"unverified",createdAt:Date.now(),updatedAt:Date.now(),schemaVersion:2,tags:["consolidated","needs-review"],links:sources.map(r=>({id:r.id,relation:"derived_from"})),consolidation:{proposalId:proposal.id,sourceIds:sources.map(r=>r.id),humanApproved:true}};
+  const audit=assessMerge(proposal,records),byId=new Map((Array.isArray(records)?records:[]).map(r=>[String(r.id),r])),sources=audit.sourceIds.map(id=>byId.get(String(id)));
+  const snippets=sources.map((r,i)=>(i+1)+". "+(r.title||r.type)+": "+String(r.content||"").trim()).join("\\n");
+  const warningText=audit.warnings.length?"\\n\\nCẢNH BÁO CẦN RÀ SOÁT:\\n- "+audit.warnings.join("\\n- "):"";
+  return {id:"ub-consolidated-lesson-"+proposal.id.replace(/^ub-consolidation-/,""),type:"knowledge",title:"Bản tổng hợp cần kiểm chứng: "+(sources[0].title||"các ký ức liên quan"),content:"Tóm tắt tham khảo từ các bản ghi nguồn, chưa được xác minh độc lập. Hãy biên tập nội dung trước khi sử dụng:\\n"+snippets+warningText,evidence:"Tổng hợp từ ID: "+sources.map(r=>r.id).join(", "),source:"approved-memory-consolidation",confidence:"unverified",verificationState:"unverified",createdAt:Date.now(),updatedAt:Date.now(),schemaVersion:2,tags:["consolidated","needs-review"],links:sources.map(r=>({id:r.id,relation:"derived_from"})),consolidation:{proposalId:proposal.id,sourceIds:sources.map(r=>r.id),humanApproved:true,audit}};
  }
  function selfTest(){
   const rows=[{id:"a",type:"knowledge",title:"Bộ nhớ thống nhất",content:"Bộ nhớ lưu ký ức và liên kết tri thức",confidence:"unverified"},{id:"b",type:"knowledge",title:"Bộ nhớ và tri thức",content:"Lưu ký ức tri thức và liên kết bộ nhớ",confidence:"unverified"},{id:"c",type:"memory",title:"Hẹn kiểm tra",content:"Ghi chú rà soát",reviewAfter:10},{id:"q1",type:"question",title:"Câu hỏi ôn tập",content:"CÂU HỎI: A là gì?\nĐÁP ÁN KỲ VỌNG: A",links:[{id:"a",relation:"tests"}]},{id:"a1",type:"assessment",questionId:"q1",nextReviewAt:15,createdAt:1}];
@@ -64,11 +78,11 @@
    {name:"Phát hiện cặp có thể trùng",ok:!!duplicate},
    {name:"Chỉ rà soát khi có mốc thời hạn tường minh",ok:!!stale&&!propose(rows.filter(r=>r.id!=="c"),20).proposals.some(p=>p.proposalKind==="review-due")},
    {name:"Tạo đề xuất ôn tập theo lịch assessment",ok:!!spaced&&spaced.sourceIds.includes("a")},
-   {name:"Tổng hợp giữ ID nguồn",ok:!!lesson&&lesson.consolidation.sourceIds.length===2},
+   {name:"Tổng hợp giữ ID nguồn",ok:!!lesson&&lesson.consolidation.sourceIds.length===2},\n   {name:"Đánh giá gộp có kiểm soát và giữ trạng thái chưa xác minh",ok:!!lesson&&lesson.consolidation.audit.requiresHumanReview&&lesson.confidence==="unverified"&&lesson.consolidation.audit.automaticMerge===false},\n   {name:"Từ chối gộp khi thiếu bản ghi nguồn",ok:(()=>{try{assessMerge(duplicate,rows.filter(r=>r.id!=="a"));return false;}catch(_){return true;}})()},
    {name:"Không tự thay đổi bản ghi nguồn",ok:rows[0].content==="Bộ nhớ lưu ký ức và liên kết tri thức"},
    {name:"ID đề xuất ổn định",ok:duplicate&&propose(rows,20).proposals.some(p=>p.id===duplicate.id)},
    {name:"Giới hạn khối lượng xử lý",ok:boundedRun.stats.recordsConsidered===80&&boundedRun.stats.truncated===true}
   ];
  }
- root.UniversalBrainConsolidation=Object.freeze({VERSION,propose,draftLesson,selfTest});
+ root.UniversalBrainConsolidation=Object.freeze({VERSION,propose,assessMerge,draftLesson,selfTest});
 })(typeof window!=="undefined"?window:globalThis);
