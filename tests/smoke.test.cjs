@@ -1099,7 +1099,7 @@ test("runtime human review wrapper preserves unverified truth status",()=>{
  const b=experience.createFeedback({id:"review-life-b",rating:"incorrect",prompt:"A repeated issue",answer:"B"});
  const cluster=experience.summarize([a,b]).lessonProposals[0];
  const proposal=experience.createLessonProposal(cluster,100);
- const reviewed=runtime.reviewExperienceLesson(proposal,"request-more-evidence","Need a concrete example.",200);
+ const reviewed=runtime.reviewExperienceLesson(proposal,"request-more-evidence","Need a concrete example.",[a,b],{now:200});
  assert.equal(reviewed.lesson.approved,false);
  assert.equal(reviewed.confidence,"unverified");
  assert.equal(reviewed.lesson.review.decision,"request-more-evidence");
@@ -1115,4 +1115,13 @@ test("experience dashboard uses unified lifecycle and reports non-causal impact"
  const app=read("app.js");
  assert.match(app,/UniversalBrainRuntime.experienceLifecycle(rows)/);
  assert.match(app,/Quan hệ nhân quả: chưa xác lập/);
+});
+
+
+test("runtime refuses lesson approval below the feedback evidence threshold",()=>{
+ const runtime=context.UniversalBrainRuntime,experience=context.UniversalBrainExperience;
+ const a=experience.createFeedback({id:"guard-a",rating:"incorrect",prompt:"Repeated review issue",answer:"A"});
+ const b=experience.createFeedback({id:"guard-b",rating:"incorrect",prompt:"Repeated review issue",answer:"B"});
+ const proposal=experience.createLessonProposal(experience.summarize([a,b]).lessonProposals[0],100);
+ assert.throws(()=>runtime.reviewExperienceLesson(proposal,"approve","Reviewed", [a,b],{now:200}),/Chưa đủ bằng chứng phản hồi/);
 });
