@@ -55,6 +55,36 @@ function createCapabilityAttempt(input,now){
  const x=input||{},result=evaluateCapability(x),time=Number(now)||Date.now();
  return {id:String(x.id||("ub-capability-"+String(x.question&&x.question.id||"task").replace(/[^a-zA-Z0-9_-]/g,"-")+"-"+time)),type:"capability_assessment",title:"Đánh giá năng lực: "+result.label,content:"CẤP ĐỘ: "+result.label+"\nNHIỆM VỤ: "+capabilityTask(x.question,x.level,x.scenario).prompt+"\nCÂU TRẢ LỜI: "+result.answer,questionId:x.question&&x.question.id||null,level:result.level,answer:result.answer,scenario:String(x.scenario||""),rubric:result.rubric,status:result.status,confidence:"unverified",requiresHumanReview:true,createdAt:time,updatedAt:time,assessment:{lexicalSignal:result.lexicalSignal,warning:result.warning},links:x.question&&x.question.id?[{id:x.question.id,relation:"assesses-capability"}]:[]};
 }
+function reviewCapabilityAttempt(record,input,now){
+ const source=record||{},x=input||{},allowed=new Set(["demonstrated","needs-practice","inconclusive"]);
+ if(source.type!=="capability_assessment"||!Array.isArray(source.rubric))throw Error("Bản ghi đánh giá năng lực không hợp lệ.");
+ const decisions=Array.isArray(x.decisions)?x.decisions:[];
+ const mapped=source.rubric.map(item=>{
+  const decision=decisions.find(d=>d&&d.id===item.id);
+  const value=decision&&decision.decision;
+  if(!allowed.has(value))throw Error("Mỗi tiêu chí cần được đánh giá: demonstrated, needs-practice hoặc inconclusive.");
+  return {...item,decision:value,note:String(decision.note||"").trim()};
+ });
+ const values=mapped.map(x=>x.decision);
+ const outcome=values.every(v=>v==="demonstrated")?"demonstrated":values.some(v=>v==="needs-practice")?"needs-practice":"inconclusive";
+ const time=Number(now)||Date.now();
+ return {...source,rubric:mapped,status:"human-reviewed",confidence:"human-reviewed",review:{outcome,note:String(x.note||"").trim(),reviewer:String(x.reviewer||"").trim()||"human-review",method:"human-review",reviewedAt:time},updatedAt:time};
+}
+function summarizeCapability(records){
+ const rows=(Array.isArray(records)?records:[]).filter(r=>r&&r.type==="capability_assessment");
+ const levels=["recall","explain","transfer"],stats={};
+ for(const level of levels){
+  const group=rows.filter(r=>r.level===level),reviewed=group.filter(r=>r.status==="human-reviewed"&&r.review&&r.review.outcome);
+  stats[level]={total:group.length,pending:group.length-reviewed.length,reviewed:reviewed.length,demonstrated:reviewed.filter(r=>r.review.outcome==="demonstrated").length,needsPractice:reviewed.filter(r=>r.review.outcome==="needs-practice").length,inconclusive:reviewed.filter(r=>r.review.outcome==="inconclusive").length};
+ }
+ const priority=levels.slice().sort((a,b)=>{
+  const x=stats[a],y=stats[b],xr=x.reviewed?x.needsPractice/x.reviewed:-1,yr=y.reviewed?y.needsPractice/y.reviewed:-1;
+  return yr-xr||x.reviewed-y.reviewed||levels.indexOf(a)-levels.indexOf(b);
+ });
+ const target=priority.find(level=>stats[level].needsPractice>0)||levels.find(level=>stats[level].total===0)||levels.find(level=>stats[level].pending>0)||"recall";
+ const recommendations={recall:"Ôn lại khái niệm và tự trình bày không nhìn đáp án.",explain:"Giải thích cơ chế bằng lời của mình, thêm ví dụ và nêu giới hạn.",transfer:"Thử áp dụng nguyên tắc vào một tình huống mới và kiểm tra phản ví dụ."};
+ return {total:rows.length,levels:stats,nextFocus:target,recommendation:recommendations[target],basis:"Ưu tiên dựa trên các lượt được con người rà soát; lượt chưa rà soát không được tính là đạt hoặc chưa đạt.",warning:"Đây là tín hiệu lập kế hoạch học, không phải phép đo trí tuệ hay bằng chứng hiểu biết độc lập."};
+}
 function selfTest(){
  const q={id:"q1",type:"question",title:"Tự kiểm tra",createdAt:1,content:"CÂU HỎI: Logic là gì?\nĐÁP ÁN KỲ VỌNG: Suy luận hợp lệ khi tiền đề đúng không thể dẫn đến kết luận sai.",links:[{id:"k1",relation:"tests"}]},expected=expectedFrom(q),e=evaluate(expected,expected);
  const first=createAttempt({id:"a1",questionId:"q1",question:"Logic là gì?",answer:expected,expectedAnswer:expected,knowledgeId:"k1",selfRating:"understood"},10),second=createAttempt({id:"a2",questionId:"q1",question:"Logic là gì?",answer:"Chưa hiểu",expectedAnswer:expected,selfRating:"review",history:[first]},20);
@@ -64,7 +94,9 @@ function selfTest(){
  return [{name:"Tách câu hỏi và đáp án",ok:!!expected},
  {name:"Phân biệt ba cấp độ ghi nhớ, giải thích và vận dụng",ok:recall.level==="recall"&&explain.level==="explain"&&transfer.level==="transfer"&&recall.prompt!==explain.prompt&&explain.prompt!==transfer.prompt},
  {name:"Vận dụng được đặt trong tình huống mới",ok:transfer.scenario.includes("hệ thống mới")&&transfer.prompt.includes("áp dụng")},
- {name:"Đánh giá năng lực chờ người duyệt, không tự chấm ngữ nghĩa",ok:capability.status==="pending-human-review"&&capability.rubric.every(r=>r.decision==="pending-human-review")&&capability.confidence==="unverified"},{name:"Tính precision/recall minh bạch",ok:e.coverage===1&&e.precision===1&&e.f1===1&&e.exact},{name:"Lịch ôn tăng dần theo tự đánh giá",ok:first.streak===1&&first.nextReviewAt>10},{name:"Ưu tiên câu người dùng yêu cầu ôn",ok:choose&&choose.id==="q1"&&choose.selectionReason==="user-requested-review"},{name:"Thống kê câu đã thử và cần ôn",ok:summary.questionsAvailable===2&&summary.questionsPracticed===1&&summary.needsReview===1},{name:"Không giả mạo chấm hiểu biết ngữ nghĩa",ok:first.assessment.warning.includes("ngữ nghĩa")}];
+ {name:"Đánh giá năng lực chờ người duyệt, không tự chấm ngữ nghĩa",ok:capability.status==="pending-human-review"&&capability.rubric.every(r=>r.decision==="pending-human-review")&&capability.confidence==="unverified"},
+ {name:"Chỉ con người mới có thể hoàn tất rà soát năng lực",ok:(()=>{const reviewed=reviewCapabilityAttempt(capability,{reviewer:"tester",decisions:capability.rubric.map(r=>({id:r.id,decision:"demonstrated"}))},50);return reviewed.status==="human-reviewed"&&reviewed.review.outcome==="demonstrated"&&reviewed.confidence==="human-reviewed";})()},
+ {name:"Phân tích lỗ hổng không coi lượt chờ duyệt là đạt",ok:(()=>{const summary=summarizeCapability([capability]);return summary.levels.transfer.pending===1&&summary.levels.transfer.demonstrated===0&&summary.nextFocus==="recall";})()},{name:"Tính precision/recall minh bạch",ok:e.coverage===1&&e.precision===1&&e.f1===1&&e.exact},{name:"Lịch ôn tăng dần theo tự đánh giá",ok:first.streak===1&&first.nextReviewAt>10},{name:"Ưu tiên câu người dùng yêu cầu ôn",ok:choose&&choose.id==="q1"&&choose.selectionReason==="user-requested-review"},{name:"Thống kê câu đã thử và cần ôn",ok:summary.questionsAvailable===2&&summary.questionsPracticed===1&&summary.needsReview===1},{name:"Không giả mạo chấm hiểu biết ngữ nghĩa",ok:first.assessment.warning.includes("ngữ nghĩa")}];
 }
-root.UniversalBrainAssessment=Object.freeze({VERSION:"1.2.0",expectedFrom,questionText,evaluate,questionState,nextQuestion,createAttempt,summarize,CAPABILITY_LEVELS,capabilityTask,evaluateCapability,createCapabilityAttempt,selfTest});
+root.UniversalBrainAssessment=Object.freeze({VERSION:"1.2.0",expectedFrom,questionText,evaluate,questionState,nextQuestion,createAttempt,summarize,CAPABILITY_LEVELS,capabilityTask,evaluateCapability,createCapabilityAttempt,reviewCapabilityAttempt,summarizeCapability,selfTest});
 })(typeof window!=="undefined"?window:globalThis);
