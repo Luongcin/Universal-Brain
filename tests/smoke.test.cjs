@@ -43,6 +43,19 @@ test("all cognitive engines expose passing self-tests",()=>{
   for(const item of checks)assert.equal(item.ok,true,label+": "+item.name);
  }
 });
+test("knowledge roadmap preserves explicit human progress states",()=>{
+ const engine=context.UniversalBrainKnowledgeGaps;
+ const k={id:"roadmap-k",type:"knowledge",title:"Roadmap concept",confidence:"unverified",evidence:"",prerequisites:[],links:[]};
+ const initial=engine.analyze([k]);
+ assert.ok(initial.roadmap.length>0);
+ assert.equal(initial.nextTask.id,initial.roadmap[0].id);
+ const saved={...initial.roadmap[0],status:"in-progress"};
+ const next=engine.analyze([k,saved]);
+ assert.equal(next.roadmap.find(x=>x.id===saved.id).status,"in-progress");
+ const completed=engine.updateTaskStatus(saved,"completed",500);
+ assert.equal(completed.status,"completed");
+ assert.equal(completed.autoApplied,false);
+});
 test("knowledge gap engine discovers missing evidence, prerequisites and assessments",()=>{
  const engine=context.UniversalBrainKnowledgeGaps;
  const knowledge={id:"k-gap",type:"knowledge",title:"Cơ sở logic",content:"Khái niệm logic",confidence:"unverified",prerequisites:["Tập hợp"],links:[]};
