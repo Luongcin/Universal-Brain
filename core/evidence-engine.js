@@ -9,7 +9,7 @@ function audit(records){
  for(const r of rows)for(const l of (Array.isArray(r.links)?r.links:[])){if(!l||!l.id||!["possible_conflict","contradicts"].includes(l.relation))continue;const k=[String(r.id),String(l.id)].sort().join("::");if(!seen.has(k)){seen.add(k);conflicts.push({from:r.id,to:l.id,relation:l.relation,sourceExists:byId.has(l.id)});}}
  const groups=new Map();for(const r of rows){const k=norm(r.evidence);if(k){if(!groups.has(k))groups.set(k,[]);groups.get(k).push(r.id);}}
  const repeatedSources=[...groups.entries()].filter(([,ids])=>ids.length>1).map(([source,ids])=>({source,recordIds:ids,count:ids.length}));
- return {records:rows.length,withEvidence:rows.length-empty.length,withoutEvidence:empty.length,unverified:unverified.length,partial:partial.length,verifiedLabel:verifiedLabel.length,explicitConflicts:conflicts.length,conflicts,repeatedSources,sourceAssessments:rows.map(r=>assessSources(r,rows,{byId})),potentialContradictions:detectPotentialContradictions(rows),storedEvidenceComparison:compareStoredEvidence(rows),warning:"Nhãn xác thực và trường nguồn do dữ liệu/người dùng cung cấp; engine không kiểm tra độc lập nguồn, tính đúng hoặc tính độc lập của bằng chứng."};
+ return {records:rows.length,withEvidence:rows.length-empty.length,withoutEvidence:empty.length,unverified:unverified.length,partial:partial.length,verifiedLabel:verifiedLabel.length,explicitConflicts:conflicts.length,conflicts,repeatedSources,sourceAssessments:rows.map(r=>assessSources(r,rows,{byId})),potentialContradictions:detectPotentialContradictions(rows),storedEvidenceComparison:compareStoredEvidence(rows),freshness:assessFreshness(rows),warning:"Nhãn xác thực và trường nguồn do dữ liệu/người dùng cung cấp; engine không kiểm tra độc lập nguồn, tính đúng hoặc tính độc lập của bằng chứng."};
 }
 function review(query,ranked,records){
  const byId=new Map((Array.isArray(records)?records:[]).map(r=>[r.id,r]));
@@ -42,7 +42,8 @@ function detectPotentialContradictions(records,options){
   const a=rows[i],b=rows[j],ta=claimTokens(claimText(a)),tb=claimTokens(claimText(b));if(ta.length<3||tb.length<3)continue;
   const set=new Set(tb),common=ta.filter(x=>set.has(x)),score=common.length/(new Set([...ta,...tb]).size||1);
   if(score<threshold||polarity(claimText(a))===polarity(claimText(b)))continue;
-  candidates.push({recordIds:[a.id,b.id],titles:[a.title||a.id,b.title||b.id],overlap:Number(score.toFixed(3)),signals:{sharedTerms:common,polarity:[polarity(claimText(a)),polarity(claimText(b))]},status:"possible-contradiction-needs-human-review",method:"lexical-overlap-plus-negation",verdict:"undetermined",warning:"Phát hiện dựa trên từ khóa và dấu hiệu phủ định; có thể khác phạm vi, điều kiện hoặc thời điểm. Phải đọc nội dung gốc."});
+  const context=compareClaimContext(a,b);
+  candidates.push({recordIds:[a.id,b.id],titles:[a.title||a.id,b.title||b.id],overlap:Number(score.toFixed(3)),signals:{sharedTerms:common,polarity:[polarity(claimText(a)),polarity(claimText(b))]},context,status:context.differences.length?"contextual-difference-needs-review":"possible-contradiction-needs-human-review",method:"lexical-overlap-plus-negation-and-explicit-context",verdict:"undetermined",warning:"Phát hiện dựa trên từ khóa và dấu hiệu phủ định; khác điều kiện/phạm vi/thời điểm có thể giải thích khác biệt. Không tự kết luận."});
  }
  return {candidates,checkedPairs:checked,truncated,threshold,warning:"Đây là bộ phát hiện ứng viên mâu thuẫn, không phải bộ hiểu ngữ nghĩa; không tự gắn nhãn đúng/sai và không sửa bản ghi."};
 }
@@ -57,9 +58,39 @@ function compareStoredEvidence(records,options){
  }
  return {checked,missingExcerptRecordIds:missing,threshold,warning:"Chỉ đối chiếu đoạn trích đã lưu trong bản ghi; không tải hoặc xác minh trang nguồn trực tiếp. Không tìm thấy dấu hiệu mâu thuẫn không đồng nghĩa nguồn đã xác nhận tuyên bố."};
 }
+
+function contextValue(r,key){
+ const aliases={time:["timeContext","validAt","asOf","effectiveDate","publishedAt","sourcePublishedAt"],geography:["geography","region","country","location"],unit:["unit","measurementUnit"],population:["population","targetPopulation","sample"],definition:["definition","termDefinition"],scope:["scope","conditions","condition","applicability"],version:["version","modelVersion","standardVersion"]};
+ for(const k of aliases[key]){const v=r&&r[k];if(v!==undefined&&v!==null&&String(v).trim())return String(v).trim();}
+ return "";
+}
+function compareClaimContext(a,b){
+ const dimensions=["time","geography","unit","population","definition","scope","version"],differences=[],shared=[];
+ for(const key of dimensions){const av=contextValue(a,key),bv=contextValue(b,key);if(av&&bv){if(norm(av)!==norm(bv))differences.push({dimension:key,a:av,b:bv});else shared.push(key);}else if(av||bv)shared.push({dimension:key,status:"only-one-record-specifies-context"});}
+ return {dimensionsCompared:dimensions,differences,shared,interpretation:differences.length?"May be a contextual difference, not a direct contradiction":"No explicit context difference detected; this does not prove equivalent scope"};
+}
+function timestamp(value){
+ if(value===undefined||value===null||value==="")return 0;
+ if(typeof value==="number")return value<1e12?value*1000:value;
+ const parsed=Date.parse(value);return Number.isFinite(parsed)?parsed:0;
+}
+function assessFreshness(records,options){
+ const now=Number(options&&options.now)||Date.now(),rows=Array.isArray(records)?records:[],items=[];
+ for(const r of rows){
+  if(!r||!["knowledge","memory","skill","reflection"].includes(r.type))continue;
+  const validUntil=timestamp(r.validUntil),reviewAfter=timestamp(r.reviewAfter),observed=timestamp(r.sourcePublishedAt||r.publishedAt||r.sourceUpdatedAt||r.updatedAt||r.createdAt);
+  const maxAge=Number(r.freshnessPolicy&&r.freshnessPolicy.maxAgeMs)||0,signals=[];
+  if(validUntil&&validUntil<=now)signals.push("explicit-valid-until-expired");
+  if(reviewAfter&&reviewAfter<=now)signals.push("review-date-due");
+  if(maxAge>0&&observed&&now-observed>maxAge)signals.push("record-exceeds-declared-max-age");
+  if(signals.length)items.push({recordId:r.id,signals,observedAt:observed||null,validUntil:validUntil||null,reviewAfter:reviewAfter||null,ageMs:observed?Math.max(0,now-observed):null,status:"stale-or-review-due",truthStatusUnchanged:true});
+ }
+ return {checkedAt:now,flagged:items.length,items,policy:"Only explicit validUntil/reviewAfter or record-declared freshnessPolicy.maxAgeMs is used; no universal age threshold.",warning:"Cũ hoặc đến hạn rà soát không đồng nghĩa sai; bản ghi không có chính sách thời hạn không bị tự gắn là cũ."};
+}
+
 function selfTest(){
  const rows=[{id:"a",type:"knowledge",title:"A",evidence:"Tài liệu X",confidence:"unverified",links:[{id:"b",relation:"possible_conflict"}]},{id:"b",type:"knowledge",title:"B",evidence:"Tài liệu X",confidence:"verified"},{id:"c",type:"memory",title:"C",confidence:"unverified"}],a=audit(rows),r=review("A",[Object.assign({},rows[0],{relevance:.8}),rows[2]],rows);
  return [{name:"Đếm nguồn có và thiếu",ok:a.withEvidence===2&&a.withoutEvidence===1},{name:"Phát hiện mâu thuẫn được khai báo",ok:a.explicitConflicts===1&&r.summary.explicitConflictFlags===1},{name:"Gắn nhãn nguồn lặp, không coi là độc lập",ok:a.repeatedSources.length===1&&a.repeatedSources[0].count===2},{name:"Không tự đổi trạng thái xác thực",ok:rows[0].confidence==="unverified"&&rows[1].confidence==="verified"},{name:"Cảnh báo giới hạn",ok:a.warning.length>0&&r.warning.length>0}];
 }
-root.UniversalBrainEvidence=Object.freeze({VERSION:"1.2.0",audit,review,assessSources,detectPotentialContradictions,compareStoredEvidence,selfTest});
+root.UniversalBrainEvidence=Object.freeze({VERSION:"1.3.0",audit,review,assessSources,detectPotentialContradictions,compareStoredEvidence,compareClaimContext,assessFreshness,selfTest});
 })(typeof window!=="undefined"?window:globalThis);
