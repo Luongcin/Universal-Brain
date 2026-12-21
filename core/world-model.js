@@ -43,30 +43,42 @@
   const rows=(Array.isArray(records)?records:[]).filter(r=>r&&r.id&&r.type!=="conversation"&&text(r.content));
   const maxNodes=Math.max(8,Math.min(120,Number(options&&options.maxReasoningNodes)||48));
   const seeds=retrieve(query,rows,{limit:Math.min(8,Number(options&&options.limit)||6),maxCandidates:options&&options.maxCandidates});
-  const byId=new Map(rows.map(r=>[r.id,r])),edgeIndex=new Map();
-  for(const r of rows)for(const l of (Array.isArray(r.links)?r.links:[])){if(!l||!l.id)continue;const key=String(r.id);if(!edgeIndex.has(key))edgeIndex.set(key,[]);edgeIndex.get(key).push({from:r.id,to:l.id,relation:text(l.relation)||"related"});}
+  const byId=new Map(rows.map(r=>[r.id,r])),outgoingIndex=new Map(),incomingIndex=new Map();
+  let indexedEdges=0;const maxIndexedEdges=Math.max(32,maxNodes*8);
+  for(const r of rows){
+   for(const l of (Array.isArray(r.links)?r.links:[])){
+    if(!l||!l.id||indexedEdges>=maxIndexedEdges)continue;
+    const edge={from:r.id,to:l.id,relation:text(l.relation)||"related"};
+    if(!outgoingIndex.has(String(r.id)))outgoingIndex.set(String(r.id),[]);
+    if(!incomingIndex.has(String(l.id)))incomingIndex.set(String(l.id),[]);
+    outgoingIndex.get(String(r.id)).push(edge);incomingIndex.get(String(l.id)).push(edge);indexedEdges++;
+   }
+   if(indexedEdges>=maxIndexedEdges)break;
+  }
   const seen=new Set(seeds.map(s=>s.id)),queue=seeds.slice(0,4).map(s=>({id:s.id,depth:0,path:[]})),related=[];
   while(queue.length&&related.length<maxNodes){
    const current=queue.shift();if(current.depth>=2)continue;
-   const outgoing=edgeIndex.get(current.id)||[];
-   const incoming=[];for(const [from,edges] of edgeIndex)for(const e of edges)if(e.to===current.id)incoming.push({from:e.from,to:e.to,relation:e.relation});
+   const outgoing=outgoingIndex.get(String(current.id))||[],incoming=incomingIndex.get(String(current.id))||[];
    for(const edge of outgoing.concat(incoming)){
+    if(related.length>=maxNodes)break;
     const id=edge.from===current.id?edge.to:edge.from;if(seen.has(id))continue;
     const record=byId.get(id);if(!record)continue;seen.add(id);
     const item={record,depth:current.depth+1,relation:edge.relation,path:current.path.concat([edge])};
     related.push(item);queue.push({id,depth:item.depth,path:item.path});
-    if(related.length>=maxNodes)break;
    }
   }
   const supportRelations=new Set(["supports","support","evidence_for"]),contradictRelations=new Set(["contradicts","possible_conflict","opposes","refutes"]);
   const seedIds=new Set(seeds.map(x=>x.id)),classified=[],edgeSeen=new Set();
   for(const item of related){const key=[item.path.map(e=>e.from+">"+e.to+":"+e.relation).join("|"),item.record.id].join("::");if(!edgeSeen.has(key)){edgeSeen.add(key);classified.push(item);}}
   for(const seed of seeds){
+   if(classified.length>=maxNodes)break;
    const source=byId.get(seed.id);if(!source)continue;
    for(const link of (Array.isArray(source.links)?source.links:[])){
+    if(classified.length>=maxNodes)break;
     const target=byId.get(link&&link.id);if(!target)continue;
-    const key=source.id+">"+target.id+":"+(text(link.relation)||"related");if(edgeSeen.has(key))continue;edgeSeen.add(key);
-    classified.push({record:target,depth:1,relation:text(link.relation)||"related",path:[{from:source.id,to:target.id,relation:text(link.relation)||"related"}]});
+    const relation=text(link.relation)||"related";
+    const key=source.id+">"+target.id+":"+relation;if(edgeSeen.has(key))continue;edgeSeen.add(key);
+    classified.push({record:target,depth:1,relation,path:[{from:source.id,to:target.id,relation}]});
    }
   }
   const supporting=[],contradicting=[],other=[];
@@ -79,7 +91,7 @@
    related:other.slice(0,20).map(x=>({id:x.record.id,title:x.record.title||x.record.id,relation:x.relation,depth:x.depth})),
    gaps:{noRetrievedMemory:seeds.length===0,missingSourceIds:missingSource,explicitContradictions:contradicting.length,unresolvedSeedIds:seeds.filter(s=>!rows.some(r=>(r.links||[]).some(l=>l&&l.id===s.id))).map(s=>s.id)},
    steps:["Truy xuất các ký ức khớp với câu hỏi.","Mở rộng tối đa hai bước qua liên kết đã lưu.","Tách riêng liên kết ủng hộ, phản bác và liên quan khác.","Đánh dấu phần thiếu nguồn và mâu thuẫn chưa giải quyết.","Giữ kết luận ở trạng thái chưa xác định cho tới khi có kiểm tra độc lập."],
-   verdict:"undetermined",limits:{maxReasoningNodes:maxNodes,visitedRelated:related.length,seedCount:seedIds.size},
+   verdict:"undetermined",limits:{maxReasoningNodes:maxNodes,maxIndexedEdges,visitedRelated:related.length,classifiedNodes:classified.length,seedCount:seedIds.size},
    warning:"Đây là suy luận cấu trúc có giới hạn từ quan hệ đã lưu; không chứng minh tính đúng, quan hệ nhân quả hay sự độc lập của nguồn."
   };
   return result;
@@ -102,7 +114,8 @@
    {name:"Không tự kết luận đúng sai",ok:checked.every(h=>h.assessment.verdict==="undetermined")},
    {name:"Đếm bằng chứng được ghi",ok:checked.every(h=>typeof h.assessment.evidenceCount==="number")},
    {name:"Tách liên kết hỗ trợ và mâu thuẫn",ok:reasoned.supporting.length>0&&reasoned.contradicting.length>0},
-   {name:"Giới hạn số bước suy luận",ok:reasoned.related.length<=48&&reasoned.verdict==="undetermined"}
+   {name:"Giới hạn số bước suy luận",ok:reasoned.related.length<=48&&reasoned.verdict==="undetermined"},
+   {name:"Giới hạn mở rộng và lập chỉ mục cạnh",ok:reasoned.limits.visitedRelated<=48&&reasoned.limits.classifiedNodes<=48&&reasoned.limits.maxIndexedEdges===384}
   ];
  }
  root.UniversalBrainWorld=Object.freeze({buildWorld,proposeHypotheses,evaluateHypotheses,reason,analyze,selfTest});
