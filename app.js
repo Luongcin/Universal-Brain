@@ -32,12 +32,13 @@ async function remove(id){return transact("readwrite",s=>s.delete(id));}
 async function upsertMany(records){
  const batch=Array.isArray(records)?records:[];
  if(!batch.length)return 0;
+ const current=await all(),context=[...current,...batch],safeBatch=batch.map(record=>record&&record.type==="knowledge"&&window.UniversalBrainQualityGate?window.UniversalBrainQualityGate.admit(record,context).record:record);
  return ready().then(database=>new Promise((resolve,reject)=>{
   const tx=database.transaction(STORE,"readwrite"),store=tx.objectStore(STORE);
-  for(const record of batch)store.put(record);
-  tx.oncomplete=()=>resolve(batch.length);
+  for(const record of safeBatch)store.put(record);
+  tx.oncomplete=()=>resolve(safeBatch.length);
   tx.onerror=()=>reject(tx.error||Error("Không thể hợp nhất dữ liệu đồng bộ."));
-  tx.onabort=()=>reject(tx.error||Error("Giao dịch hợp nhất đã bị hủy."));
+  tx.onabort=()=>reject(tx.error||Error("Giao dịch hợp nhất dữ liệu đã bị hủy."));
  }));
 }
 function normalize(s){return String(s||"").toLocaleLowerCase("vi").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
