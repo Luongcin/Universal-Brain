@@ -666,7 +666,7 @@ function initAiSettings(){
 async function checkBackendHealth(){
  const button=$("checkAiBackend");if(button)button.disabled=true;
  try{
-  const endpoint=getAiEndpoint(),token=sessionStorage.getItem(AI_TOKEN_KEY)||"";
+  const endpoint=getAiEndpoint(),token=storageGet("sessionStorage",AI_TOKEN_KEY)||"";
   if(!endpoint)throw Error("Hãy lưu địa chỉ backend trước.");
   if(!token)throw Error("Thiếu mã truy cập trong phiên này. Hãy nhập lại mã backend rồi lưu.");
   const url=new URL(endpoint);url.pathname=url.pathname.replace(/\/api\/chat$/,"/api/health");url.search="";url.hash="";
@@ -690,7 +690,7 @@ async function callRemoteModel(query,rows,integrated){
   const history=(await all()).filter(r=>r.type==="conversation"&&r.threadId===currentThread)
     .sort((a,b)=>a.createdAt-b.createdAt).slice(-17,-1)
     .map(r=>({role:r.role,content:r.content}));
-  const token=sessionStorage.getItem(AI_TOKEN_KEY)||"";
+  const token=storageGet("sessionStorage",AI_TOKEN_KEY)||"";
   const response=await fetch(endpoint,{
     method:"POST",
     headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
@@ -763,7 +763,7 @@ async function syncNow(){
  try{
   const passphrase=String(field&&field.value||"");
   if(passphrase.length<20)throw Error("Mật khẩu đồng bộ phải có ít nhất 20 ký tự. Không dùng lại mật khẩu tài khoản.");
-  const url=syncApiUrl(),token=sessionStorage.getItem(AI_TOKEN_KEY)||"";
+  const url=syncApiUrl(),token=storageGet("sessionStorage",AI_TOKEN_KEY)||"";
   if(!token)throw Error("Thiếu mã truy cập backend trong phiên này. Hãy lưu lại trong mục Kết nối mô hình AI.");
   if(!window.UniversalBrainBackup)throw Error("Backup Engine chưa tải.");
   const syncId=await syncNamespace(passphrase),localRows=await all();
@@ -895,7 +895,7 @@ async function sendChat(){
 }
 $("sendChatBtn").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat();}});
-$("newChatBtn").onclick=$("topNewChat").onclick=()=>{setAppView("chat");currentThread=uid();localStorage.setItem("ub-current-thread",currentThread);$("chatMessages").replaceChildren();$("welcome").hidden=false;refreshConversationList();$("chatInput").focus();};
+$("newChatBtn").onclick=$("topNewChat").onclick=()=>{setAppView("chat");currentThread=uid();storageSet("localStorage","ub-current-thread",currentThread);$("chatMessages").replaceChildren();$("welcome").hidden=false;refreshConversationList();$("chatInput").focus();};
 $("historySearch").addEventListener("input",refreshConversationList);
 $("historyRefresh").onclick=refreshConversationList;
 document.querySelectorAll(".suggestion").forEach(b=>b.onclick=()=>{$("chatInput").value=b.dataset.prompt;sendChat();});
