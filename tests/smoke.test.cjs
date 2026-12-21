@@ -14,7 +14,7 @@ const modules=[
  "core/backup-engine.js","core/retrieval-engine.js","core/platform-adapter.js","core/cognitive-core.js","core/learning-engine.js","core/world-model.js",
  "core/experience-loop.js","core/metacognition-engine.js","core/planning-engine.js","core/prediction-engine.js",
  "core/memory-consolidation.js","core/knowledge-distillation.js",
- "core/assessment-engine.js","core/knowledge-graph.js","core/evidence-engine.js","core/cognitive-cycle.js","core/cycle-audit.js","core/benchmark-engine.js"
+ "core/assessment-engine.js","core/knowledge-gap-engine.js","core/knowledge-graph.js","core/evidence-engine.js","core/cognitive-cycle.js","core/cycle-audit.js","core/benchmark-engine.js"
 ];
 for(const file of modules)vm.runInContext(read(file),context,{filename:file});
 const engines=[
@@ -30,6 +30,7 @@ const engines=[
  ["UniversalBrainConsolidation","Củng cố trí nhớ"],
  ["UniversalBrainDistillation","Chưng cất kiến thức"],
  ["UniversalBrainAssessment","Luyện tập"],
+ ["UniversalBrainKnowledgeGaps","Phát hiện khoảng trống tri thức"],
  ["UniversalBrainGraph","Đồ thị kiến thức"],
  ["UniversalBrainEvidence","Rà soát bằng chứng"],
  ["UniversalBrainCycle","Vòng nhận thức"],
@@ -41,6 +42,21 @@ test("all cognitive engines expose passing self-tests",()=>{
   const checks=engine.selfTest();assert.ok(Array.isArray(checks)&&checks.length,label+" has no tests");
   for(const item of checks)assert.equal(item.ok,true,label+": "+item.name);
  }
+});
+test("knowledge gap engine discovers missing evidence, prerequisites and assessments",()=>{
+ const engine=context.UniversalBrainKnowledgeGaps;
+ const knowledge={id:"k-gap",type:"knowledge",title:"Cơ sở logic",content:"Khái niệm logic",confidence:"unverified",prerequisites:["Tập hợp"],links:[]};
+ const question={id:"q-gap",type:"question",title:"Logic là gì?",links:[{id:"k-gap",relation:"tests"}]};
+ const pending={id:"cap-gap",type:"capability_assessment",questionId:"q-gap",level:"explain",status:"pending-human-review"};
+ const report=engine.analyze([knowledge,question,pending]);
+ assert.equal(report.knowledgeCount,1);
+ assert.equal(report.linkedConcepts,1);
+ assert.equal(report.counts.missingEvidence,1);
+ assert.equal(report.counts.unresolvedPrerequisites,1);
+ assert.equal(report.counts.capabilityReviews,1);
+ assert.ok(report.proposals.every(p=>p.status==="proposed"&&p.autoApplied===false));
+ const reviewed=engine.analyze([{...knowledge,confidence:"human-reviewed",evidence:"Đã rà soát" }]);
+ assert.equal(reviewed.counts.missingAssessments,1);
 });
 test("curriculum package validates provenance and is idempotent",()=>{
  const pkg=JSON.parse(read("knowledge/seed-foundations-v1.json"));
