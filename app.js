@@ -299,6 +299,8 @@ function render(rows){
     const items=assessment.issues.map(x=>x.detail);
     assessment.checks.filter(x=>!x.passed).forEach(x=>items.push("Thiếu điều kiện: "+x.name));
     if(assessment.conflict)items.push("Có tín hiệu mâu thuẫn — cần đối chiếu thủ công.");
+    if(assessment.contextualDifferenceCount)items.push(assessment.contextualDifferenceCount+" cặp có khác biệt ngữ cảnh được khai báo; khác biệt này không tự động bị coi là mâu thuẫn.");
+    for(const candidate of (assessment.contextualDifferences||[]))for(const difference of (candidate.context&&candidate.context.differences||[]))items.push("Khác "+difference.dimension+": "+difference.a+" ↔ "+difference.b);
     if(!items.length)items.push("Đã đủ metadata cơ bản; chưa có xác minh sự thật tự động.");
     for(const item of [...new Set(items)])reasons.append(safeText("li",item));
     reviewBox.append(reasons,safeText("small",assessment.trainingEligible?"Đủ điều kiện huấn luyện theo khai báo rà soát của con người.":"Chưa đủ điều kiện huấn luyện. "+assessment.warning,"muted"));
