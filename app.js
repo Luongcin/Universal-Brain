@@ -869,8 +869,29 @@ $("sendChatBtn").onclick=sendChat;
 $("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat();}});
 $("newChatBtn").onclick=$("topNewChat").onclick=()=>{currentThread=uid();localStorage.setItem("ub-current-thread",currentThread);$("chatMessages").replaceChildren();$("welcome").hidden=false;$("chatInput").focus();};
 document.querySelectorAll(".suggestion").forEach(b=>b.onclick=()=>{$("chatInput").value=b.dataset.prompt;sendChat();});
-$("menuBtn").onclick=()=> $("sidebar").classList.toggle("sidebar-open");
-$("settingsNav").onclick=()=>{$("advancedTools").open=true;$("advancedTools").scrollIntoView({behavior:"smooth"});};
-$("memoryNav").onclick=()=>{$("advancedTools").open=true;$("records").scrollIntoView({behavior:"smooth"});};
-$("chatNav").onclick=()=>{window.scrollTo({top:0,behavior:"smooth"});$("sidebar").classList.remove("sidebar-open");};
+function setAppView(view){
+ const valid=["chat","memory","settings"];if(!valid.includes(view))view="chat";
+ document.body.dataset.view=view;
+ const advanced=$("advancedTools"),panels=[...advanced.querySelectorAll(".panel")],memoryPanel=$("records")?.closest(".panel");
+ advanced.open=view!=="chat";
+ panels.forEach(panel=>{panel.hidden=view==="memory"&&panel!==memoryPanel;});
+ $("statsPanel")?.toggleAttribute("hidden",view==="chat");
+ const labels={chat:["Trò chuyện","Không gian hội thoại của Universal Brain"],memory:["Bộ nhớ thống nhất","Quản lý ký ức, kiến thức và trải nghiệm"],settings:["Công cụ & cài đặt","Cấu hình, học tập, chẩn đoán và sao lưu"]};
+ $("topTitle").textContent=labels[view][0];$("topSubtitle").textContent=labels[view][1];
+ for(const [id,key] of [["chatNav","chat"],["memoryNav","memory"],["settingsNav","settings"]]){
+  const button=$(id),active=key===view;button.classList.toggle("active",active);
+  if(active)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current");
+ }
+ $("sidebar").classList.remove("sidebar-open");
+ $("menuBtn").setAttribute("aria-expanded","false");
+ window.scrollTo({top:0,behavior:"smooth"});
+ if(view==="chat")$("chatInput").focus({preventScroll:true});
+}
+$("menuBtn").onclick=()=>{const open=$("sidebar").classList.toggle("sidebar-open");$("menuBtn").setAttribute("aria-expanded",String(open));};
+$("settingsNav").onclick=()=>setAppView("settings");
+$("memoryNav").onclick=()=>setAppView("memory");
+$("chatNav").onclick=()=>setAppView("chat");
+document.addEventListener("keydown",event=>{if(event.key==="Escape"){$("sidebar").classList.remove("sidebar-open");$("menuBtn").setAttribute("aria-expanded","false");}});
+document.addEventListener("click",event=>{if(window.matchMedia("(max-width: 700px)").matches&&$("sidebar").classList.contains("sidebar-open")&&!$("sidebar").contains(event.target)&&!$("menuBtn").contains(event.target)){$("sidebar").classList.remove("sidebar-open");$("menuBtn").setAttribute("aria-expanded","false");}});
+setAppView("chat");
 (async()=>{try{await ready();await loadThread();}catch(e){addChatBubble("assistant","Chưa thể mở bộ nhớ: "+e.message,Date.now());}})();
