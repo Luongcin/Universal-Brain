@@ -71,6 +71,18 @@ function compareClaimContext(a,b){
  for(const key of dimensions){const av=contextValue(a,key),bv=contextValue(b,key);if(av&&bv){if(norm(av)!==norm(bv))differences.push({dimension:key,a:av,b:bv});else shared.push(key);}else if(av||bv)shared.push({dimension:key,status:"only-one-record-specifies-context"});}
  return {dimensionsCompared:dimensions,differences,shared,interpretation:differences.length?"May be a contextual difference, not a direct contradiction":"No explicit context difference detected; this does not prove equivalent scope"};
 }
+function compareEvidencePair(a,b){
+ if(!a||!b||String(a.id)===String(b.id))throw Error("Cần hai bản ghi khác nhau để đối chiếu.");
+ const context=compareClaimContext(a,b),da=sourceDomain(a),db=sourceDomain(b),sameDomain=!!da&&!!db&&da===db;
+ const ta=claimTokens(claimText(a)),tb=claimTokens(claimText(b)),set=new Set(tb),shared=ta.filter(x=>set.has(x)),overlap=shared.length/(new Set([...ta,...tb]).size||1);
+ const timeA=timestamp(a.sourcePublishedAt||a.publishedAt||a.updatedAt),timeB=timestamp(b.sourcePublishedAt||b.publishedAt||b.updatedAt);
+ const temporalGapMs=timeA&&timeB?Math.abs(timeA-timeB):null;
+ const scopeDiff=context.differences.map(x=>x.dimension);
+ let disposition="needs-human-review";
+ if(scopeDiff.length)disposition="contextual-difference-candidate";
+ else if(sameDomain)disposition="same-domain-not-independent";
+ return {recordIds:[a.id,b.id],sources:[da||"unspecified",db||"unspecified"],sameDomain,sourceIndependence:"not-established",claimOverlap:Number(overlap.toFixed(3)),sharedTerms:shared,context,temporalGapMs,contextDimensionsDiffer:scopeDiff,disposition,verdict:"undetermined",confidenceUnchanged:true,warning:"Đối chiếu cấu trúc và từ khóa không chứng minh hai nguồn độc lập hoặc xác định tuyên bố nào đúng."};
+}
 function timestamp(value){
  if(value===undefined||value===null||value==="")return 0;
  if(typeof value==="number")return value<1e12?value*1000:value;
@@ -92,7 +104,7 @@ function assessFreshness(records,options){
 
 function selfTest(){
  const rows=[{id:"a",type:"knowledge",title:"A",evidence:"Tài liệu X",confidence:"unverified",links:[{id:"b",relation:"possible_conflict"}]},{id:"b",type:"knowledge",title:"B",evidence:"Tài liệu X",confidence:"verified"},{id:"c",type:"memory",title:"C",confidence:"unverified"}],a=audit(rows),r=review("A",[Object.assign({},rows[0],{relevance:.8}),rows[2]],rows);
- return [{name:"Đếm nguồn có và thiếu",ok:a.withEvidence===2&&a.withoutEvidence===1},{name:"Phát hiện mâu thuẫn được khai báo",ok:a.explicitConflicts===1&&r.summary.explicitConflictFlags===1},{name:"Gắn nhãn nguồn lặp, không coi là độc lập",ok:a.repeatedSources.length===1&&a.repeatedSources[0].count===2},{name:"Không tự đổi trạng thái xác thực",ok:rows[0].confidence==="unverified"&&rows[1].confidence==="verified"},{name:"Cảnh báo giới hạn",ok:a.warning.length>0&&r.warning.length>0}];
+ return [{name:"Đếm nguồn có và thiếu",ok:a.withEvidence===2&&a.withoutEvidence===1},{name:"Phát hiện mâu thuẫn được khai báo",ok:a.explicitConflicts===1&&r.summary.explicitConflictFlags===1},{name:"Gắn nhãn nguồn lặp, không coi là độc lập",ok:a.repeatedSources.length===1&&a.repeatedSources[0].count===2},{name:"Không tự đổi trạng thái xác thực",ok:rows[0].confidence==="unverified"&&rows[1].confidence==="verified"},{name:"Cảnh báo giới hạn",ok:a.warning.length>0&&r.warning.length>0},{name:"Không tự nhận định tính độc lập nguồn",ok:compareEvidencePair({id:"p1",type:"knowledge",title:"Claim alpha beta",sourceUrl:"https://a.example/x"},{id:"p2",type:"knowledge",title:"Claim alpha beta",sourceUrl:"https://a.example/y"}).sourceIndependence==="not-established"},{name:"Khác phạm vi được phân loại là ứng viên ngữ cảnh",ok:compareEvidencePair({id:"p3",type:"knowledge",title:"Claim alpha beta",scope:"in vitro"},{id:"p4",type:"knowledge",title:"Claim alpha beta",scope:"in vivo"}).disposition==="contextual-difference-candidate"}];
 }
-root.UniversalBrainEvidence=Object.freeze({VERSION:"1.3.0",audit,review,assessSources,detectPotentialContradictions,compareStoredEvidence,compareClaimContext,assessFreshness,selfTest});
+root.UniversalBrainEvidence=Object.freeze({VERSION:"1.4.0",audit,review,assessSources,detectPotentialContradictions,compareStoredEvidence,compareClaimContext,compareEvidencePair,assessFreshness,selfTest});
 })(typeof window!=="undefined"?window:globalThis);
