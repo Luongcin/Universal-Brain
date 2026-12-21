@@ -86,10 +86,11 @@
   const s=summarize([a,b,c]),proposal=s.lessonProposals[0],lesson=proposal?createLessonProposal(proposal,100):null;
   return [
    {name:"Tạo episode có đầu vào và kết quả",ok:a.episode.input.includes("logic")&&a.episode.observedOutcome==="Kết quả"},
-   {name:"Gắn phản hồi người dùng và phân loại lỗi",ok:a.episode.userRating==="incorrect"&&a.episode.errorCategory==="unspecified"},
+   {name:"Gắn phản hồi người dùng và phân loại lỗi",ok:a.episode.userRating==="incorrect"&&a.episode.errorCategory==="calculation"},
    {name:"Nhóm các yêu cầu tương tự",ok:s.clusters.some(x=>x.feedbackCount===2)},
    {name:"Chỉ đề xuất bài học khi tín hiệu lặp lại",ok:!!proposal&&proposal.incorrect>proposal.helpful},
-   {name:"Bài học không được tự xác minh",ok:!!lesson&&lesson.confidence==="unverified"&&lesson.lesson.approved===false},\n   {name:"Phân loại lỗi được tổng hợp thành hướng kiểm tra",ok:!!lesson&&lesson.lesson.dominantErrorCategory==="unspecified"&&lesson.content.includes("Phân loại nguyên nhân")===false&&lesson.content.includes("Nhóm lỗi nổi bật")},
+   {name:"Bài học không được tự xác minh",ok:!!lesson&&lesson.confidence==="unverified"&&lesson.lesson.approved===false},
+   {name:"Phân loại lỗi được tổng hợp thành hướng kiểm tra",ok:!!lesson&&lesson.lesson.dominantErrorCategory==="calculation"&&lesson.content.includes("Tính lại độc lập")},
    {name:"Bảo toàn nguồn phản hồi",ok:lesson&&lesson.links.length===2},
    {name:"Bản học giữ ID bằng chứng để kiểm định",ok:!!lesson&&lesson.evidenceIds.length===2},
    {name:"Thiếu bằng chứng không đủ điều kiện duyệt",ok:!!lesson&&!evaluateLessonProposal(lesson,[a,b],{minFeedback:3}).eligibleForHumanReview},
