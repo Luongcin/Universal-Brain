@@ -795,3 +795,16 @@ test("freshness policy flags explicit expiry but never changes truth labels",()=
  assert.equal(rows[0].confidence,"verified");
  assert.equal(rows[1].confidence,"unverified");
 });
+
+
+test("memory consolidation parses ISO review and expiry timestamps",()=>{
+ const engine=context.UniversalBrainConsolidation;
+ const now=Date.parse("2026-12-21T12:00:00.000Z");
+ const rows=[
+  {id:"iso-expired",type:"knowledge",title:"Expired",content:"Content",validUntil:"2026-12-20T12:00:00.000Z"},
+  {id:"iso-review",type:"knowledge",title:"Review",content:"Content",reviewAfter:"2026-12-20T12:00:00.000Z"}
+ ];
+ const result=engine.propose(rows,now);
+ assert.ok(result.proposals.some(p=>p.proposalKind==="validity-expired"&&p.sourceIds[0]==="iso-expired"));
+ assert.ok(result.proposals.some(p=>p.proposalKind==="review-due"&&p.sourceIds[0]==="iso-review"));
+});
