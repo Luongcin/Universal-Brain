@@ -1055,6 +1055,12 @@ test("one runtime orchestrates the cognitive modules without mutating memory",()
  assert.ok(result.audit);
  assert.equal(JSON.stringify(records),before);
  assert.equal(result.governance.automaticKnowledgePromotion,false);
+ const app=read("app.js");
+ assert.match(app,/async function callRemoteModel\(query,rows,integrated\)/);
+ assert.match(app,/function localReply\(query,rows,integrated\)/);
+ assert.match(app,/const integrated=window\.UniversalBrainRuntime\?window\.UniversalBrainRuntime\.think\(query,rows/);
+ assert.match(app,/callRemoteModel\(query,rows,integrated\)/);
+ assert.match(app,/localReply\(query,rows,integrated\)/);
 });
 test("runtime status reports one local store and explicit module availability",()=>{
  const status=context.UniversalBrainRuntime.status([{id:"a",type:"memory"},{id:"b",type:"knowledge",title:"Unverified",content:"No evidence"}]);
