@@ -808,3 +808,40 @@ test("memory consolidation parses ISO review and expiry timestamps",()=>{
  assert.ok(result.proposals.some(p=>p.proposalKind==="validity-expired"&&p.sourceIds[0]==="iso-expired"));
  assert.ok(result.proposals.some(p=>p.proposalKind==="review-due"&&p.sourceIds[0]==="iso-review"));
 });
+
+
+test("claim-level evidence audit reports missing and broken references without verifying claims",()=>{
+ const e=context.UniversalBrainEvidence;
+ const record={id:"claim-record",type:"knowledge",confidence:"unverified",sourceRefs:[{id:"src-1",url:"https://example.org/a",title:"A"}],claims:[
+  {id:"claim-a",text:"Claim A",evidenceRefs:["src-1"]},
+  {id:"claim-b",text:"Claim B"},
+  {id:"claim-c",text:"Claim C",evidenceRefs:["missing-source"]}
+ ]};
+ const report=e.auditClaimEvidence(record);
+ assert.equal(report.linked,1);
+ assert.equal(report.unlinked,1);
+ assert.equal(report.brokenReferences,1);
+ assert.equal(report.claims[0].verification,"not-assessed");
+ assert.equal(record.confidence,"unverified");
+});
+test("source lineage normalizes tracking parameters but does not infer copying",()=>{
+ const e=context.UniversalBrainEvidence;
+ const rows=[
+  {id:"lineage-a",type:"knowledge",sourceUrl:"https://example.org/article?utm_source=news"},
+  {id:"lineage-b",type:"knowledge",sourceRefs:[{id:"s2",url:"https://example.org/article#section",title:"Article"}]}
+ ];
+ const report=e.auditSourceLineage(rows);
+ assert.equal(report.sharedCanonicalUrls.length,1);
+ assert.equal(report.sharedCanonicalUrls[0].status,"shared-canonical-url");
+ assert.match(report.warning,/không tự kết luận sao chép/);
+ assert.equal(report.declaredDerivations.length,0);
+});
+test("cognitive cycle surfaces claim evidence and source lineage audits",()=>{
+ const cycle=context.UniversalBrainCycle;
+ const rows=[{id:"cycle-claim",type:"knowledge",title:"Claim alpha beta",content:"A claim",claims:[{id:"c1",text:"A claim"}],sourceRefs:[],confidence:"unverified",evidence:"notes"}];
+ const result=cycle.run("Claim alpha beta",rows,{now:100});
+ assert.ok(result.claimEvidence);
+ assert.equal(result.claimEvidence.unlinkedClaims,1);
+ assert.ok(result.sourceLineage);
+ assert.ok(result.nextActions.some(x=>x.includes("thiếu liên kết bằng chứng")));
+});
