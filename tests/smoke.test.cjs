@@ -1033,3 +1033,11 @@ test("all knowledge persistence paths apply the admission gate",()=>{
  assert.match(app,/async function putMany\(records\)[\s\S]*UniversalBrainQualityGate\.admit/);
  assert.match(app,/async function upsertMany\(records\)[\s\S]*UniversalBrainQualityGate\.admit/);
 });
+
+test("malformed knowledge is rejected before writes across all persistence entry points",()=>{
+ const app=read("app.js");
+ assert.match(app,/function admitKnowledge\(record,rows\)[\s\S]*assessment\.hardBlocked[\s\S]*Từ chối lưu kiến thức sai cấu trúc/);
+ assert.match(app,/async function put\(record\)[\s\S]*admitKnowledge\(record,rows\)/);
+ assert.match(app,/async function putMany\(records\)[\s\S]*admitKnowledge\(record,context\)/);
+ assert.match(app,/async function upsertMany\(records\)[\s\S]*admitKnowledge\(record,context\)/);
+});
