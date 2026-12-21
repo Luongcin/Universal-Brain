@@ -15,7 +15,7 @@ function assess(record,records,options){
  const hasEvidence=!!text(r.evidence),hasExcerpt=!!text(r.sourceExcerpt||r.evidenceContent||r.sourceSnapshot||r.quotedText||r.excerpt);
  checks.push({name:"provenance",passed:hasProvenance});
  checks.push({name:"evidence",passed:hasEvidence});
- checks.push({name:"https-source",passed:validRefs.length>0||httpsUrl(sourceUrl)});
+ checks.push({name:"https-source",passed:(validRefs.length>0||httpsUrl(sourceUrl))&&(!refs.length||validRefs.length===refs.length)});
  if(!hasProvenance)add("missing-provenance","Thiếu trạng thái và căn cứ provenance có cấu trúc.");
  if(!hasEvidence)add("missing-evidence","Thiếu mô tả bằng chứng hoặc nguồn.");
  if(!validRefs.length&&!httpsUrl(sourceUrl))add("missing-valid-https-source","Cần ít nhất một URL HTTPS hợp lệ; nhãn nguồn dạng chữ không thay thế URL.");
@@ -30,7 +30,7 @@ function assess(record,records,options){
  const conflict=explicitConflict||detected;
  const status=text(r.qualityStatus)||"draft";
  const reviewed=!!(r.qualityReview&&text(r.qualityReview.reviewer)&&text(r.qualityReview.note)&&["approve","verify"].includes(r.qualityReview.decision));
- const verified= status==="verified"&&reviewed&&r.qualityReview.decision==="verify"&&hasProvenance&&r.provenance.reviewStatus==="content-verified"&&text(r.provenance.reviewer)&&text(r.provenance.reviewNote)&&hasEvidence&&(validRefs.length>0||httpsUrl(sourceUrl))&&!conflict;
+ const verified= status==="verified"&&reviewed&&r.qualityReview.decision==="verify"&&hasProvenance&&r.provenance.reviewStatus==="content-verified"&&text(r.provenance.reviewer)&&text(r.provenance.reviewNote)&&hasEvidence&&(validRefs.length>0||httpsUrl(sourceUrl))&&!conflict&&issues.length===0;
  const trainingEligible=verified&&r.verificationState==="verified"&&r.confidence==="verified";
  let proposed=status;
  if(status==="draft"&&checks.every(x=>x.passed))proposed="candidate";
