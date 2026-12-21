@@ -671,10 +671,10 @@ async function checkBackendHealth(){
  finally{if(button)button.disabled=false;}
 }
 
-async function callRemoteModel(query,rows){
+async function callRemoteModel(query,rows,integrated){
   const endpoint=getAiEndpoint();
   if(!endpoint) return null;
-  const integrated=window.UniversalBrainRuntime?window.UniversalBrainRuntime.think(query,rows,{limit:12,environment:window}):null;
+  integrated=integrated||(window.UniversalBrainRuntime?window.UniversalBrainRuntime.think(query,rows,{limit:12,environment:window}):null);
   const limits=window.UniversalBrainPlatform?window.UniversalBrainPlatform.profile(window).limits:{maxCandidates:3500};
   const ranked=integrated?integrated.cycle.cognition.retrieved:(window.UniversalBrainRetrieval?window.UniversalBrainRetrieval.retrieve(query,rows,{limit:12,maxCandidates:limits.maxCandidates}):rows.filter(r=>r.type!=="conversation").map(r=>({...r,relevance:similarity(query,[r.title,r.content,r.evidence].join(" "))})).filter(r=>r.relevance>=0.12).sort((a,b)=>b.relevance-a.relevance).slice(0,12));
   const memory=ranked.map(r=>({type:r.type,title:r.title,content:r.content,evidence:r.evidence,confidence:r.confidence,source:r.source,relevance:r.relevance}));
@@ -814,9 +814,9 @@ async function loadThread(){
  $("chatMessages").replaceChildren();$("welcome").hidden=rows.length>0;
  for(const r of rows){const previous=rows.filter(x=>x.role==="user"&&x.createdAt<=r.createdAt).slice(-1)[0];addChatBubble(r.role||"assistant",r.content,r.createdAt,r.id,r.role==="assistant"&&previous?{prompt:previous.content,contextLessonIds:Array.isArray(r.contextLessonIds)?r.contextLessonIds:Array.isArray(r.appliedLessonIds)?r.appliedLessonIds:[]}:null);}
 }
-function localReply(query,rows){
+function localReply(query,rows,integrated){
  if(!window.UniversalBrainCore)return "Lõi nhận thức chưa tải được. Hãy kiểm tra core/cognitive-core.js.";
- const integrated=window.UniversalBrainRuntime?window.UniversalBrainRuntime.think(query,rows,{limit:6,environment:window}):null;
+ integrated=integrated||(window.UniversalBrainRuntime?window.UniversalBrainRuntime.think(query,rows,{limit:6,environment:window}):null);
  const cycle=integrated?integrated.cycle:(window.UniversalBrainCycle?window.UniversalBrainCycle.run(query,rows,{limit:6}):null);
  const cycleAudit=integrated?integrated.audit:(cycle&&window.UniversalBrainCycleAudit?window.UniversalBrainCycleAudit.audit(rows,cycle):null);
  const result=cycle?cycle.cognition:window.UniversalBrainCore.process(query,rows,{limit:6});
@@ -849,9 +849,11 @@ async function sendChat(){
  const now=Date.now();addChatBubble("user",query,now);
  try{
   await put({id:uid(),type:"conversation",role:"user",threadId:currentThread,title:"Tin nhắn người dùng",content:query,confidence:"unverified",source:"chat-ui",createdAt:now,updatedAt:now,schemaVersion:2,links:[]});
-  const rows=await all();let reply,source="remote-ai";try{reply=await callRemoteModel(query,rows);if(reply===null){reply=localReply(query,rows);source="local-retrieval";}}catch(remoteError){reply=localReply(query,rows)+"\n\nBackend AI hiện không khả dụng: "+remoteError.message+". Đây là phản hồi cục bộ từ bộ nhớ và quy tắc, không phải câu trả lời từ mô hình ngôn ngữ lớn.";source="local-fallback";}const when=Date.now();
-  const contextLimit=source==="remote-ai"?12:6,contextLimits=window.UniversalBrainPlatform?window.UniversalBrainPlatform.profile(window).limits:{maxCandidates:3500};
-  const contextLessonIds=window.UniversalBrainRetrieval?window.UniversalBrainRetrieval.retrieve(query,rows,{limit:contextLimit,...(source==="remote-ai"?{maxCandidates:contextLimits.maxCandidates}:{})}).filter(r=>r.type==="skill"&&r.source==="experience-pattern-proposal"&&r.lesson&&r.lesson.approved===true).map(r=>r.id):[];
+  const rows=await all();
+  const integrated=window.UniversalBrainRuntime?window.UniversalBrainRuntime.think(query,rows,{limit:12,environment:window}):null;
+  let reply,source="remote-ai";try{reply=await callRemoteModel(query,rows,integrated);if(reply===null){reply=localReply(query,rows,integrated);source="local-retrieval";}}catch(remoteError){reply=localReply(query,rows,integrated)+"\n\nBackend AI hiện không khả dụng: "+remoteError.message+". Đây là phản hồi cục bộ từ bộ nhớ và quy tắc, không phải câu trả lời từ mô hình ngôn ngữ lớn.";source="local-fallback";}const when=Date.now();
+  const contextRecords=integrated?integrated.cycle.cognition.retrieved:(window.UniversalBrainRetrieval?window.UniversalBrainRetrieval.retrieve(query,rows,{limit:12}):[]);
+  const contextLessonIds=contextRecords.filter(r=>r.type==="skill"&&r.source==="experience-pattern-proposal"&&r.lesson&&r.lesson.approved===true).map(r=>r.id);
   const assistantId=uid();await put({id:assistantId,type:"conversation",role:"assistant",threadId:currentThread,title:"Phản hồi Universal Brain",content:reply,confidence:"unverified",source,contextLessonIds,appliedLessonIds:contextLessonIds,links:contextLessonIds.map(id=>({id,relation:"included_in_context",createdAt:when}))});
   addChatBubble("assistant",reply,when,assistantId,{prompt:query,contextLessonIds});
  }catch(e){addChatBubble("assistant","Không thể truy cập bộ nhớ: "+e.message,Date.now());}
