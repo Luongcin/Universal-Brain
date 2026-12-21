@@ -3,13 +3,14 @@
  */
 (function(root){
  "use strict";
- const VERSION="1.2.0";
+ const VERSION="1.3.0";
  const STOP=new Set(["va","la","cua","cho","voi","mot","nhung","cac","trong","tren","duoi","khi","thi","ma","da","se","co","khong","toi","ban","nay","do","gi","nao","the","nhu","tu","den","ve","hay","can","duoc","ra","vao","tai","theo","neu","vi","de","hon","rat","nhieu"]);
  function norm(v){return String(v||"").toLocaleLowerCase("vi").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ").trim();}
  function terms(v){return [...new Set(norm(v).split(/\s+/).filter(t=>t.length>2&&!STOP.has(t)))];}
  function overlap(a,b){const A=new Set(terms(a)),B=new Set(terms(b));if(!A.size||!B.size)return 0;let n=0;for(const t of A)if(B.has(t))n++;return n/(A.size+B.size-n);}
  function eligible(rows){return (Array.isArray(rows)?rows:[]).filter(r=>r&&r.id&&r.type!=="conversation"&&r.type!=="consolidation"&&r.type!=="assessment"&&String(r.content||"").trim());}
  function stableId(kind,ids){return "ub-consolidation-"+kind+"-"+ids.map(String).sort().join("-").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,170);}
+ function timestamp(v){if(v===undefined||v===null||v==="")return 0;if(typeof v==="number")return v<1e12?v*1000:v;const parsed=Date.parse(v);return Number.isFinite(parsed)?parsed:0;}
  function bounded(v,min,max,fallback){const n=Number(v);return Number.isFinite(n)?Math.max(min,Math.min(max,Math.floor(n))):fallback;}
  function duplicateCandidates(docs,maxPairs,maxTermFrequency){
   const index=new Map();
@@ -33,7 +34,7 @@
   const docs=eligible(rows).slice().sort((a,b)=>(Number(b.updatedAt||b.createdAt)||0)-(Number(a.updatedAt||a.createdAt)||0)).slice(0,maxDocs),found=duplicateCandidates(docs,maxPairs,maxTermFrequency),out=[],seen=new Set();
   for(const item of found.out){const ids=[item.a.id,item.b.id].sort(),id=stableId("duplicate",ids);if(!seen.has(id)){seen.add(id);out.push({id,type:"consolidation",proposalKind:"possible-duplicate",title:"Rà soát bản ghi có thể trùng",content:"Hai bản ghi có phần lớn từ khóa tương đồng ("+Math.round(item.score*100)+"%). Cần so sánh ngữ cảnh, thời điểm và nguồn trước khi quyết định.",sourceIds:ids,similarity:Number(item.score.toFixed(3)),status:"pending",confidence:"unverified",source:"memory-consolidation-engine",createdAt:time,updatedAt:time,schemaVersion:2});}}
   for(const r of docs){
-   const due=Number(r.reviewAfter||0),until=Number(r.validUntil||0),expired=until>0&&until<=time,review=due>0&&due<=time;
+   const due=timestamp(r.reviewAfter),until=timestamp(r.validUntil),expired=until>0&&until<=time,review=due>0&&due<=time;
    if(expired||review){const kind=expired?"validity-expired":"review-due",id=stableId(kind,[r.id]);if(!seen.has(id)){seen.add(id);out.push({id,type:"consolidation",proposalKind:kind,title:expired?"Kiểm tra thời hạn hiệu lực":"Đến hạn rà soát bản ghi",content:expired?"Bản ghi đã qua validUntil; điều này không tự chứng minh nội dung sai.":"Bản ghi đã đến reviewAfter; cần kiểm tra xem còn phù hợp không.",sourceIds:[r.id],status:"pending",confidence:"unverified",source:"memory-consolidation-engine",createdAt:time,updatedAt:time,schemaVersion:2});}}
   }
   const all=Array.isArray(rows)?rows:[],questions=new Map(all.filter(r=>r&&r.type==="question"&&r.id).map(r=>[r.id,r])),latest=new Map();
