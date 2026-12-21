@@ -147,6 +147,22 @@ test("practice and graph panels are wired to the existing unified store",()=>{
 });
 
 
+test("capability assessment separates recall explanation and transfer with human-review gates",()=>{
+ const engine=context.UniversalBrainAssessment;
+ const q={id:"cap-q",type:"question",title:"Logic",content:"CÂU HỎI: Logic là gì?\\nĐÁP ÁN KỲ VỌNG: Suy luận hợp lệ khi tiền đề đúng không thể dẫn đến kết luận sai."};
+ const recall=engine.capabilityTask(q,"recall"),explain=engine.capabilityTask(q,"explain"),transfer=engine.capabilityTask(q,"transfer","Một API mới cần kiểm tra tính hợp lệ của dữ liệu đầu vào.");
+ assert.notEqual(recall.prompt,explain.prompt);
+ assert.notEqual(explain.prompt,transfer.prompt);
+ assert.match(transfer.prompt,/API mới/);
+ const record=engine.createCapabilityAttempt({id:"cap-attempt",question:q,level:"transfer",scenario:"Một API mới cần kiểm tra tính hợp lệ của dữ liệu đầu vào.",answer:"Xác định tiền đề, kiểm tra điều kiện và thử phản ví dụ."},100);
+ assert.equal(record.type,"capability_assessment");
+ assert.equal(record.status,"pending-human-review");
+ assert.equal(record.confidence,"unverified");
+ assert.equal(record.rubric.length,3);
+ assert.ok(record.rubric.every(item=>item.decision==="pending-human-review"));
+ assert.match(record.assessment.warning,/không chứng minh hiểu biết/);
+ assert.throws(()=>engine.capabilityTask(q,"memorize"),/không hợp lệ/);
+});
 test("adaptive assessment prioritizes weak answers and schedules review",()=>{
  const engine=context.UniversalBrainAssessment;
  const q={id:"qweak",type:"question",title:"Weak",createdAt:1,content:"CÂU HỎI: A?\nĐÁP ÁN KỲ VỌNG: Đây là câu trả lời tham chiếu đầy đủ."};
