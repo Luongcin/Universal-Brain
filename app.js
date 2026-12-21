@@ -362,7 +362,7 @@ $("thinkBtn").onclick=async()=>{
   out.append(safeText("p","Kết quả truy xuất có xếp hạng — điểm liên quan không phải xác suất đúng.","muted"));
   if(cycle){out.append(safeText("strong","Vòng nhận thức thống nhất · "+cycle.status));out.append(safeText("p","Các giai đoạn: "+cycle.stages.map(s=>s.name+" ("+s.status+")").join(" · "),"muted"));if(cycle.evidence)out.append(safeText("p","Rà soát bằng chứng: "+cycle.evidence.summary.withEvidence+"/"+cycle.evidence.summary.retrieved+" bản ghi có trường nguồn; "+cycle.evidence.summary.explicitConflictFlags+" cờ mâu thuẫn đã khai báo.","muted"));for(const action of cycle.nextActions)out.append(safeText("p","Bước tiếp theo: "+action,"muted"));}
   if(!result.retrieved.length)out.append(safeText("p","Chưa tìm thấy ký ức phù hợp."));
-  for(const r of result.retrieved)out.append(safeText("p","• ["+(labels[r.type]||r.type)+"] "+(r.title||r.content)+" — "+Math.round(r.relevance*100)+"% · "+(confidence[r.confidence]||confidence.unverified)));
+  for(const r of result.retrieved)out.append(safeText("p","• ["+(labels[r.type]||r.type)+"] "+(r.title||r.content)+" — "+Math.round(r.relevance*100)+"% · "+(r.type==="knowledge"?(r.epistemicStatus==="verified"&&r.usableAsEvidence?"ĐÃ QUA CỔNG KIỂM ĐỊNH":"CHƯA XÁC MINH"):confidence[r.confidence]||confidence.unverified)));
   if(result.associated.length){out.append(safeText("strong","Mở rộng qua liên kết"));for(const r of result.associated)out.append(safeText("p","↳ "+(r.title||r.content)+" · "+(r.association.relation||"related")));}
   out.append(safeText("strong","Phản tư"));out.append(safeText("p",result.reflection.conclusion));
   for(const gap of result.reflection.gaps)out.append(safeText("p","• "+gap,"muted"));
@@ -811,7 +811,7 @@ function localReply(query,rows){
  const ranked=result.retrieved,associated=result.associated,reflection=result.reflection;
  if(!ranked.length)return "Chưa tìm thấy ký ức đủ liên quan trong bộ nhớ hiện tại.\n\n"+reflection.conclusion+"\n\nViệc nên làm tiếp:\n"+(cycle?cycle.nextActions:["Bổ sung dữ liệu và nguồn liên quan."]).map(x=>"• "+x).join("\n")+"\n\nĐây là chế độ xử lý biểu tượng cục bộ, không phải mô hình ngôn ngữ lớn.";
  const learning=cycle?cycle.learning:(window.UniversalBrainLearning?window.UniversalBrainLearning.analyze(rows):null);
- const primary=ranked.map((r,i)=>(i+1)+". "+(r.title||"Không có tiêu đề")+" — "+(labels[r.type]||r.type)+" | liên quan "+Math.round(r.relevance*100)+"% | "+(confidence[r.confidence]||confidence.unverified)+"\n"+String(r.content||"").slice(0,460)).join("\n\n");
+ const primary=ranked.map((r,i)=>(i+1)+". "+(r.title||"Không có tiêu đề")+" — "+(labels[r.type]||r.type)+" | liên quan "+Math.round(r.relevance*100)+"% | "+(r.epistemicStatus==="verified"&&r.usableAsEvidence?"ĐÃ QUA CỔNG KIỂM ĐỊNH":r.type==="knowledge"?"CHƯA XÁC MINH · KHÔNG DÙNG LÀM BẰNG CHỨNG":(confidence[r.confidence]||confidence.unverified))+"\n"+String(r.content||"").slice(0,460)).join("\n\n");
  const linked=associated.length?"\n\nKý ức liên kết:\n"+associated.map(r=>"• "+(r.title||r.content)+" ("+(r.association.relation||"related")+")").join("\n"):"";
  const gaps=reflection.gaps.length?"\n\nĐiểm còn thiếu:\n"+reflection.gaps.map(x=>"• "+x).join("\n"):"";
  const patterns=learning&&learning.patterns.length?"\n\nMẪU LẶP LẠI TRONG KÝ ỨC (chưa phải sự thật đã xác minh):\n"+learning.patterns.slice(0,4).map(p=>"• "+p.term+" — xuất hiện trong "+p.count+" bản ghi").join("\n"):"";
