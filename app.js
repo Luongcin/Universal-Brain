@@ -82,7 +82,29 @@ async function refreshCapabilityPanel(rows){
   card.append(note,submit);queue.append(card);
  }
 }
-async function refresh(){const rows=(await all()).sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));for(const t of ["memory","question","reflection","knowledge"])$(t+"Count").textContent=rows.filter(x=>x.type===t).length;refreshCapabilityPanel(rows);render(rows);}
+async function refreshKnowledgeGapPanel(rows){
+ const engine=window.UniversalBrainKnowledgeGaps,summaryHost=$("knowledgeGapSummary"),queue=$("knowledgeGapQueue");
+ if(!engine||!summaryHost||!queue)return;
+ const report=engine.analyze(rows),existing=new Set(rows.filter(r=>r&&r.type==="knowledge_gap").map(r=>r.id));
+ summaryHost.replaceChildren();
+ summaryHost.append(safeText("p","Khái niệm: "+report.knowledgeCount+" · Có câu hỏi liên kết: "+report.linkedConcepts+" · Đề xuất khoảng trống: "+report.proposals.length));
+ summaryHost.append(safeText("p","Thiếu bằng chứng: "+report.counts.missingEvidence+" · Tiền đề chưa khớp: "+report.counts.unresolvedPrerequisites+" · Thiếu câu hỏi: "+report.counts.missingAssessments+" · Đánh giá năng lực cần xử lý: "+report.counts.capabilityReviews));
+ summaryHost.append(safeText("p",report.warning,"muted"));
+ queue.replaceChildren();
+ const pending=report.proposals.filter(p=>!existing.has(p.id)).slice(0,20);
+ if(!pending.length){queue.append(safeText("p","Không có đề xuất mới trong 20 mục ưu tiên đầu tiên."));return;}
+ queue.append(safeText("strong","Đề xuất cần xem xét · "+pending.length));
+ for(const proposal of pending){
+  const card=document.createElement("article");card.className="record";
+  card.append(safeText("strong",proposal.title));
+  card.append(safeText("p",({"missing-evidence":"Thiếu bằng chứng","unresolved-prerequisite":"Thiếu kiến thức tiền đề","missing-assessment":"Thiếu bài kiểm tra","pending-capability-review":"Đánh giá năng lực chờ rà soát","capability-needs-practice":"Cần luyện thêm"})[proposal.proposalKind]||proposal.proposalKind));
+  card.append(safeText("p",proposal.details));
+  const save=safeText("button","Lưu đề xuất vào bộ nhớ","secondary");
+  save.onclick=async()=>{save.disabled=true;try{if((await all()).some(r=>r.id===proposal.id)){say("status","Đề xuất này đã tồn tại trong bộ nhớ.");return;}await put({...proposal,createdAt:Date.now(),updatedAt:Date.now()});await refresh();say("status","Đã lưu đề xuất. Kiến thức nguồn chưa bị sửa.");}catch(e){save.disabled=false;say("status","Không lưu được đề xuất: "+e.message);}};
+  card.append(save);queue.append(card);
+ }
+}
+async function refresh(){const rows=(await all()).sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));for(const t of ["memory","question","reflection","knowledge"])$(t+"Count").textContent=rows.filter(x=>x.type===t).length;refreshCapabilityPanel(rows);refreshKnowledgeGapPanel(rows);render(rows);}
 function refreshPredictionPanel(rows){
  const select=$("predictionSelect");if(!select||!window.UniversalBrainPrediction)return;
  const summary=window.UniversalBrainPrediction.summarize(rows),completed=new Set(rows.filter(r=>r.type==="outcome"&&r.outcome).map(r=>r.outcome.predictionId)),pending=rows.filter(r=>r.type==="prediction"&&!completed.has(r.id));
