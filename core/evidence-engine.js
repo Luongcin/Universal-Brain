@@ -133,7 +133,7 @@ function canonicalSourceUrl(value){
  try{
   const u=new URL(raw);if(!["http:","https:"].includes(u.protocol))return "";
   u.hash="";for(const key of [...u.searchParams.keys()])if(/^(utm_.+|fbclid|gclid|mc_cid|mc_eid|ref_src|source)$/i.test(key))u.searchParams.delete(key);
-  u.hostname=u.hostname.toLowerCase();u.pathname=u.pathname.replace(/\\/+$/,"")||"/";
+  u.hostname=u.hostname.toLowerCase();u.pathname=u.pathname.replace(/\/+$/,"")||"/";
   const pairs=[...u.searchParams.entries()].sort((a,b)=>a[0].localeCompare(b[0])||a[1].localeCompare(b[1]));u.search="";for(const [k,v] of pairs)u.searchParams.append(k,v);
   return u.toString();
  }catch(_){return "";}
