@@ -96,6 +96,20 @@ class TrainingDatasetTests(unittest.TestCase):
         self.assertEqual(train, [0, 1])
         self.assertEqual(validation, [])
 
+    def test_preflight_explains_missing_data_and_model_without_claiming_ready(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from preflight import audit
+
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "backup.json"
+            source.write_text(json.dumps({"records": [approved_record()]}), encoding="utf-8")
+            examples, report = audit(source, None)
+        self.assertGreater(len(examples), 0)
+        self.assertFalse(report["ready_to_train"])
+        self.assertIn("base-model-not-selected", report["blockers"])
+
 
 if __name__ == "__main__":
     unittest.main()
