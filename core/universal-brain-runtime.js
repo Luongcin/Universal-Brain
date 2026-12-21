@@ -33,10 +33,8 @@
   const modules=MODULES.map(([key,label])=>({key,label,available:!!root[key]}));
   const counts={};for(const r of rows)if(r&&r.type)counts[r.type]=(counts[r.type]||0)+1;
   const platform=root.UniversalBrainPlatform?root.UniversalBrainPlatform.profile(root):null;
-  const gate=root.UniversalBrainQualityGate;
   const knowledge=rows.filter(r=>r&&r.type==="knowledge");
-  const admission=gate?knowledge.map(r=>gate.assess(r,rows)):[];
-  return {version:VERSION,architecture:"one-runtime-one-record-store-many-cognitive-modules",ready:modules.every(m=>m.available),modules,missingModules:modules.filter(m=>!m.available).map(m=>m.key),storage:{mode:"local-first-indexeddb",records:rows.length,counts},knowledgeGovernance:{total:knowledge.length,verifiedForEvidence:admission.filter(x=>x.trainingEligible).length,needsReview:admission.filter(x=>x.proposedStatus==="needs-review").length,malformed:admission.filter(x=>x.hardBlocked).length,automaticTruthPromotion:false},platform,warning:"Runtime điều phối mã hiện có; IndexedDB vẫn là kho dữ liệu cục bộ trên từng thiết bị. Đồng bộ đa thiết bị và mô hình nền tảng độc lập chưa được tạo ra chỉ bằng lớp điều phối."};
+  return {version:VERSION,architecture:"one-runtime-one-record-store-many-cognitive-modules",ready:modules.every(m=>m.available),modules,missingModules:modules.filter(m=>!m.available).map(m=>m.key),storage:{mode:"local-first-indexeddb",records:rows.length,counts},knowledgeGovernance:{total:knowledge.length,verifiedForEvidence:knowledge.filter(r=>r.qualityGate&&r.qualityGate.trainingEligible===true).length,needsReview:knowledge.filter(r=>!r.qualityStatus||r.qualityStatus==="needs-review"||r.qualityStatus==="draft").length,malformed:knowledge.filter(r=>r.qualityGate&&r.qualityGate.hardBlocked===true).length,automaticTruthPromotion:false},platform,warning:"Runtime điều phối mã hiện có; IndexedDB vẫn là kho dữ liệu cục bộ trên từng thiết bị. Đồng bộ đa thiết bị và mô hình nền tảng độc lập chưa được tạo ra chỉ bằng lớp điều phối."};
  }
  function think(query,records,options){
   const q=text(query),rows=Array.isArray(records)?records:[],opts=options||{};
