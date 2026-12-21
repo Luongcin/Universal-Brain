@@ -218,7 +218,6 @@ function auditClaimEvidenceAcrossRecords(records){
  const items=(Array.isArray(records)?records:[]).filter(r=>r&&Array.isArray(r.claims)&&r.claims.length).map(auditClaimEvidence);
  return {records:items.length,totalClaims:items.reduce((n,x)=>n+x.total,0),linkedClaims:items.reduce((n,x)=>n+x.linked,0),unlinkedClaims:items.reduce((n,x)=>n+x.unlinked,0),brokenReferences:items.reduce((n,x)=>n+x.brokenReferences,0),items,warning:"Coverage là độ đầy đủ liên kết dữ liệu, không phải đánh giá ngữ nghĩa về mức độ bằng chứng hỗ trợ tuyên bố."};
 }
-\n
 function auditClaimEvidenceConsensus(records){
  const rows=(Array.isArray(records)?records:[]).filter(r=>r&&Array.isArray(r.claims)&&r.claims.length);
  const lineage=auditSourceLineage(records),ancestry=new Map(lineage.ancestry.map(x=>[String(x.recordId),x]));
