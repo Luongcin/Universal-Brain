@@ -78,7 +78,9 @@
    {name:"Phát hiện cặp có thể trùng",ok:!!duplicate},
    {name:"Chỉ rà soát khi có mốc thời hạn tường minh",ok:!!stale&&!propose(rows.filter(r=>r.id!=="c"),20).proposals.some(p=>p.proposalKind==="review-due")},
    {name:"Tạo đề xuất ôn tập theo lịch assessment",ok:!!spaced&&spaced.sourceIds.includes("a")},
-   {name:"Tổng hợp giữ ID nguồn",ok:!!lesson&&lesson.consolidation.sourceIds.length===2},\n   {name:"Đánh giá gộp có kiểm soát và giữ trạng thái chưa xác minh",ok:!!lesson&&lesson.consolidation.audit.requiresHumanReview&&lesson.confidence==="unverified"&&lesson.consolidation.audit.automaticMerge===false},\n   {name:"Từ chối gộp khi thiếu bản ghi nguồn",ok:(()=>{try{assessMerge(duplicate,rows.filter(r=>r.id!=="a"));return false;}catch(_){return true;}})()},
+   {name:"Tổng hợp giữ ID nguồn",ok:!!lesson&&lesson.consolidation.sourceIds.length===2},
+   {name:"Đánh giá gộp có kiểm soát và giữ trạng thái chưa xác minh",ok:!!lesson&&lesson.consolidation.audit.requiresHumanReview&&lesson.confidence==="unverified"&&lesson.consolidation.audit.automaticMerge===false},
+   {name:"Từ chối gộp khi thiếu bản ghi nguồn",ok:(()=>{try{assessMerge(duplicate,rows.filter(r=>r.id!=="a"));return false;}catch(_){return true;}})()},
    {name:"Không tự thay đổi bản ghi nguồn",ok:rows[0].content==="Bộ nhớ lưu ký ức và liên kết tri thức"},
    {name:"ID đề xuất ổn định",ok:duplicate&&propose(rows,20).proposals.some(p=>p.id===duplicate.id)},
    {name:"Giới hạn khối lượng xử lý",ok:boundedRun.stats.recordsConsidered===80&&boundedRun.stats.truncated===true}
