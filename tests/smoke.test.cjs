@@ -163,6 +163,18 @@ test("capability assessment separates recall explanation and transfer with human
  assert.match(record.assessment.warning,/không chứng minh hiểu biết/);
  assert.throws(()=>engine.capabilityTask(q,"memorize"),/không hợp lệ/);
 });
+test("capability assessment maps evidence to individual knowledge concepts",()=>{
+ const engine=context.UniversalBrainAssessment;
+ const question={id:"concept-q",type:"question",title:"Logic",content:"CÂU HỎI: Logic là gì?\\nĐÁP ÁN KỲ VỌNG: Logic là phương pháp suy luận hợp lệ.",knowledgeId:"logic-knowledge"};
+ const pending=engine.createCapabilityAttempt({id:"concept-attempt",question,level:"transfer",answer:"Tôi áp dụng logic vào tình huống mới."},100);
+ const map=engine.summarizeCapabilityByKnowledge([pending],[{id:"logic-knowledge",type:"knowledge",title:"Khái niệm logic"}]);
+ assert.equal(pending.knowledgeId,"logic-knowledge");
+ assert.equal(map.length,1);
+ assert.equal(map[0].title,"Khái niệm logic");
+ assert.equal(map[0].levels.transfer.pending,1);
+ assert.equal(map[0].status,"pending-human-review");
+ assert.equal(map[0].nextFocus,"recall");
+});
 test("human capability reviews feed a transparent learning-gap summary",()=>{
  const engine=context.UniversalBrainAssessment;
  const q={id:"gap-q",type:"question",title:"Logic",content:"CÂU HỎI: Logic là gì?\\nĐÁP ÁN KỲ VỌNG: Logic là phương pháp suy luận hợp lệ."};
