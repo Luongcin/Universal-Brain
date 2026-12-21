@@ -3,7 +3,7 @@
  */
 (function(root){
  "use strict";
- const VERSION="1.1.0";
+ const VERSION="1.2.0";
  const STOP=new Set(["va","la","cua","cho","voi","mot","nhung","cac","trong","tren","duoi","khi","thi","ma","da","se","co","khong","toi","ban","nay","do","gi","nao","the","nhu","tu","den","ve","hay","can","duoc","ra","vao","tai","theo","neu","vi","de","hon","rat","nhieu"]);
  function norm(v){return String(v||"").toLocaleLowerCase("vi").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]+/g," ").trim();}
  function terms(v){return [...new Set(norm(v).split(/\s+/).filter(t=>t.length>2&&!STOP.has(t)))];}
@@ -57,11 +57,24 @@
   const domains=[...new Set(sources.map(r=>String(r.domain||"").trim()).filter(Boolean))];
   const confidence=[...new Set(sources.map(r=>String(r.confidence||"unverified")))];
   const warnings=[];
-  if(domains.length>1)warnings.push("Các bản ghi thuộc nhiều lĩnh vực; có thể chỉ giống từ khóa, không phải cùng khái niệm.");
+  const normalized=s=>String(s||"").toLocaleLowerCase("vi").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").replace(/đ/g,"d");
+  const bodies=sources.map(r=>normalized([r.title,r.content].join(" ")));
+  const numberSets=bodies.map(s=>[...new Set((s.match(/\\b\\d+(?:[.,]\\d+)?\\b/g)||[]).map(x=>x.replace(",", ".")))].sort());
+  const numericConflict=numberSets.length>1&&numberSets.some((set,i)=>numberSets.some((other,j)=>i!==j&&set.length&&other.length&&set.join(",")!==other.join(",")));
+  const negations=bodies.map(s=>/\\b(khong|chua|never|not|no|without)\\b/.test(s));
+  const polarityConflict=negations.some(Boolean)&&negations.some(x=>!x);
+  const conflictSignals=[];
+  if(numericConflict)conflictSignals.push("Các bản ghi chứa tập giá trị số khác nhau; cần xác định điều kiện đo/đơn vị trước khi tổng hợp.");
+  if(polarityConflict)conflictSignals.push("Có dấu hiệu khác biệt về phủ định/khẳng định; cần đọc ngữ cảnh để tránh đảo nghĩa.");
+  if(domains.length>1)conflictSignals.push("Các bản ghi thuộc nhiều lĩnh vực; có thể chỉ giống từ khóa, không phải cùng khái niệm.");
+  if(confidence.length>1)conflictSignals.push("Mức confidence giữa các nguồn không đồng nhất; không được kế thừa mức cao hơn.");
+  if(sources.some(r=>!String(r.evidence||r.sourceUrl||(Array.isArray(r.sourceRefs)&&r.sourceRefs.length)||"").trim()))conflictSignals.push("Ít nhất một nguồn thiếu xuất xứ/bằng chứng có thể truy nguyên.");
+  if(sources.some(r=>r.verificationState==="verified"||r.confidence==="verified"))conflictSignals.push("Có ít nhất một nguồn mang nhãn verified; bản tổng hợp vẫn phải giữ trạng thái unverified.");
+  if(conflictSignals.length)warnings.push(...conflictSignals);
   if(confidence.length>1)warnings.push("Mức confidence giữa các nguồn không đồng nhất; không được kế thừa mức cao hơn.");
   if(sources.some(r=>!String(r.evidence||r.sourceUrl||(Array.isArray(r.sourceRefs)&&r.sourceRefs.length)||"").trim()))warnings.push("Ít nhất một nguồn thiếu xuất xứ/bằng chứng có thể truy nguyên.");
   if(sources.some(r=>r.verificationState==="verified"||r.confidence==="verified"))warnings.push("Có ít nhất một nguồn mang nhãn verified; bản tổng hợp vẫn phải giữ trạng thái unverified.");
-  return {sourceIds:sources.map(r=>r.id),sourceSnapshots:sources.map(r=>({id:r.id,title:r.title||"",domain:r.domain||"",confidence:r.confidence||"unverified",verificationState:r.verificationState||"unverified",hasEvidence:!!String(r.evidence||r.sourceUrl||(Array.isArray(r.sourceRefs)&&r.sourceRefs.length)||"").trim()})),warnings,similarity:proposal.similarity||0,requiresHumanReview:true,automaticMerge:false};
+  return {sourceIds:sources.map(r=>r.id),sourceSnapshots:sources.map(r=>({id:r.id,title:r.title||"",domain:r.domain||"",confidence:r.confidence||"unverified",verificationState:r.verificationState||"unverified",hasEvidence:!!String(r.evidence||r.sourceUrl||(Array.isArray(r.sourceRefs)&&r.sourceRefs.length)||"").trim()})),warnings,conflictSignals,similarity:proposal.similarity||0,requiresHumanReview:true,automaticMerge:false};
  }
  function draftLesson(proposal,records){
   const audit=assessMerge(proposal,records),byId=new Map((Array.isArray(records)?records:[]).map(r=>[String(r.id),r])),sources=audit.sourceIds.map(id=>byId.get(String(id)));
