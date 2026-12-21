@@ -536,6 +536,17 @@ test("knowledge graph retains explicit related-concept links without treating th
  assert.ok(!result.edges.some(edge=>edge.from==="related-b"&&edge.to==="related-a"&&edge.relation==="prerequisite"));
 });
 
+test("seed curriculum related concepts become explicit graph edges",()=>{
+ const pkg=JSON.parse(read("knowledge/seed-foundations-v1.json"));
+ const records=context.UniversalBrainDistillation.distill(pkg,[],123).records;
+ const graph=context.UniversalBrainGraph.build(records,{maxKnowledgeNodes:1000,maxCandidatePairs:9000});
+ const declared=pkg.items.filter(item=>Array.isArray(item.relatedConcepts)&&item.relatedConcepts.length);
+ const relatedEdges=graph.edges.filter(edge=>edge.relation==="related");
+ assert.ok(declared.length>=400,"curriculum should contain broad explicit concept links");
+ assert.ok(relatedEdges.length>0,"declared concept links should resolve into graph edges");
+ assert.ok(relatedEdges.every(edge=>graph.nodes.some(node=>node.id===edge.from)&&graph.nodes.some(node=>node.id===edge.to)));
+ assert.ok(!relatedEdges.some(edge=>edge.relation==="prerequisite"),"related links must not be reclassified as prerequisites");
+});
 test("new sync, backend health, benchmark human-review UI is wired",()=>{
  const html=read("index.html"),app=read("app.js"),benchmark=read("core/benchmark-engine.js");
  for(const id of ["syncPassphrase","syncNowBtn","syncStatus","checkAiBackend"])assert.ok(html.includes('id="'+id+'"'),id+" missing");
