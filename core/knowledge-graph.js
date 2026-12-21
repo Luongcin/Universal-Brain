@@ -30,7 +30,9 @@ function build(rows,options){
  for(const k of knowledge)for(const value of [k.title,k.topic,k.concept]){const key=norm(value);if(!key)continue;if(!titleIndex.has(key))titleIndex.set(key,new Set());titleIndex.get(key).add(k.id);}
  for(const [key,ids] of titleIndex)if(ids.size>1)audits.push({kind:"ambiguous-concept-name",recordId:[...ids].sort().join(","),title:key,detail:"Tên khái niệm trùng ở nhiều bản ghi; liên kết theo tên có thể chọn nhầm. Cần xác nhận ID đích."});
  for(const k of knowledge){
-  const missing=(Array.isArray(k.prerequisites)?k.prerequisites:[]).filter(pre=>!byTitle.has(norm(pre)));\n  const ambiguous=(Array.isArray(k.prerequisites)?k.prerequisites:[]).filter(pre=>(byTitle.get(norm(pre))?.size||0)>1);\n  const ambiguousRelated=(Array.isArray(k.relatedConcepts)?k.relatedConcepts:[]).filter(name=>(byTitle.get(norm(name))?.size||0)>1);
+  const missing=(Array.isArray(k.prerequisites)?k.prerequisites:[]).filter(pre=>!byTitle.has(norm(pre)));
+  const ambiguous=(Array.isArray(k.prerequisites)?k.prerequisites:[]).filter(pre=>(byTitle.get(norm(pre))?.size||0)>1);
+  const ambiguousRelated=(Array.isArray(k.relatedConcepts)?k.relatedConcepts:[]).filter(name=>(byTitle.get(norm(name))?.size||0)>1);
   if(missing.length)audits.push({kind:"unresolved-prerequisite",recordId:k.id,title:k.title,detail:"Chưa tìm thấy tiền đề: "+missing.join(", ")});
   if(ambiguous.length)audits.push({kind:"ambiguous-prerequisite",recordId:k.id,title:k.title,detail:"Tên tiền đề khớp nhiều bản ghi: "+ambiguous.join(", ")+". Cần chọn ID đích."});
   if(ambiguousRelated.length)audits.push({kind:"ambiguous-related-concept",recordId:k.id,title:k.title,detail:"Tên khái niệm liên quan khớp nhiều bản ghi: "+ambiguousRelated.join(", ")+". Không tự tạo cạnh."});
