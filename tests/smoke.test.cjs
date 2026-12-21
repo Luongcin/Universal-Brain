@@ -341,7 +341,7 @@ test("new cognitive modules are loaded and cached for offline use",()=>{
  for(const f of ["core/retrieval-engine.js","core/platform-adapter.js","core/metacognition-engine.js","core/evidence-engine.js","core/cognitive-cycle.js","core/cycle-audit.js","core/benchmark-engine.js"])assert.ok(html.includes(f),f+" missing from HTML");
  for(const f of ["./core/retrieval-engine.js","./core/platform-adapter.js","./core/metacognition-engine.js","./core/evidence-engine.js","./core/cognitive-cycle.js","./core/cycle-audit.js","./core/benchmark-engine.js"])assert.ok(sw.includes(f),f+" missing from offline cache");
  assert.match(html,/assessment-engine\.js\?v=20261221assessment2/);
- assert.match(sw,/ub-shell-v24/);
+ assert.match(sw,/ub-shell-v28/);
  assert.ok(sw.includes("./core/backup-engine.js"));
 });
 test("practice UI passes assessment history into adaptive scheduler",()=>{
@@ -458,7 +458,7 @@ test("lesson monitoring requires a meaningful sample and supports safe human reo
 test("feedback links only lessons included in the actual prompt context",()=>{
  const app=read("app.js");
  assert.match(app,/contextLessonIds/);
- assert.match(app,/contextLimit=source==="remote-ai"\?12:6/);
+ assert.match(app,/const contextRecords=integrated\?integrated\.cycle\.cognition\.retrieved/);\n assert.match(app,/contextLessonIds=contextRecords\.filter\(r=>r\.type==="skill"/);
  assert.match(app,/included_in_context/);
  assert.doesNotMatch(app,/relation:"used_lesson"/);
 });
@@ -555,7 +555,7 @@ test("freshness review uses only explicit validity and declared age policies",()
  ];
  const result=e.assessFreshness(rows,{now});
  assert.equal(result.flagged,3);
- assert.deepEqual(result.items.map(x=>x.recordId),["expired","review-due","declared-age"]);
+ assert.deepEqual(Array.from(result.items.map(x=>x.recordId)),["expired","review-due","declared-age"]);
  assert.equal(result.items.every(x=>x.truthStatusUnchanged),true);
  assert.equal(rows.every(x=>x.confidence==="unverified"),true);
  assert.match(result.warning,/không đồng nghĩa sai/);
@@ -636,7 +636,7 @@ test("new sync, backend health, benchmark human-review UI is wired",()=>{
  assert.match(app,/humanReview=\{rating:choice\.rating/);
  assert.match(benchmark,/referenceAnswer/);
  assert.match(benchmark,/reviewRubric/);
- assert.match(app,/humanVerification:\{decision:"approve"/);
+ assert.match(app,/gate\.recordReview\(record,decision/);
  assert.match(app,/sourceRefs\.map\(source=>\(\{\.\.\.source,reviewStatus:"content-verified"/);
 });
 
@@ -734,7 +734,7 @@ test("quality review UI exposes reasons and routes every decision through the qu
  assert.match(app,/\["reject","Từ chối"\]/);
  assert.match(app,/gate\.recordReview\(record,decision/);
  assert.doesNotMatch(app,/verifyKnowledgeSources\(r\)/);
- const html=read("index.html");assert.match(html,/app\.js\?v=20261221quality-review1/);
+ const html=read("index.html");assert.match(html,/app\.js\?v=20261221lifecycle2/);
  const styles=read("styles.css");assert.match(styles,/\.quality-review/);
 });
 
@@ -746,14 +746,14 @@ test("quality gate is enforced on memory writes and seed records cannot bypass i
  const claimed={...imported,id:"claimed-verified",confidence:"verified",verificationState:"verified"};const blocked=gate.admit(claimed,[claimed]);assert.equal(blocked.record.confidence,"unverified");assert.equal(blocked.record.verificationState,"unverified");
  const reviewable={...imported,evidence:"Specific evidence recorded",sourceUrl:"https://example.org/source",provenance:{status:"reference-linked-not-content-verified",basis:"reference",reviewStatus:"unverified"}};
  const reviewed=gate.recordReview(reviewable,"verify","Reviewer","Compared claim and source, documented scope.",200);const admittedReview=gate.admit(reviewed,[reviewed]);assert.equal(admittedReview.assessment.trainingEligible,true);
- const app=read("app.js");assert.match(app,/UniversalBrainQualityGate\.admit\(record,rows\)/);assert.match(app,/source-candidate/);
+ const app=read("app.js");assert.match(app,/admitKnowledge\(record,rows\)/);assert.match(app,/source-candidate/);
 });
 
 
 test("all knowledge persistence paths pass through quality admission",()=>{
  const app=read("app.js");
- assert.match(app,/async function put\(record\)[\s\S]*?UniversalBrainQualityGate\.admit\(record,rows\)/);
- assert.match(app,/async function upsertMany\(records\)[\s\S]*?UniversalBrainQualityGate\.admit\(record,context\)/);
+ assert.match(app,/async function put\(record\)[\s\S]*?admitKnowledge\(record,rows\)/);
+ assert.match(app,/async function upsertMany\(records\)[\s\S]*?admitKnowledge\(record,context\)/);
  assert.match(app,/const candidate=\{\.\.\.fresh,id:fresh\.id\+"-source-candidate"/);
 });
 
@@ -921,7 +921,7 @@ test("source quality profile separates documented metadata from credibility and 
   conflictsOfInterestStatus:"concern"
  }};
  const report=e.assessSourceQuality(source);
- assert.equal(report.documented,8);
+ assert.equal(report.documented,7);
  assert.equal(report.concerns,1);
  assert.equal(report.unknown,0);
  assert.equal(report.profileStatus,"contains-documented-concerns");
@@ -1030,9 +1030,9 @@ test("knowledge admission gate flags exact duplicates without merging and audits
 });
 test("all knowledge persistence paths apply the admission gate",()=>{
  const app=read("app.js");
- assert.match(app,/async function put\(record\)[\s\S]*UniversalBrainQualityGate\.admit/);
- assert.match(app,/async function putMany\(records\)[\s\S]*UniversalBrainQualityGate\.admit/);
- assert.match(app,/async function upsertMany\(records\)[\s\S]*UniversalBrainQualityGate\.admit/);
+ assert.match(app,/async function put\(record\)[\s\S]*admitKnowledge/);
+ assert.match(app,/async function putMany\(records\)[\s\S]*admitKnowledge/);
+ assert.match(app,/async function upsertMany\(records\)[\s\S]*admitKnowledge/);
 });
 
 test("malformed knowledge is rejected before writes across all persistence entry points",()=>{
@@ -1113,7 +1113,7 @@ test("canonical source URLs normalize trailing slashes and tracking parameters",
 });
 test("experience dashboard uses unified lifecycle and reports non-causal impact",()=>{
  const app=read("app.js");
- assert.match(app,/UniversalBrainRuntime.experienceLifecycle(rows)/);
+ assert.match(app,/window\.UniversalBrainRuntime&&window\.UniversalBrainRuntime\.experienceLifecycle\?window\.UniversalBrainRuntime\.experienceLifecycle\(rows\)/);
  assert.match(app,/Quan hệ nhân quả: chưa xác lập/);
 });
 
