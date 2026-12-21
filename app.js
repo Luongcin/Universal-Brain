@@ -2,6 +2,11 @@
 "use strict";
 const DB_NAME="universal-brain-v03", DB_VERSION=2, STORE="records";
 const $=id=>document.getElementById(id); let db=null, dbReady=null;
+// Safari/iOS private contexts can deny Web Storage. Keep the UI bootable with a volatile fallback.
+const volatileStorage=new Map();
+function storageGet(area,key){try{const value=window[area].getItem(key);if(value!==null)volatileStorage.set(area+":"+key,value);return value??volatileStorage.get(area+":"+key)??null;}catch(_){return volatileStorage.get(area+":"+key)??null;}}
+function storageSet(area,key,value){const text=String(value);volatileStorage.set(area+":"+key,text);try{window[area].setItem(key,text);}catch(_){} }
+function storageRemove(area,key){volatileStorage.delete(area+":"+key);try{window[area].removeItem(key);}catch(_){} }
 const labels={memory:"Ký ức",question:"Tò mò",reflection:"Phản tư",knowledge:"Kiến thức",skill:"Kỹ năng",experience:"Trải nghiệm",prediction:"Dự đoán",outcome:"Kết quả đánh giá",assessment:"Lượt luyện tập",conversation:"Hội thoại",consolidation:"Đề xuất củng cố",benchmark_run:"Lượt benchmark"};
 const confidence={unverified:"Chưa kiểm chứng",partial:"Kiểm tra một phần",verified:"Đã kiểm chứng trong phạm vi ghi rõ"};
 function uid(){return crypto.randomUUID?crypto.randomUUID():"ub-"+Date.now()+"-"+Math.random().toString(16).slice(2);}
@@ -637,11 +642,11 @@ $("diagnoseBtn").onclick=runDiagnostics;
 /* Secure remote model gateway. API secrets remain on the backend. */
 const AI_ENDPOINT_KEY = "ub-ai-endpoint";
 const AI_TOKEN_KEY = "ub-ai-access-token";
-function getAiEndpoint(){ return (localStorage.getItem(AI_ENDPOINT_KEY) || "").trim(); }
+function getAiEndpoint(){ return (storageGet("localStorage",AI_ENDPOINT_KEY) || "").trim(); }
 function initAiSettings(){
   const field=$("aiEndpoint"), saved=getAiEndpoint();
   if(field) field.value=saved;
-  $("aiAccessToken").value=sessionStorage.getItem(AI_TOKEN_KEY)||"";
+  $("aiAccessToken").value=storageGet("sessionStorage",AI_TOKEN_KEY)||"";
   if(saved) say("aiConnectionStatus","Đã lưu backend. Gửi tin nhắn để kiểm tra kết nối.");
   $("saveAiEndpoint").onclick=()=>{
     let value=field.value.trim();
@@ -651,8 +656,8 @@ function initAiSettings(){
     if(value&&!valid){ say("aiConnectionStatus","Địa chỉ phải có dạng https://ten-du-an.vercel.app/api/chat"); return; }
     const token=$("aiAccessToken").value.trim();
     if(value&&!token){ say("aiConnectionStatus","Hãy nhập mã truy cập trùng với UB_ACCESS_TOKEN trên Vercel."); return; }
-    if(value){ localStorage.setItem(AI_ENDPOINT_KEY,value); sessionStorage.setItem(AI_TOKEN_KEY,token); }
-    else { localStorage.removeItem(AI_ENDPOINT_KEY); sessionStorage.removeItem(AI_TOKEN_KEY); }
+    if(value){ storageSet("localStorage",AI_ENDPOINT_KEY,value); storageSet("sessionStorage",AI_TOKEN_KEY,token); }
+    else { storageRemove("localStorage",AI_ENDPOINT_KEY); storageRemove("sessionStorage",AI_TOKEN_KEY); }
     say("aiConnectionStatus",value?"Đã lưu cấu hình backend trên thiết bị.":"Đã xóa cấu hình backend.");
   };
  const checkButton=$("checkAiBackend");if(checkButton)checkButton.onclick=checkBackendHealth;
@@ -806,8 +811,8 @@ try{initOfflineSupport();}catch(error){const status=$("runtimeStatus");if(status
 if($("refreshDeviceProfile"))$("refreshDeviceProfile").onclick=()=>refreshStorageHealth().catch(error=>say("storageHealth","Không kiểm tra được thiết bị: "+error.message));
 
 /* Chat-first interface: remote AI when configured, local memory fallback otherwise. */
-let currentThread=localStorage.getItem("ub-current-thread")||uid();
-localStorage.setItem("ub-current-thread",currentThread);
+let currentThread=storageGet("localStorage","ub-current-thread")||uid();
+storageSet("localStorage","ub-current-thread",currentThread);
 function addChatBubble(role,content,stamp,messageId,feedbackContext){
  const host=$("chatMessages"),wrap=document.createElement("article");wrap.className="message "+(role==="user"?"user-message":"assistant-message");
  const avatar=document.createElement("div");avatar.className="message-avatar";avatar.textContent=role==="user"?"B":"U";
@@ -834,7 +839,7 @@ async function refreshConversationList(){
   if(thread.id===currentThread)button.setAttribute("aria-current","page");
   const title=safeText("span",thread.title.replace(/\s+/g," ").trim().slice(0,68)||"Cuộc trò chuyện mới","history-title");
   const meta=safeText("small",new Date(thread.updatedAt).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit"})+" · "+thread.count+" tin nhắn","history-meta");
-  button.append(title,meta);button.onclick=async()=>{currentThread=thread.id;localStorage.setItem("ub-current-thread",currentThread);setAppView("chat");await loadThread();await refreshConversationList();};
+  button.append(title,meta);button.onclick=async()=>{currentThread=thread.id;storageSet("localStorage","ub-current-thread",currentThread);setAppView("chat");await loadThread();await refreshConversationList();};
   host.append(button);
  }
 }
@@ -923,6 +928,7 @@ $("menuBtn").onclick=()=>{const open=$("sidebar").classList.toggle("sidebar-open
 $("settingsNav").onclick=()=>setAppView("settings");
 $("memoryNav").onclick=()=>setAppView("memory");
 $("chatNav").onclick=()=>setAppView("chat");
+document.documentElement.dataset.ubAppReady="true";
 document.addEventListener("keydown",event=>{if(event.key==="Escape"){$("sidebar").classList.remove("sidebar-open");$("menuBtn").setAttribute("aria-expanded","false");}});
 document.addEventListener("click",event=>{if(window.matchMedia("(max-width: 700px)").matches&&$("sidebar").classList.contains("sidebar-open")&&!$("sidebar").contains(event.target)&&!$("menuBtn").contains(event.target)){$("sidebar").classList.remove("sidebar-open");$("menuBtn").setAttribute("aria-expanded","false");}});
 setAppView("chat");
