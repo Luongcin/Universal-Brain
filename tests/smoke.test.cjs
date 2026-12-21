@@ -638,7 +638,7 @@ test("new sync, backend health, benchmark human-review UI is wired",()=>{
  assert.match(benchmark,/referenceAnswer/);
  assert.match(benchmark,/reviewRubric/);
  assert.match(app,/gate\.recordReview\(record,decision/);
- assert.match(app,/sourceRefs\.map\(source=>\(\{\.\.\.source,reviewStatus:"content-verified"/);
+ assert.doesNotMatch(app,/sourceRefs\.map\(source=>\(\{\.\.\.source,reviewStatus:"content-verified"/);
 });
 
 
@@ -888,7 +888,7 @@ test("source lineage traces transitive roots and flags missing parents and cycle
  ];
  const report=e.auditSourceLineage(rows);
  const c=report.ancestry.find(x=>x.recordId==="derived-c");
- assert.deepEqual(c.rootRecordIds,["root-a"]);
+ assert.deepEqual(Array.from(c.rootRecordIds),["root-a"]);
  assert.equal(c.status,"derived-from-declared-root");
  assert.ok(report.sharedRoots.some(x=>x.rootRecordId==="root-a"&&x.count>=3));
  assert.equal(report.missingParents.length,1);
