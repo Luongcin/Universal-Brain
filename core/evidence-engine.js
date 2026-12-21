@@ -120,12 +120,38 @@ function sourceEntries(r){
  return out.map(x=>({...x,canonicalUrl:canonicalSourceUrl(x.url)})).filter(x=>x.canonicalUrl);
 }
 function auditSourceLineage(records){
- const rows=(Array.isArray(records)?records:[]).filter(Boolean),byUrl=new Map(),byId=new Map(rows.map(r=>[String(r.id),r]));
- for(const r of rows)for(const src of sourceEntries(r)){if(!byUrl.has(src.canonicalUrl))byUrl.set(src.canonicalUrl,[]);byUrl.get(src.canonicalUrl).push({recordId:r.id,sourceId:src.id,kind:src.kind});}
+ const rows=(Array.isArray(records)?records:[]).filter(r=>r&&r.id),byUrl=new Map(),byId=new Map(rows.map(r=>[String(r.id),r])),parents=new Map(),declaredDerivations=[],missingParents=[];
+ for(const r of rows){
+  for(const src of sourceEntries(r)){if(!byUrl.has(src.canonicalUrl))byUrl.set(src.canonicalUrl,[]);byUrl.get(src.canonicalUrl).push({recordId:r.id,sourceId:src.id,kind:src.kind});}
+  const refs=[...(Array.isArray(r.derivedFrom)?r.derivedFrom:[]),...(Array.isArray(r.sourceLineage)?r.sourceLineage:[])],ids=[];
+  for(const ref of refs){const id=typeof ref==="string"?ref:ref&&String(ref.recordId||ref.id||"");if(!id)continue;ids.push(id);const exists=byId.has(id);declaredDerivations.push({recordId:r.id,derivedFrom:id,parentExists:exists,status:exists?"declared-derivation":"missing-parent-record"});if(!exists)missingParents.push({recordId:r.id,missingParentId:id});}
+  parents.set(String(r.id),[...new Set(ids)]);
+ }
  const sharedCanonicalUrls=[...byUrl.entries()].filter(([,items])=>new Set(items.map(x=>String(x.recordId))).size>1).map(([url,items])=>({canonicalUrl:url,records:[...new Set(items.map(x=>x.recordId))],occurrences:items.length,status:"shared-canonical-url",interpretation:"Nhiều bản ghi trỏ cùng URL chuẩn; không chứng minh chúng sao chép nội dung hoặc xác nhận lẫn nhau."}));
- const declaredDerivations=[];
- for(const r of rows){const refs=[...(Array.isArray(r.derivedFrom)?r.derivedFrom:[]),...(Array.isArray(r.sourceLineage)?r.sourceLineage:[])];for(const ref of refs){const id=typeof ref==="string"?ref:ref&&String(ref.recordId||ref.id||"");if(!id)continue;declaredDerivations.push({recordId:r.id,derivedFrom:id,parentExists:byId.has(id),status:byId.has(id)?"declared-derivation":"missing-parent-record"});}}
- return {sharedCanonicalUrls,declaredDerivations,recordsWithSources:rows.filter(r=>sourceEntries(r).length).length,warning:"URL trùng và lineage do dữ liệu khai báo chỉ là tín hiệu truy vết; không tự kết luận sao chép, độ tin cậy hay tính độc lập biên tập."};
+ const cycles=[],cycleKeys=new Set(),state=new Map(),stack=[];
+ function visit(id){
+  state.set(id,1);stack.push(id);
+  for(const parent of parents.get(id)||[]){
+   if(!byId.has(parent))continue;
+   if(state.get(parent)===1){const at=stack.indexOf(parent),path=[...stack.slice(at),parent],key=path.join("->");if(!cycleKeys.has(key)){cycleKeys.add(key);cycles.push({recordIds:path,status:"lineage-cycle-needs-repair"});}}
+   else if(!state.get(parent))visit(parent);
+  }
+  stack.pop();state.set(id,2);
+ }
+ for(const id of byId.keys())if(!state.get(id))visit(id);
+ function rootsOf(id,seen=new Set()){
+  if(seen.has(id))return {roots:[],cycle:true};seen.add(id);
+  const ps=(parents.get(id)||[]).filter(x=>byId.has(x));
+  if(!ps.length)return {roots:[id],cycle:false};
+  const roots=[],cyclesSeen=false;
+  for(const p of ps){const found=rootsOf(p,new Set(seen));roots.push(...found.roots);if(found.cycle)cyclesSeen=true;}
+  return {roots:[...new Set(roots)],cycle:cyclesSeen};
+ }
+ const ancestry=rows.map(r=>{const found=rootsOf(String(r.id));return {recordId:r.id,declaredParentIds:parents.get(String(r.id))||[],rootRecordIds:found.roots,rootCount:found.roots.length,hasLineageCycle:found.cycle,status:found.cycle?"cycle-needs-review":found.roots.length===1&&found.roots[0]!==String(r.id)?"derived-from-declared-root":found.roots.length>1?"multiple-declared-roots":"root-or-no-parent-declared"};});
+ const rootGroups=new Map();
+ for(const item of ancestry)for(const root of item.rootRecordIds){if(!rootGroups.has(root))rootGroups.set(root,new Set());rootGroups.get(root).add(String(item.recordId));}
+ const sharedRoots=[...rootGroups.entries()].filter(([,ids])=>ids.size>1).map(([rootRecordId,ids])=>({rootRecordId,descendantRecordIds:[...ids],count:ids.size,status:"shared-declared-ancestry",warning:"Các bản ghi cùng gốc lineage khai báo không được tính là xác nhận độc lập."}));
+ return {sharedCanonicalUrls,declaredDerivations,missingParents,cycles,ancestry,sharedRoots,recordsWithSources:rows.filter(r=>sourceEntries(r).length).length,warning:"Lineage chỉ dựa trên quan hệ derivedFrom/sourceLineage do dữ liệu khai báo. Chuỗi thiếu cha hoặc có chu trình cần rà soát; cùng gốc không chứng minh sao chép, cũng không xác định tính đúng hay độc lập biên tập."};
 }
 const EVIDENCE_RELATIONS=new Set(["direct-support","topical-mention","contradicts","insufficient","derived-citation"]);
 function auditClaimEvidenceReviews(record){
