@@ -85,18 +85,18 @@
  }
  function selfTest(){
   const rows=[{id:"a",type:"knowledge",title:"Bộ nhớ thống nhất",content:"Bộ nhớ lưu ký ức và liên kết tri thức",confidence:"unverified"},{id:"b",type:"knowledge",title:"Bộ nhớ và tri thức",content:"Lưu ký ức tri thức và liên kết bộ nhớ",confidence:"unverified"},{id:"c",type:"memory",title:"Hẹn kiểm tra",content:"Ghi chú rà soát",reviewAfter:10},{id:"q1",type:"question",title:"Câu hỏi ôn tập",content:"CÂU HỎI: A là gì?\nĐÁP ÁN KỲ VỌNG: A",links:[{id:"a",relation:"tests"}]},{id:"a1",type:"assessment",questionId:"q1",nextReviewAt:15,createdAt:1}];
-  const run=propose(rows,20),duplicate=run.proposals.find(p=>p.proposalKind==="possible-duplicate"),stale=run.proposals.find(p=>p.proposalKind==="review-due"),spaced=run.proposals.find(p=>p.proposalKind==="spaced-review-due"),lesson=duplicate?draftLesson(duplicate,rows):null;
+  const run=propose(rows,20000),duplicate=run.proposals.find(p=>p.proposalKind==="possible-duplicate"),stale=run.proposals.find(p=>p.proposalKind==="review-due"),spaced=run.proposals.find(p=>p.proposalKind==="spaced-review-due"),lesson=duplicate?draftLesson(duplicate,rows):null;
   const large=Array.from({length:120},(_,i)=>({id:"r"+i,type:"knowledge",title:"Record "+i,content:"unique topic token"+i+" stable content"}));
   const boundedRun=propose(large,30,{maxDocuments:80,maxCandidatePairs:100});
   return [
    {name:"Phát hiện cặp có thể trùng",ok:!!duplicate},
-   {name:"Chỉ rà soát khi có mốc thời hạn tường minh",ok:!!stale&&!propose(rows.filter(r=>r.id!=="c"),20).proposals.some(p=>p.proposalKind==="review-due")},
+   {name:"Chỉ rà soát khi có mốc thời hạn tường minh",ok:!!stale&&!propose(rows.filter(r=>r.id!=="c"),20000).proposals.some(p=>p.proposalKind==="review-due")},
    {name:"Tạo đề xuất ôn tập theo lịch assessment",ok:!!spaced&&spaced.sourceIds.includes("a")},
    {name:"Tổng hợp giữ ID nguồn",ok:!!lesson&&lesson.consolidation.sourceIds.length===2},
    {name:"Đánh giá gộp có kiểm soát và giữ trạng thái chưa xác minh",ok:!!lesson&&lesson.consolidation.audit.requiresHumanReview&&lesson.confidence==="unverified"&&lesson.consolidation.audit.automaticMerge===false},
    {name:"Từ chối gộp khi thiếu bản ghi nguồn",ok:(()=>{try{assessMerge(duplicate,rows.filter(r=>r.id!=="a"));return false;}catch(_){return true;}})()},
    {name:"Không tự thay đổi bản ghi nguồn",ok:rows[0].content==="Bộ nhớ lưu ký ức và liên kết tri thức"},
-   {name:"ID đề xuất ổn định",ok:duplicate&&propose(rows,20).proposals.some(p=>p.id===duplicate.id)},
+   {name:"ID đề xuất ổn định",ok:duplicate&&propose(rows,20000).proposals.some(p=>p.id===duplicate.id)},
    {name:"Giới hạn khối lượng xử lý",ok:boundedRun.stats.recordsConsidered===80&&boundedRun.stats.truncated===true}
   ];
  }
