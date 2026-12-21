@@ -67,3 +67,16 @@ The seed curriculum is version 11 and contains 1,000 micro-units across 29 domai
 ## Quality gate for generated foundation knowledge
 
 Teacher-generated seed entries remain `unverified` and are not eligible for training. Entries marked `qualityStatus: needs-substantive-review` are topic placeholders requiring concept-specific definitions, mechanisms, concrete examples, and counterexamples before human source review. A source URL alone never satisfies the training gate.
+
+
+## 0. Training preflight — run this before downloading weights
+
+Run a local audit against an exported Universal Brain backup:
+
+```bash
+python3 training/preflight.py --input universal-brain-backup.json --output training-data.jsonl --base-model /path/to/approved-local-model
+```
+
+The preflight writes a dataset containing only records that pass the strict human/source-review gate, plus a JSON report listing every blocker. It checks whether a local base-model directory exists and whether PyTorch detects CUDA or Apple MPS. It never downloads a model, spends money, changes verification labels, or starts training automatically. Exit code 2 means one or more prerequisites are missing.
+
+The first local runtime check in this development environment detected CPU-only PyTorch (no CUDA and no MPS). Therefore an actual LoRA run cannot be performed here. The code and tests can be prepared in CI, but model weights still need a compatible training machine and a reviewed corpus.
