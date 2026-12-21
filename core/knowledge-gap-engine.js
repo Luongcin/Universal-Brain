@@ -32,7 +32,7 @@ function analyze(records){
  const unique=new Map();for(const p of proposals)if(!unique.has(p.id))unique.set(p.id,p);
  const result=[...unique.values()].sort((a,b)=>a.priority-b.priority||a.title.localeCompare(b.title)).slice(0,120);
  const rank={"pending-capability-review":0,"capability-needs-practice":0,"unresolved-prerequisite":1,"missing-evidence":2,"missing-assessment":3};
- const roadmap=result.map((p,index)=>({...p,step:index+1,stage:rank[p.proposalKind]===0?"review-and-practice":rank[p.proposalKind]===1?"prerequisites":rank[p.proposalKind]===2?"evidence":"assessment",blockedBy:[]})).sort((a,b)=>rank[a.proposalKind]-rank[b.proposalKind]||a.title.localeCompare(b.title));
+ const roadmap=result.map(p=>({...p,stage:rank[p.proposalKind]===0?"review-and-practice":rank[p.proposalKind]===1?"prerequisites":rank[p.proposalKind]===2?"evidence":"assessment",blockedBy:[]})).sort((a,b)=>rank[a.proposalKind]-rank[b.proposalKind]||a.title.localeCompare(b.title)).map((p,index)=>({...p,step:index+1}));
  const persisted=new Map(rows.filter(r=>r.type==="knowledge_gap").map(r=>[r.id,r]));
  const roadmapState=roadmap.map(task=>{const saved=persisted.get(task.id);return {...task,status:saved&&["accepted","in-progress","completed","dismissed"].includes(saved.status)?saved.status:"proposed",saved:!!saved,updatedAt:saved&&saved.updatedAt||null};});
  const nextTask=roadmapState.find(task=>task.status==="proposed"||task.status==="in-progress")||null;
