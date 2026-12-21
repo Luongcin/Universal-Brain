@@ -298,7 +298,7 @@ function render(rows){
     const reasons=document.createElement("ul");
     const items=assessment.issues.map(x=>x.detail);
     assessment.checks.filter(x=>!x.passed).forEach(x=>items.push("Thiếu điều kiện: "+x.name));
-    if(assessment.conflict)items.push("Có tín hiệu mâu thuẫn — cần đối chiếu thủ công.");
+    if(assessment.conflict)items.push("Có "+assessment.unresolvedContradictionCount+" cặp mâu thuẫn chưa giải thích được — cần đối chiếu thủ công.");
     if(assessment.contextualDifferenceCount)items.push(assessment.contextualDifferenceCount+" cặp có khác biệt ngữ cảnh được khai báo; khác biệt này không tự động bị coi là mâu thuẫn.");
     for(const candidate of (assessment.contextualDifferences||[]))for(const difference of (candidate.context&&candidate.context.differences||[]))items.push("Khác "+difference.dimension+": "+difference.a+" ↔ "+difference.b);
     if(!items.length)items.push("Đã đủ metadata cơ bản; chưa có xác minh sự thật tự động.");
@@ -826,7 +826,7 @@ function localReply(query,rows){
  const storedCheck=cycle&&cycle.storedEvidenceComparison?cycle.storedEvidenceComparison:null;
  const contextualCount=cycle&&cycle.potentialContradictions?cycle.potentialContradictions.candidates.filter(x=>x.status==="contextual-difference-needs-review").length:0;
  const freshnessCount=cycle&&cycle.freshness?cycle.freshness.flagged:0;
- const evidenceText=evidence?"\n\nRÀ SOÁT BẰNG CHỨNG: "+evidence.summary.withEvidence+"/"+evidence.summary.retrieved+" bản ghi liên quan có trường nguồn; "+evidence.summary.explicitConflictFlags+" liên kết mâu thuẫn được khai báo.\n"+(storedCheck?storedCheck.checked.filter(x=>x.status==="possible-source-claim-mismatch").length+" đoạn trích có dấu hiệu trái với tuyên bố; "+storedCheck.missingExcerptRecordIds.length+" bản ghi chưa lưu đoạn trích nguồn.\n"+storedCheck.warning+"\n":"")+"Phân biệt ngữ cảnh: "+contextualCount+" cặp có khác biệt điều kiện/phạm vi/thời điểm được khai báo; đến hạn rà soát/hết hiệu lực: "+freshnessCount+" bản ghi.\n"+evidence.warning:"";
+ const evidenceText=evidence?"\n\nRÀ SOÁT BẰNG CHỨNG: "+evidence.summary.withEvidence+"/"+evidence.summary.retrieved+" bản ghi liên quan có trường nguồn; "+evidence.summary.explicitConflictFlags+" liên kết mâu thuẫn được khai báo.\n"+(storedCheck?storedCheck.checked.filter(x=>x.status==="possible-source-claim-mismatch").length+" đoạn trích có dấu hiệu trái với tuyên bố; "+storedCheck.checked.filter(x=>x.status==="source-mismatch-may-be-contextual").length+" đoạn trích có thể khác do ngữ cảnh; "+storedCheck.missingExcerptRecordIds.length+" bản ghi chưa lưu đoạn trích nguồn.\n"+storedCheck.warning+"\n":"")+"Phân biệt ngữ cảnh: "+contextualCount+" cặp có khác biệt điều kiện/phạm vi/thời điểm được khai báo; đến hạn rà soát/hết hiệu lực: "+freshnessCount+" bản ghi.\n"+evidence.warning:"";
  const cycleText=cycle?"\n\nVÒNG NHẬN THỨC: "+cycle.status+"\nCác bước: "+cycle.stages.map(s=>s.name+"="+s.status).join(", ")+"\nKiểm toán luồng: "+(cycleAudit?cycleAudit.passed+"/"+cycleAudit.total+" mục đạt":"không khả dụng")+"\nViệc nên làm tiếp:\n"+cycle.nextActions.slice(0,4).map(x=>"• "+x).join("\n"):"";
  const meta=cycle&&cycle.metacognition?cycle.metacognition:null;const metaText=meta?"\n\nTỰ ĐÁNH GIÁ QUY TRÌNH: "+meta.stance+"\n"+meta.issues.map(x=>"• "+x.detail).join("\n")+"\nChiến lược đề xuất:\n"+meta.strategies.slice(0,3).map(x=>"• "+x.action).join("\n"):"";
  const curiosity=result.curiosity.length?"\n\nCâu hỏi hệ thống đề xuất:\n"+result.curiosity.map(x=>"• "+x).join("\n"):"";
