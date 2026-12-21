@@ -97,7 +97,7 @@ async function refreshKnowledgeGapPanel(rows){
  queue.append(safeText("p",report.learningPathWarning||"","muted"));
  for(const item of report.learningPath.slice(0,30)){
   const card=document.createElement("article");card.className="record";
-  const labels={ready:"Có thể học", "needs-practice":"Cần luyện thêm",unassessed:"Chờ đánh giá",inconclusive:"Chưa đủ căn cứ",blocked:"Bị chặn bởi tiền đề", "unresolved-prerequisite":"Tiền đề thiếu hoặc mơ hồ","cycle-blocked":"Chu trình tiền đề lỗi",demonstrated:"Đã thể hiện qua rà soát"};
+  const labels={ready:"Có thể học", "needs-practice":"Cần luyện thêm",unassessed:"Chờ đánh giá", "partially-demonstrated":"Mới đạt một phần cấp độ",inconclusive:"Chưa đủ căn cứ",blocked:"Bị chặn bởi tiền đề", "unresolved-prerequisite":"Tiền đề thiếu hoặc mơ hồ","cycle-blocked":"Chu trình tiền đề lỗi",demonstrated:"Đã thể hiện qua rà soát"};
   card.append(safeText("strong",item.title+" · "+(labels[item.status]||item.status)));
   if(item.blockedBy.length)card.append(safeText("p","Cần hoàn thành trước: "+item.blockedBy.map(x=>x.title+" ("+x.state+")").join(", ")));
   if(item.unresolvedPrerequisites.length)card.append(safeText("p","Chưa tìm thấy: "+item.unresolvedPrerequisites.join(", ")));
