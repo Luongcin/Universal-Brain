@@ -1104,3 +1104,15 @@ test("runtime human review wrapper preserves unverified truth status",()=>{
  assert.equal(reviewed.confidence,"unverified");
  assert.equal(reviewed.lesson.review.decision,"request-more-evidence");
 });
+
+
+test("canonical source URLs normalize trailing slashes and tracking parameters",()=>{
+ const engine=context.UniversalBrainEvidence;
+ assert.equal(engine.canonicalSourceUrl("https://Example.org/article/?utm_source=mail&id=7#part"),"https://example.org/article?id=7");
+ assert.equal(engine.canonicalSourceUrl("javascript:alert(1)"),"");
+});
+test("experience dashboard uses unified lifecycle and reports non-causal impact",()=>{
+ const app=read("app.js");
+ assert.match(app,/UniversalBrainRuntime.experienceLifecycle(rows)/);
+ assert.match(app,/Quan hệ nhân quả: chưa xác lập/);
+});
