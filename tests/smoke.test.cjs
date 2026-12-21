@@ -14,7 +14,7 @@ const modules=[
  "core/backup-engine.js","core/retrieval-engine.js","core/platform-adapter.js","core/cognitive-core.js","core/learning-engine.js","core/world-model.js",
  "core/experience-loop.js","core/metacognition-engine.js","core/planning-engine.js","core/prediction-engine.js",
  "core/memory-consolidation.js","core/knowledge-distillation.js",
- "core/assessment-engine.js","core/knowledge-quality-gate.js","core/knowledge-gap-engine.js","core/knowledge-graph.js","core/evidence-engine.js","core/cognitive-cycle.js","core/cycle-audit.js","core/benchmark-engine.js"
+ "core/assessment-engine.js","core/knowledge-quality-gate.js","core/knowledge-gap-engine.js","core/knowledge-graph.js","core/evidence-engine.js","core/cognitive-cycle.js","core/cycle-audit.js","core/benchmark-engine.js","core/universal-brain-runtime.js"
 ];
 for(const file of modules)vm.runInContext(read(file),context,{filename:file});
 const engines=[
@@ -34,7 +34,8 @@ const engines=[
  ["UniversalBrainGraph","Đồ thị kiến thức"],
  ["UniversalBrainEvidence","Rà soát bằng chứng"],
  ["UniversalBrainCycle","Vòng nhận thức"],
- ["UniversalBrainCycleAudit","Kiểm toán vòng nhận thức"]
+ ["UniversalBrainCycleAudit","Kiểm toán vòng nhận thức"],
+ ["UniversalBrainRuntime","Bộ điều phối thống nhất"]
 ];
 test("all cognitive engines expose passing self-tests",()=>{
  for(const [key,label] of engines){
@@ -1040,4 +1041,27 @@ test("malformed knowledge is rejected before writes across all persistence entry
  assert.match(app,/async function put\(record\)[\s\S]*admitKnowledge\(record,rows\)/);
  assert.match(app,/async function putMany\(records\)[\s\S]*admitKnowledge\(record,context\)/);
  assert.match(app,/async function upsertMany\(records\)[\s\S]*admitKnowledge\(record,context\)/);
+});
+
+test("one runtime orchestrates the cognitive modules without mutating memory",()=>{
+ const runtime=context.UniversalBrainRuntime;
+ assert.ok(runtime);
+ const records=[{id:"runtime-fixture",type:"memory",title:"Unified brain memory",content:"Shared retrieval and evidence review",evidence:"Fixture evidence",confidence:"unverified",createdAt:Date.now(),links:[]}];
+ const before=JSON.stringify(records);
+ const result=runtime.think("unified brain memory",records,{limit:4,now:Date.now(),environment:{navigator:{deviceMemory:2,hardwareConcurrency:2,maxTouchPoints:1}}});
+ assert.ok(result.cycle&&result.cycle.cognition);
+ assert.ok(result.cycle.evidence);
+ assert.ok(result.cycle.learning);
+ assert.ok(result.audit);
+ assert.equal(JSON.stringify(records),before);
+ assert.equal(result.governance.automaticKnowledgePromotion,false);
+});
+test("runtime status reports one local store and explicit module availability",()=>{
+ const status=context.UniversalBrainRuntime.status([{id:"a",type:"memory"},{id:"b",type:"knowledge",title:"Unverified",content:"No evidence"}]);
+ assert.equal(status.storage.records,2);
+ assert.equal(status.storage.counts.memory,1);
+ assert.equal(status.storage.counts.knowledge,1);
+ assert.equal(status.architecture,"one-runtime-one-record-store-many-cognitive-modules");
+ assert.equal(status.knowledgeGovernance.automaticTruthPromotion,false);
+ assert.equal(status.missingModules.length,0);
 });
