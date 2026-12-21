@@ -982,3 +982,28 @@ test("cognitive cycle exposes claim consensus without promoting knowledge",()=>{
  assert.equal(result.claimEvidenceConsensus.withDirectSupport,1);
  assert.equal(row.confidence,"unverified");
 });
+
+
+test("claim context coverage detects scope mismatch and missing metadata without promoting truth",()=>{
+ const engine=context.UniversalBrainEvidence;
+ const rows=[{id:"ctx-record",type:"knowledge",confidence:"unverified",sourceRefs:[
+  {id:"ctx-good",url:"https://good.example",context:{geography:"Vietnam",population:"adults",scope:"clinical"}},
+  {id:"ctx-mismatch",url:"https://other.example",context:{geography:"Canada",population:"adults",scope:"clinical"}},
+  {id:"ctx-incomplete",url:"https://third.example",context:{geography:"Vietnam"}}
+ ],claims:[{id:"ctx-claim",text:"A scoped claim",context:{geography:"Vietnam",population:"adults",scope:"clinical"},evidenceRefs:["ctx-good","ctx-mismatch","ctx-incomplete"]}]}];
+ const report=engine.auditClaimContextCoverage(rows),profile=report.profiles[0];
+ assert.equal(profile.contextMismatchSources,1);
+ assert.equal(profile.missingContextFields,2);
+ assert.equal(profile.status,"context-mismatch-needs-review");
+ assert.equal(profile.verification,"not-assessed");
+ assert.equal(rows[0].confidence,"unverified");
+ assert.equal(report.contextMismatchClaims,1);
+});
+test("claim context coverage flags unlinked and broken evidence references",()=>{
+ const report=context.UniversalBrainEvidence.auditClaimContextCoverage([
+  {id:"ctx-unlinked",claims:[{id:"a",text:"No linked sources"}]},
+  {id:"ctx-broken",sourceRefs:[],claims:[{id:"b",text:"Broken",context:{scope:"x"},evidenceRefs:["missing"]}]}
+ ]);
+ assert.equal(report.unlinked,1);
+ assert.equal(report.profiles[1].status,"broken-source-reference");
+});
