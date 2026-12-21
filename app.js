@@ -80,7 +80,7 @@ async function refreshCapabilityPanel(rows){
   card.append(note,submit);queue.append(card);
  }
 }
-function refresh(){const rows=(await all()).sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));for(const t of ["memory","question","reflection","knowledge"])$(t+"Count").textContent=rows.filter(x=>x.type===t).length;refreshCapabilityPanel(rows);render(rows);}
+async function refresh(){const rows=(await all()).sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));for(const t of ["memory","question","reflection","knowledge"])$(t+"Count").textContent=rows.filter(x=>x.type===t).length;refreshCapabilityPanel(rows);render(rows);}
 function refreshPredictionPanel(rows){
  const select=$("predictionSelect");if(!select||!window.UniversalBrainPrediction)return;
  const summary=window.UniversalBrainPrediction.summarize(rows),completed=new Set(rows.filter(r=>r.type==="outcome"&&r.outcome).map(r=>r.outcome.predictionId)),pending=rows.filter(r=>r.type==="prediction"&&!completed.has(r.id));
