@@ -40,13 +40,20 @@
     value = Math.min(1, value * recency);
     return { value, hits, terms: q.length };
   }
+  function epistemic(record,records){
+    if(!record||record.type!=="knowledge")return {epistemicStatus:"not-knowledge",usableAsEvidence:false};
+    const gate=root.UniversalBrainQualityGate;
+    if(!gate)return {epistemicStatus:"unassessed",usableAsEvidence:false,epistemicWarning:"Quality gate unavailable."};
+    const assessment=gate.assess(record,records);
+    return {epistemicStatus:assessment.trainingEligible?"verified":"unverified",usableAsEvidence:assessment.trainingEligible,epistemicIssues:assessment.issues.map(x=>x.detail)};
+  }
   function retrieve(query, records, options) {
     if (root.UniversalBrainRetrieval) return root.UniversalBrainRetrieval.retrieve(query, records, options);
     const opts = options || {}, now = Number(opts.now) || Date.now();
     const limit = Math.max(1, Math.min(30, Number(opts.limit) || 8));
     const source = Array.isArray(records) ? records : [];
     const ranked = source.filter(r => r && r.type !== "conversation" && String(r.content || "").trim())
-      .map(r => { const s = score(query, r, now); return Object.assign({}, r, { relevance: Number(s.value.toFixed(4)), matchedTerms: s.hits, queryTerms: s.terms }); })
+      .map(r => { const s = score(query, r, now); return Object.assign({}, r, epistemic(r,source), { relevance: Number(s.value.toFixed(4)), matchedTerms: s.hits, queryTerms: s.terms }); })
       .filter(r => r.relevance >= (opts.threshold == null ? 0.08 : opts.threshold))
       .sort((a,b) => b.relevance-a.relevance || (Number(b.updatedAt||b.createdAt)||0)-(Number(a.updatedAt||a.createdAt)||0))
       .slice(0, limit);
@@ -81,7 +88,7 @@
     const gaps = [];
     if (!ranked.length) gaps.push("Chưa tìm thấy ký ức liên quan đủ mạnh.");
     if (ranked.length && ranked.every(r => !String(r.evidence || "").trim())) gaps.push("Các ký ức phù hợp chưa có nguồn hoặc bằng chứng được ghi kèm.");
-    if (ranked.some(r => !r.confidence || r.confidence === "unverified")) gaps.push("Có thông tin chưa kiểm chứng; không được xem chúng là sự thật đã xác nhận.");
+    if (ranked.some(r => r.type === "knowledge" && (r.epistemicStatus !== "verified" || r.usableAsEvidence !== true))) gaps.push("Có tri thức chưa qua cổng kiểm định nội dung; không được xem là sự thật đã xác nhận.");
     if (ranked.length && ranked[0].relevance < 0.25) gaps.push("Mức liên quan còn thấp; cần làm rõ thuật ngữ hoặc bối cảnh.");
     if (!tokenize(query).length) gaps.push("Đầu vào chưa có đủ từ khóa nội dung để truy xuất.");
     return gaps;
@@ -100,7 +107,7 @@
     const gaps = detectEvidenceGaps(query, ranked);
     const warnings = inspectLinks(all);
     const evidenceCount = ranked.filter(r => String(r.evidence || "").trim()).length;
-    const verifiedCount = ranked.filter(r => r.confidence === "verified").length;
+    const verifiedCount = ranked.filter(r => r.epistemicStatus === "verified" && r.usableAsEvidence === true).length;
     const confidenceLevel = !ranked.length ? "insufficient" : (ranked[0].relevance >= 0.55 && evidenceCount > 0 && verifiedCount > 0 ? "moderate" : "limited");
     return {
       confidence: confidenceLevel,
@@ -125,7 +132,7 @@
     const retrieved = retrieve(query, records, options);
     const expanded = expandAssociations(retrieved, records, 4);
     const reflection = reflect(query, retrieved, expanded);
-    return { version: VERSION, input: String(query || ""), retrieved, associated: expanded, reflection, curiosity: generateCuriosity(query, reflection, retrieved), mode: "local-symbolic" };
+    return { version: VERSION, input: String(query || ""), retrieved, associated: expanded, reflection, epistemicSummary:{retrievedKnowledge:retrieved.filter(r=>r.type==="knowledge").length,verifiedKnowledge:retrieved.filter(r=>r.type==="knowledge"&&r.usableAsEvidence===true).length,unverifiedKnowledge:retrieved.filter(r=>r.type==="knowledge"&&r.usableAsEvidence!==true).length}, curiosity: generateCuriosity(query, reflection, retrieved), mode: "local-symbolic" };
   }
   function selfTest() {
     const sample = [
@@ -138,7 +145,8 @@
       {name:"Chuẩn hóa tiếng Việt",ok:normalize("Đồ thị tri thức") === "do thi tri thuc"},
       {name:"Truy xuất có xếp hạng",ok:result.retrieved.length > 0 && result.retrieved[0].relevance > 0},
       {name:"Mở rộng liên kết nhiều bước",ok:result.associated.some(r=>r.id==="b") && result.associated.some(r=>r.id==="c" && r.association.depth===2)},
-      {name:"Phản tư độ tin cậy",ok:!!result.reflection.confidence},
+      {name:"Không tin nhãn verified nếu cổng chưa xác minh",ok:result.retrieved.filter(r=>r.type==="knowledge").every(r=>r.usableAsEvidence===false&&r.epistemicStatus==="unverified")},
+      {name:"Phản tư độ tin cậy",ok:!!result.reflection.confidence&&result.reflection.verifiedCoverage===0},
       {name:"Tạo câu hỏi tò mò",ok:Array.isArray(result.curiosity)}
     ];
   }
