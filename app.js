@@ -120,8 +120,7 @@ async function refreshKnowledgeGapPanel(rows){
   if(item.ambiguousPrerequisites.length)card.append(safeText("p","Tên tiền đề mơ hồ: "+item.ambiguousPrerequisites.join(", ")));
   queue.append(card);
  }
- if(!report.roadmap.length)return;
-{queue.append(safeText("p","Chưa phát hiện khoảng trống theo các quy tắc cấu trúc hiện tại."));return;}
+ if(!report.roadmap.length){queue.append(safeText("p","Chưa phát hiện khoảng trống theo các quy tắc cấu trúc hiện tại."));return;}
  queue.append(safeText("strong","Lộ trình học ưu tiên · "+report.roadmap.length+" bước"));
  if(report.nextTask)queue.append(safeText("p","Việc nên xử lý tiếp: "+report.nextTask.title+" — "+report.nextTask.details));
  for(const task of report.roadmap.slice(0,30)){
@@ -697,7 +696,7 @@ async function callRemoteModel(query,rows,integrated){
   if(typeof data.reply!=="string"||!data.reply.trim()) throw Error("Backend không trả về nội dung phản hồi hợp lệ.");
   return data.reply;
 }
-initAiSettings();
+try{initAiSettings();}catch(error){say("aiConnectionStatus","Không khởi tạo được cấu hình AI: "+error.message);}
 if($("syncNowBtn"))$("syncNowBtn").onclick=syncNow;
 
 // Installable/offline shell. User records remain in the same on-device IndexedDB.
@@ -803,8 +802,8 @@ function initOfflineSupport(){
   navigator.serviceWorker.register("./sw.js",{scope:"./"}).then(()=>{if(state)state.textContent+=" · hỗ trợ ngoại tuyến";}).catch(()=>{if(state)state.textContent+=" · chưa bật cache ngoại tuyến";});
  }
 }
-initOfflineSupport();
-if($("refreshDeviceProfile"))$("refreshDeviceProfile").onclick=refreshStorageHealth;
+try{initOfflineSupport();}catch(error){const status=$("runtimeStatus");if(status)status.textContent="Một số chức năng ngoại tuyến chưa khởi tạo: "+error.message;}
+if($("refreshDeviceProfile"))$("refreshDeviceProfile").onclick=()=>refreshStorageHealth().catch(error=>say("storageHealth","Không kiểm tra được thiết bị: "+error.message));
 
 /* Chat-first interface: remote AI when configured, local memory fallback otherwise. */
 let currentThread=localStorage.getItem("ub-current-thread")||uid();
@@ -927,4 +926,6 @@ $("chatNav").onclick=()=>setAppView("chat");
 document.addEventListener("keydown",event=>{if(event.key==="Escape"){$("sidebar").classList.remove("sidebar-open");$("menuBtn").setAttribute("aria-expanded","false");}});
 document.addEventListener("click",event=>{if(window.matchMedia("(max-width: 700px)").matches&&$("sidebar").classList.contains("sidebar-open")&&!$("sidebar").contains(event.target)&&!$("menuBtn").contains(event.target)){$("sidebar").classList.remove("sidebar-open");$("menuBtn").setAttribute("aria-expanded","false");}});
 setAppView("chat");
+window.addEventListener("error",event=>{const status=$("runtimeStatus");if(status)status.textContent="Lỗi JavaScript: "+(event.message||"không rõ")+" · dòng "+(event.lineno||"?");});
+window.addEventListener("unhandledrejection",event=>{const status=$("runtimeStatus");if(status)status.textContent="Lỗi tác vụ nền: "+(event.reason&&event.reason.message||String(event.reason||"không rõ"));});
 (async()=>{try{await ready();await loadThread();await refreshConversationList();}catch(e){addChatBubble("assistant","Chưa thể mở bộ nhớ: "+e.message,Date.now());}})();
