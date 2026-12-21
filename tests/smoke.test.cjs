@@ -699,3 +699,13 @@ test("all knowledge persistence paths pass through quality admission",()=>{
  assert.match(app,/async function upsertMany\(records\)[\s\S]*?UniversalBrainQualityGate\.admit\(record,context\)/);
  assert.match(app,/const candidate=\{\.\.\.fresh,id:fresh\.id\+"-source-candidate"/);
 });
+
+
+test("retrieval and reflection distinguish stored confidence from verified knowledge",()=>{
+ const core=context.UniversalBrainCore;
+ const record={id:"untrusted-verified-label",type:"knowledge",title:"Verified label only",content:"This is a stored claim.",evidence:"Some note",confidence:"verified",verificationState:"verified",provenance:{status:"reference-linked",basis:"claimed"},sourceUrl:"https://example.org",qualityStatus:"verified"};
+ const result=core.process("stored claim", [record]);
+ assert.equal(result.retrieved[0].epistemicStatus,"unverified");assert.equal(result.retrieved[0].usableAsEvidence,false);
+ assert.equal(result.reflection.verifiedCoverage,0);assert.ok(result.reflection.gaps.some(x=>x.includes("cổng kiểm định")));
+ assert.equal(result.epistemicSummary.unverifiedKnowledge,1);
+});
