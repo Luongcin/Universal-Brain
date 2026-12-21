@@ -80,8 +80,8 @@
  }
  function summarizeLessons(records){const result=summarize(records);return {totalFeedback:result.total,helpful:result.helpful,incorrect:result.incorrect,proposals:result.lessonProposals,warning:result.warning};}
  function selfTest(){
-  const a=createFeedback({id:"exp-1",rating:"incorrect",prompt:"Kiểm tra logic bằng nguồn đáng tin cậy",answer:"Kết quả",conversationId:"c1"});
-  const b=createFeedback({id:"exp-2",rating:"incorrect",prompt:"Hãy kiểm tra logic bằng nguồn đáng tin cậy",answer:"Kết quả khác"});
+  const a=createFeedback({id:"exp-1",rating:"incorrect",prompt:"Kiểm tra logic bằng nguồn đáng tin cậy",answer:"Kết quả",conversationId:"c1",errorCategory:"calculation"});
+  const b=createFeedback({id:"exp-2",rating:"incorrect",prompt:"Hãy kiểm tra logic bằng nguồn đáng tin cậy",answer:"Kết quả khác",errorCategory:"calculation"});
   const c=createFeedback({id:"exp-3",rating:"helpful",prompt:"Một chủ đề không liên quan",answer:"Ổn"});
   const s=summarize([a,b,c]),proposal=s.lessonProposals[0],lesson=proposal?createLessonProposal(proposal,100):null;
   return [
