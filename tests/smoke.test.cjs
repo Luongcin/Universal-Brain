@@ -559,6 +559,35 @@ test("freshness review uses only explicit validity and declared age policies",()
  assert.equal(rows.every(x=>x.confidence==="unverified"),true);
  assert.match(result.warning,/không đồng nghĩa sai/);
 });
+test("quality gate does not treat an explicitly scoped difference as an unresolved contradiction",()=>{
+ const gate=context.UniversalBrainQualityGate;
+ const a={id:"scoped-a",type:"knowledge",title:"Nước sôi ở 100 độ C",content:"Nước sôi ở 100 độ C",scope:"áp suất chuẩn",evidence:"Recorded source evidence",sourceUrl:"https://example.org/a",sourceExcerpt:"Nước sôi ở 100 độ C",provenance:{status:"reference-linked-not-content-verified",basis:"reference",reviewStatus:"unverified"},confidence:"unverified",verificationState:"unverified",qualityStatus:"draft"};
+ const b={id:"scoped-b",type:"knowledge",title:"Nước không sôi ở 100 độ C",content:"Nước không sôi ở 100 độ C",scope:"áp suất thấp",confidence:"unverified"};
+ const reviewed=gate.recordReview(a,"verify","Reviewer A","Verified only for standard atmospheric pressure.",100);
+ const result=gate.assess(reviewed,[reviewed,b]);
+ assert.equal(result.contextualDifferenceCount,1);
+ assert.equal(result.unresolvedContradictionCount,0);
+ assert.equal(result.conflict,false);
+ assert.equal(result.trainingEligible,true);
+});
+test("quality gate still blocks an unresolved polarity conflict",()=>{
+ const gate=context.UniversalBrainQualityGate;
+ const a={id:"unresolved-a",type:"knowledge",title:"Nước sôi ở 100 độ C",content:"Nước sôi ở 100 độ C trong điều kiện xác định",evidence:"Recorded source evidence",sourceUrl:"https://example.org/a",sourceExcerpt:"Nước sôi ở 100 độ C trong điều kiện xác định",provenance:{status:"reference-linked-not-content-verified",basis:"reference",reviewStatus:"unverified"},confidence:"unverified",verificationState:"unverified",qualityStatus:"draft"};
+ const b={id:"unresolved-b",type:"knowledge",title:"Nước không sôi ở 100 độ C",content:"Nước không sôi ở 100 độ C trong điều kiện xác định",confidence:"unverified"};
+ const reviewed=gate.recordReview(a,"verify","Reviewer A","Reviewed cited source and exact scope.",100);
+ const result=gate.assess(reviewed,[reviewed,b]);
+ assert.equal(result.unresolvedContradictionCount,1);
+ assert.equal(result.conflict,true);
+ assert.equal(result.trainingEligible,false);
+});
+test("stored excerpt mismatch is marked contextual when source context differs",()=>{
+ const e=context.UniversalBrainEvidence;
+ const row={id:"context-source",type:"knowledge",title:"Nước sôi ở 100 độ C",content:"Nước sôi ở 100 độ C",sourceExcerpt:"Nước không sôi ở 100 độ C",sourceContext:{scope:"áp suất thấp"},scope:"áp suất chuẩn",confidence:"unverified"};
+ const result=e.compareStoredEvidence([row]);
+ assert.equal(result.checked[0].status,"source-mismatch-may-be-contextual");
+ assert.equal(result.checked[0].verdict,"undetermined");
+ assert.equal(row.confidence,"unverified");
+});
 test("knowledge graph applies bounded work budgets and evidence audit indexes support links",()=>{
  const graph=context.UniversalBrainGraph,evidence=context.UniversalBrainEvidence;
  const rows=Array.from({length:60},(_,i)=>({id:"bounded-"+i,type:"knowledge",title:"Concept "+i,content:"Shared concept content "+i,domain:i%2?"A":"B",sourceUrl:"https://domain"+(i%3)+".example/page",createdAt:i,links:[]}));
