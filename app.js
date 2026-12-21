@@ -91,7 +91,21 @@ async function refreshKnowledgeGapPanel(rows){
  summaryHost.append(safeText("p","Thiếu bằng chứng: "+report.counts.missingEvidence+" · Tiền đề chưa khớp: "+report.counts.unresolvedPrerequisites+" · Thiếu câu hỏi: "+report.counts.missingAssessments+" · Đánh giá năng lực cần xử lý: "+report.counts.capabilityReviews));
  summaryHost.append(safeText("p",report.warning,"muted"));
  queue.replaceChildren();
- if(!report.roadmap.length){queue.append(safeText("p","Chưa phát hiện khoảng trống theo các quy tắc cấu trúc hiện tại."));return;}
+ const pathStates=report.learningPathCounts||{};
+ queue.append(safeText("strong","Lộ trình theo tiền đề · "+report.learningPath.length+" khái niệm"));
+ queue.append(safeText("p","Sẵn sàng: "+(pathStates.ready||0)+" · Cần luyện: "+(pathStates["needs-practice"]||0)+" · Chờ đánh giá: "+(pathStates.unassessed||0)+" · Bị chặn: "+(pathStates.blocked||0)+" · Tiền đề mơ hồ/thiếu: "+(pathStates["unresolved-prerequisite"]||0)+" · Chu trình: "+(pathStates["cycle-blocked"]||0)+" · Đã thể hiện: "+(pathStates.demonstrated||0)));
+ queue.append(safeText("p",report.learningPathWarning||"","muted"));
+ for(const item of report.learningPath.slice(0,30)){
+  const card=document.createElement("article");card.className="record";
+  const labels={ready:"Có thể học", "needs-practice":"Cần luyện thêm",unassessed:"Chờ đánh giá",inconclusive:"Chưa đủ căn cứ",blocked:"Bị chặn bởi tiền đề", "unresolved-prerequisite":"Tiền đề thiếu hoặc mơ hồ","cycle-blocked":"Chu trình tiền đề lỗi",demonstrated:"Đã thể hiện qua rà soát"};
+  card.append(safeText("strong",item.title+" · "+(labels[item.status]||item.status)));
+  if(item.blockedBy.length)card.append(safeText("p","Cần hoàn thành trước: "+item.blockedBy.map(x=>x.title+" ("+x.state+")").join(", ")));
+  if(item.unresolvedPrerequisites.length)card.append(safeText("p","Chưa tìm thấy: "+item.unresolvedPrerequisites.join(", ")));
+  if(item.ambiguousPrerequisites.length)card.append(safeText("p","Tên tiền đề mơ hồ: "+item.ambiguousPrerequisites.join(", ")));
+  queue.append(card);
+ }
+ if(!report.roadmap.length)return;
+{queue.append(safeText("p","Chưa phát hiện khoảng trống theo các quy tắc cấu trúc hiện tại."));return;}
  queue.append(safeText("strong","Lộ trình học ưu tiên · "+report.roadmap.length+" bước"));
  if(report.nextTask)queue.append(safeText("p","Việc nên xử lý tiếp: "+report.nextTask.title+" — "+report.nextTask.details));
  for(const task of report.roadmap.slice(0,30)){
