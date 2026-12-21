@@ -910,8 +910,15 @@ function setAppView(view){
  }
  $("sidebar").classList.remove("sidebar-open");
  $("menuBtn").setAttribute("aria-expanded","false");
- window.scrollTo({top:0,behavior:"smooth"});
- if(view==="chat")$("chatInput").focus({preventScroll:true});
+ // The control center is a sibling below .app-shell, not inside the chat viewport.
+ // Scroll to the actual destination; scrolling to page top made Memory/Settings
+ // appear unresponsive because their panels remained below the fold.
+ if(view==="chat"){
+  window.scrollTo({top:0,behavior:"smooth"});
+  $("chatInput").focus({preventScroll:true});
+ }else{
+  requestAnimationFrame(()=>advanced.scrollIntoView({behavior:"smooth",block:"start"}));
+ }
 }
 $("menuBtn").onclick=()=>{const open=$("sidebar").classList.toggle("sidebar-open");$("menuBtn").setAttribute("aria-expanded",String(open));};
 $("settingsNav").onclick=()=>setAppView("settings");
