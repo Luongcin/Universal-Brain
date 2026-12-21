@@ -1,0 +1,74 @@
+/* Universal Brain — Knowledge Quality Gate v1.0.0
+ * Deterministic admission checks. Never fetches sources, asserts truth, or mutates input.
+ */
+(function(root){
+"use strict";
+const VERSION="1.0.0";
+const text=v=>typeof v==="string"?v.trim():"";
+const allowed=["draft","candidate","needs-review","human-reviewed","verified","rejected"];
+function httpsUrl(value){try{const u=new URL(text(value));return u.protocol==="https:"&&!!u.hostname;}catch(_){return false;}}
+function assess(record,records,options){
+ const r=record&&typeof record==="object"?record:{},rows=Array.isArray(records)?records:[],issues=[],checks=[];
+ const add=(code,detail)=>issues.push({code,detail});
+ const refs=Array.isArray(r.sourceRefs)?r.sourceRefs:[],sourceUrl=text(r.sourceUrl),validRefs=refs.filter(s=>s&&httpsUrl(s.url));
+ const hasProvenance=!!(r.provenance&&typeof r.provenance==="object"&&text(r.provenance.status)&&text(r.provenance.basis));
+ const hasEvidence=!!text(r.evidence),hasExcerpt=!!text(r.sourceExcerpt||r.evidenceContent||r.sourceSnapshot||r.quotedText||r.excerpt);
+ checks.push({name:"provenance",passed:hasProvenance});
+ checks.push({name:"evidence",passed:hasEvidence});
+ checks.push({name:"https-source",passed:validRefs.length>0||httpsUrl(sourceUrl)});
+ if(!hasProvenance)add("missing-provenance","Thiếu trạng thái và căn cứ provenance có cấu trúc.");
+ if(!hasEvidence)add("missing-evidence","Thiếu mô tả bằng chứng hoặc nguồn.");
+ if(!validRefs.length&&!httpsUrl(sourceUrl))add("missing-valid-https-source","Cần ít nhất một URL HTTPS hợp lệ; nhãn nguồn dạng chữ không thay thế URL.");
+ if(refs.some(s=>!s||!text(s.title)||!httpsUrl(s.url)))add("invalid-source-reference","Có sourceRef thiếu tiêu đề hoặc URL HTTPS hợp lệ.");
+ if(hasProvenance&&r.provenance.reviewStatus==="content-verified"&&!text(r.provenance.reviewer))add("missing-reviewer","Nhãn content-verified thiếu danh tính người rà soát.");
+ if(hasProvenance&&r.provenance.reviewStatus==="content-verified"&&!text(r.provenance.reviewNote))add("missing-review-note","Nhãn content-verified thiếu ghi chú phạm vi/bằng chứng đã rà soát.");
+ const conflictLinks=(Array.isArray(r.links)?r.links:[]).filter(l=>l&&["possible_conflict","contradicts"].includes(l.relation));
+ const explicitConflict=conflictLinks.length>0;
+ const detected=rows.length&&root.UniversalBrainEvidence&&typeof root.UniversalBrainEvidence.detectPotentialContradictions==="function"?root.UniversalBrainEvidence.detectPotentialContradictions([r,...rows.filter(x=>x&&x.id!==r.id)],{maxPairs:180}).candidates.some(c=>c.recordIds.includes(r.id)):false;
+ if(explicitConflict)add("explicit-conflict","Có liên kết mâu thuẫn được khai báo; giữ chờ rà soát.");
+ if(detected)add("possible-lexical-contradiction","Có dấu hiệu mâu thuẫn từ khóa/phủ định; cần con người đọc ngữ cảnh.");
+ const conflict=explicitConflict||detected;
+ const status=text(r.qualityStatus)||"draft";
+ const reviewed=!!(r.qualityReview&&text(r.qualityReview.reviewer)&&text(r.qualityReview.note)&&["approve","verify"].includes(r.qualityReview.decision));
+ const verified= status==="verified"&&reviewed&&r.qualityReview.decision==="verify"&&hasProvenance&&r.provenance.reviewStatus==="content-verified"&&text(r.provenance.reviewer)&&text(r.provenance.reviewNote)&&hasEvidence&&(validRefs.length>0||httpsUrl(sourceUrl))&&!conflict;
+ const trainingEligible=verified&&r.verificationState==="verified"&&r.confidence==="verified";
+ let proposed=status;
+ if(status==="draft"&&checks.every(x=>x.passed))proposed="candidate";
+ if(!checks.every(x=>x.passed)||conflict)proposed="needs-review";
+ if(reviewed&&r.qualityReview.decision==="approve"&&!conflict)proposed="human-reviewed";
+ if(verified)proposed="verified";
+ if(status==="rejected")proposed="rejected";
+ return {recordId:r.id||null,currentStatus:allowed.includes(status)?status:"draft",proposedStatus:proposed,issues,checks,conflict,reviewed,verified,trainingEligible,sourceReferenceCount:refs.length,validHttpsReferenceCount:validRefs.length,sourceExcerptPresent:hasExcerpt,warning:"Cổng chỉ kiểm tra cấu trúc, provenance và tín hiệu rủi ro. Không tải nguồn, không xác minh sự thật, không chứng minh nguồn độc lập; chỉ người rà soát mới được xác nhận nội dung."};
+}
+function recordReview(record,decision,reviewer,note,now){
+ if(!record||typeof record!=="object"||!record.id)throw Error("Thiếu bản ghi có ID.");
+ if(!["approve","verify","needs-evidence","reject"].includes(decision))throw Error("Quyết định rà soát không hợp lệ.");
+ reviewer=text(reviewer);note=text(note);if(!reviewer||!note)throw Error("Cần người rà soát và ghi chú bằng chứng/phạm vi.");
+ const copy=JSON.parse(JSON.stringify(record)),time=Number(now)||Date.now();
+ copy.qualityReview={decision,reviewer,note,reviewedAt:time,version:VERSION};
+ copy.qualityStatus=decision==="verify"?"verified":decision==="approve"?"human-reviewed":decision==="reject"?"rejected":"needs-review";
+ copy.qualityIssues=Array.isArray(copy.qualityIssues)?copy.qualityIssues.slice():[];
+ if(decision==="verify"){
+  copy.provenance=Object.assign({},copy.provenance||{},{reviewStatus:"content-verified",reviewer,reviewNote:note,reviewedAt:time});
+  copy.verificationState="verified";copy.confidence="verified";
+ }else if(decision==="approve"){
+  copy.provenance=Object.assign({},copy.provenance||{},{reviewStatus:"human-reviewed",reviewer,reviewNote:note,reviewedAt:time});
+ }
+ copy.updatedAt=time;
+ copy.qualityAudit=Array.isArray(copy.qualityAudit)?copy.qualityAudit.concat([copy.qualityReview]):[copy.qualityReview];
+ return copy;
+}
+function selfTest(){
+ const base={id:"gate-test",type:"knowledge",title:"Claim",content:"A carefully scoped claim",evidence:"Source passage recorded",sourceUrl:"https://example.org/claim",sourceExcerpt:"Source passage recorded",provenance:{status:"reference-linked-not-content-verified",basis:"reference",reviewStatus:"unverified"},confidence:"unverified",verificationState:"unverified",qualityStatus:"draft",links:[]};
+ const ready=assess(base,[base]),missing=assess({id:"missing",type:"knowledge",content:"x"},[]),reviewed=recordReview(base,"verify","Reviewer","Compared claim with cited source and recorded scope.",100),approved=assess(reviewed,[reviewed]),conflicted=assess({...base,links:[{id:"other",relation:"contradicts"}]},[base]);
+ return [
+  {name:"Complete source metadata advances only to candidate",ok:ready.proposedStatus==="candidate"&&!ready.trainingEligible},
+  {name:"Missing provenance and HTTPS source are blocked",ok:missing.issues.some(x=>x.code==="missing-provenance")&&missing.issues.some(x=>x.code==="missing-valid-https-source")},
+  {name:"Human verification requires reviewer and note",ok:approved.verified&&approved.trainingEligible&&reviewed.qualityReview.reviewer==="Reviewer"},
+  {name:"Conflict holds record for review",ok:conflicted.conflict&&conflicted.proposedStatus==="needs-review"&&!conflicted.trainingEligible},
+  {name:"Review preserves original source record",ok:base.qualityStatus==="draft"&&base.confidence==="unverified"&&!base.qualityReview&&reviewed.sourceUrl===base.sourceUrl},
+  {name:"Review audit trail is retained",ok:reviewed.qualityAudit.length===1&&reviewed.qualityAudit[0].decision==="verify"}
+ ];
+}
+root.UniversalBrainQualityGate=Object.freeze({VERSION,assess,recordReview,selfTest});
+})(typeof window!=="undefined"?window:globalThis);
