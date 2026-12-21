@@ -4,7 +4,7 @@
  */
 (function(root){
  "use strict";
- const VERSION="1.0.0";
+ const VERSION="1.1.0";
  const MODULES=[
   ["UniversalBrainPlatform","device adaptation"],
   ["UniversalBrainQualityGate","knowledge admission"],
@@ -57,6 +57,22 @@
   return root.UniversalBrainExperience.createFeedback(input);
  }
  function learning(records){return root.UniversalBrainLearning?root.UniversalBrainLearning.analyze(Array.isArray(records)?records:[]):null;}
+ function experienceLifecycle(records,options){
+  const rows=Array.isArray(records)?records:[],opts=options||{},engine=root.UniversalBrainExperience;
+  if(!engine)return {available:false,warning:"Experience Loop chưa tải."};
+  const summary=engine.summarize(rows,opts),saved=rows.filter(r=>r&&r.type==="skill"&&r.source==="experience-pattern-proposal"&&r.lesson);
+  const lessons=saved.map(lesson=>({id:lesson.id,title:lesson.title||"",review:engine.evaluateLessonProposal(lesson,rows,opts),monitoring:engine.evaluateLessonMonitoring(lesson,rows,opts),impact:engine.evaluateLessonImpact(lesson,rows,opts),approved:lesson.lesson.approved===true}));
+  const proposals=summary.lessonProposals.map(cluster=>{
+   const draft=engine.createLessonProposal(cluster,Number(opts.now)||Date.now());
+   return {id:draft.id,proposal:draft,review:engine.evaluateLessonProposal(draft,rows,opts)};
+  });
+  const approved=lessons.filter(x=>x.approved).length,flagged=lessons.filter(x=>x.monitoring.needsReview).length;
+  return {available:true,feedback:{total:summary.total,helpful:summary.helpful,incorrect:summary.incorrect},proposals,savedLessons:lessons,metrics:{savedLessons:lessons.length,approvedLessons:approved,lessonsFlaggedForReview:flagged,readyForHumanReview:proposals.filter(x=>x.review.eligibleForHumanReview).length},learning:learning(rows),consolidation:consolidation(rows,opts),governance:{feedbackIsNotTruth:true,automaticLessonApproval:false,automaticKnowledgePromotion:false,automaticWeightUpdate:false},nextActions:[...(proposals.length?["Rà soát các đề xuất bài học từ phản hồi lặp lại."]:[]),...(flagged?["Tạm ngưng và rà soát bài học có tín hiệu phản hồi xấu."]:[]),...(summary.total?[]:["Thu thập phản hồi có ngữ cảnh sau mỗi câu trả lời."])],warning:summary.warning};
+ }
+ function reviewExperienceLesson(proposal,decision,note,now){
+  if(!root.UniversalBrainExperience)throw Error("Experience Loop chưa tải.");
+  return root.UniversalBrainExperience.reviewLessonProposal(proposal,decision,note,now);
+ }
  function consolidation(records,options){return root.UniversalBrainConsolidation?root.UniversalBrainConsolidation.propose(Array.isArray(records)?records:[],options):null;}
  function distill(pkg,existing,now){
   if(!root.UniversalBrainDistillation)throw Error("Knowledge Distillation chưa tải.");
@@ -78,8 +94,9 @@
    {name:"Unified cognitive cycle passes its own checks",ok:!!cycle&&cycle.every(x=>x.ok),detail:cycle?cycle.filter(x=>!x.ok).map(x=>x.name).join(", ")||"Cycle checks passed":"Cycle unavailable"},
    {name:"Cycle data-flow audit passes",ok:!!audit&&audit.every(x=>x.ok),detail:audit?audit.filter(x=>!x.ok).map(x=>x.name).join(", ")||"Audit checks passed":"Audit unavailable"},
    {name:"Runtime executes retrieval, evidence, learning and audit together",ok:!!run&&!!run.cycle.cognition&&!!run.cycle.evidence&&!!run.cycle.learning&&!!run.audit,detail:run?"Integrated pipeline returned all required outputs":runError||"Runtime unavailable"},
-   {name:"Runtime does not mutate source memory or auto-promote truth",ok:sample[0].title==="Runtime integration"&&sample[0].confidence==="unverified"&&!!run&&!run.governance.automaticKnowledgePromotion,detail:"Read-only orchestration and no automatic truth promotion"}
+   {name:"Runtime does not mutate source memory or auto-promote truth",ok:sample[0].title==="Runtime integration"&&sample[0].confidence==="unverified"&&!!run&&!run.governance.automaticKnowledgePromotion,detail:"Read-only orchestration and no automatic truth promotion"},
+   {name:"Experience lifecycle exposes feedback, review and monitoring without approval",ok:(()=>{if(!root.UniversalBrainExperience)return false;const a=root.UniversalBrainExperience.createFeedback({id:"runtime-exp-a",rating:"incorrect",prompt:"Repeated runtime feedback issue",answer:"A"}),b=root.UniversalBrainExperience.createFeedback({id:"runtime-exp-b",rating:"incorrect",prompt:"Repeated runtime feedback issue",answer:"B"}),life=experienceLifecycle([a,b],{minFeedback:2});return life.available&&life.proposals.length===1&&life.governance.automaticLessonApproval===false&&life.proposals[0].proposal.lesson.approved===false;})(),detail:"Repeated feedback becomes a review proposal only"}
   ];
  }
- root.UniversalBrainRuntime=Object.freeze({VERSION,MODULES,status,think,admit,feedback,learning,consolidation,distill,backup,selfTest});
+ root.UniversalBrainRuntime=Object.freeze({VERSION,MODULES,status,think,admit,feedback,learning,experienceLifecycle,reviewExperienceLesson,consolidation,distill,backup,selfTest});
 })(typeof window!=="undefined"?window:globalThis);
