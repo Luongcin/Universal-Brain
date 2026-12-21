@@ -24,10 +24,12 @@ function assess(record,records,options){
  if(hasProvenance&&r.provenance.reviewStatus==="content-verified"&&!text(r.provenance.reviewNote))add("missing-review-note","Nhãn content-verified thiếu ghi chú phạm vi/bằng chứng đã rà soát.");
  const conflictLinks=(Array.isArray(r.links)?r.links:[]).filter(l=>l&&["possible_conflict","contradicts"].includes(l.relation));
  const explicitConflict=conflictLinks.length>0;
- const detected=rows.length&&root.UniversalBrainEvidence&&typeof root.UniversalBrainEvidence.detectPotentialContradictions==="function"?root.UniversalBrainEvidence.detectPotentialContradictions([r,...rows.filter(x=>x&&x.id!==r.id)],{maxPairs:180}).candidates.some(c=>c.recordIds.includes(r.id)):false;
+ const detectedCandidates=rows.length&&root.UniversalBrainEvidence&&typeof root.UniversalBrainEvidence.detectPotentialContradictions==="function"?root.UniversalBrainEvidence.detectPotentialContradictions([r,...rows.filter(x=>x&&x.id!==r.id)],{maxPairs:180}).candidates.filter(c=>c.recordIds.includes(r.id)):[];
+ const detected=detectedCandidates.filter(c=>c.status==="possible-contradiction-needs-human-review");
+ const contextualDifferences=detectedCandidates.filter(c=>c.status==="contextual-difference-needs-review");
  if(explicitConflict)add("explicit-conflict","Có liên kết mâu thuẫn được khai báo; giữ chờ rà soát.");
- if(detected)add("possible-lexical-contradiction","Có dấu hiệu mâu thuẫn từ khóa/phủ định; cần con người đọc ngữ cảnh.");
- const conflict=explicitConflict||detected;
+ if(detected.length)add("possible-lexical-contradiction","Có dấu hiệu mâu thuẫn chưa giải thích được bằng ngữ cảnh đã khai báo; cần con người đọc nội dung gốc.");
+ const conflict=explicitConflict||detected.length>0;
  const status=text(r.qualityStatus)||"draft";
  const reviewed=!!(r.qualityReview&&text(r.qualityReview.reviewer)&&text(r.qualityReview.note)&&["approve","verify"].includes(r.qualityReview.decision));
  const verified= status==="verified"&&reviewed&&r.qualityReview.decision==="verify"&&hasProvenance&&r.provenance.reviewStatus==="content-verified"&&text(r.provenance.reviewer)&&text(r.provenance.reviewNote)&&hasEvidence&&(validRefs.length>0||httpsUrl(sourceUrl))&&!conflict&&issues.length===0;
@@ -38,7 +40,7 @@ function assess(record,records,options){
  if(reviewed&&r.qualityReview.decision==="approve"&&!conflict)proposed="human-reviewed";
  if(verified)proposed="verified";
  if(status==="rejected")proposed="rejected";
- return {recordId:r.id||null,currentStatus:allowed.includes(status)?status:"draft",proposedStatus:proposed,issues,checks,conflict,reviewed,verified,trainingEligible,sourceReferenceCount:refs.length,validHttpsReferenceCount:validRefs.length,sourceExcerptPresent:hasExcerpt,warning:"Cổng chỉ kiểm tra cấu trúc, provenance và tín hiệu rủi ro. Không tải nguồn, không xác minh sự thật, không chứng minh nguồn độc lập; chỉ người rà soát mới được xác nhận nội dung."};
+ return {recordId:r.id||null,currentStatus:allowed.includes(status)?status:"draft",proposedStatus:proposed,issues,checks,conflict,unresolvedContradictionCount:detected.length,contextualDifferenceCount:contextualDifferences.length,contextualDifferences:contextualDifferences.map(c=>({recordIds:c.recordIds,context:c.context})),reviewed,verified,trainingEligible,sourceReferenceCount:refs.length,validHttpsReferenceCount:validRefs.length,sourceExcerptPresent:hasExcerpt,warning:"Cổng chỉ kiểm tra cấu trúc, provenance và tín hiệu rủi ro. Khác biệt ngữ cảnh không tự động bị coi là mâu thuẫn; cổng không tải nguồn, không xác minh sự thật hoặc chứng minh nguồn độc lập. Chỉ người rà soát mới được xác nhận nội dung."};
 }
 function admit(record,records){
  if(!record||typeof record!=="object"||record.type!=="knowledge")return {record,assessment:null};
