@@ -40,28 +40,30 @@ function learningPath(knowledge,questions,attempts){
   let id=a.knowledgeId;
   if(!id&&a.questionId){const q=questions.find(x=>String(x.id)===String(a.questionId));id=linkedKnowledgeId(q,byId);}
   if(!id||!byId.has(String(id)))continue;
-  const outcome=a.review.outcome;
-  const old=mastery.get(String(id));
-  if(!old||Number(a.reviewedAt||a.updatedAt||a.createdAt)>old.time)mastery.set(String(id),{outcome,time:Number(a.reviewedAt||a.updatedAt||a.createdAt)||0,level:a.level||null});
+  const level=["recall","explain","transfer"].includes(a.level)?a.level:"unknown";
+  if(!mastery.has(String(id)))mastery.set(String(id),new Map());
+  const levels=mastery.get(String(id)),old=levels.get(level),time=Number(a.review&&a.review.reviewedAt||a.updatedAt||a.createdAt)||0;
+  if(!old||time>old.time)levels.set(level,{outcome:a.review.outcome,time});
  }
  const state=new Map();
  for(const k of knowledge){
-  const id=String(k.id),m=mastery.get(id);
-  state.set(id,m&&m.outcome==="demonstrated"?"demonstrated":m&&m.outcome==="needs-practice"?"needs-practice":m?"inconclusive":"unassessed");
+  const levels=mastery.get(String(k.id))||new Map(),outcomes=["recall","explain","transfer"].map(level=>levels.get(level)?.outcome||null);
+  const demonstrated=outcomes.filter(x=>x==="demonstrated").length,hasPractice=outcomes.includes("needs-practice"),hasReview=outcomes.some(Boolean);
+  state.set(String(k.id),{mastery:hasPractice?"needs-practice":demonstrated===3?"demonstrated":demonstrated>0?"partially-demonstrated":hasReview?"inconclusive":"unassessed",levels:Object.fromEntries(["recall","explain","transfer"].map(level=>[level,levels.get(level)?.outcome||"unassessed"]))});
  }
  const rows=knowledge.map(k=>{
   const id=String(k.id),required=prereqs.get(id)||[],missing=unresolved.get(id)||[],unclear=ambiguous.get(id)||[];
-  const blockers=required.filter(p=>state.get(p)!=="demonstrated").map(p=>({id:p,title:byId.get(p)?.title||p,state:state.get(p)}));
-  let status=state.get(id);
+  const masteryState=state.get(id),blockers=required.filter(p=>state.get(p)?.mastery!=="demonstrated").map(p=>({id:p,title:byId.get(p)?.title||p,state:state.get(p)?.mastery||"unassessed"}));
+  let status=masteryState.mastery;
   if(cycleNodes.has(id))status="cycle-blocked";
   else if(missing.length||unclear.length)status="unresolved-prerequisite";
   else if(status!=="demonstrated"&&blockers.length)status="blocked";
   else if(status==="unassessed")status="ready";
-  return {knowledgeId:id,title:k.title||id,domain:k.domain||"Chưa phân loại",status,mastery:state.get(id),prerequisiteIds:required,blockedBy:blockers,unresolvedPrerequisites:missing,ambiguousPrerequisites:unclear,cycleBlocked:cycleNodes.has(id),assessmentLevel:mastery.get(id)?.level||null};
+  return {knowledgeId:id,title:k.title||id,domain:k.domain||"Chưa phân loại",status,mastery:state.get(id),prerequisiteIds:required,blockedBy:blockers,unresolvedPrerequisites:missing,ambiguousPrerequisites:unclear,cycleBlocked:cycleNodes.has(id),assessmentLevels:masteryState.levels};
  });
- const rank={"ready":0,"needs-practice":1,"unassessed":2,"inconclusive":3,"blocked":4,"unresolved-prerequisite":5,"cycle-blocked":6,"demonstrated":7};
+ const rank={"ready":0,"needs-practice":1,"partially-demonstrated":2,"unassessed":3,"inconclusive":4,"blocked":5,"unresolved-prerequisite":6,"cycle-blocked":7,"demonstrated":8};
  rows.sort((a,b)=>rank[a.status]-rank[b.status]||a.title.localeCompare(b.title,"vi"));
- return {items:rows,counts:Object.fromEntries(["ready","needs-practice","unassessed","inconclusive","blocked","unresolved-prerequisite","cycle-blocked","demonstrated"].map(s=>[s,rows.filter(x=>x.status===s).length])),warning:"Chỉ kết quả đánh giá được con người rà soát với outcome=demonstrated mới được tính là đã thể hiện. Không dùng điểm từ khóa hoặc tự đánh giá để xác nhận mastery; chu trình và tiền đề mơ hồ không được tự sửa."};
+ return {items:rows,counts:Object.fromEntries(["ready","needs-practice","partially-demonstrated","unassessed","inconclusive","blocked","unresolved-prerequisite","cycle-blocked","demonstrated"].map(s=>[s,rows.filter(x=>x.status===s).length])),warning:"Chỉ khi cả ba cấp độ recall, explain và transfer đều được con người rà soát với outcome=demonstrated mới tính là đã thể hiện đầy đủ. Không dùng điểm từ khóa hoặc tự đánh giá để xác nhận mastery; chu trình và tiền đề mơ hồ không được tự sửa."};
 }
 function analyze(records){
  const rows=Array.isArray(records)?records.filter(Boolean):[],knowledge=rows.filter(r=>r.type==="knowledge"),questions=rows.filter(r=>r.type==="question"),attempts=rows.filter(r=>r.type==="assessment"||r.type==="capability_assessment"),byId=new Map(rows.map(r=>[String(r.id),r])),knowledgeById=new Map(knowledge.map(r=>[String(r.id),r])),questionsByKnowledge=new Map();
@@ -100,7 +102,7 @@ function selfTest(){
  const k={id:"k1",type:"knowledge",title:"Logic",content:"Khái niệm logic",confidence:"unverified",prerequisites:["Ký hiệu học"],links:[]},q={id:"q1",type:"question",title:"Logic?",links:[{id:"k1",relation:"tests"}]},cap={id:"a1",type:"capability_assessment",questionId:"q1",level:"explain",status:"pending-human-review"};
  const r=analyze([k,q,cap]),k2={...k,id:"k2",confidence:"human-reviewed",evidence:"Nguồn sơ cấp đã rà soát",prerequisites:[],links:[]},r2=analyze([k2]);
  const path=analyze([{id:"base",type:"knowledge",title:"Nền tảng",prerequisites:[]},{id:"advanced",type:"knowledge",title:"Nâng cao",prerequisites:["Nền tảng"]}]);
- const reviewed=analyze([{id:"base",type:"knowledge",title:"Nền tảng",prerequisites:[]},{id:"advanced",type:"knowledge",title:"Nâng cao",prerequisites:["Nền tảng"]},{id:"qbase",type:"question",links:[{id:"base",relation:"tests"}]},{id:"human",type:"capability_assessment",questionId:"qbase",status:"human-reviewed",review:{outcome:"demonstrated"},level:"explain"}]);
+ const reviewed=analyze([{id:"base",type:"knowledge",title:"Nền tảng",prerequisites:[]},{id:"advanced",type:"knowledge",title:"Nâng cao",prerequisites:["Nền tảng"]},{id:"qbase",type:"question",links:[{id:"base",relation:"tests"}]},...["recall","explain","transfer"].map(level=>({id:"human-"+level,type:"capability_assessment",questionId:"qbase",status:"human-reviewed",review:{outcome:"demonstrated"},level}))]);
  const cyc=analyze([{id:"ca",type:"knowledge",title:"A",prerequisites:["B"]},{id:"cb",type:"knowledge",title:"B",prerequisites:["A"]}]);
  const ambiguous=analyze([{id:"dupe1",type:"knowledge",title:"Trùng"},{id:"dupe2",type:"knowledge",title:"Trùng"},{id:"child",type:"knowledge",title:"Con",prerequisites:["Trùng"]}]);
  return [{name:"Phát hiện thiếu bằng chứng và tiền đề",ok:r.counts.missingEvidence===1&&r.counts.unresolvedPrerequisites===1},{name:"Nhận diện câu hỏi liên kết và lượt năng lực chờ duyệt",ok:r.linkedConcepts===1&&r.counts.capabilityReviews===1&&r.proposals.some(p=>p.proposalKind==="pending-capability-review")},{name:"Phát hiện khái niệm chưa có câu hỏi đánh giá",ok:r2.counts.missingAssessments===1},{name:"Chỉ tạo đề xuất, không tự sửa bản ghi",ok:r.proposals.every(p=>p.autoApplied===false&&p.status==="proposed")},{name:"Tạo lộ trình có thứ tự và trạng thái lưu riêng",ok:r.roadmap.length>0&&r.roadmap.length===r.proposals.length&&r.roadmap.every((p,i)=>Number(p.step)===i+1&&p.status==="proposed"&&p.autoApplied===false)},{name:"Chỉ thay đổi trạng thái khi có quyết định tường minh",ok:updateTaskStatus(r.roadmap[0],"accepted",123).status==="accepted"},{name:"Giữ cảnh báo không xác minh sự thật",ok:r.warning.includes("không phải kiểm chứng")},{name:"Tiền đề chưa đạt chặn khái niệm nâng cao",ok:path.learningPath.find(x=>x.knowledgeId==="advanced").status==="blocked"},{name:"Chỉ con người xác nhận mới mở khóa tiền đề",ok:reviewed.learningPath.find(x=>x.knowledgeId==="advanced").status==="ready"&&reviewed.learningPath.find(x=>x.knowledgeId==="base").mastery==="demonstrated"},{name:"Chu trình tiền đề bị chặn, không tự sửa",ok:cyc.learningPath.every(x=>x.status==="cycle-blocked")},{name:"Tên tiền đề trùng bị đánh dấu mơ hồ",ok:ambiguous.learningPath.find(x=>x.knowledgeId==="child").status==="unresolved-prerequisite"}];
