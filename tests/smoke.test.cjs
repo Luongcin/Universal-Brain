@@ -946,3 +946,39 @@ test("cognitive cycle exposes source quality metadata coverage without changing 
  assert.equal(result.sourceQuality.total,1);
  assert.equal(row.confidence,"unverified");
 });
+
+
+test("claim evidence consensus separates human support and contradiction labels without inferring independence",()=>{
+ const e=context.UniversalBrainEvidence;
+ const rows=[
+  {id:"origin",type:"knowledge"},
+  {id:"claim-holder",type:"knowledge",confidence:"unverified",sourceRefs:[
+   {id:"src-a",url:"https://one.example/a"},
+   {id:"src-b",url:"https://two.example/b",derivedFrom:["origin"]},
+   {id:"src-c",url:"https://three.example/c",derivedFrom:["origin"]},
+   {id:"src-d",url:"https://four.example/d"}
+  ],claims:[{id:"claim-1",text:"A carefully scoped claim",evidenceReviews:[
+   {sourceRefId:"src-a",relation:"direct-support",reviewer:"Reviewer A",note:"Compared source and scope.",reviewedAt:10},
+   {sourceRefId:"src-b",relation:"direct-support",reviewer:"Reviewer B",note:"Reviewed cited source.",reviewedAt:11},
+   {sourceRefId:"src-c",relation:"derived-citation",reviewer:"Reviewer C",note:"Citation derives from origin.",reviewedAt:12},
+   {sourceRefId:"src-d",relation:"contradicts",reviewer:"Reviewer D",note:"Source states a conflicting result.",reviewedAt:13}
+  ]}]}
+ ];
+ const report=e.auditClaimEvidenceConsensus(rows),profile=report.profiles[0];
+ assert.equal(profile.directSupportSourceRefs,2);
+ assert.equal(profile.derivedCitationSourceRefs,1);
+ assert.equal(profile.contradictingSourceRefs,1);
+ assert.equal(profile.status,"mixed-human-review-signals");
+ assert.equal(profile.sourceIndependence,"not-established");
+ assert.equal(profile.independentSourceCount,null);
+ assert.equal(profile.declaredSharedAncestry.length,1);
+ assert.equal(profile.verification,"not-assessed");
+ assert.equal(rows[1].confidence,"unverified");
+});
+test("cognitive cycle exposes claim consensus without promoting knowledge",()=>{
+ const cycle=context.UniversalBrainCycle;
+ const row={id:"consensus-cycle",type:"knowledge",title:"Consensus claim",content:"A claim",confidence:"unverified",sourceRefs:[{id:"s1",url:"https://source.example"}],claims:[{id:"c1",text:"A claim",evidenceReviews:[{sourceRefId:"s1",relation:"direct-support",reviewer:"R",note:"Reviewed exact claim.",reviewedAt:10}]}]};
+ const result=cycle.run("Consensus claim",[row],{now:100});
+ assert.equal(result.claimEvidenceConsensus.withDirectSupport,1);
+ assert.equal(row.confidence,"unverified");
+});
