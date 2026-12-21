@@ -38,7 +38,49 @@ function tokens(s){return [...new Set(normalize(s).split(/[^a-z0-9]+/).filter(x=
 function similarity(a,b){const A=tokens(a),B=new Set(tokens(b));if(!A.length)return 0;return A.filter(x=>B.has(x)).length/A.length;}
 function safeText(tag,text,cls){const el=document.createElement(tag);el.textContent=text||"";if(cls)el.className=cls;return el;}
 function say(id,msg){const el=$(id);if(el)el.textContent=msg;}
-async function refresh(){const rows=(await all()).sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));for(const t of ["memory","question","reflection","knowledge"])$(t+"Count").textContent=rows.filter(x=>x.type===t).length;render(rows);}
+async function refreshCapabilityPanel(rows){
+ const summaryHost=$("capabilityReviewSummary"),queue=$("capabilityReviewQueue"),engine=window.UniversalBrainAssessment;
+ if(!summaryHost||!queue||!engine)return;
+ const summary=engine.summarizeCapability(rows);
+ summaryHost.replaceChildren();
+ summaryHost.append(safeText("strong","Lỗ hổng học tập · "+summary.total+" lượt đánh giá"));
+ for(const level of ["recall","explain","transfer"]){
+  const s=summary.levels[level],label=engine.CAPABILITY_LEVELS[level].label;
+  summaryHost.append(safeText("p",label+": "+s.reviewed+" đã rà soát · "+s.needsPractice+" cần luyện · "+s.pending+" chờ rà soát"));
+ }
+ summaryHost.append(safeText("p","Ưu tiên tiếp theo: "+engine.CAPABILITY_LEVELS[summary.nextFocus].label+". "+summary.recommendation));
+ summaryHost.append(safeText("p",summary.basis+" "+summary.warning,"muted"));
+ queue.replaceChildren();
+ const pending=rows.filter(r=>r.type==="capability_assessment"&&r.status!=="human-reviewed").slice(0,12);
+ if(!pending.length){queue.append(safeText("p","Không có lượt đánh giá năng lực nào đang chờ rà soát."));return;}
+ queue.append(safeText("strong","Hàng đợi rà soát · "+pending.length+" lượt gần nhất"));
+ for(const record of pending){
+  const card=document.createElement("article");card.className="record";
+  card.append(safeText("strong",record.title||"Đánh giá năng lực"));
+  card.append(safeText("p",String(record.content||"").slice(0,1000),"muted"));
+  const controls=[];
+  for(const item of record.rubric||[]){
+   const line=document.createElement("div");line.className="field";
+   line.append(safeText("label",item.criterion));
+   const select=document.createElement("select");
+   for(const option of [{value:"inconclusive",label:"Chưa đủ căn cứ"},{value:"demonstrated",label:"Đã thể hiện"},{value:"needs-practice",label:"Cần luyện thêm"}])select.append(new Option(option.label,option.value));
+   line.append(select);card.append(line);controls.push({id:item.id,select});
+  }
+  const note=document.createElement("textarea");note.rows=2;note.placeholder="Ghi chú rà soát (không bắt buộc)";
+  const submit=safeText("button","Lưu kết quả rà soát","secondary");
+  submit.onclick=async()=>{
+   submit.disabled=true;
+   try{
+    const latest=(await all()).find(r=>r.id===record.id&&r.type==="capability_assessment");
+    if(!latest)throw Error("Không tìm thấy lượt đánh giá.");
+    const reviewed=engine.reviewCapabilityAttempt(latest,{reviewer:"human-review",note:note.value,decisions:controls.map(x=>({id:x.id,decision:x.select.value}))});
+    await put(reviewed);await refresh();say("capabilityStatus","Đã lưu kết quả rà soát của con người: "+({demonstrated:"Đã thể hiện", "needs-practice":"Cần luyện thêm",inconclusive:"Chưa đủ căn cứ"}[reviewed.review.outcome])+".");
+   }catch(e){say("capabilityStatus","Không lưu được kết quả: "+e.message);submit.disabled=false;}
+  };
+  card.append(note,submit);queue.append(card);
+ }
+}
+function refresh(){const rows=(await all()).sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0));for(const t of ["memory","question","reflection","knowledge"])$(t+"Count").textContent=rows.filter(x=>x.type===t).length;refreshCapabilityPanel(rows);render(rows);}
 function refreshPredictionPanel(rows){
  const select=$("predictionSelect");if(!select||!window.UniversalBrainPrediction)return;
  const summary=window.UniversalBrainPrediction.summarize(rows),completed=new Set(rows.filter(r=>r.type==="outcome"&&r.outcome).map(r=>r.outcome.predictionId)),pending=rows.filter(r=>r.type==="prediction"&&!completed.has(r.id));
