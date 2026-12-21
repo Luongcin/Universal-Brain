@@ -56,6 +56,26 @@ test("knowledge roadmap preserves explicit human progress states",()=>{
  assert.equal(completed.status,"completed");
  assert.equal(completed.autoApplied,false);
 });
+test("learning path orders concepts by explicit prerequisites and human-reviewed mastery",()=>{
+ const engine=context.UniversalBrainKnowledgeGaps;
+ const base={id:"path-base",type:"knowledge",title:"Nền tảng",prerequisites:[]};
+ const advanced={id:"path-advanced",type:"knowledge",title:"Nâng cao",prerequisites:["Nền tảng"]};
+ const q={id:"path-q",type:"question",links:[{id:"path-base",relation:"tests"}]};
+ const pending={id:"path-pending",type:"capability_assessment",questionId:"path-q",status:"pending-human-review",level:"explain"};
+ const blocked=engine.analyze([base,advanced,q,pending]);
+ assert.equal(blocked.learningPath.find(x=>x.knowledgeId==="path-base").status,"ready");
+ assert.equal(blocked.learningPath.find(x=>x.knowledgeId==="path-advanced").status,"blocked");
+ const human={...pending,id:"path-reviewed",status:"human-reviewed",review:{outcome:"demonstrated"},reviewedAt:200};
+ const opened=engine.analyze([base,advanced,q,human]);
+ assert.equal(opened.learningPath.find(x=>x.knowledgeId==="path-base").status,"demonstrated");
+ assert.equal(opened.learningPath.find(x=>x.knowledgeId==="path-advanced").status,"ready");
+ const selfRated={...pending,id:"self-rated",status:"pending-human-review",selfRating:"understood"};
+ assert.notEqual(engine.analyze([base,advanced,q,selfRated]).learningPath.find(x=>x.knowledgeId==="path-base").status,"demonstrated");
+ const cycle=engine.analyze([{id:"cycle-x",type:"knowledge",title:"X",prerequisites:["Y"]},{id:"cycle-y",type:"knowledge",title:"Y",prerequisites:["X"]}]);
+ assert.ok(cycle.learningPath.every(x=>x.status==="cycle-blocked"));
+ const duplicate=engine.analyze([{id:"dup-x",type:"knowledge",title:"Trùng"},{id:"dup-y",type:"knowledge",title:"Trùng"},{id:"dup-z",type:"knowledge",title:"Phụ thuộc",prerequisites:["Trùng"]}]);
+ assert.equal(duplicate.learningPath.find(x=>x.knowledgeId==="dup-z").status,"unresolved-prerequisite");
+});
 test("knowledge gap engine discovers missing evidence, prerequisites and assessments",()=>{
  const engine=context.UniversalBrainKnowledgeGaps;
  const knowledge={id:"k-gap",type:"knowledge",title:"Cơ sở logic",content:"Khái niệm logic",confidence:"unverified",prerequisites:["Tập hợp"],links:[]};
