@@ -167,12 +167,14 @@ test("human capability reviews feed a transparent learning-gap summary",()=>{
  const engine=context.UniversalBrainAssessment;
  const q={id:"gap-q",type:"question",title:"Logic",content:"CÂU HỎI: Logic là gì?\\nĐÁP ÁN KỲ VỌNG: Logic là phương pháp suy luận hợp lệ."};
  const pending=engine.createCapabilityAttempt({id:"gap-pending",question:q,level:"explain",answer:"Logic là phương pháp suy luận."},100);
+ const otherPending=engine.createCapabilityAttempt({id:"gap-pending-2",question:q,level:"recall",answer:"Logic là phương pháp suy luận."},110);
  const reviewed=engine.reviewCapabilityAttempt(pending,{reviewer:"reviewer",note:"Cần thêm ví dụ",decisions:pending.rubric.map((r,i)=>({id:r.id,decision:i===0?"needs-practice":"demonstrated"}))},200);
  assert.equal(reviewed.status,"human-reviewed");
  assert.equal(reviewed.review.outcome,"needs-practice");
- const summary=engine.summarizeCapability([pending,reviewed]);
+ const summary=engine.summarizeCapability([otherPending,reviewed]);
  assert.equal(summary.total,2);
- assert.equal(summary.levels.explain.pending,1);
+ assert.equal(summary.levels.explain.pending,0);
+ assert.equal(summary.levels.recall.pending,1);
  assert.equal(summary.levels.explain.needsPractice,1);
  assert.equal(summary.nextFocus,"explain");
  assert.match(summary.recommendation,/cơ chế/);
