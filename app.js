@@ -250,6 +250,8 @@ function refreshExperiencePanel(rows){
   card.append(safeText("strong",lesson.title||"Bài học từ trải nghiệm"),safeText("span",lesson.lesson&&lesson.lesson.status||"proposal-needs-review","tag"),safeText("p",lesson.content||""));
   card.append(safeText("p","Bằng chứng hợp lệ: "+audit.counts.valid+"/"+audit.counts.linked+" · Chưa đúng: "+audit.counts.incorrect+" · Hữu ích: "+audit.counts.helpful,"muted"));
   card.append(safeText("p","Theo dõi phản hồi khi có trong ngữ cảnh: "+monitor.uses+" lượt · "+monitor.incorrect+" chưa đúng · "+monitor.helpful+" hữu ích · "+(monitor.needsReview?"CẦN RÀ SOÁT":monitor.sampleSufficient?"Đang theo dõi":"Chưa đủ mẫu"),monitor.needsReview?"warning":"muted"));
+  const impact=lifecycle&&lifecycle.savedLessons.find(x=>x.id===lesson.id)?.impact;
+  if(impact)card.append(safeText("p","So sánh trước/sau: "+(impact.baseline.helpfulRate===null?"chưa có mẫu":Math.round(impact.baseline.helpfulRate*100)+"% hữu ích")+" → "+(impact.afterContext.helpfulRate===null?"chưa có mẫu":Math.round(impact.afterContext.helpfulRate*100)+"% hữu ích")+" · "+impact.signal+" · Quan hệ nhân quả: chưa xác lập.","muted"));
   if(audit.issues.length)card.append(safeText("p","Cần chú ý: "+audit.issues.map(x=>x.code).join(", "),"muted"));
   else card.append(safeText("p","Đủ điều kiện chuyển tới người duyệt; chưa xác minh sự thật.","muted"));
   if(monitor.needsReview&&lesson.lesson&&lesson.lesson.approved===true){
