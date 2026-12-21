@@ -680,3 +680,14 @@ test("quality review UI exposes reasons and routes every decision through the qu
  const html=read("index.html");assert.match(html,/app\.js\?v=20261221quality-review1/);
  const styles=read("styles.css");assert.match(styles,/\.quality-review/);
 });
+
+
+test("quality gate is enforced on memory writes and seed records cannot bypass it",()=>{
+ const gate=context.UniversalBrainQualityGate;
+ const imported=context.UniversalBrainDistillation.distill({packageId:"admission",items:[{id:"seed-no-source",domain:"core",topic:"test",title:"Seed without external source",concept:"Concept",explanation:"Explanation",scope:"Scope",limitations:"Limits",sources:["AI synthesis"]}]},[],100).records.find(r=>r.type==="knowledge");
+ const admittedImport=gate.admit(imported,[imported]);assert.equal(admittedImport.assessment.trainingEligible,false);assert.equal(admittedImport.record.qualityStatus,"needs-review");
+ const claimed={...imported,id:"claimed-verified",confidence:"verified",verificationState:"verified"};const blocked=gate.admit(claimed,[claimed]);assert.equal(blocked.record.confidence,"unverified");assert.equal(blocked.record.verificationState,"unverified");
+ const reviewable={...imported,evidence:"Specific evidence recorded",sourceUrl:"https://example.org/source",provenance:{status:"reference-linked-not-content-verified",basis:"reference",reviewStatus:"unverified"}};
+ const reviewed=gate.recordReview(reviewable,"verify","Reviewer","Compared claim and source, documented scope.",200);const admittedReview=gate.admit(reviewed,[reviewed]);assert.equal(admittedReview.assessment.trainingEligible,true);
+ const app=read("app.js");assert.match(app,/UniversalBrainQualityGate\.admit\(record,rows\)/);assert.match(app,/source-candidate/);
+});
