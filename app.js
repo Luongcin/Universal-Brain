@@ -674,8 +674,9 @@ async function checkBackendHealth(){
 async function callRemoteModel(query,rows){
   const endpoint=getAiEndpoint();
   if(!endpoint) return null;
+  const integrated=window.UniversalBrainRuntime?window.UniversalBrainRuntime.think(query,rows,{limit:12,environment:window}):null;
   const limits=window.UniversalBrainPlatform?window.UniversalBrainPlatform.profile(window).limits:{maxCandidates:3500};
-  const ranked=window.UniversalBrainRetrieval?window.UniversalBrainRetrieval.retrieve(query,rows,{limit:12,maxCandidates:limits.maxCandidates}):rows.filter(r=>r.type!=="conversation").map(r=>({...r,relevance:similarity(query,[r.title,r.content,r.evidence].join(" "))})).filter(r=>r.relevance>=0.12).sort((a,b)=>b.relevance-a.relevance).slice(0,12);
+  const ranked=integrated?integrated.cycle.cognition.retrieved:(window.UniversalBrainRetrieval?window.UniversalBrainRetrieval.retrieve(query,rows,{limit:12,maxCandidates:limits.maxCandidates}):rows.filter(r=>r.type!=="conversation").map(r=>({...r,relevance:similarity(query,[r.title,r.content,r.evidence].join(" "))})).filter(r=>r.relevance>=0.12).sort((a,b)=>b.relevance-a.relevance).slice(0,12));
   const memory=ranked.map(r=>({type:r.type,title:r.title,content:r.content,evidence:r.evidence,confidence:r.confidence,source:r.source,relevance:r.relevance}));
   const history=(await all()).filter(r=>r.type==="conversation"&&r.threadId===currentThread)
     .sort((a,b)=>a.createdAt-b.createdAt).slice(-17,-1)
@@ -815,8 +816,9 @@ async function loadThread(){
 }
 function localReply(query,rows){
  if(!window.UniversalBrainCore)return "Lõi nhận thức chưa tải được. Hãy kiểm tra core/cognitive-core.js.";
- const cycle=window.UniversalBrainCycle?window.UniversalBrainCycle.run(query,rows,{limit:6}):null;
- const cycleAudit=cycle&&window.UniversalBrainCycleAudit?window.UniversalBrainCycleAudit.audit(rows,cycle):null;
+ const integrated=window.UniversalBrainRuntime?window.UniversalBrainRuntime.think(query,rows,{limit:6,environment:window}):null;
+ const cycle=integrated?integrated.cycle:(window.UniversalBrainCycle?window.UniversalBrainCycle.run(query,rows,{limit:6}):null);
+ const cycleAudit=integrated?integrated.audit:(cycle&&window.UniversalBrainCycleAudit?window.UniversalBrainCycleAudit.audit(rows,cycle):null);
  const result=cycle?cycle.cognition:window.UniversalBrainCore.process(query,rows,{limit:6});
  const ranked=result.retrieved,associated=result.associated,reflection=result.reflection;
  if(!ranked.length)return "Chưa tìm thấy ký ức đủ liên quan trong bộ nhớ hiện tại.\n\n"+reflection.conclusion+"\n\nViệc nên làm tiếp:\n"+(cycle?cycle.nextActions:["Bổ sung dữ liệu và nguồn liên quan."]).map(x=>"• "+x).join("\n")+"\n\nĐây là chế độ xử lý biểu tượng cục bộ, không phải mô hình ngôn ngữ lớn.";
