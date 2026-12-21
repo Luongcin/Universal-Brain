@@ -9,19 +9,25 @@ function openDB(){return new Promise((resolve,reject)=>{if(!("indexedDB" in wind
 function ready(){if(db)return Promise.resolve(db);if(!dbReady)dbReady=openDB().catch(e=>{dbReady=null;throw e;});return dbReady;}
 function transact(mode,action){return ready().then(database=>new Promise((resolve,reject)=>{let tx;try{tx=database.transaction(STORE,mode);const req=action(tx.objectStore(STORE));let result;req.onsuccess=()=>{result=req.result;};req.onerror=()=>reject(req.error||Error("Thao tác cơ sở dữ liệu thất bại."));tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error||Error("Không thể hoàn tất giao dịch lưu dữ liệu."));tx.onabort=()=>reject(tx.error||Error("Giao dịch đã bị hủy."));}catch(e){reject(e);}}));}
 async function all(){return transact("readonly",s=>s.getAll());}
-async function put(record){
- let next=record;
- if(record&&record.type==="knowledge"&&window.UniversalBrainQualityGate){
-  const rows=await all(),admitted=window.UniversalBrainQualityGate.admit(record,rows);
-  next=admitted.record;
+function admitKnowledge(record,rows){
+ if(!record||record.type!=="knowledge"||!window.UniversalBrainQualityGate)return record;
+ const admitted=window.UniversalBrainQualityGate.admit(record,rows);
+ if(admitted.assessment&&admitted.assessment.hardBlocked){
+  const codes=admitted.assessment.issues.filter(x=>x.severity==="block").map(x=>x.code).join(", ");
+  throw Error("Từ chối lưu kiến thức sai cấu trúc: "+codes);
  }
+ return admitted.record;
+}
+async function put(record){
+ const rows=record&&record.type==="knowledge"?await all():[];
+ const next=admitKnowledge(record,rows);
  return transact("readwrite",s=>s.put(next));
 }
 async function putMany(records){
  const batch=Array.isArray(records)?records:[];
  if(!batch.length)return 0;
  const current=await all(),context=[...current,...batch];
- const safeBatch=batch.map(record=>record&&record.type==="knowledge"&&window.UniversalBrainQualityGate?window.UniversalBrainQualityGate.admit(record,context).record:record);
+ const safeBatch=batch.map(record=>admitKnowledge(record,context));
  return ready().then(database=>new Promise((resolve,reject)=>{
   const tx=database.transaction(STORE,"readwrite"),store=tx.objectStore(STORE);
   for(const record of safeBatch)store.add(record);
@@ -34,7 +40,7 @@ async function remove(id){return transact("readwrite",s=>s.delete(id));}
 async function upsertMany(records){
  const batch=Array.isArray(records)?records:[];
  if(!batch.length)return 0;
- const current=await all(),context=[...current,...batch],safeBatch=batch.map(record=>record&&record.type==="knowledge"&&window.UniversalBrainQualityGate?window.UniversalBrainQualityGate.admit(record,context).record:record);
+ const current=await all(),context=[...current,...batch],safeBatch=batch.map(record=>admitKnowledge(record,context));
  return ready().then(database=>new Promise((resolve,reject)=>{
   const tx=database.transaction(STORE,"readwrite"),store=tx.objectStore(STORE);
   for(const record of safeBatch)store.put(record);
