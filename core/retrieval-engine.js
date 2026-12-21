@@ -9,6 +9,13 @@
  function tokenize(value){return normalize(value).split(/\s+/).filter(t=>t.length>1&&!STOP.has(t));}
  function counts(values){const out=new Map();for(const t of values)out.set(t,(out.get(t)||0)+1);return out;}
  function bounded(value,min,max,fallback){const n=Number(value);return Number.isFinite(n)?Math.max(min,Math.min(max,Math.floor(n))):fallback;}
+ function epistemic(record,records){
+  if(!record||record.type!=="knowledge")return {epistemicStatus:"not-knowledge",usableAsEvidence:false,epistemicWarning:"Không phải bản ghi tri thức."};
+  const gate=root.UniversalBrainQualityGate;
+  if(!gate)return {epistemicStatus:"unassessed",usableAsEvidence:false,epistemicWarning:"Cổng kiểm định chưa tải; không coi là tri thức đã xác minh."};
+  const assessment=gate.assess(record,records);
+  return {epistemicStatus:assessment.trainingEligible?"verified":"unverified",usableAsEvidence:assessment.trainingEligible,epistemicIssues:assessment.issues.map(x=>x.detail),epistemicWarning:assessment.warning};
+ }
  function retrieve(query,records,options){
   const opts=options||{},terms=[...new Set(tokenize(query))];if(!terms.length)return [];
   const allowed=Array.isArray(opts.types)?new Set(opts.types.map(String)):null;
@@ -47,7 +54,7 @@
    const recencyBoost=Math.min(.035,.035*Math.exp(-ageDays/90));
    const base=raw>0?raw/(raw+1.5):0;
    const relevance=Math.min(1,base+contextBoost+recencyBoost);
-   return Object.assign({},doc.record,{
+   return Object.assign({},doc.record,epistemic(doc.record,source),{
     relevance:Number(relevance.toFixed(4)),matchedTerms:matched,queryTerms:terms.length,retrievalMethod:"bm25",
     retrievalMeta:{titlePhrase,bodyPhrase,contextualHits,hasEvidence:!!String(doc.record.evidence||"").trim(),confidenceLabel:doc.record.confidence||"unverified",ageDays:Number(ageDays.toFixed(1))}
    });
