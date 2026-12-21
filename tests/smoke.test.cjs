@@ -1045,8 +1045,8 @@ test("malformed knowledge is rejected before writes across all persistence entry
 
 test("knowledge graph source contains no escaped statement separators",()=>{
  const source=read("core/knowledge-graph.js");
- assert.doesNotMatch(source,/\\\\n  const ambiguous/);
- assert.doesNotMatch(source,/\\\\n  const ambiguousRelated/);
+ assert.equal(source.includes("\\n  const ambiguous"),false);
+ assert.equal(source.includes("\\n  const ambiguousRelated"),false);
 });
 test("one runtime orchestrates the cognitive modules without mutating memory",()=>{
  const runtime=context.UniversalBrainRuntime;
